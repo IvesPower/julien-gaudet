@@ -250,10 +250,13 @@ Un module `lib/podcast-feed.ts` lit le flux et renvoie les épisodes, validés p
 - Les clés exactes des messages next-intl.
 - La syntaxe `revalidate` de Next.js 16 et son interaction avec `next-intl` (`setRequestLocale`).
 
+## Originaux des photos de talks
+
+Les 18 originaux sont directement sur le bureau de Julien (`~/Desktop/*.jpeg`), nommés d'après l'événement : `amsterdam*.jpeg` (4), `barcelone*.jpeg` et `barcelome3.jpeg` (3), `devlille*.jpeg` (6), `epitech*.jpeg` (3), `seville*.jpeg` (2). Le bureau contient d'autres fichiers et le dossier `photos/` de la galerie : _(choix du builder)_ le plan copie ces 18 fichiers dans un dossier temporaire, puis lance le script sur ce dossier. Les originaux restent intacts et ne sont pas déplacés. Les `id` sont ensuite renommés proprement (`devlille-2026-1`…), comme au lot 3.
+
 ## Questions ouvertes
 
 Elles ne bloquent pas le code. Ce sont des contenus que seul Julien peut fournir.
 
 - Le jour exact de Séville (novembre 2025) et de Barcelone (novembre 2024), s'il est connu ; sinon le mois suffit.
-- Le dossier des originaux des 18 photos (les copies collées dans la conversation sont recompressées et ont perdu leur nom), à passer à `pnpm photos:meta --collection conferences`.
 - Les crédits des photos qui ne sont pas de Nicolas Detrez. Pour une photo prise par Julien ou par un proche, `credit` reste vide.
