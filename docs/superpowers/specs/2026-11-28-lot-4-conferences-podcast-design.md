@@ -139,8 +139,8 @@ Un tableau de talks. **L'ordre d'affichage est calculé**, pas celui du fichier 
 | AXA Summit 2025      | `talk`    | `2025-11`          | Séville                                       | Première fois ; en anglais ; `note` : suivi d'une table ronde avec Kim-Tram Tran et Joel Viale (IBM) et Lucile Jeanneret (Microsoft) ; post LinkedIn `7392577351701913600` |
 | Front-end & Beers    | `meetup`  | `2026-01-13T18:30` | Epitech Lille                                 | Soutenu par Ippon Technologies ; post LinkedIn `7413935895541723136`                                                                                                       |
 | Epitech Summit Lille | `talk`    | `2026-02-04T16:30` | Epitech Lille, 101 rue de l'Hôpital Militaire | Page de la session ; post LinkedIn `7420034610526416896`                                                                                                                   |
-| Devoxx 2026          | `bof`     | à fournir          | à fournir                                     | Voir « Questions ouvertes »                                                                                                                                                |
-| DevLille 2026        | `keynote` | `2026-06-12`       | Lille Grand Palais                            | Keynote d'ouverture ; replay, interview, Open Feedback ; 4 photos                                                                                                          |
+| Devoxx France 2026   | `bof`     | `2026-04-23T20:00` | Palais des Congrès, Paris (salle Neuilly 251) | 55 min, piste « People & Culture » ; lien `session-page` : `https://m.devoxx.com/events/devoxxfr2026/talks/4001/concevons-nous-toujours-des-applications-pour-les-humains` |
+| DevLille 2026        | `keynote` | `2026-06-12`       | Lille Grand Palais                            | Keynote d'ouverture ; replay, interview, Open Feedback ; 4 photos de Nicolas Detrez                                                                                        |
 
 **2. « Don't be mad, BMAD »** :
 
@@ -149,7 +149,7 @@ Un tableau de talks. **L'ordre d'affichage est calculé**, pas celui du fichier 
 | Data Science & Software Engineering Summit (AXA)                 | `talk` | `2026-11-04`       | Amsterdam             | Solo, en anglais ; titre propre « Don't BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy » ; 2 photos ; Sessionize |
 | Ikivia, « L'IA rejoint l'équipe – Intégrer, tester, développer » | `talk` | `2026-11-26T19:00` | Quartier Libre, Lille | Avec Jean-François Jouannais et Djamel Labani ; réservation Eventbrite ; post LinkedIn `7532017685233164288`                         |
 
-**3. Popover API et Anchor Positioning, en HTML et CSS natifs** (titre exact à fournir) :
+**3. « Popover & Anchor API: the chosen one of modal window solutions »** (titre donné par Julien : « Popover & anchor API the chosen one of modal solution window » ; ponctuation et ordre des mots à confirmer), Popover API et Anchor Positioning en HTML et CSS natifs :
 
 | Session                              | Format | Date      | Lieu      | Détails                                                                                                        |
 | ------------------------------------ | ------ | --------- | --------- | -------------------------------------------------------------------------------------------------------------- |
@@ -173,7 +173,7 @@ La route `app/[locale]/conferences/[slug]/` et l'entrée `/conferences/[slug]` d
 
 `pnpm photos:meta` accepte une collection : `pnpm photos:meta <dossier>` reste la galerie, et `pnpm photos:meta --collection conferences <dossier>` écrit dans `public/conferences/` et `content/conference-photos.json`. _(Choix du builder)_ La forme exacte de l'option est laissée au builder, tant que la commande d'aujourd'hui continue de fonctionner sans changement.
 
-Le traitement, le schéma `Photo` et les règles de fusion sont **les mêmes** que pour la galerie : 2 560 px, qualité 90, aucune métadonnée, `alt` FR/EN obligatoire, `credit` facultatif. Pour une photo prise par un organisateur, le crédit doit être renseigné : ce n'est pas vérifiable automatiquement, c'est une règle de contenu documentée. Les `id` sont uniques dans chaque collection. `getPhotos` lit la galerie, et un chargeur dédié lit la collection des conférences.
+Le traitement, le schéma `Photo` et les règles de fusion sont **les mêmes** que pour la galerie : 2 560 px, qualité 90, aucune métadonnée, `alt` FR/EN obligatoire, `credit` facultatif. Pour une photo prise par un organisateur, le crédit doit être renseigné : ce n'est pas vérifiable automatiquement, c'est une règle de contenu documentée. Un champ facultatif `creditUrl` (URL) s'ajoute au schéma `Photo`, pour les deux collections : le crédit devient alors un lien vers le photographe (DevLille : « Nicolas Detrez », `https://www.instagram.com/nclsdtrz/`). Les `id` sont uniques dans chaque collection. `getPhotos` lit la galerie, et un chargeur dédié lit la collection des conférences.
 
 ### `content/podcast.json`
 
@@ -244,6 +244,6 @@ Un module `lib/podcast-feed.ts` lit le flux et renvoie les épisodes, validés p
 
 Elles ne bloquent pas le code. Ce sont des contenus que seul Julien peut fournir.
 
-- Devoxx 2026 (BOF) : date, co-speakers (Johnathan ?), lien éventuel. La session reste hors du fichier tant que la date manque.
-- Barcelone 2024 : le titre exact du talk, et le jour s'il est connu (même chose pour Séville).
-- Les originaux des photos d'Amsterdam (2) et de DevLille (4), et le nom du photographe de chacune.
+- Le jour exact de Séville (novembre 2025) et de Barcelone (novembre 2024), s'il est connu ; sinon le mois suffit.
+- La graphie exacte du titre de Barcelone.
+- Les originaux des photos d'Amsterdam (2) et de DevLille (4), et le photographe d'Amsterdam.
