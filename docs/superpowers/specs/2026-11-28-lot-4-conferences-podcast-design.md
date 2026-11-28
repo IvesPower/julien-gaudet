@@ -149,11 +149,21 @@ Un tableau de talks. **L'ordre d'affichage est calculé**, pas celui du fichier 
 | Data Science & Software Engineering Summit (AXA)                 | `talk` | `2026-11-04`       | Amsterdam             | Solo, en anglais ; titre propre « Don't BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy » ; 2 photos ; Sessionize |
 | Ikivia, « L'IA rejoint l'équipe – Intégrer, tester, développer » | `talk` | `2026-11-26T19:00` | Quartier Libre, Lille | Avec Jean-François Jouannais et Djamel Labani ; réservation Eventbrite ; post LinkedIn `7532017685233164288`                         |
 
-**3. « Popover & Anchor API: the chosen one of modal window solutions »** (titre donné par Julien : « Popover & anchor API the chosen one of modal solution window » ; ponctuation et ordre des mots à confirmer), Popover API et Anchor Positioning en HTML et CSS natifs :
+**3. « Popover & Anchor position API — The chosen one of modal window solution »** (titre lu sur la diapositive de titre, en anglais seulement), Popover API et Anchor Positioning en HTML et CSS natifs :
 
 | Session                              | Format | Date      | Lieu      | Détails                                                                                                        |
 | ------------------------------------ | ------ | --------- | --------- | -------------------------------------------------------------------------------------------------------------- |
 | AXA Software Engineering Summit 2024 | `talk` | `2024-11` | Barcelone | Première conférence de Julien chez AXA, et la première en anglais ; solo ; post LinkedIn `7263512009143377920` |
+
+**Photos** : Julien a fourni 18 photos le 28 novembre 2026, nommées d'après l'événement. Elles remplacent celles de la maquette. Répartition lue sur les images (à recouper avec les noms de fichiers) :
+
+| Session        | Photos | Contenu                                                                                                | Crédit                                                   |
+| -------------- | ------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Séville 2025   | 2      | Julien au micro, Johnathan au pupitre ; Julien en portrait                                             | à fournir                                                |
+| Barcelone 2024 | 3      | Diapositive de titre ; Julien devant la salle ; bande photomaton                                       | à fournir                                                |
+| Epitech 2026   | 3      | Séance de questions ; deux images tirées d'une vidéo (portrait, micro)                                 | à fournir                                                |
+| DevLille 2026  | 6      | Cinq photos de scène professionnelles ; une photo au téléphone depuis la salle (« A curent future ? ») | Nicolas Detrez pour les cinq ; à fournir pour la sixième |
+| Amsterdam 2026 | 4      | La salle ; diapositive « Thanks » ; Julien en portrait ; photomaton avec deux collègues                | à fournir                                                |
 
 Les liens LinkedIn s'écrivent `https://www.linkedin.com/feed/update/urn:li:activity:<id>/`. Les résumés FR/EN des talks 1 et 2 viennent de la maquette ; celui du talk 3 est à écrire (Claude propose, Julien corrige, comme pour les photos).
 
@@ -245,5 +255,5 @@ Un module `lib/podcast-feed.ts` lit le flux et renvoie les épisodes, validés p
 Elles ne bloquent pas le code. Ce sont des contenus que seul Julien peut fournir.
 
 - Le jour exact de Séville (novembre 2025) et de Barcelone (novembre 2024), s'il est connu ; sinon le mois suffit.
-- La graphie exacte du titre de Barcelone.
-- Les originaux des photos d'Amsterdam (2) et de DevLille (4), et le photographe d'Amsterdam.
+- Le dossier des originaux des 18 photos (les copies collées dans la conversation sont recompressées et ont perdu leur nom), à passer à `pnpm photos:meta --collection conferences`.
+- Les crédits des photos qui ne sont pas de Nicolas Detrez. Pour une photo prise par Julien ou par un proche, `credit` reste vide.
