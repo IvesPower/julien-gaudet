@@ -96,7 +96,7 @@ Les marques _(choix du builder)_ signalent les décisions prises sans Julien : �
 | Liens d'un talk    | Replay, slides, interviews                | Replay, interview, Open Feedback, page de la session, réservation ; pas de slides                                               |
 | Lien général       | —                                         | « Profil Sessionize » en tête de page (`https://sessionize.com/julien-gaudet/`)                                                 |
 | Écoute du podcast  | Spotify                                   | Spotify, Apple Podcasts, Deezer, YouTube                                                                                        |
-| Réseaux du podcast | Instagram, Linktree                       | Instagram, Twitch, TikTok (compte à fournir), Letterboxd de Franck, Letterboxd de Julien, Linktree                              |
+| Réseaux du podcast | Instagram, Linktree                       | Instagram, Twitch, TikTok, Letterboxd de Franck, Letterboxd de Julien, Linktree                                                 |
 | Épisodes           | Film, année, date, lien Spotify           | Date, durée, film, année, accroche, « Écouter » ; « Tous les épisodes → » ; l'année et l'accroche sont abandonnées (décision 2) |
 
 ### `content/conferences.json`
@@ -114,29 +114,48 @@ Un tableau de talks. **L'ordre d'affichage est calculé**, pas celui du fichier 
 
 **Session**
 
-| Champ        | Type                                          | Remarque                                                                                                                                                                         |
-| ------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `slug`       | kebab-case                                    | Ancre de la session (`devlille-2026`) ; unique dans tout le fichier                                                                                                              |
-| `event`      | texte (simple ou localisé)                    | « DevLille 2026 · keynote d'ouverture »                                                                                                                                          |
-| `title`      | texte localisé, facultatif                    | Remplace le titre du talk pour cette session (« Don't BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy » à Amsterdam)                                          |
-| `date`       | `YYYY`, `YYYY-MM-DD` ou `YYYY-MM-DDTHH:mm`    | Heure locale du lieu, sans fuseau _(choix du builder)_ ; l'année seule sert aux sessions anciennes dont la date exacte est perdue                                                |
-| `place`      | texte localisé                                | « Lille Grand Palais », « Amsterdam »                                                                                                                                            |
-| `coSpeakers` | tableau de noms, vide = solo                  | La page écrit « Solo » ou « Avec A et B » (messages next-intl, pas de texte en dur)                                                                                              |
-| `language`   | `fr` ou `en`, facultatif                      | Langue dans laquelle le talk a été donné ; affichée si elle diffère de celle de la page _(choix du builder)_                                                                     |
-| `links`      | tableau `{ kind, url, label? }`               | `kind` : `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets`, `other` ; le libellé vient des messages selon `kind`, `label` (localisé) seulement pour `other` |
-| `photos`     | tableau d'`id` de la collection `conferences` | Facultatif ; chaque `id` doit exister, sinon le build échoue                                                                                                                     |
+| Champ        | Type                                                  | Remarque                                                                                                                                                                                                              |
+| ------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`       | kebab-case                                            | Ancre de la session (`devlille-2026`) ; unique dans tout le fichier                                                                                                                                                   |
+| `event`      | texte (simple ou localisé)                            | « DevLille 2026 · keynote d'ouverture »                                                                                                                                                                               |
+| `title`      | texte localisé, facultatif                            | Remplace le titre du talk pour cette session (« Don't BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy » à Amsterdam)                                                                               |
+| `format`     | `talk`, `keynote`, `bof`, `meetup`, `round-table`     | Affiché (« Keynote », « BOF », « Meetup »…) ; libellé dans les messages                                                                                                                                               |
+| `date`       | `YYYY`, `YYYY-MM`, `YYYY-MM-DD` ou `YYYY-MM-DDTHH:mm` | Heure locale du lieu, sans fuseau _(choix du builder)_ ; l'année ou le mois seuls servent aux sessions dont le jour exact est perdu                                                                                   |
+| `note`       | texte localisé, facultatif                            | Une phrase de plus, par exemple la table ronde qui a suivi le talk à Séville                                                                                                                                          |
+| `place`      | texte localisé                                        | « Lille Grand Palais », « Amsterdam »                                                                                                                                                                                 |
+| `coSpeakers` | tableau de noms, vide = solo                          | La page écrit « Solo » ou « Avec A et B » (messages next-intl, pas de texte en dur)                                                                                                                                   |
+| `language`   | `fr` ou `en`, facultatif                              | Langue dans laquelle le talk a été donné ; affichée si elle diffère de celle de la page _(choix du builder)_                                                                                                          |
+| `links`      | tableau `{ kind, url, label? }`                       | `kind` : `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets`, `post` (le post LinkedIn de Julien), `other` ; le libellé vient des messages selon `kind`, `label` (localisé) seulement pour `other` |
+| `photos`     | tableau d'`id` de la collection `conferences`         | Facultatif ; chaque `id` doit exister, sinon le build échoue                                                                                                                                                          |
 
-**À venir / passé** _(choix du builder)_ : une session est à venir si son jour (en heure de Paris) est aujourd'hui ou plus tard ; le talk de ce soir reste « À venir » toute la journée. Une session datée d'une année seule est toujours passée si l'année est écoulée. Ce calcul a lieu au rendu de la page, donc au build puis à chaque régénération ISR.
+**À venir / passé** _(choix du builder)_ : une session est à venir si son jour (en heure de Paris) est aujourd'hui ou plus tard ; le talk de ce soir reste « À venir » toute la journée. Une session datée d'une année ou d'un mois seul est passée une fois cette période écoulée. Ce calcul a lieu au rendu de la page, donc au build puis à chaque régénération ISR.
 
-**Contenu de départ**, repris de la maquette (artboard `Conferences`, FR et EN) :
+**Contenu de départ** : la maquette (artboard `Conferences`, FR et EN), complétée par Julien le 28 novembre 2026 et par ses posts LinkedIn (cités en liens `post`).
 
-| Talk                                                                      | Sessions                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| « Don't be mad, BMAD »                                                    | Ikivia, « L'IA rejoint l'équipe – Intégrer, tester, développer », Quartier Libre à Lille, 26/11/2026 19:00, avec Jean-François Jouannais et Djamel Labani, réservation Eventbrite ; Data Science & Software Engineering Summit (AXA), Amsterdam, 04/11/2026, solo, titre anglais propre, 2 photos, lien Sessionize |
-| « Concevons-nous toujours des applications pour les Humains ? »           | DevLille 2026 keynote d'ouverture, Lille Grand Palais, 12/06/2026, avec Johnathan Meunier, replay, interview, Open Feedback, 4 photos ; Epitech Summit Lille, 04/02/2026 16:30, avec Johnathan Meunier, page de la session                                                                                         |
-| Devoxx 2026 (BOF), AXA Summit 2025 (Séville), AXA Summit 2024 (Barcelone) | Titres, résumés, lieux et co-speakers manquants dans la maquette : voir « Questions ouvertes »                                                                                                                                                                                                                     |
+**1. « Concevons-nous toujours des applications pour les Humains ? » / « Are we still designing for humans? »**, toujours avec Johnathan Meunier :
 
-Les deux sessions de chaque talk partagent le même résumé dans la maquette : c'est ce qui permet de les regrouper.
+| Session              | Format    | Date               | Lieu                                          | Détails                                                                                                                                                                    |
+| -------------------- | --------- | ------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AXA Summit 2025      | `talk`    | `2025-11`          | Séville                                       | Première fois ; en anglais ; `note` : suivi d'une table ronde avec Kim-Tram Tran et Joel Viale (IBM) et Lucile Jeanneret (Microsoft) ; post LinkedIn `7392577351701913600` |
+| Front-end & Beers    | `meetup`  | `2026-01-13T18:30` | Epitech Lille                                 | Soutenu par Ippon Technologies ; post LinkedIn `7413935895541723136`                                                                                                       |
+| Epitech Summit Lille | `talk`    | `2026-02-04T16:30` | Epitech Lille, 101 rue de l'Hôpital Militaire | Page de la session ; post LinkedIn `7420034610526416896`                                                                                                                   |
+| Devoxx 2026          | `bof`     | à fournir          | à fournir                                     | Voir « Questions ouvertes »                                                                                                                                                |
+| DevLille 2026        | `keynote` | `2026-06-12`       | Lille Grand Palais                            | Keynote d'ouverture ; replay, interview, Open Feedback ; 4 photos                                                                                                          |
+
+**2. « Don't be mad, BMAD »** :
+
+| Session                                                          | Format | Date               | Lieu                  | Détails                                                                                                                              |
+| ---------------------------------------------------------------- | ------ | ------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Data Science & Software Engineering Summit (AXA)                 | `talk` | `2026-11-04`       | Amsterdam             | Solo, en anglais ; titre propre « Don't BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy » ; 2 photos ; Sessionize |
+| Ikivia, « L'IA rejoint l'équipe – Intégrer, tester, développer » | `talk` | `2026-11-26T19:00` | Quartier Libre, Lille | Avec Jean-François Jouannais et Djamel Labani ; réservation Eventbrite ; post LinkedIn `7532017685233164288`                         |
+
+**3. Popover API et Anchor Positioning, en HTML et CSS natifs** (titre exact à fournir) :
+
+| Session                              | Format | Date      | Lieu      | Détails                                                                                                        |
+| ------------------------------------ | ------ | --------- | --------- | -------------------------------------------------------------------------------------------------------------- |
+| AXA Software Engineering Summit 2024 | `talk` | `2024-11` | Barcelone | Première conférence de Julien chez AXA, et la première en anglais ; solo ; post LinkedIn `7263512009143377920` |
+
+Les liens LinkedIn s'écrivent `https://www.linkedin.com/feed/update/urn:li:activity:<id>/`. Les résumés FR/EN des talks 1 et 2 viennent de la maquette ; celui du talk 3 est à écrire (Claude propose, Julien corrige, comme pour les photos).
 
 ### Page Conférences
 
@@ -167,7 +186,7 @@ Le traitement, le schéma `Photo` et les règles de fusion sont **les mêmes** q
 | `listen`  | tableau `{ platform, url }`        | `spotify`, `apple-podcasts`, `deezer`, `youtube` ; le premier sert aussi pour « Tous les épisodes »              |
 | `follow`  | tableau `{ network, handle, url }` | `instagram`, `twitch`, `tiktok`, `letterboxd`, `linktree` ; `handle` est affiché (« @pizza_ananar », « Franck ») |
 
-Les URL viennent de la maquette. Le compte TikTok n'est pas encore connu : son entrée est absente tant que Julien ne l'a pas fourni.
+Les URL viennent de la maquette. Le compte TikTok vient du Linktree du podcast : `@pizza.ananar`, `https://www.tiktok.com/@pizza.ananar`.
 
 _(Choix du builder)_ Le podcast prend un JSON et non le `podcast.fr.mdx` du brief : il ne contient que des liens et deux courts textes, comme `profile.json`.
 
@@ -225,6 +244,6 @@ Un module `lib/podcast-feed.ts` lit le flux et renvoie les épisodes, validés p
 
 Elles ne bloquent pas le code. Ce sont des contenus que seul Julien peut fournir.
 
-- Devoxx 2026 (BOF), AXA Summit 2025 (Séville), AXA Summit 2024 (Barcelone) : titre, résumé, date, lieu, co-speakers, liens. Sont-ce de nouveaux talks ou des sessions d'un talk existant ?
+- Devoxx 2026 (BOF) : date, co-speakers (Johnathan ?), lien éventuel. La session reste hors du fichier tant que la date manque.
+- Barcelone 2024 : le titre exact du talk, et le jour s'il est connu (même chose pour Séville).
 - Les originaux des photos d'Amsterdam (2) et de DevLille (4), et le nom du photographe de chacune.
-- Le compte TikTok du podcast.
