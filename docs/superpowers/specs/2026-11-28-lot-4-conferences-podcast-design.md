@@ -140,7 +140,7 @@ Un tableau de talks. **L'ordre d'affichage est calculé**, pas celui du fichier 
 | Front-end & Beers    | `meetup`  | `2026-01-13T18:30` | Epitech Lille                                 | Soutenu par Ippon Technologies ; post LinkedIn `7413935895541723136`                                                                                                       |
 | Epitech Summit Lille | `talk`    | `2026-02-04T16:30` | Epitech Lille, 101 rue de l'Hôpital Militaire | Page de la session ; post LinkedIn `7420034610526416896`                                                                                                                   |
 | Devoxx France 2026   | `bof`     | `2026-04-23T20:00` | Palais des Congrès, Paris (salle Neuilly 251) | 55 min, piste « People & Culture » ; lien `session-page` : `https://m.devoxx.com/events/devoxxfr2026/talks/4001/concevons-nous-toujours-des-applications-pour-les-humains` |
-| DevLille 2026        | `keynote` | `2026-06-12`       | Lille Grand Palais                            | Keynote d'ouverture ; replay, interview, Open Feedback ; 4 photos de Nicolas Detrez                                                                                        |
+| DevLille 2026        | `keynote` | `2026-06-12`       | Lille Grand Palais                            | Keynote d'ouverture ; replay, interview, Open Feedback ; 6 photos, dont 5 de Nicolas Detrez                                                                                |
 
 **2. « Don't be mad, BMAD »** :
 

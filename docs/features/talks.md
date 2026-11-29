@@ -1,0 +1,93 @@
+# Conférences
+
+La page `/conferences` (`/en/conferences` en anglais) liste chaque talk et chacune de ses sessions. Tout vient de `content/conferences.json`. Ajouter un talk ou une session ne touche pas au code. Les formats de date affichés sur la page seront finalisés au lot d'intégration UI.
+
+## Le chemin du contenu
+
+1. **Fichier** : `content/conferences.json`, un tableau de talks.
+2. **Schéma** : [`lib/schemas.ts`](../../lib/schemas.ts) (`talkSchema`, `talkSessionSchema`, `talksSchema`). Les types en sont dérivés.
+3. **Chargeur** : `getTalks(locale)` dans [`lib/content.ts`](../../lib/content.ts) valide le fichier, résout les textes dans la langue de la page, rattache les photos et calcule « à venir / passé ». Le tri et le calcul de date sont dans [`lib/talks.ts`](../../lib/talks.ts).
+4. **Page statique** : `app/[locale]/conferences/page.tsx` affiche [`components/talk-article.tsx`](../../components/talk-article.tsx) (un talk) qui contient [`components/talk-session.tsx`](../../components/talk-session.tsx) (une session).
+
+## Talk et session
+
+Un **talk** est un sujet (titre, résumé). Une **session** est une fois où il a été donné (ou le sera) : un événement, une date, un lieu. Un même talk peut avoir plusieurs sessions.
+
+Talk :
+
+- `slug` : kebab-case, ancre de l'`<article>` (`/fr/conferences#<slug>`).
+- `title`, `abstract` : textes localisés `{ "fr", "en" }` (repli sur le français avec `lang="fr"`, voir [`content.md`](content.md)).
+- `sessions` : au moins une.
+
+Session :
+
+- `slug` : kebab-case, ancre de la session (`/fr/conferences#<slug>`). Les slugs de talks et de sessions partagent un seul espace de noms dans le fichier : un doublon fait échouer le build.
+- `event` : nom de l'événement, texte simple ou localisé.
+- `title` (facultatif) : titre propre à la session, s'il diffère de celui du talk.
+- `format` : `talk`, `keynote`, `bof`, `meetup` ou `round-table`.
+- `date` : `YYYY`, `YYYY-MM`, `YYYY-MM-DD` ou `YYYY-MM-DDTHH:mm` (heure de Paris). La précision écrite est la précision affichée.
+- `place` : texte localisé.
+- `coSpeakers` : tableau de noms (vide si Julien est seul).
+- `language` (facultatif) : `fr` ou `en`, langue de la session. Elle n'est affichée que si elle diffère de la langue de la page.
+- `note` (facultatif) : texte localisé.
+- `links` : tableau, éventuellement vide. `kind` vaut `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets` ou `post` (le libellé vient de `messages/*.json`), ou `other` avec un `label` localisé.
+- `photos` (facultatif) : ids de photos de la collection des conférences (voir plus bas).
+
+## Ajouter un talk
+
+Ajouter un objet dans `content/conferences.json`, à n'importe quelle place : l'ordre affiché est calculé.
+
+```json
+{
+  "slug": "mon-talk",
+  "title": { "fr": "Mon talk", "en": "My talk" },
+  "abstract": { "fr": "Le résumé.", "en": "The abstract." },
+  "sessions": [
+    {
+      "slug": "mon-evenement-2027",
+      "event": "Mon événement 2027",
+      "format": "talk",
+      "date": "2027-03-18T14:00",
+      "place": { "fr": "Lille", "en": "Lille, France" },
+      "coSpeakers": [],
+      "links": [{ "kind": "tickets", "url": "https://example.com/billets" }]
+    }
+  ]
+}
+```
+
+## Ajouter une session
+
+Ajouter un objet dans le tableau `sessions` du talk concerné. Il n'y a pas d'ordre à respecter : les sessions sont affichées de la plus récente à la plus ancienne (une date incomplète compte comme son premier jour).
+
+## Ajouter des photos de talk
+
+Les photos de talk forment une collection à part de la galerie : `content/conference-photos.json` et `public/conferences/`. Le traitement est celui de la galerie (voir [`photos.md`](photos.md)).
+
+1. Copier les originaux dans un dossier hors du dépôt (les originaux ne sont ni déplacés ni modifiés).
+2. Lancer `pnpm photos:meta --collection conferences <dossier>`.
+3. Dans `content/conference-photos.json`, renommer les `id` en `<slug de la session>-<n>` (`amsterdam-2026-1`, `amsterdam-2026-2`…), puis relancer la commande : le fichier servi est renommé.
+4. Écrire à la main `alt.fr` et `alt.en` (obligatoires), et `credit` (et `creditUrl`, facultatif) quand le photographe n'est pas Julien. Le crédit d'une photo prise par un organisateur ou un tiers est une règle de contenu : le script ne peut pas la vérifier.
+5. Ajouter les `id` au champ `photos` de la session, dans `content/conferences.json`.
+
+Une session qui cite un `id` inconnu fait échouer le build (`unknown photo "<id>"`).
+
+## Ancres
+
+Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'ancre `#<slug de la session>` (sur son `<li>`). Les sections « à venir » et « passé » ont `#talks-upcoming` et `#talks-past`. Il n'y a pas de page par talk : tout est sur `/conferences`.
+
+## À venir et passé
+
+« Aujourd'hui » se calcule en heure de Paris (`Europe/Paris`). Une session est à venir tant que son jour, ou la fin de son mois ou de son année quand le jour manque, n'est pas passé. Un talk est « à venir » s'il a au moins une session à venir. Les talks à venir passent devant, puis les passés, chaque groupe trié par sa session la plus récente.
+
+## Régénération quotidienne
+
+La page exporte `revalidate = 86400` (ISR) : elle est régénérée au plus une fois par jour, ce qui fait passer un talk de « à venir » à « passé » sans nouveau déploiement. Si une régénération échoue, Vercel garde la dernière version servie. La valeur est un littéral car Next.js l'analyse statiquement.
+
+## Données structurées
+
+[`lib/structured-data.ts`](../../lib/structured-data.ts) produit un `Event` schema.org (JSON-LD) par session datée au jour près (`YYYY-MM-DD` ou avec l'heure). Une session datée à l'année ou au mois seulement n'en produit pas : une date approximative n'est pas une date d'événement. `url` pointe vers l'ancre de la session. Le script est inséré dans la page avec `<` échappé (`jsonLdScript`).
+
+## Ce qui fait échouer le build
+
+Une `ContentError` nomme le fichier et le champ : champ obligatoire manquant, valeur hors liste (`format`), date mal formée, champ inconnu, URL invalide, slug en double, photo inconnue.

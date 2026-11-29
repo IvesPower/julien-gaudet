@@ -2,6 +2,8 @@
 
 Les photos de la page `/photo` vivent dans `public/photos/` (fichiers servis) et `content/photos.json` (une entrée par photo). Les données calculées sont tenues à jour par `pnpm photos:meta`, les textes sont écrits à la main. Ajouter une photo ne touche pas au code.
 
+Une seconde collection, les photos de conférences, suit exactement le même traitement : voir « Les collections ».
+
 ## Le chemin d'une photo
 
 1. **Original** : un JPEG dans un dossier hors du dépôt (par exemple `~/Desktop/photos`). Les originaux ne sont jamais modifiés ni renommés.
@@ -43,13 +45,25 @@ Le script affiche une ligne par catégorie non vide, ou `Everything is up to dat
 - `Served files matching no entry` : fichiers orphelins de `public/photos/`, jamais supprimés ;
 - `Missing alt text (fill in photos.json)` : entrées dont `alt.fr` ou `alt.en` est vide.
 
+## Les collections
+
+`pnpm photos:meta [--collection gallery|conferences] <dossier>`. Sans option, la collection est `gallery` et le résultat est celui décrit plus haut. Les collections sont déclarées dans [`lib/photos/collections.ts`](../../lib/photos/collections.ts) :
+
+| Collection    | Données                          | Fichiers servis       |
+| ------------- | -------------------------------- | --------------------- |
+| `gallery`     | `content/photos.json`            | `public/photos/`      |
+| `conferences` | `content/conference-photos.json` | `public/conferences/` |
+
+Traitement, schéma `Photo`, règles de fusion et rapport sont identiques. Les `id` sont uniques dans chaque collection. La galerie est lue par `getPhotos`, la collection des conférences par `getConferencePhotos`, et ses photos sont rattachées aux sessions de `content/conferences.json` par leur `id` (voir [`talks.md`](talks.md)).
+
 ## Écrire les textes
 
 Dans `content/photos.json`, à la main :
 
 - `alt` : `{ "fr": "…", "en": "…" }`, **obligatoire** dans les deux langues. Le script laisse `""`, le build refuse.
 - `caption`, `place` : textes localisés facultatifs, comme dans [`content.md`](content.md) (`{ "fr", "en" }`, repli sur le français avec `lang="fr"` si `en` manque).
-- `credit` : nom du photographe, facultatif (utile pour une photo prise par quelqu'un d'autre).
+- `credit` : nom du photographe, facultatif. Il doit être renseigné pour une photo prise par quelqu'un d'autre (un organisateur, un confrère) : le script ne peut pas le vérifier, c'est une règle de contenu.
+- `creditUrl` : URL facultative du photographe. Le crédit devient alors un lien. Valide dans les deux collections.
 
 ## Renommer un `id`
 
@@ -66,7 +80,7 @@ Supprimer à la main son entrée dans `content/photos.json` **et** son fichier d
 `getPhotos` (et `getProfile` pour le lien Instagram) lève une `ContentError` qui nomme le fichier et le champ :
 
 - `alt.fr` ou `alt.en` vide ou absent ;
-- un champ inconnu, une date qui n'est pas `YYYY-MM-DD`, un `id` qui n'est pas en kebab-case ;
+- un champ inconnu, une `creditUrl` qui n'est pas une URL, une date qui n'est pas `YYYY-MM-DD`, un `id` qui n'est pas en kebab-case ;
 - deux entrées avec le même `id` ou la même `source` ;
 - un `file` différent de `<id>.jpg` (message : lancer `pnpm photos:meta`) ;
 - un fichier absent de `public/photos/` (`missing file public/photos/<fichier>`) ;
