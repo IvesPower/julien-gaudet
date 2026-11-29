@@ -73,3 +73,11 @@ Then(
     );
   },
 );
+
+Then("the main navigation blurs what is behind it", async ({ page }) => {
+  const filter = await page
+    .locator("header nav")
+    .first()
+    .evaluate((nav) => getComputedStyle(nav).backdropFilter);
+  expect(filter).toContain("blur(");
+});

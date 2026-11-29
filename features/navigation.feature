@@ -31,3 +31,7 @@ Feature: Site navigation
   Scenario: An anchor lands below the floating header
     When I open "/fr/conferences#devlille-2026"
     Then the element "#devlille-2026" starts below the header
+
+  Scenario: The navigation is frosted glass
+    When I open "/fr"
+    Then the main navigation blurs what is behind it

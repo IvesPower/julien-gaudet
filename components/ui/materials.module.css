@@ -6,7 +6,6 @@
 .glass {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-glass);
@@ -20,7 +19,6 @@
 .glassAccent {
   background: var(--glass-accent-bg);
   backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: var(--glass-accent-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-glass-accent);
@@ -36,7 +34,6 @@
 .glassDark {
   background: var(--glass-dark-bg);
   backdrop-filter: var(--glass-dark-blur);
-  -webkit-backdrop-filter: var(--glass-dark-blur);
   border: var(--glass-dark-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-glass-dark);
@@ -92,7 +89,9 @@
   border-color: var(--color-accent);
 }
 
-/* Without blur, the translucent glass would lose its contrast: go opaque. */
+/* Without blur, the translucent glass would lose its contrast: go opaque.
+   Only the unprefixed backdrop-filter is written: the CSS compiler adds the
+   prefix, and keeps only the prefixed one if both are written. */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {

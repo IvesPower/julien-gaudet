@@ -16,9 +16,10 @@
   transform: none;
 }
 
-/* Pages set their own container; the frame only keeps the header free. */
+/* Pages set their own container; the frame keeps the header free and a
+   16 px side gutter so no text touches the screen edge. */
 .main {
-  padding-top: var(--header-offset);
+  padding: var(--header-offset) 16px 0;
 }
 
 .main:focus {
