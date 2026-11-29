@@ -4,17 +4,31 @@ import matter from "gray-matter";
 import type { z } from "zod";
 import type { AppLocale } from "@/i18n/routing";
 import {
+  type PhotoCollection,
+  photoCollections,
+} from "@/lib/photos/collections";
+import { getEpisodes } from "@/lib/podcast-feed";
+import {
+  type Episode,
   type Experience,
   experiencesSchema,
   type PeriodDate,
   type Photo,
   photosSchema,
+  type Podcast,
+  podcastSchema,
   type Profile,
   profileSchema,
   type ProjectFrontmatter,
   projectFrontmatterSchema,
+  type SessionDate,
+  type Talk,
+  type TalkFormat,
+  type TalkLink,
+  talksSchema,
   type Text,
 } from "@/lib/schemas";
+import { isUpcoming, orderTalks, todayInParis } from "@/lib/talks";
 
 /**
  * Reads `content/` at build time, validates it and resolves every text in the
@@ -231,7 +245,7 @@ export async function getProfile(
 
 export type ResolvedPhoto = {
   id: string;
-  /** Public URL of the served file: "/photos/<id>.jpg". */
+  /** Public URL of the served file: "/<publicSubdir>/<id>.jpg". */
   src: string;
   width: number;
   height: number;
@@ -242,15 +256,16 @@ export type ResolvedPhoto = {
   caption?: ResolvedText;
   place?: ResolvedText;
   credit?: string;
+  creditUrl?: string;
 };
 
-/** The photos in file order, each resolved in the page language. */
-export async function getPhotos(
+async function loadPhotoCollection(
+  collection: PhotoCollection,
   locale: AppLocale,
-  contentDir: string = defaultContentDir,
-  publicDir: string = path.join(process.cwd(), "public"),
+  contentDir: string,
+  publicDir: string,
 ): Promise<ResolvedPhoto[]> {
-  const file = "photos.json";
+  const { json: file, publicSubdir } = photoCollections[collection];
   const photos = validate(photosSchema, await readJson(contentDir, file), file);
   return Promise.all(
     photos.map(async (p, index) => {
@@ -262,17 +277,17 @@ export async function getPhotos(
         );
       }
       try {
-        await access(path.join(publicDir, "photos", p.file));
+        await access(path.join(publicDir, publicSubdir, p.file));
       } catch {
         throw new ContentError(
           file,
           `${index}.file`,
-          `missing file public/photos/${p.file}`,
+          `missing file public/${publicSubdir}/${p.file}`,
         );
       }
       return {
         id: p.id,
-        src: `/photos/${p.file}`,
+        src: `/${publicSubdir}/${p.file}`,
         width: p.width,
         height: p.height,
         blurDataURL: p.blurDataURL,
@@ -282,7 +297,176 @@ export async function getPhotos(
         caption: p.caption && resolveText(p.caption, locale),
         place: p.place && resolveText(p.place, locale),
         credit: p.credit,
+        creditUrl: p.creditUrl,
       };
     }),
   );
+}
+
+/** The gallery photos in file order, each resolved in the page language. */
+export function getPhotos(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<ResolvedPhoto[]> {
+  return loadPhotoCollection("gallery", locale, contentDir, publicDir);
+}
+
+/** The conference photos, indexed by id. */
+export async function getConferencePhotos(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<Map<string, ResolvedPhoto>> {
+  const photos = await loadPhotoCollection(
+    "conferences",
+    locale,
+    contentDir,
+    publicDir,
+  );
+  return new Map(photos.map((photo) => [photo.id, photo]));
+}
+
+export type ResolvedTalkLink = {
+  kind: TalkLink["kind"];
+  url: string;
+  label?: ResolvedText;
+};
+
+export type ResolvedTalkSession = {
+  slug: string;
+  event: ResolvedText;
+  title?: ResolvedText;
+  format: TalkFormat;
+  date: SessionDate;
+  place: ResolvedText;
+  coSpeakers: string[];
+  language?: AppLocale;
+  note?: ResolvedText;
+  links: ResolvedTalkLink[];
+  photos: ResolvedPhoto[];
+  upcoming: boolean;
+};
+
+export type ResolvedTalk = {
+  slug: string;
+  title: ResolvedText;
+  abstract: ResolvedText;
+  /** Most recent first. */
+  sessions: ResolvedTalkSession[];
+  /** True while at least one session is still to come. */
+  upcoming: boolean;
+};
+
+function resolveSession(
+  session: Talk["sessions"][number],
+  talkIndex: number,
+  sessionIndex: number,
+  locale: AppLocale,
+  today: string,
+  photoIndex: Map<string, ResolvedPhoto>,
+): ResolvedTalkSession {
+  const photos = (session.photos ?? []).map((id) => {
+    const photo = photoIndex.get(id);
+    if (!photo) {
+      throw new ContentError(
+        "conferences.json",
+        `${talkIndex}.sessions.${sessionIndex}.photos`,
+        `unknown photo "${id}"`,
+      );
+    }
+    return photo;
+  });
+  return {
+    slug: session.slug,
+    event: resolveText(session.event, locale),
+    title: session.title && resolveText(session.title, locale),
+    format: session.format,
+    date: session.date,
+    place: resolveText(session.place, locale),
+    coSpeakers: session.coSpeakers,
+    language: session.language,
+    note: session.note && resolveText(session.note, locale),
+    links: session.links.map((link) => ({
+      kind: link.kind,
+      url: link.url,
+      label:
+        link.kind === "other" ? resolveText(link.label, locale) : undefined,
+    })),
+    photos,
+    upcoming: isUpcoming(session.date, today),
+  };
+}
+
+/**
+ * The talks, upcoming first then past, each with its sessions newest first.
+ * `today` is a Paris date ("YYYY-MM-DD").
+ */
+export async function getTalks(
+  locale: AppLocale,
+  today: string = todayInParis(),
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<ResolvedTalk[]> {
+  const file = "conferences.json";
+  const talks = validate(talksSchema, await readJson(contentDir, file), file);
+  // The photo collection is only needed when a session cites a photo.
+  const usesPhotos = talks.some((talk) =>
+    talk.sessions.some((session) => (session.photos ?? []).length > 0),
+  );
+  const photoIndex = usesPhotos
+    ? await getConferencePhotos(locale, contentDir, publicDir)
+    : new Map<string, ResolvedPhoto>();
+  const resolved = talks.map((talk, talkIndex) => ({
+    slug: talk.slug,
+    title: resolveText(talk.title, locale),
+    abstract: resolveText(talk.abstract, locale),
+    sessions: talk.sessions.map((session, sessionIndex) =>
+      resolveSession(
+        session,
+        talkIndex,
+        sessionIndex,
+        locale,
+        today,
+        photoIndex,
+      ),
+    ),
+  }));
+  return orderTalks(resolved, today).map(({ talk, upcoming }) =>
+    Object.assign(talk, { upcoming }),
+  );
+}
+
+export type ResolvedPodcast = {
+  feed: string;
+  hosts: string[];
+  tagline: ResolvedText;
+  intro: ResolvedText;
+  listen: Podcast["listen"];
+  follow: Podcast["follow"];
+  /** The most recent episodes, newest first. */
+  episodes: Episode[];
+};
+
+/** The podcast presentation and its 6 latest episodes from the RSS feed. */
+export async function getPodcast(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  env: Record<string, string | undefined> = process.env,
+): Promise<ResolvedPodcast> {
+  const file = "podcast.json";
+  const podcast = validate(
+    podcastSchema,
+    await readJson(contentDir, file),
+    file,
+  );
+  return {
+    feed: podcast.feed,
+    hosts: podcast.hosts,
+    tagline: resolveText(podcast.tagline, locale),
+    intro: resolveText(podcast.intro, locale),
+    listen: podcast.listen,
+    follow: podcast.follow,
+    episodes: await getEpisodes(podcast.feed, 6, env),
+  };
 }

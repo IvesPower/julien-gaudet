@@ -65,6 +65,7 @@ export const profileSchema = z.strictObject({
   linkedin: z.url(),
   github: nonEmpty,
   instagram: z.url().optional(),
+  sessionize: z.url().optional(),
 });
 export type Profile = z.infer<typeof profileSchema>;
 
@@ -107,6 +108,7 @@ export const photoSchema = z.strictObject({
   caption: localizedTextSchema.optional(),
   place: localizedTextSchema.optional(),
   credit: nonEmpty.optional(),
+  creditUrl: z.url().optional(),
 });
 export type Photo = z.infer<typeof photoSchema>;
 
@@ -138,3 +140,124 @@ export const photosSchema = z
       seen.add(source);
     });
   });
+
+/** A year, a month, a day, or a day with a start time (Paris time). */
+export const sessionDateSchema = z
+  .string()
+  .regex(
+    /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01])(T([01]\d|2[0-3]):[0-5]\d)?)?)?$/,
+    "expected YYYY, YYYY-MM, YYYY-MM-DD or YYYY-MM-DDTHH:mm",
+  );
+export type SessionDate = z.infer<typeof sessionDateSchema>;
+
+export const talkFormatSchema = z.enum([
+  "talk",
+  "keynote",
+  "bof",
+  "meetup",
+  "round-table",
+]);
+export type TalkFormat = z.infer<typeof talkFormatSchema>;
+
+export const talkLinkSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.enum([
+      "replay",
+      "interview",
+      "slides",
+      "feedback",
+      "session-page",
+      "tickets",
+      "post",
+    ]),
+    url: z.url(),
+  }),
+  z.strictObject({
+    kind: z.literal("other"),
+    url: z.url(),
+    label: localizedTextSchema,
+  }),
+]);
+export type TalkLink = z.infer<typeof talkLinkSchema>;
+
+export const talkSessionSchema = z.strictObject({
+  slug: z.string().regex(slug, "expected a kebab-case slug"),
+  event: textSchema,
+  title: localizedTextSchema.optional(),
+  format: talkFormatSchema,
+  date: sessionDateSchema,
+  place: localizedTextSchema,
+  coSpeakers: z.array(nonEmpty),
+  language: z.enum(["fr", "en"]).optional(),
+  note: localizedTextSchema.optional(),
+  links: z.array(talkLinkSchema),
+  photos: z.array(photoIdSchema).optional(),
+});
+export type TalkSession = z.infer<typeof talkSessionSchema>;
+
+export const talkSchema = z.strictObject({
+  slug: z.string().regex(slug, "expected a kebab-case slug"),
+  title: localizedTextSchema,
+  abstract: localizedTextSchema,
+  sessions: z.array(talkSessionSchema).min(1),
+});
+export type Talk = z.infer<typeof talkSchema>;
+
+/** Talk and session slugs share one namespace within the file. */
+export const talksSchema = z.array(talkSchema).superRefine((talks, ctx) => {
+  const seen = new Set<string>();
+  const check = (value: string, path: (string | number)[]) => {
+    if (seen.has(value)) {
+      ctx.addIssue({
+        code: "custom",
+        message: `duplicate slug "${value}"`,
+        path,
+      });
+    }
+    seen.add(value);
+  };
+  talks.forEach((talk, talkIndex) => {
+    check(talk.slug, [talkIndex, "slug"]);
+    talk.sessions.forEach((session, sessionIndex) => {
+      check(session.slug, [talkIndex, "sessions", sessionIndex, "slug"]);
+    });
+  });
+});
+
+export const podcastSchema = z.strictObject({
+  feed: z.url(),
+  hosts: z.array(nonEmpty).min(1),
+  tagline: localizedTextSchema,
+  intro: localizedTextSchema,
+  listen: z
+    .array(
+      z.strictObject({
+        platform: z.enum(["spotify", "apple-podcasts", "deezer", "youtube"]),
+        url: z.url(),
+      }),
+    )
+    .min(1),
+  follow: z.array(
+    z.strictObject({
+      network: z.enum([
+        "instagram",
+        "twitch",
+        "tiktok",
+        "letterboxd",
+        "linktree",
+      ]),
+      handle: nonEmpty,
+      url: z.url(),
+    }),
+  ),
+});
+export type Podcast = z.infer<typeof podcastSchema>;
+
+export const episodeSchema = z.strictObject({
+  title: nonEmpty,
+  publishedAt: z.iso.datetime(),
+  durationSeconds: z.int().positive().optional(),
+  excerpt: z.string(),
+  url: z.url(),
+});
+export type Episode = z.infer<typeof episodeSchema>;

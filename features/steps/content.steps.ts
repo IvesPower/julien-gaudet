@@ -150,3 +150,79 @@ Then("the second photo is shown", async ({ page }) => {
   if (!second) return;
   await expect(page.locator(`figure[id="${second.id}"]`)).toBeVisible();
 });
+
+let lastTalkSlug = "";
+
+Then(
+  "the talk {string} lists {int} sessions",
+  async ({ page }, slug: string, count: number) => {
+    lastTalkSlug = slug;
+    await expect(page.locator(`article[id="${slug}"] > ul > li`)).toHaveCount(
+      count,
+    );
+  },
+);
+
+Then("the page has exactly one block for that talk", async ({ page }) => {
+  expect(lastTalkSlug).not.toBe("");
+  await expect(page.locator(`article[id="${lastTalkSlug}"]`)).toHaveCount(1);
+});
+
+Then("the session {string} is in view", async ({ page }, slug: string) => {
+  await expect(page.locator(`li[id="${slug}"]`)).toBeInViewport();
+});
+
+Then(
+  "the session {string} has a link {string} to {string}",
+  async ({ page }, slug: string, name: string, href: string) => {
+    await expect(
+      page.locator(`li[id="${slug}"]`).getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", href);
+  },
+);
+
+/** Image URLs as served, with `next/image`'s `url` parameter decoded. */
+function decodeImageSources(sources: string[]): string[] {
+  return sources.map((source) => {
+    const url = new URL(source, "http://localhost");
+    return url.searchParams.get("url") ?? url.pathname;
+  });
+}
+
+Then("no image comes from {string}", async ({ page }, prefix: string) => {
+  const sources = await page
+    .locator("img")
+    .evaluateAll((images) =>
+      images.flatMap((image) => [
+        image.getAttribute("src") ?? "",
+        ...(image.getAttribute("srcset") ?? "")
+          .split(",")
+          .map((candidate) => candidate.trim().split(/\s+/)[0] ?? ""),
+      ]),
+    );
+  const decoded = decodeImageSources(sources.filter((source) => source !== ""));
+  expect(decoded.length).toBeGreaterThan(0);
+  expect(decoded.filter((source) => source.includes(prefix))).toEqual([]);
+});
+
+Then(
+  "the session {string} shows {string}",
+  async ({ page }, slug: string, text: string) => {
+    await expect(page.locator(`li[id="${slug}"]`)).toContainText(text);
+  },
+);
+
+Then("every episode has a duration and a listen link", async ({ page }) => {
+  const episodes = await page.locator("main article").evaluateAll((articles) =>
+    articles.map((article) => ({
+      times: article.querySelectorAll("time").length,
+      listenLinks: [...article.querySelectorAll("a")].filter((link) =>
+        /^(Écouter|Listen to) /.test(link.getAttribute("aria-label") ?? ""),
+      ).length,
+    })),
+  );
+  expect(episodes.length).toBeGreaterThan(0);
+  for (const episode of episodes) {
+    expect(episode).toEqual({ times: 2, listenLinks: 1 });
+  }
+});

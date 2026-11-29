@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
@@ -5,6 +6,10 @@ import type { ResolvedPhoto } from "@/lib/content";
 import { formatExif } from "@/lib/format-exif";
 import { langAttr } from "@/lib/lang-attr";
 import styles from "./photo-figure.module.css";
+
+/** Renders the credit name as a link, or as plain text without a URL. */
+const creditLink = (url: string | undefined) => (chunks: ReactNode) =>
+  url ? <a href={url}>{chunks}</a> : chunks;
 
 /** One photo, uncropped, with its anchor (the photo id) and its caption. */
 export async function PhotoFigure({
@@ -52,7 +57,14 @@ export async function PhotoFigure({
           </p>
         ) : null}
         {exif ? <p>{exif}</p> : null}
-        {photo.credit ? <p>{t("credit", { name: photo.credit })}</p> : null}
+        {photo.credit ? (
+          <p>
+            {t.rich("credit", {
+              name: photo.credit,
+              link: creditLink(photo.creditUrl),
+            })}
+          </p>
+        ) : null}
       </figcaption>
     </figure>
   );

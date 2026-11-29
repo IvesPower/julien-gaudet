@@ -1,0 +1,244 @@
+[
+  {
+    "slug": "concevons-nous-toujours-des-applications-pour-les-humains",
+    "title": {
+      "fr": "Concevons-nous toujours des applications pour les Humains ?",
+      "en": "Are we still designing for humans?"
+    },
+    "abstract": {
+      "fr": "Que devient le front-end quand les agents IA, et plus seulement les humains, deviennent les principaux utilisateurs du web ? Avec MCP, les interfaces classiques vont-elles disparaître, et les API devenir le nouveau front ? On parle aussi d’accessibilité, d’écologie, d’agilité et des risques commerciaux, géopolitiques et sociaux de ce virage.",
+      "en": "What happens to front-end when AI agents, not just humans, become the main users of the web? With MCP, will classic interfaces disappear and APIs become the new front end? We also cover accessibility, ecology, agility and the commercial, geopolitical and social risks of this shift."
+    },
+    "sessions": [
+      {
+        "slug": "axa-summit-seville-2025",
+        "event": "AXA Summit 2025",
+        "format": "talk",
+        "date": "2025-11",
+        "place": {
+          "fr": "Séville",
+          "en": "Seville"
+        },
+        "coSpeakers": ["Johnathan Meunier"],
+        "language": "en",
+        "note": {
+          "fr": "Suivi d’une table ronde avec Kim-Tram Tran et Joel Viale (IBM) et Lucile Jeanneret (Microsoft).",
+          "en": "Followed by a round table with Kim-Tram Tran and Joel Viale (IBM) and Lucile Jeanneret (Microsoft)."
+        },
+        "links": [
+          {
+            "kind": "post",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7392577351701913600/"
+          }
+        ],
+        "photos": ["axa-summit-seville-2025-1", "axa-summit-seville-2025-2"]
+      },
+      {
+        "slug": "front-end-and-beers-2026",
+        "event": "Front-end & Beers",
+        "format": "meetup",
+        "date": "2026-01-13T18:30",
+        "place": {
+          "fr": "Epitech Lille"
+        },
+        "coSpeakers": ["Johnathan Meunier"],
+        "note": {
+          "fr": "Soutenu par Ippon Technologies.",
+          "en": "Supported by Ippon Technologies."
+        },
+        "links": [
+          {
+            "kind": "post",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7413935895541723136/"
+          }
+        ]
+      },
+      {
+        "slug": "epitech-summit-lille-2026",
+        "event": "Epitech Summit Lille",
+        "format": "talk",
+        "date": "2026-02-04T16:30",
+        "place": {
+          "fr": "Epitech Lille, 101 rue de l’Hôpital Militaire"
+        },
+        "coSpeakers": ["Johnathan Meunier"],
+        "links": [
+          {
+            "kind": "session-page",
+            "url": "https://summit.epitech.eu/e/lille/session/c306c9d6-29f2-f011-8195-6045bd95462d/concevons-nous-toujours-des-applications-pour-les-humains-"
+          },
+          {
+            "kind": "post",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7420034610526416896/"
+          }
+        ],
+        "photos": [
+          "epitech-summit-lille-2026-1",
+          "epitech-summit-lille-2026-2",
+          "epitech-summit-lille-2026-3"
+        ]
+      },
+      {
+        "slug": "devoxx-france-2026",
+        "event": "Devoxx France 2026",
+        "format": "bof",
+        "date": "2026-04-23T20:00",
+        "place": {
+          "fr": "Palais des Congrès, Paris (salle Neuilly 251)",
+          "en": "Palais des Congrès, Paris (room Neuilly 251)"
+        },
+        "coSpeakers": ["Johnathan Meunier"],
+        "note": {
+          "fr": "55 minutes, piste « People & Culture ».",
+          "en": "55 minutes, “People & Culture” track."
+        },
+        "links": [
+          {
+            "kind": "session-page",
+            "url": "https://m.devoxx.com/events/devoxxfr2026/talks/4001/concevons-nous-toujours-des-applications-pour-les-humains"
+          }
+        ]
+      },
+      {
+        "slug": "devlille-2026",
+        "event": "DevLille 2026",
+        "format": "keynote",
+        "date": "2026-06-12",
+        "place": {
+          "fr": "Lille Grand Palais"
+        },
+        "coSpeakers": ["Johnathan Meunier"],
+        "note": {
+          "fr": "Keynote d’ouverture.",
+          "en": "Opening keynote."
+        },
+        "links": [
+          {
+            "kind": "replay",
+            "url": "https://www.youtube.com/watch?v=eiWp1WDnSto&t=11s"
+          },
+          {
+            "kind": "interview",
+            "url": "https://www.youtube.com/watch?v=3pTk6uF2XXc"
+          },
+          {
+            "kind": "feedback",
+            "url": "https://openfeedback.io/devlille-2026/2026-06-12/e5535684-93f2-4add-85a5-3358b4052c70"
+          }
+        ],
+        "photos": [
+          "devlille-2026-1",
+          "devlille-2026-2",
+          "devlille-2026-3",
+          "devlille-2026-4",
+          "devlille-2026-5",
+          "devlille-2026-6"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dont-be-mad-bmad",
+    "title": {
+      "fr": "Don’t be mad, BMAD",
+      "en": "Don’t be mad, BMAD"
+    },
+    "abstract": {
+      "fr": "Le vibe coding nous a donné un super-pouvoir, mais sans cadre il pousse à empiler les fonctionnalités à l’infini. BMAD et les patterns agentiques aident à cadrer le besoin avant de coder : un bon vibe coder, c’est d’abord quelqu’un qui comprend le métier.",
+      "en": "Vibe coding gave us a superpower, but without structure it pushes us to pile up features forever. BMAD and agentic patterns help frame the need before coding: a good vibe coder is first someone who understands the business."
+    },
+    "sessions": [
+      {
+        "slug": "amsterdam-2026",
+        "event": "Data Science & Software Engineering Summit (AXA)",
+        "title": {
+          "fr": "Don’t BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy",
+          "en": "Don’t BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy"
+        },
+        "format": "talk",
+        "date": "2026-11-04",
+        "place": {
+          "fr": "Amsterdam"
+        },
+        "coSpeakers": [],
+        "language": "en",
+        "links": [
+          {
+            "kind": "other",
+            "url": "https://sessionize.com/julien-gaudet/",
+            "label": {
+              "fr": "Sessionize",
+              "en": "Sessionize"
+            }
+          }
+        ],
+        "photos": [
+          "amsterdam-2026-1",
+          "amsterdam-2026-2",
+          "amsterdam-2026-3",
+          "amsterdam-2026-4"
+        ]
+      },
+      {
+        "slug": "ikivia-2026",
+        "event": "L’IA rejoint l’équipe – Intégrer, tester, développer (Ikivia)",
+        "format": "talk",
+        "date": "2026-11-26T19:00",
+        "place": {
+          "fr": "Quartier Libre, Lille"
+        },
+        "coSpeakers": ["Jean-François Jouannais", "Djamel Labani"],
+        "links": [
+          {
+            "kind": "tickets",
+            "url": "https://www.eventbrite.fr/e/lia-rejoint-lequipe-integrer-tester-developper-tickets-2003049418732"
+          },
+          {
+            "kind": "post",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532017685233164288/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "popover-anchor-position-api",
+    "title": {
+      "fr": "Popover & Anchor position API — The chosen one of modal window solution",
+      "en": "Popover & Anchor position API — The chosen one of modal window solution"
+    },
+    "abstract": {
+      "fr": "Pop-ups, toasts, boîtes de dialogue, infobulles : depuis des années, on les construit avec des librairies JavaScript. Avec la Popover API et l’Anchor Positioning de CSS, le HTML et le CSS natifs savent désormais les ouvrir, les superposer et les placer, sans librairie.",
+      "en": "Pop-ups, toasts, dialogs, tooltips: for years, we have built them with JavaScript libraries. With the Popover API and CSS Anchor Positioning, native HTML and CSS can now open, layer and position them, no library needed."
+    },
+    "sessions": [
+      {
+        "slug": "axa-summit-barcelona-2024",
+        "event": "AXA Software Engineering Summit 2024",
+        "format": "talk",
+        "date": "2024-11",
+        "place": {
+          "fr": "Barcelone",
+          "en": "Barcelona"
+        },
+        "coSpeakers": [],
+        "language": "en",
+        "note": {
+          "fr": "Première conférence chez AXA, et première en anglais.",
+          "en": "First talk at AXA, and the first in English."
+        },
+        "links": [
+          {
+            "kind": "post",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7263512009143377920/"
+          }
+        ],
+        "photos": [
+          "axa-summit-barcelona-2024-1",
+          "axa-summit-barcelona-2024-2",
+          "axa-summit-barcelona-2024-3"
+        ]
+      }
+    ]
+  }
+]

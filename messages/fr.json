@@ -77,15 +77,61 @@
     "instagram": "Instagram",
     "copyright": "© Julien Gaudet, tous droits réservés.",
     "takenOn": "Prise le {date}",
-    "credit": "Photo : {name}"
+    "credit": "Photo : <link>{name}</link>"
   },
   "TalksPage": {
     "title": "Conférences",
-    "placeholder": "Mes conférences arrivent bientôt ici."
+    "heading": "Conférences",
+    "description": "Les conférences de Julien Gaudet : chaque talk, chaque session, avec replays, slides et photos.",
+    "intro": "Sur scène, seul ou à deux. Replays, slides et photos.",
+    "sessionize": "Profil Sessionize",
+    "upcoming": "À venir",
+    "past": "Passés",
+    "solo": "Solo",
+    "with": "Avec {names}",
+    "givenIn": "En {language}",
+    "formats": {
+      "talk": "Conférence",
+      "keynote": "Keynote",
+      "bof": "BOF",
+      "meetup": "Meetup",
+      "round-table": "Table ronde"
+    },
+    "links": {
+      "replay": "Voir le replay",
+      "interview": "Interview",
+      "feedback": "Open Feedback",
+      "session-page": "Page de la session",
+      "tickets": "Réserver ma place",
+      "post": "Post LinkedIn",
+      "slides": "Slides"
+    }
   },
   "PodcastPage": {
     "title": "Pizza Ananar",
-    "placeholder": "Le podcast arrive bientôt ici."
+    "description": "Pizza Ananar, le podcast cinéma de Franck et Julien : films ratés mais cultes, blockbusters en roue libre, un épisode toutes les deux semaines.",
+    "heading": "Un podcast cinéma avec Franck et Julien",
+    "listenOn": "Écouter le podcast",
+    "platforms": {
+      "spotify": "Spotify",
+      "apple-podcasts": "Apple Podcasts",
+      "deezer": "Deezer",
+      "youtube": "YouTube"
+    },
+    "latest": "Derniers épisodes",
+    "allEpisodes": "Tous les épisodes",
+    "listenShort": "Écouter",
+    "listen": "Écouter {title}",
+    "follow": "Nous suivre (et nous contredire)",
+    "networks": {
+      "instagram": "Instagram",
+      "twitch": "Twitch",
+      "tiktok": "TikTok",
+      "letterboxd": "Letterboxd",
+      "linktree": "Linktree"
+    },
+    "editing": "Les coulisses du montage",
+    "editingText": "<link>podcleaner-clips et podcleaner-editor</link> sont nés pour ce podcast."
   },
   "LegalPage": {
     "title": "Mentions légales",

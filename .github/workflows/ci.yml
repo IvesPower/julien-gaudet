@@ -8,6 +8,9 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-latest
+    env:
+      # Tests never reach the network: the podcast feed is read from a local file.
+      PODCAST_FEED_FILE: features/fixtures/podcast-feed.xml
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -20,7 +23,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      - run: pnpm build:e2e
       - run: pnpm check:static
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

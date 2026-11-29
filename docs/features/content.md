@@ -1,6 +1,16 @@
 # Contenu du site
 
-Les photos ont leur propre chemin (script, fichiers servis) : voir [`photos.md`](photos.md).
+Les photos ont leur propre chemin (script, fichiers servis) : voir [`photos.md`](photos.md). Les conférences et le podcast ont aussi le leur : voir [`talks.md`](talks.md) et [`podcast.md`](podcast.md).
+
+## Les fichiers de `content/`
+
+- `parcours.json` : expériences et formation.
+- `profile.json` : liens LinkedIn, GitHub, Sessionize et `instagram` (facultatif).
+- `projets/<slug>.<langue>.mdx` : un projet par slug.
+- `photos.json` : la galerie (voir [`photos.md`](photos.md)).
+- `conferences.json` : talks et sessions (voir [`talks.md`](talks.md)).
+- `conference-photos.json` : les photos de conférences, servies depuis `public/conferences/` (voir [`photos.md`](photos.md)).
+- `podcast.json` : présentation de Pizza Ananar ; les épisodes viennent du flux RSS (voir [`podcast.md`](podcast.md)).
 
 Le texte des pages vit dans `content/`, pas dans le code. Ajouter une expérience ou un projet, c'est éditer un fichier et commiter : le build valide tout et Vercel redéploie.
 

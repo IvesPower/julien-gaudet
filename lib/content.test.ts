@@ -4,10 +4,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ContentError,
+  getConferencePhotos,
   getExperiences,
   getPhotos,
+  getPodcast,
   getProfile,
   getProjects,
+  getTalks,
   resolveText,
 } from "./content";
 
@@ -323,4 +326,221 @@ describe("getPhotos", () => {
       expect(photos.every((p) => p.alt.length > 0)).toBe(true);
     },
   );
+});
+
+/** Like `photoDirs`, for the conference collection. */
+async function conferencePhotoDirs(
+  photos: unknown[],
+  served: string[],
+): Promise<{ contentDir: string; publicDir: string }> {
+  const contentDir = await writeContent({
+    "conference-photos.json": JSON.stringify(photos),
+  });
+  const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+  await mkdir(path.join(publicDir, "conferences"));
+  await Promise.all(
+    served.map((name) =>
+      writeFile(path.join(publicDir, "conferences", name), ""),
+    ),
+  );
+  return { contentDir, publicDir };
+}
+
+describe("getConferencePhotos", () => {
+  it("indexes the photos by id and serves them from /conferences/", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [
+        photo("devlille-2026-1", {
+          credit: "Nicolas",
+          creditUrl: "https://www.instagram.com/nclsdtrz/",
+        }),
+        photo("devlille-2026-2"),
+      ],
+      ["devlille-2026-1.jpg", "devlille-2026-2.jpg"],
+    );
+    const photos = await getConferencePhotos("en", contentDir, publicDir);
+    expect(photos).toBeInstanceOf(Map);
+    expect([...photos.keys()]).toEqual(["devlille-2026-1", "devlille-2026-2"]);
+    expect(photos.get("devlille-2026-1")).toMatchObject({
+      src: "/conferences/devlille-2026-1.jpg",
+      credit: "Nicolas",
+      creditUrl: "https://www.instagram.com/nclsdtrz/",
+    });
+    expect(photos.get("devlille-2026-2")?.creditUrl).toBeUndefined();
+  });
+
+  it("fails with the conference folder when a served file is missing", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("devlille-2026-1")],
+      [],
+    );
+    const error = await getConferencePhotos("fr", contentDir, publicDir).catch(
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(ContentError);
+    expect(error).toHaveProperty(
+      "message",
+      expect.stringContaining("public/conferences/"),
+    );
+    expect(error).toHaveProperty(
+      "message",
+      expect.stringContaining("conference-photos.json"),
+    );
+  });
+});
+
+const talkSession = (fields: Record<string, unknown>) => ({
+  slug: "session",
+  event: "Event",
+  format: "talk",
+  date: "2025-01-10",
+  place: { fr: "Lille" },
+  coSpeakers: [],
+  links: [],
+  ...fields,
+});
+
+const conferences = (talks: unknown[]) =>
+  writeContent({ "conferences.json": JSON.stringify(talks) });
+
+describe("getTalks", () => {
+  const talks = [
+    {
+      slug: "old-talk",
+      title: { fr: "Vieux talk", en: "Old talk" },
+      abstract: { fr: "Résumé ancien." },
+      sessions: [talkSession({ slug: "old-1", date: "2025-03-01" })],
+    },
+    {
+      slug: "bmad",
+      title: { fr: "BMAD", en: "BMAD" },
+      abstract: { fr: "Résumé BMAD.", en: "BMAD abstract." },
+      sessions: [
+        talkSession({ slug: "bmad-1", date: "2026-06-12" }),
+        talkSession({
+          slug: "amsterdam-2026",
+          date: "2026-12-05",
+          title: { fr: "BMAD à Amsterdam", en: "BMAD in Amsterdam" },
+          links: [
+            {
+              kind: "other",
+              url: "https://example.com/x",
+              label: { fr: "Autre", en: "Other" },
+            },
+          ],
+        }),
+      ],
+    },
+  ];
+
+  it("puts upcoming talks first and flags their sessions", async () => {
+    const dir = await conferences(talks);
+    const result = await getTalks("en", "2026-11-20", dir);
+    expect(result.map((t) => [t.slug, t.upcoming])).toEqual([
+      ["bmad", true],
+      ["old-talk", false],
+    ]);
+    const [bmad] = result;
+    expect(bmad?.sessions.map((s) => [s.slug, s.upcoming])).toEqual([
+      ["amsterdam-2026", true],
+      ["bmad-1", false],
+    ]);
+    expect(bmad?.sessions[0]?.title).toEqual({
+      text: "BMAD in Amsterdam",
+      lang: "en",
+    });
+    expect(bmad?.sessions[0]?.links[0]?.label).toEqual({
+      text: "Other",
+      lang: "en",
+    });
+  });
+
+  it("falls back to French for a talk without an English translation", async () => {
+    const dir = await conferences(talks);
+    const result = await getTalks("en", "2026-11-20", dir);
+    expect(result[1]?.abstract).toEqual({
+      text: "Résumé ancien.",
+      lang: "fr",
+    });
+  });
+
+  it("resolves the photos cited by a session", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("p1")],
+      ["p1.jpg"],
+    );
+    await writeFile(
+      path.join(contentDir, "conferences.json"),
+      JSON.stringify([
+        {
+          ...talks[0],
+          sessions: [talkSession({ photos: ["p1"] })],
+        },
+      ]),
+    );
+    const [talk] = await getTalks("fr", "2026-11-20", contentDir, publicDir);
+    expect(talk?.sessions[0]?.photos.map((p) => p.src)).toEqual([
+      "/conferences/p1.jpg",
+    ]);
+  });
+
+  it("fails on an unknown photo id, naming the session", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("p1")],
+      ["p1.jpg"],
+    );
+    await writeFile(
+      path.join(contentDir, "conferences.json"),
+      JSON.stringify([
+        {
+          ...talks[0],
+          sessions: [talkSession({ photos: ["p1", "x"] })],
+        },
+      ]),
+    );
+    const error = await getTalks(
+      "fr",
+      "2026-11-20",
+      contentDir,
+      publicDir,
+    ).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ContentError);
+    expect(error).toHaveProperty(
+      "message",
+      'conferences.json: 0.sessions.0.photos: unknown photo "x"',
+    );
+  });
+
+  it("loads the real content", async () => {
+    const realTalks = await getTalks("fr", "2026-11-28");
+    expect(realTalks).toHaveLength(3);
+    expect(realTalks.flatMap((talk) => talk.sessions)).toHaveLength(8);
+    expect((await getConferencePhotos("en")).size).toBe(18);
+  });
+});
+
+describe("getPodcast", () => {
+  it("resolves the texts and reads 6 episodes from the feed file", async () => {
+    const dir = await writeContent({
+      "podcast.json": JSON.stringify({
+        feed: "https://example.com/rss",
+        hosts: ["Julien Gaudet"],
+        tagline: { fr: "Cinéma", en: "Movies" },
+        intro: { fr: "Intro" },
+        listen: [{ platform: "spotify", url: "https://example.com/s" }],
+        follow: [],
+      }),
+    });
+    const podcast = await getPodcast("en", dir, {
+      PODCAST_FEED_FILE: path.join(
+        process.cwd(),
+        "features",
+        "fixtures",
+        "podcast-feed.xml",
+      ),
+    });
+    expect(podcast.episodes).toHaveLength(6);
+    expect(podcast.tagline).toEqual({ text: "Movies", lang: "en" });
+    expect(podcast.intro).toEqual({ text: "Intro", lang: "fr" });
+  });
 });

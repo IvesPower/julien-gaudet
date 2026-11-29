@@ -1,0 +1,62 @@
+{
+  "feed": "https://anchor.fm/s/104d95800/podcast/rss",
+  "hosts": ["Franck", "Julien"],
+  "tagline": {
+    "fr": "On parle ciné qui a mal vieilli, mais avec amour.",
+    "en": "Films that aged badly, discussed with love."
+  },
+  "intro": {
+    "fr": "Comme une pizza ananas à 3 h du matin : on sait qu’on ne devrait pas, mais on en reprend une part. Films ratés mais cultes, blockbusters en roue libre et scénarios improbables, décortiqués toutes les deux semaines.",
+    "en": "Like a pineapple pizza at 3 a.m.: you know you shouldn’t, but you grab another slice. Flawed cult films, runaway blockbusters and unlikely scripts, picked apart every two weeks."
+  },
+  "listen": [
+    {
+      "platform": "spotify",
+      "url": "https://open.spotify.com/show/1LdUBs4VVKeK0KZixWwKGE"
+    },
+    {
+      "platform": "apple-podcasts",
+      "url": "https://podcasts.apple.com/fr/podcast/pizza-ananar/id1817144685"
+    },
+    {
+      "platform": "deezer",
+      "url": "https://dzr.page.link/fsWH7qWXtkHS6jkP6"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@pizza-ananar"
+    }
+  ],
+  "follow": [
+    {
+      "network": "instagram",
+      "handle": "@pizza_ananar",
+      "url": "https://www.instagram.com/pizza_ananar"
+    },
+    {
+      "network": "twitch",
+      "handle": "pizza_ananar",
+      "url": "https://www.twitch.tv/pizza_ananar"
+    },
+    {
+      "network": "tiktok",
+      "handle": "@pizza.ananar",
+      "url": "https://www.tiktok.com/@pizza.ananar"
+    },
+    {
+      "network": "letterboxd",
+      "handle": "Franck",
+      "url": "https://boxd.it/giSu1"
+    },
+    {
+      "network": "letterboxd",
+      "handle": "Julien",
+      "url": "https://boxd.it/8HCep"
+    },
+    {
+      "network": "linktree",
+      "handle": "pizza.ananar",
+      "url": "https://linktr.ee/pizza.ananar"
+    }
+  ]
+}
