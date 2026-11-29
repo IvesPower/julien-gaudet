@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ContentError,
+  getConferencePhotos,
   getExperiences,
   getPhotos,
   getProfile,
@@ -323,4 +324,65 @@ describe("getPhotos", () => {
       expect(photos.every((p) => p.alt.length > 0)).toBe(true);
     },
   );
+});
+
+/** Like `photoDirs`, for the conference collection. */
+async function conferencePhotoDirs(
+  photos: unknown[],
+  served: string[],
+): Promise<{ contentDir: string; publicDir: string }> {
+  const contentDir = await writeContent({
+    "conference-photos.json": JSON.stringify(photos),
+  });
+  const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+  await mkdir(path.join(publicDir, "conferences"));
+  await Promise.all(
+    served.map((name) =>
+      writeFile(path.join(publicDir, "conferences", name), ""),
+    ),
+  );
+  return { contentDir, publicDir };
+}
+
+describe("getConferencePhotos", () => {
+  it("indexes the photos by id and serves them from /conferences/", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [
+        photo("devlille-2026-1", {
+          credit: "Nicolas",
+          creditUrl: "https://www.instagram.com/nclsdtrz/",
+        }),
+        photo("devlille-2026-2"),
+      ],
+      ["devlille-2026-1.jpg", "devlille-2026-2.jpg"],
+    );
+    const photos = await getConferencePhotos("en", contentDir, publicDir);
+    expect(photos).toBeInstanceOf(Map);
+    expect([...photos.keys()]).toEqual(["devlille-2026-1", "devlille-2026-2"]);
+    expect(photos.get("devlille-2026-1")).toMatchObject({
+      src: "/conferences/devlille-2026-1.jpg",
+      credit: "Nicolas",
+      creditUrl: "https://www.instagram.com/nclsdtrz/",
+    });
+    expect(photos.get("devlille-2026-2")?.creditUrl).toBeUndefined();
+  });
+
+  it("fails with the conference folder when a served file is missing", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("devlille-2026-1")],
+      [],
+    );
+    const error = await getConferencePhotos("fr", contentDir, publicDir).catch(
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(ContentError);
+    expect(error).toHaveProperty(
+      "message",
+      expect.stringContaining("public/conferences/"),
+    );
+    expect(error).toHaveProperty(
+      "message",
+      expect.stringContaining("conference-photos.json"),
+    );
+  });
 });

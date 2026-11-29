@@ -15,6 +15,8 @@ export type SyncOptions = {
   sourceDir: string;
   contentDir: string;
   publicDir: string;
+  /** Name of the JSON file in `contentDir`, e.g. "photos.json". */
+  jsonFileName: string;
 };
 
 export type SyncReport = {
@@ -86,8 +88,8 @@ async function applyRenames(
 }
 
 export async function syncPhotos(options: SyncOptions): Promise<SyncReport> {
-  const { sourceDir, contentDir, publicDir } = options;
-  const jsonFile = join(contentDir, "photos.json");
+  const { sourceDir, contentDir, publicDir, jsonFileName } = options;
+  const jsonFile = join(contentDir, jsonFileName);
   await mkdir(publicDir, { recursive: true });
 
   const loaded = await readPhotos(jsonFile);

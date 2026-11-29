@@ -4,6 +4,10 @@ import matter from "gray-matter";
 import type { z } from "zod";
 import type { AppLocale } from "@/i18n/routing";
 import {
+  type PhotoCollection,
+  photoCollections,
+} from "@/lib/photos/collections";
+import {
   type Experience,
   experiencesSchema,
   type PeriodDate,
@@ -231,7 +235,7 @@ export async function getProfile(
 
 export type ResolvedPhoto = {
   id: string;
-  /** Public URL of the served file: "/photos/<id>.jpg". */
+  /** Public URL of the served file: "/<publicSubdir>/<id>.jpg". */
   src: string;
   width: number;
   height: number;
@@ -242,15 +246,16 @@ export type ResolvedPhoto = {
   caption?: ResolvedText;
   place?: ResolvedText;
   credit?: string;
+  creditUrl?: string;
 };
 
-/** The photos in file order, each resolved in the page language. */
-export async function getPhotos(
+async function loadPhotoCollection(
+  collection: PhotoCollection,
   locale: AppLocale,
-  contentDir: string = defaultContentDir,
-  publicDir: string = path.join(process.cwd(), "public"),
+  contentDir: string,
+  publicDir: string,
 ): Promise<ResolvedPhoto[]> {
-  const file = "photos.json";
+  const { json: file, publicSubdir } = photoCollections[collection];
   const photos = validate(photosSchema, await readJson(contentDir, file), file);
   return Promise.all(
     photos.map(async (p, index) => {
@@ -262,17 +267,17 @@ export async function getPhotos(
         );
       }
       try {
-        await access(path.join(publicDir, "photos", p.file));
+        await access(path.join(publicDir, publicSubdir, p.file));
       } catch {
         throw new ContentError(
           file,
           `${index}.file`,
-          `missing file public/photos/${p.file}`,
+          `missing file public/${publicSubdir}/${p.file}`,
         );
       }
       return {
         id: p.id,
-        src: `/photos/${p.file}`,
+        src: `/${publicSubdir}/${p.file}`,
         width: p.width,
         height: p.height,
         blurDataURL: p.blurDataURL,
@@ -282,7 +287,32 @@ export async function getPhotos(
         caption: p.caption && resolveText(p.caption, locale),
         place: p.place && resolveText(p.place, locale),
         credit: p.credit,
+        creditUrl: p.creditUrl,
       };
     }),
   );
+}
+
+/** The gallery photos in file order, each resolved in the page language. */
+export function getPhotos(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<ResolvedPhoto[]> {
+  return loadPhotoCollection("gallery", locale, contentDir, publicDir);
+}
+
+/** The conference photos, indexed by id. */
+export async function getConferencePhotos(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<Map<string, ResolvedPhoto>> {
+  const photos = await loadPhotoCollection(
+    "conferences",
+    locale,
+    contentDir,
+    publicDir,
+  );
+  return new Map(photos.map((photo) => [photo.id, photo]));
 }

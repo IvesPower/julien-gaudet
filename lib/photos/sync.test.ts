@@ -56,7 +56,8 @@ async function makeJpeg(
     .toFile(join(sourceDir, name));
 }
 
-const run = () => syncPhotos({ sourceDir, contentDir, publicDir });
+const run = () =>
+  syncPhotos({ sourceDir, contentDir, publicDir, jsonFileName: "photos.json" });
 const jsonPath = () => join(contentDir, "photos.json");
 async function readPhotos(): Promise<Photo[]> {
   const parsed: Photo[] = JSON.parse(await readFile(jsonPath(), "utf8"));
@@ -186,5 +187,20 @@ describe("syncPhotos", () => {
     await expect(run()).rejects.toThrow(/quebec/);
     expect(await readdir(publicDir)).toEqual([]);
     expect(existsSync(jsonPath())).toBe(false);
+  });
+
+  it("writes the JSON file and the JPEGs of the chosen collection", async () => {
+    await makeJpeg("DevLille.jpg", 300, 400);
+    const conferencesDir = join(root, "public", "conferences");
+    const report = await syncPhotos({
+      sourceDir,
+      contentDir,
+      publicDir: conferencesDir,
+      jsonFileName: "conference-photos.json",
+    });
+    expect(report.added).toEqual(["DevLille.jpg"]);
+    expect(existsSync(join(contentDir, "conference-photos.json"))).toBe(true);
+    expect(existsSync(jsonPath())).toBe(false);
+    expect(existsSync(join(conferencesDir, "devlille.jpg"))).toBe(true);
   });
 });

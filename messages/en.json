@@ -77,7 +77,7 @@
     "instagram": "Instagram",
     "copyright": "© Julien Gaudet, all rights reserved.",
     "takenOn": "Taken on {date}",
-    "credit": "Photo: {name}"
+    "credit": "Photo: <link>{name}</link>"
   },
   "TalksPage": {
     "title": "Talks",
