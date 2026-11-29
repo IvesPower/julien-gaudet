@@ -201,7 +201,22 @@
       inset: 78px 12px auto;
       width: auto;
       height: auto;
+      max-height: calc(100dvh - 90px);
+      overflow-y: auto;
       margin: 0;
+    }
+  }
+
+  /* Without popover, the header joins the flow so the open menu pushes the
+     page down instead of covering it; the burger has nothing to do. */
+  @supports not selector(:popover-open) {
+    .header {
+      position: static;
+      height: auto;
+    }
+
+    .burger {
+      display: none;
     }
   }
 }

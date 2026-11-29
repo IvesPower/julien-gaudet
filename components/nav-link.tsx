@@ -24,6 +24,10 @@ export function NavLink({
       href={href}
       className={className}
       aria-current={current ? "page" : undefined}
+      // The header survives client navigations: close the phone menu.
+      onClick={(event) =>
+        event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()
+      }
     >
       {children}
     </Link>

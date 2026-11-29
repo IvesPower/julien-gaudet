@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Then, When } from "./fixtures";
+import { Given, Then, When } from "./fixtures";
 
 Then(
   "the link {string} is marked as the current page",
@@ -80,4 +80,36 @@ Then("the main navigation blurs what is behind it", async ({ page }) => {
     .first()
     .evaluate((nav) => getComputedStyle(nav).backdropFilter);
   expect(filter).toContain("blur(");
+});
+
+Given(
+  "the viewport is {int} by {int} pixels",
+  async ({ page }, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+  },
+);
+
+When("I click the button {string}", async ({ page }, name: string) => {
+  await page.getByRole("button", { name, exact: true }).click();
+});
+
+When(
+  "I click the link {string} in the phone menu",
+  async ({ page }, name: string) => {
+    const before = page.url();
+    await page
+      .locator("nav[popover]")
+      .getByRole("link", { name, exact: true })
+      .click();
+    await page.waitForURL((url) => url.href !== before);
+  },
+);
+
+Then("the phone menu fits in the screen", async ({ page }) => {
+  const overflow = await page
+    .locator("nav[popover]")
+    .evaluate(
+      (menu) => menu.getBoundingClientRect().bottom - window.innerHeight,
+    );
+  expect(overflow).toBeLessThanOrEqual(0);
 });

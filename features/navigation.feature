@@ -35,3 +35,19 @@ Feature: Site navigation
   Scenario: The navigation is frosted glass
     When I open "/fr"
     Then the main navigation blurs what is behind it
+
+  Scenario: Choosing a section closes the phone menu
+    Given the viewport is 390 pixels wide
+    When I open "/fr/parcours"
+    And I click the button "Menu"
+    And I click the link "Projets" in the phone menu
+    Then the URL path is "/fr/projets"
+    And the link "Conférences" is not visible
+
+  Scenario: The phone menu scrolls when the screen is short
+    Given the viewport is 667 by 375 pixels
+    When I open "/fr/parcours"
+    And I click the button "Menu"
+    Then the phone menu fits in the screen
+    When I click the link "Mentions légales" in the phone menu
+    Then the URL path is "/fr/mentions-legales"

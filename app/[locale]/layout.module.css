@@ -25,3 +25,12 @@
 .main:focus {
   outline: none;
 }
+
+/* Without popover the header is in the flow (site-header.module.css). */
+@media (max-width: 760px) {
+  @supports not selector(:popover-open) {
+    .main {
+      padding-top: 24px;
+    }
+  }
+}
