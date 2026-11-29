@@ -16,6 +16,7 @@ Feature: Pizza Ananar page
       | /fr/podcast | Un podcast cinéma avec Franck et Julien | Derniers épisodes |
       | /en/podcast | A film podcast with Franck and Julien   | Latest episodes   |
 
+  @fixture-feed
   Scenario: The newest episode comes first
     When I open "/fr/podcast"
     Then the first entry of "Derniers épisodes" contains "Astérix & Obélix : Mission Cléopâtre"

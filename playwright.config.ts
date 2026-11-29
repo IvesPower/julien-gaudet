@@ -12,6 +12,9 @@ const externalBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
 
 export default defineConfig({
   testDir,
+  // Scenarios tagged @fixture-feed need the build made by `pnpm build:e2e`
+  // (podcast fixture feed): skip them against a deployed site.
+  grepInvert: externalBaseUrl ? /@fixture-feed/ : undefined,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

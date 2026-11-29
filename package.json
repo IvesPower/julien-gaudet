@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:e2e": "PODCAST_FEED_FILE=features/fixtures/podcast-feed.xml next build",
     "start": "next start",
     "lint": "oxlint --type-aware --deny-warnings",
     "format": "prettier --write .",
