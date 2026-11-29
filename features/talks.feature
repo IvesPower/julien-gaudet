@@ -26,3 +26,9 @@ Feature: Talks page
   Scenario: Talk photos stay out of the gallery
     When I open "/fr/photo"
     Then no image comes from "/conferences/"
+
+  Scenario: The language of a session is shown only when it differs from the page
+    When I open "/en/talks"
+    Then the page does not contain "In English"
+    When I open "/fr/conferences"
+    Then the session "axa-summit-barcelona-2024" shows "En anglais"

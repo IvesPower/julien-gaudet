@@ -52,14 +52,15 @@ export async function TalkSession({
           ),
         })
       : t("solo");
-  const language = session.language
-    ? t("givenIn", {
-        language:
-          new Intl.DisplayNames(locale, { type: "language" }).of(
-            session.language,
-          ) ?? session.language,
-      })
-    : undefined;
+  const language =
+    session.language && session.language !== locale
+      ? t("givenIn", {
+          language:
+            new Intl.DisplayNames(locale, { type: "language" }).of(
+              session.language,
+            ) ?? session.language,
+        })
+      : undefined;
 
   return (
     <li id={session.slug}>

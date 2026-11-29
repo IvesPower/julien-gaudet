@@ -204,3 +204,10 @@ Then("no image comes from {string}", async ({ page }, prefix: string) => {
   expect(decoded.length).toBeGreaterThan(0);
   expect(decoded.filter((source) => source.includes(prefix))).toEqual([]);
 });
+
+Then(
+  "the session {string} shows {string}",
+  async ({ page }, slug: string, text: string) => {
+    await expect(page.locator(`li[id="${slug}"]`)).toContainText(text);
+  },
+);
