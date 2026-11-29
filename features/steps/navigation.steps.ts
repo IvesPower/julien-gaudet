@@ -58,3 +58,18 @@ Then(
     }
   },
 );
+
+Then("the footer has the link {string}", async ({ page }, name: string) => {
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name, exact: true }),
+  ).toBeVisible();
+});
+
+Then(
+  "the footer shows the copyright for the current year",
+  async ({ page }) => {
+    await expect(page.getByRole("contentinfo")).toContainText(
+      `© ${new Date().getFullYear()} Julien Gaudet`,
+    );
+  },
+);

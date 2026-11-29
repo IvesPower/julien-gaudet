@@ -1,0 +1,26 @@
+/* Hidden until focused, then shown above the floating header. */
+.skipLink {
+  composes: glass from "../../components/ui/materials.module.css";
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  z-index: 40;
+  padding: 12px 16px;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+/* Pages set their own container; the frame only keeps the header free. */
+.main {
+  padding-top: var(--header-offset);
+}
+
+.main:focus {
+  outline: none;
+}

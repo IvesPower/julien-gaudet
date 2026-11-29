@@ -143,5 +143,8 @@
   "NotFoundPage": {
     "title": "Page introuvable",
     "placeholder": "Cette page n'existe pas ou a changé d'adresse."
+  },
+  "Footer": {
+    "copyright": "© {year} Julien Gaudet"
   }
 }

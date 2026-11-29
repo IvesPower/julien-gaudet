@@ -143,5 +143,8 @@
   "NotFoundPage": {
     "title": "Page not found",
     "placeholder": "This page doesn't exist or has moved."
+  },
+  "Footer": {
+    "copyright": "© {year} Julien Gaudet"
   }
 }
