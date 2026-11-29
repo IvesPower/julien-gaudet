@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   experienceSchema,
+  photoSchema,
   photosSchema,
+  podcastSchema,
   profileSchema,
   projectFrontmatterSchema,
+  talksSchema,
 } from "./schemas";
 
 const valid = {
@@ -235,5 +238,184 @@ describe("photosSchema", () => {
     ]);
     expect(result.success).toBe(false);
     expect(JSON.stringify(result.error?.issues)).toContain("duplicate source");
+  });
+});
+
+describe("photoSchema creditUrl", () => {
+  const base = {
+    id: "black-and-white",
+    file: "black-and-white.jpg",
+    source: "IMG_0001.jpg",
+    sourceHash: "a".repeat(64),
+    width: 2560,
+    height: 1707,
+    blurDataURL: "data:image/jpeg;base64,AAAA",
+    alt: { fr: "Un lac au matin.", en: "A lake in the morning." },
+  };
+
+  it("accepts a credit URL", () => {
+    expect(
+      photoSchema.safeParse({
+        ...base,
+        creditUrl: "https://www.instagram.com/nclsdtrz/",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects a credit URL that is not a URL", () => {
+    expect(
+      photoSchema.safeParse({ ...base, creditUrl: "nclsdtrz" }).success,
+    ).toBe(false);
+  });
+});
+
+describe("profileSchema sessionize", () => {
+  it("accepts a sessionize URL", () => {
+    expect(
+      profileSchema.safeParse({
+        linkedin: "https://www.linkedin.com/in/juliengaudet/",
+        github: "IvesPower",
+        sessionize: "https://sessionize.com/julien-gaudet/",
+      }).success,
+    ).toBe(true);
+  });
+});
+
+const accepted = (value: unknown) => talksSchema.safeParse(value).success;
+
+describe("talksSchema", () => {
+  const session = {
+    slug: "devlille-2026",
+    event: "DevLille",
+    format: "talk",
+    date: "2026-06-12",
+    place: { fr: "Lille", en: "Lille" },
+    coSpeakers: [],
+    links: [{ kind: "replay", url: "https://example.com/replay" }],
+  };
+  const talk = {
+    slug: "web-accessible",
+    title: { fr: "Un web accessible", en: "An accessible web" },
+    abstract: { fr: "Résumé.", en: "Abstract." },
+    sessions: [
+      session,
+      { ...session, slug: "devfest-2025", event: "DevFest", date: "2025-11" },
+    ],
+  };
+  const withSession = (extra: Record<string, unknown>) => [
+    { ...talk, sessions: [{ ...session, ...extra }] },
+  ];
+
+  it("accepts a talk with two sessions", () => {
+    expect(accepted([talk])).toBe(true);
+  });
+
+  it.each(["2024", "2025-11", "2026-06-12", "2026-11-26T19:00"])(
+    "accepts the date %s",
+    (date) => {
+      expect(accepted(withSession({ date }))).toBe(true);
+    },
+  );
+
+  it.each(["2026-13", "2026-11-26 19:00", "26/11/2026"])(
+    "rejects the date %s",
+    (date) => {
+      expect(accepted(withSession({ date }))).toBe(false);
+    },
+  );
+
+  it("rejects an other link without a label", () => {
+    expect(
+      accepted(
+        withSession({ links: [{ kind: "other", url: "https://example.com" }] }),
+      ),
+    ).toBe(false);
+  });
+
+  it("accepts an other link with a label", () => {
+    expect(
+      accepted(
+        withSession({
+          links: [
+            {
+              kind: "other",
+              url: "https://example.com",
+              label: { fr: "Blog" },
+            },
+          ],
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it("rejects a link whose URL is invalid", () => {
+    expect(
+      accepted(withSession({ links: [{ kind: "post", url: "not a url" }] })),
+    ).toBe(false);
+  });
+
+  it("rejects a talk without sessions", () => {
+    expect(accepted([{ ...talk, sessions: [] }])).toBe(false);
+  });
+
+  it("rejects a session whose slug is the slug of a talk", () => {
+    const result = talksSchema.safeParse([
+      { ...talk, slug: "devlille-2026", sessions: [session] },
+    ]);
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((issue) => issue.message)).toContain(
+      'duplicate slug "devlille-2026"',
+    );
+  });
+
+  it("rejects two sessions of different talks with the same slug", () => {
+    const result = talksSchema.safeParse([
+      talk,
+      { ...talk, slug: "other-talk", sessions: [session] },
+    ]);
+    expect(result.success).toBe(false);
+    expect(JSON.stringify(result.error?.issues)).toContain("duplicate slug");
+  });
+
+  it("rejects an unknown session field", () => {
+    expect(accepted(withSession({ slides: "https://example.com" }))).toBe(
+      false,
+    );
+  });
+});
+
+describe("podcastSchema", () => {
+  const podcast = {
+    feed: "https://anchor.fm/s/104d95800/podcast/rss",
+    hosts: ["Julien Gaudet"],
+    tagline: { fr: "Un podcast.", en: "A podcast." },
+    intro: { fr: "Intro.", en: "Intro." },
+    listen: [{ platform: "spotify", url: "https://open.spotify.com/show/x" }],
+    follow: [
+      {
+        network: "instagram",
+        handle: "@podcast",
+        url: "https://www.instagram.com/podcast/",
+      },
+    ],
+  };
+
+  it("accepts the podcast", () => {
+    expect(podcastSchema.safeParse(podcast).success).toBe(true);
+  });
+
+  it("rejects an empty listen list", () => {
+    expect(podcastSchema.safeParse({ ...podcast, listen: [] }).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects an unknown network", () => {
+    expect(
+      podcastSchema.safeParse({
+        ...podcast,
+        follow: [{ ...podcast.follow[0], network: "x" }],
+      }).success,
+    ).toBe(false);
   });
 });
