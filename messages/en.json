@@ -109,7 +109,29 @@
   },
   "PodcastPage": {
     "title": "Pizza Ananar",
-    "placeholder": "The podcast is coming here soon."
+    "description": "Pizza Ananar, the film podcast of Franck and Julien: flawed cult films and runaway blockbusters, a new episode every two weeks.",
+    "heading": "A film podcast with Franck and Julien",
+    "listenOn": "Listen to the podcast",
+    "platforms": {
+      "spotify": "Spotify",
+      "apple-podcasts": "Apple Podcasts",
+      "deezer": "Deezer",
+      "youtube": "YouTube"
+    },
+    "latest": "Latest episodes",
+    "allEpisodes": "All episodes",
+    "listenShort": "Listen",
+    "listen": "Listen to {title}",
+    "follow": "Follow us (and argue with us)",
+    "networks": {
+      "instagram": "Instagram",
+      "twitch": "Twitch",
+      "tiktok": "TikTok",
+      "letterboxd": "Letterboxd",
+      "linktree": "Linktree"
+    },
+    "editing": "Behind the edit",
+    "editingText": "<link>podcleaner-clips and podcleaner-editor</link> were built for this podcast."
   },
   "LegalPage": {
     "title": "Legal notice",

@@ -211,3 +211,18 @@ Then(
     await expect(page.locator(`li[id="${slug}"]`)).toContainText(text);
   },
 );
+
+Then("every episode has a duration and a listen link", async ({ page }) => {
+  const episodes = await page.locator("main article").evaluateAll((articles) =>
+    articles.map((article) => ({
+      times: article.querySelectorAll("time").length,
+      listenLinks: [...article.querySelectorAll("a")].filter((link) =>
+        /^(Écouter|Listen to) /.test(link.getAttribute("aria-label") ?? ""),
+      ).length,
+    })),
+  );
+  expect(episodes.length).toBeGreaterThan(0);
+  for (const episode of episodes) {
+    expect(episode).toEqual({ times: 2, listenLinks: 1 });
+  }
+});

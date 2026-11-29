@@ -8,6 +8,9 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-latest
+    env:
+      # Tests never reach the network: the podcast feed is read from a local file.
+      PODCAST_FEED_FILE: features/fixtures/podcast-feed.xml
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
