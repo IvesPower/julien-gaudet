@@ -43,14 +43,15 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 
 - `pnpm dev` : serveur de développement.
 - `pnpm build` puis `pnpm start` : build de production et serveur local.
+- `pnpm build:e2e` : `pnpm build` avec `PODCAST_FEED_FILE` sur la fixture du flux, à lancer avant `pnpm test:e2e`.
 - `pnpm lint` : Oxlint avec les types, les avertissements font échouer.
 - `pnpm format` / `pnpm format:check` : Prettier, écriture ou vérification.
 - `pnpm typecheck` : génère les types des routes (`next typegen`) puis `tsc --noEmit`.
 - `pnpm test` : tests unitaires Vitest (`**/*.test.ts`).
-- `pnpm test:e2e` : scénarios Gherkin (`features/`) avec Playwright BDD et `axe`, contre `pnpm start` (lancer `pnpm build` avant). `PLAYWRIGHT_BASE_URL=<url>` les lance contre un site déployé.
+- `pnpm test:e2e` : scénarios Gherkin (`features/`) avec Playwright BDD et `axe`, contre `pnpm start` (lancer `pnpm build:e2e` avant). `PLAYWRIGHT_BASE_URL=<url>` les lance contre un site déployé, sans les scénarios `@fixture-feed`.
 - `pnpm check:static` : après `pnpm build`, échoue si une page de `app/[locale]/` n'est plus prérendue.
 - `pnpm photos:meta [--collection conferences] <dossier>` : synchronise un dossier d'originaux avec `public/photos/` et `content/photos.json` (galerie, par défaut) ou, avec `--collection conferences`, avec `public/conferences/` et `content/conference-photos.json`.
-- `PODCAST_FEED_FILE=<chemin>` : lit le flux du podcast depuis un fichier local au lieu du réseau (CI, `pnpm build` avant `pnpm test:e2e` : `features/fixtures/podcast-feed.xml`).
+- `PODCAST_FEED_FILE=<chemin>` : variable d'environnement lue au build (pas au démarrage) ; le flux du podcast vient alors d'un fichier local au lieu du réseau. `pnpm build:e2e` la fixe sur `features/fixtures/podcast-feed.xml`, comme la CI.
 
 ## MCP du projet
 

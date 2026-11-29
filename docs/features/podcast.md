@@ -25,10 +25,10 @@ Le flux est lu pendant le prérendu, pas par le navigateur : la page reste stati
 Les tests ne touchent jamais le réseau. Si `PODCAST_FEED_FILE` est défini, `getEpisodes` lit ce fichier local au lieu de l'URL du flux :
 
 ```bash
-PODCAST_FEED_FILE=features/fixtures/podcast-feed.xml pnpm build
+pnpm build:e2e
 ```
 
-La CI le définit pour tous ses pas ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)). Pour `pnpm test:e2e`, il doit être défini au moment de `pnpm build`, car le contenu est figé au build. Sur Vercel, la variable n'est pas définie : le vrai flux est lu.
+`pnpm build:e2e` est `pnpm build` avec `PODCAST_FEED_FILE=features/fixtures/podcast-feed.xml`. La variable est lue au build, pas au démarrage, car le contenu est figé au build : lancer `pnpm build:e2e` avant `pnpm test:e2e`. La CI fait de même ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)). Contre un site déployé (`PLAYWRIGHT_BASE_URL`), les scénarios tagués `@fixture-feed` (qui dépendent de la fixture) sont ignorés. Sur Vercel, la variable n'est pas définie : le vrai flux est lu.
 
 ## Si le flux change d'adresse
 

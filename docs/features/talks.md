@@ -1,6 +1,6 @@
 # Conférences
 
-La page `/conferences` (`/en/conferences` en anglais) liste chaque talk et chacune de ses sessions. Tout vient de `content/conferences.json`. Ajouter un talk ou une session ne touche pas au code. Les formats de date affichés sur la page seront finalisés au lot d'intégration UI.
+La page `/conferences` (`/en/talks` en anglais) liste chaque talk et chacune de ses sessions. Tout vient de `content/conferences.json`. Ajouter un talk ou une session ne touche pas au code. Les formats de date affichés sur la page seront finalisés au lot d'intégration UI.
 
 ## Le chemin du contenu
 
@@ -78,7 +78,7 @@ Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'
 
 ## À venir et passé
 
-« Aujourd'hui » se calcule en heure de Paris (`Europe/Paris`). Une session est à venir tant que son jour, ou la fin de son mois ou de son année quand le jour manque, n'est pas passé. Un talk est « à venir » s'il a au moins une session à venir. Les talks à venir passent devant, puis les passés, chaque groupe trié par sa session la plus récente.
+« Aujourd'hui » se calcule en heure de Paris (`Europe/Paris`). Une session est à venir tant que son jour, ou la fin de son mois ou de son année quand le jour manque, n'est pas passé. Un talk est « à venir » s'il a au moins une session à venir. Les talks à venir passent devant, puis les passés, chaque groupe trié par sa session la plus récente. Une section vide (« À venir » ou « Passés ») est masquée : sans talk à venir, seule la section des passés s'affiche.
 
 ## Régénération quotidienne
 

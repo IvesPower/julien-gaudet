@@ -83,7 +83,7 @@ Supprimer à la main son entrée dans `content/photos.json` **et** son fichier d
 - un champ inconnu, une `creditUrl` qui n'est pas une URL, une date qui n'est pas `YYYY-MM-DD`, un `id` qui n'est pas en kebab-case ;
 - deux entrées avec le même `id` ou la même `source` ;
 - un `file` différent de `<id>.jpg` (message : lancer `pnpm photos:meta`) ;
-- un fichier absent de `public/photos/` (`missing file public/photos/<fichier>`) ;
+- un fichier absent de `public/photos/` ou, pour la collection des conférences, de `public/conferences/` (`missing file public/<dossier>/<fichier>`) ;
 - `instagram` qui n'est pas une URL.
 
 Le script lui-même échoue, sans modifier `photos.json` (des fichiers servis ont pu être renommés avant), si deux photos obtiendraient le même `id`.
