@@ -92,16 +92,26 @@ export function parseFeed(xml: string): Episode[] {
       : Array.isArray(rawItems)
         ? rawItems
         : [rawItems];
+  if (items.length === 0) throw new Error("Podcast feed has no episodes");
   return items
-    .map((item) =>
-      episodeSchema.parse({
-        title: asText(item.title),
-        publishedAt: new Date(asText(item.pubDate)).toISOString(),
-        durationSeconds: parseDuration(item["itunes:duration"]),
-        excerpt: makeExcerpt(asText(item.description)),
-        url: asText(item.link),
-      }),
-    )
+    .map((item, index) => {
+      try {
+        return episodeSchema.parse({
+          title: asText(item.title),
+          publishedAt: new Date(asText(item.pubDate)).toISOString(),
+          durationSeconds: parseDuration(item["itunes:duration"]),
+          excerpt: makeExcerpt(asText(item.description)),
+          url: asText(item.link),
+        });
+      } catch (error) {
+        const title = asText(item.title);
+        const label = title ? ` ("${title}")` : "";
+        const reason = error instanceof Error ? error.message : String(error);
+        throw new Error(`Podcast feed item ${index + 1}${label}: ${reason}`, {
+          cause: error,
+        });
+      }
+    })
     .toSorted((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 
@@ -112,7 +122,12 @@ export async function readFeed(
   if (env.PODCAST_FEED_FILE) {
     return readFile(env.PODCAST_FEED_FILE, "utf8");
   }
-  const res = await fetch(feedUrl);
+  let res: Response;
+  try {
+    res = await fetch(feedUrl, { signal: AbortSignal.timeout(15_000) });
+  } catch (cause) {
+    throw new Error(`Podcast feed ${feedUrl} unreachable`, { cause });
+  }
   if (!res.ok) {
     throw new Error(`Podcast feed ${feedUrl} answered ${res.status}`);
   }
@@ -124,5 +139,17 @@ export async function getEpisodes(
   count = 6,
   env: Record<string, string | undefined> = process.env,
 ): Promise<Episode[]> {
-  return parseFeed(await readFeed(feedUrl, env)).slice(0, count);
+  try {
+    return parseFeed(await readFeed(feedUrl, env)).slice(0, count);
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "Podcast feed has no episodes"
+    ) {
+      throw new Error(`Podcast feed ${feedUrl} has no episodes`, {
+        cause: error,
+      });
+    }
+    throw error;
+  }
 }

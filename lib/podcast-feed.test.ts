@@ -61,6 +61,20 @@ describe("parseFeed", () => {
   it("handles a feed with a single item", () => {
     expect(parseFeed(feedWithItem(""))).toHaveLength(1);
   });
+
+  it("throws when the feed has no episodes", () => {
+    const xml =
+      '<?xml version="1.0"?><rss version="2.0"><channel><title>T</title></channel></rss>';
+    expect(() => parseFeed(xml)).toThrow("Podcast feed has no episodes");
+  });
+
+  it("names the item when it cannot be parsed", () => {
+    const xml = feedWithItem("").replace(
+      "Wed, 11 Nov 2026 06:00:00 GMT",
+      "not a date",
+    );
+    expect(() => parseFeed(xml)).toThrow(/^Podcast feed item 1 \("Ep"\): /);
+  });
 });
 
 describe("makeExcerpt", () => {
@@ -115,7 +129,47 @@ describe("readFeed", () => {
   });
 });
 
+describe("readFeed network failures", () => {
+  it("names the feed when the request fails", async () => {
+    const cause = new TypeError("fetch failed");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw cause;
+      }),
+    );
+    await expect(
+      readFeed("https://example.test/rss", {}),
+    ).rejects.toMatchObject({
+      message: "Podcast feed https://example.test/rss unreachable",
+      cause,
+    });
+  });
+
+  it("passes a timeout signal to fetch", async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response("<rss/>"));
+    vi.stubGlobal("fetch", fetchMock);
+    await readFeed("https://example.test/rss", {});
+    expect(fetchMock.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
 describe("getEpisodes", () => {
+  it("names the feed when it has no episodes", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            '<?xml version="1.0"?><rss version="2.0"><channel><title>T</title></channel></rss>',
+          ),
+      ),
+    );
+    await expect(
+      getEpisodes("https://example.test/rss", 6, {}),
+    ).rejects.toThrow("Podcast feed https://example.test/rss has no episodes");
+  });
+
   it("returns the first `count` episodes", async () => {
     const episodes = await getEpisodes("https://example.test/rss", 6, {
       PODCAST_FEED_FILE: fixturePath,

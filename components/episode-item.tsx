@@ -3,7 +3,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { Episode } from "@/lib/schemas";
 import { formatDuration } from "@/lib/podcast-feed";
 
-/** The date as an `Intl` short numeric date, read in UTC like the feed. */
+/** The date as an `Intl` medium date, read in UTC like the feed. */
 function formatEpisodeDate(publishedAt: string, locale: AppLocale): string {
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -29,8 +29,8 @@ export async function EpisodeItem({
 }) {
   const t = await getTranslations({ locale, namespace: "PodcastPage" });
   return (
-    <article lang="fr">
-      <h3>{episode.title}</h3>
+    <article>
+      <h3 lang="fr">{episode.title}</h3>
       <p>
         <time dateTime={episode.publishedAt}>
           {formatEpisodeDate(episode.publishedAt, locale)}
@@ -44,12 +44,8 @@ export async function EpisodeItem({
           </>
         ) : null}
       </p>
-      <p>{episode.excerpt}</p>
-      <a
-        href={episode.url}
-        lang={locale}
-        aria-label={t("listen", { title: episode.title })}
-      >
+      <p lang="fr">{episode.excerpt}</p>
+      <a href={episode.url} aria-label={t("listen", { title: episode.title })}>
         {t("listenShort")}
       </a>
     </article>
