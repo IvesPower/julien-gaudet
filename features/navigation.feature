@@ -1,0 +1,33 @@
+Feature: Site navigation
+  The floating navigation reaches every section, in both languages and on a phone.
+
+  Scenario: The current section is marked
+    When I open "/fr/projets"
+    Then the link "Projets" is marked as the current page
+
+  Scenario: The monogram leads home
+    When I open "/en/talks"
+    And I click the link "Julien Gaudet, home"
+    Then the URL path is "/en"
+
+  Scenario: The menu opens and closes with the keyboard on a phone
+    Given the viewport is 390 pixels wide
+    When I open "/fr/parcours"
+    Then the link "Conférences" is not visible
+    When I focus the button "Menu"
+    And I press "Enter"
+    Then the link "Conférences" is visible
+    And the link "Mentions légales" is visible
+    And the page has no accessibility violations
+    When I press "Escape"
+    Then the link "Conférences" is not visible
+    And the focused element is the button "Menu"
+
+  Scenario: The English bar fits just above the phone breakpoint
+    Given the viewport is 761 pixels wide
+    When I open "/en/experience"
+    Then the page does not scroll horizontally
+
+  Scenario: An anchor lands below the floating header
+    When I open "/fr/conferences#devlille-2026"
+    Then the element "#devlille-2026" starts below the header

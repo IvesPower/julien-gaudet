@@ -15,7 +15,10 @@ export function findColorLiterals(css: string): string[] {
   // Declaration values: from a colon to the next `;` or `}`. Selectors
   // (`.white`) and custom property names never match.
   for (const declaration of withoutComments.matchAll(/:([^;{}]*)/g)) {
-    const value = declaration[1] ?? "";
+    // Custom property names (`--color-white`) are blanked, keeping offsets.
+    const value = (declaration[1] ?? "").replace(/--[\w-]+/g, (name) =>
+      " ".repeat(name.length),
+    );
     const offset = declaration.index + 1;
     for (const pattern of [functionColor, hexColor, namedColor]) {
       for (const match of value.matchAll(pattern)) {

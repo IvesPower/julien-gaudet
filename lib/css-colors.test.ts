@@ -24,6 +24,7 @@ describe("findColorLiterals", () => {
     expect(
       findColorLiterals("/* #fff */ .white{color:var(--color-accent)}"),
     ).toEqual([]);
+    expect(findColorLiterals("a{color:var(--color-white)}")).toEqual([]);
   });
 });
 
