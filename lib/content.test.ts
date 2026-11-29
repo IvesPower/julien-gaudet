@@ -7,8 +7,10 @@ import {
   getConferencePhotos,
   getExperiences,
   getPhotos,
+  getPodcast,
   getProfile,
   getProjects,
+  getTalks,
   resolveText,
 } from "./content";
 
@@ -384,5 +386,154 @@ describe("getConferencePhotos", () => {
       "message",
       expect.stringContaining("conference-photos.json"),
     );
+  });
+});
+
+const talkSession = (fields: Record<string, unknown>) => ({
+  slug: "session",
+  event: "Event",
+  format: "talk",
+  date: "2025-01-10",
+  place: { fr: "Lille" },
+  coSpeakers: [],
+  links: [],
+  ...fields,
+});
+
+const conferences = (talks: unknown[]) =>
+  writeContent({ "conferences.json": JSON.stringify(talks) });
+
+describe("getTalks", () => {
+  const talks = [
+    {
+      slug: "old-talk",
+      title: { fr: "Vieux talk", en: "Old talk" },
+      abstract: { fr: "Résumé ancien." },
+      sessions: [talkSession({ slug: "old-1", date: "2025-03-01" })],
+    },
+    {
+      slug: "bmad",
+      title: { fr: "BMAD", en: "BMAD" },
+      abstract: { fr: "Résumé BMAD.", en: "BMAD abstract." },
+      sessions: [
+        talkSession({ slug: "bmad-1", date: "2026-06-12" }),
+        talkSession({
+          slug: "amsterdam-2026",
+          date: "2026-12-05",
+          title: { fr: "BMAD à Amsterdam", en: "BMAD in Amsterdam" },
+          links: [
+            {
+              kind: "other",
+              url: "https://example.com/x",
+              label: { fr: "Autre", en: "Other" },
+            },
+          ],
+        }),
+      ],
+    },
+  ];
+
+  it("puts upcoming talks first and flags their sessions", async () => {
+    const dir = await conferences(talks);
+    const result = await getTalks("en", "2026-11-20", dir);
+    expect(result.map((t) => [t.slug, t.upcoming])).toEqual([
+      ["bmad", true],
+      ["old-talk", false],
+    ]);
+    const [bmad] = result;
+    expect(bmad?.sessions.map((s) => [s.slug, s.upcoming])).toEqual([
+      ["amsterdam-2026", true],
+      ["bmad-1", false],
+    ]);
+    expect(bmad?.sessions[0]?.title).toEqual({
+      text: "BMAD in Amsterdam",
+      lang: "en",
+    });
+    expect(bmad?.sessions[0]?.links[0]?.label).toEqual({
+      text: "Other",
+      lang: "en",
+    });
+  });
+
+  it("falls back to French for a talk without an English translation", async () => {
+    const dir = await conferences(talks);
+    const result = await getTalks("en", "2026-11-20", dir);
+    expect(result[1]?.abstract).toEqual({
+      text: "Résumé ancien.",
+      lang: "fr",
+    });
+  });
+
+  it("resolves the photos cited by a session", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("p1")],
+      ["p1.jpg"],
+    );
+    await writeFile(
+      path.join(contentDir, "conferences.json"),
+      JSON.stringify([
+        {
+          ...talks[0],
+          sessions: [talkSession({ photos: ["p1"] })],
+        },
+      ]),
+    );
+    const [talk] = await getTalks("fr", "2026-11-20", contentDir, publicDir);
+    expect(talk?.sessions[0]?.photos.map((p) => p.src)).toEqual([
+      "/conferences/p1.jpg",
+    ]);
+  });
+
+  it("fails on an unknown photo id, naming the session", async () => {
+    const { contentDir, publicDir } = await conferencePhotoDirs(
+      [photo("p1")],
+      ["p1.jpg"],
+    );
+    await writeFile(
+      path.join(contentDir, "conferences.json"),
+      JSON.stringify([
+        {
+          ...talks[0],
+          sessions: [talkSession({ photos: ["p1", "x"] })],
+        },
+      ]),
+    );
+    const error = await getTalks(
+      "fr",
+      "2026-11-20",
+      contentDir,
+      publicDir,
+    ).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ContentError);
+    expect(error).toHaveProperty(
+      "message",
+      'conferences.json: 0.sessions.0.photos: unknown photo "x"',
+    );
+  });
+});
+
+describe("getPodcast", () => {
+  it("resolves the texts and reads 6 episodes from the feed file", async () => {
+    const dir = await writeContent({
+      "podcast.json": JSON.stringify({
+        feed: "https://example.com/rss",
+        hosts: ["Julien Gaudet"],
+        tagline: { fr: "Cinéma", en: "Movies" },
+        intro: { fr: "Intro" },
+        listen: [{ platform: "spotify", url: "https://example.com/s" }],
+        follow: [],
+      }),
+    });
+    const podcast = await getPodcast("en", dir, {
+      PODCAST_FEED_FILE: path.join(
+        process.cwd(),
+        "features",
+        "fixtures",
+        "podcast-feed.xml",
+      ),
+    });
+    expect(podcast.episodes).toHaveLength(6);
+    expect(podcast.tagline).toEqual({ text: "Movies", lang: "en" });
+    expect(podcast.intro).toEqual({ text: "Intro", lang: "fr" });
   });
 });
