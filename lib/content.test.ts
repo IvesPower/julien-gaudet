@@ -510,6 +510,13 @@ describe("getTalks", () => {
       'conferences.json: 0.sessions.0.photos: unknown photo "x"',
     );
   });
+
+  it("loads the real content", async () => {
+    const realTalks = await getTalks("fr", "2026-11-28");
+    expect(realTalks).toHaveLength(3);
+    expect(realTalks.flatMap((talk) => talk.sessions)).toHaveLength(8);
+    expect((await getConferencePhotos("en")).size).toBe(18);
+  });
 });
 
 describe("getPodcast", () => {

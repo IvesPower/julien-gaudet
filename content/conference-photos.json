@@ -1,0 +1,320 @@
+[
+  {
+    "id": "amsterdam-2026-1",
+    "file": "amsterdam-2026-1.jpg",
+    "source": "amsterdam.jpeg",
+    "sourceHash": "5c3073e725a1d691eba72af184092939ddfa0094b6966a707411bbfe56613d06",
+    "width": 1920,
+    "height": 2560,
+    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQAgCdASoMABAAAUAmJbACdAYrTuKE2CTyBgAA/sKc8T71RwP9XFRP9Epu9bo75uT3etZS8cHv8nVfcm+HPGSd9zxNdYtZQNbtIoV4HNuWv5S4RcwVf4CS7YyjE+tY1/lEqJz3u/bb2G7nz5AIh58vobd4sb080p8xjPjO7PbQosrJz8G4uiKI2C33V5R/f7Dm/T20AAA=",
+    "alt": {
+      "fr": "Julien Gaudet, souriant, en chemise à carreaux et badge orange autour du cou, devant la bannière du Software Engineering and Data Science Summit d’AXA.",
+      "en": "Julien Gaudet, smiling, in a checked shirt with an orange lanyard, in front of the AXA Software Engineering and Data Science Summit banner."
+    },
+    "takenAt": "2026-11-04"
+  },
+  {
+    "id": "amsterdam-2026-2",
+    "file": "amsterdam-2026-2.jpg",
+    "source": "amsterdam-2.jpeg",
+    "sourceHash": "91e27708e6ccb9b6e32c3a3a2dccab16dfe602bf7703d3a09d9d7e5a09495aef",
+    "width": 2560,
+    "height": 1920,
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwAgCdASoQAAwAAUAmJaACdDBLyIOMONaybKTsAP79GLTTDZyffxcXJ8PO8tmfl4sF4rTi1+RotEeVhgrj1xgTJQL9acP/LP4tKmVvIOss+FLQFva99mugsVbUeQZxYYgKt76rJ+PJrfxEbBppFYtGrplDO6cZEABjMBbr/pALHCZc2zvmRY0snDn5VWF8+OJQNnvM6VUYYAAA",
+    "alt": {
+      "fr": "Julien Gaudet sur une petite scène, derrière un pupitre, dans un auditorium aux murs en bois ; le grand écran affiche la diapositive « Thanks » avec deux QR codes pour les slides et les retours.",
+      "en": "Julien Gaudet on a small stage behind a lectern in a wood-panelled auditorium; the large screen shows the “Thanks” slide with two QR codes for the slides and feedback."
+    },
+    "takenAt": "2026-11-04",
+    "exif": {
+      "camera": "Apple iPhone 18 Pro",
+      "lens": "iPhone 18 Pro back triple camera 6.93mm f/1.48",
+      "focalLength": 6.9299998280516535,
+      "aperture": 1.4800000190734863,
+      "exposureTime": 0.016666666666666666,
+      "iso": 500
+    }
+  },
+  {
+    "id": "amsterdam-2026-3",
+    "file": "amsterdam-2026-3.jpg",
+    "source": "amsterdam3.jpeg",
+    "sourceHash": "93cda72ab27baee3a5179f10b8fba23ad9b66c2d5528b93031d77501465bdabe",
+    "width": 1800,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQAwCdASoQAAsAAUAmJQBOj+CYAN5VIhAxEOsKvPxXfgAA/vuhtiCfrRTZ3JR9SftaWL5TtZq/2K64sk0dPui5JJL2Mx93evsV35EZZcnewpAF3Y/D+nlL9stNe3fvc3b4m1lz98/xr7fIQbM2bMrFXyQpwqFFhlbqXKvlHIbPxJJv7EJhPAyvmqhbbDQ0nk1HpBlCEJyE7hxHkkrlx6z9BTwAAA==",
+    "alt": {
+      "fr": "Photo de photomaton du Software Engineering and Data Science Summit d’AXA : Julien Gaudet, en chemise à carreaux, pose bras croisés avec deux collègues.",
+      "en": "Photo booth picture from the AXA Software Engineering and Data Science Summit: Julien Gaudet, in a checked shirt, poses arms crossed with two colleagues."
+    },
+    "takenAt": "2026-11-03"
+  },
+  {
+    "id": "amsterdam-2026-4",
+    "file": "amsterdam-2026-4.jpg",
+    "source": "amsterdam4.jpeg",
+    "sourceHash": "50a69b44e7060cdab4551f317393f32c7126fa8ea11b0d2280cdd7a777898167",
+    "width": 2560,
+    "height": 1920,
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQAgCdASoQAAwAAUAmJaACdAYqDwmehbUeHyVc4AD+eT+FXAdk34f7kfdnF1FhlabSc8i/7xnAflOWDh/AM308XHhbLbRtedsUSuiyW19tv9x0aMLNrf7s2ar0CtxRrVTDt/4nVa0pjdmnc2s2qIiZIj2R4VpO6m/NBuPgOS2EmCf/2xL263XeuoZq22fkdGv7kNeg/DvHPbFQmYmAAA==",
+    "alt": {
+      "fr": "Vue depuis le fond de la salle : le public assis face à la scène où Julien Gaudet présente, ses diapositives projetées sur deux écrans.",
+      "en": "View from the back of the room: the audience seated facing the stage where Julien Gaudet is presenting, his slides shown on two screens."
+    },
+    "takenAt": "2026-11-04",
+    "exif": {
+      "camera": "Apple iPhone 18 Pro",
+      "lens": "iPhone 18 Pro back triple camera 6.93mm f/1.48",
+      "focalLength": 6.9299998280516535,
+      "aperture": 1.4800000190734863,
+      "exposureTime": 0.02702702702702703,
+      "iso": 500
+    }
+  },
+  {
+    "id": "axa-summit-barcelona-2024-1",
+    "file": "axa-summit-barcelona-2024-1.jpg",
+    "source": "barcelone.jpeg",
+    "sourceHash": "f397a3109ddff28cfd58c56521bdf836846e58fb4748b798cdb4863950a2a653",
+    "width": 2048,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwAgCdASoQAAwAAUAmJaACdEcAZIAPN48dQZhNNTAA/kjDL0QMFz9T33vT3H8jaCqCoBHFCKO2/woruXtAbjygQJIfJy1X3KG1dT1MCPAZcqS3uQ28Dr2vMaSdinR0ScwZqBvrzZEt4WFH3q4dAN+GM0o8Cdg/1AsM0FFW5lvXgzowLLbSaakERVDG4AAA",
+    "alt": {
+      "fr": "Julien Gaudet, en sweat blanc et micro à la main, devant le public ; la diapositive projetée demande « Pop up ? Toast ? Dialog ? Tooltip ? ».",
+      "en": "Julien Gaudet, in a white hoodie with a microphone, facing the audience; the projected slide asks “Pop up? Toast? Dialog? Tooltip?”."
+    },
+    "takenAt": "2024-11-13"
+  },
+  {
+    "id": "axa-summit-barcelona-2024-2",
+    "file": "axa-summit-barcelona-2024-2.jpg",
+    "source": "barcelone-1.jpeg",
+    "sourceHash": "45637bd467cb607721bb3cf81bf2d3b2b53d7a4c59f238bd265de3b64163304b",
+    "width": 2048,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQAgCdASoQAAwAAUAmJbACdAEWUMPNviDAAPffHxPReUpJeP54u/lXOaKvb06Zex2X/Uzq6j9/BmM6inUMrFMrP+Mq9lyQotEGwcMdaukuMF9z1H1z601/vywGuAr5fDIvXmyszs7W5a6HDmNHQe5Zro5cli9Zf7mhrdz74VlCTNW9z2+zVDCqnAAAAA==",
+    "alt": {
+      "fr": "Julien Gaudet, micro à la main et pouce levé, à côté de la diapositive de titre « Popover & Anchor position API ».",
+      "en": "Julien Gaudet, holding a microphone and giving a thumbs-up, next to the “Popover & Anchor position API” title slide."
+    },
+    "takenAt": "2024-11-13"
+  },
+  {
+    "id": "axa-summit-barcelona-2024-3",
+    "file": "axa-summit-barcelona-2024-3.jpg",
+    "source": "barcelome3.jpeg",
+    "sourceHash": "f435323a9bdeb685eabfe810fd0c90eab6331c01bbc73cd83d395e7b82dcdcbf",
+    "width": 862,
+    "height": 2560,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoFABAAAUAmJQBOhggAMhEXpMHAAP7sW01j+//+3gF8g88c5B8rgi9kn+kGrYFNw8pWv0GOtj8vB8P/xU0H6+znYoX5q4H8oe3wW7fXvO9/rF/mMa6WEN+apxY2PvheUS4RpbRMFygAAA==",
+    "alt": {
+      "fr": "Bande de photomaton du Summit AXA : trois poses de Julien Gaudet, en sweat blanc, avec un collègue en pull sombre.",
+      "en": "AXA Summit photo booth strip: three poses of Julien Gaudet, in a white hoodie, with a colleague in a dark jumper."
+    },
+    "takenAt": "2024-11-12"
+  },
+  {
+    "id": "axa-summit-seville-2025-1",
+    "file": "axa-summit-seville-2025-1.jpg",
+    "source": "seville.jpeg",
+    "sourceHash": "4a277669993d57bcb74ba19a550d45b57c6ea073a7ace26627b7f80d87b8237f",
+    "width": 1536,
+    "height": 2048,
+    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwAgCdASoMABAAAUAmJagCdAYt9kb4PrJJgAD+Co+bvChh9kGP7H/7/DdTPn8iBh19xw5P21bVuJJkPjx/7fHntUohOZNCn0elcD3ICv77xK/zf2WlZmqBwtosRmMm/8OrFPHa771IDiW3vZDdb4ZX7EafTD252v5kWTFMOgZzgIJau4zowAAA",
+    "alt": {
+      "fr": "Julien Gaudet, en sweat AXA bleu, parle au micro, une tablette à la main.",
+      "en": "Julien Gaudet, in a blue AXA hoodie, speaks into a microphone, holding a tablet."
+    },
+    "takenAt": "2025-11-05"
+  },
+  {
+    "id": "axa-summit-seville-2025-2",
+    "file": "axa-summit-seville-2025-2.jpg",
+    "source": "seville2.jpeg",
+    "sourceHash": "3e66865c3c2a83219c1a64595a7eaec1142b56f255c91c419a0deef29311a60d",
+    "width": 2048,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQAgCdASoQAAwAAUAmJbACdDiAN4UIhsxTZHQc6uzgAP5EpcDkL3XFe2wf/rVJffbnvO7kVqyaXV5/BTH+jnI0Wa7pDgd37Vp+nMGvWufeb6tVs233+tryF1V9xK2nBD7BH/Hqe/WvijdN/Mz5eUwRSNXJfCQUDKxZu53U9yhYtQz4MRCe8ZACh1vpjyDWuz/zGQOlG4AAAA==",
+    "alt": {
+      "fr": "Julien Gaudet au micro, à gauche, et Johnathan Meunier à l’ordinateur, à droite, de part et d’autre de la diapositive « A possible future? ».",
+      "en": "Julien Gaudet at the microphone on the left and Johnathan Meunier at the laptop on the right, either side of the “A possible future?” slide."
+    },
+    "takenAt": "2025-11-05"
+  },
+  {
+    "id": "devlille-2026-1",
+    "file": "devlille-2026-1.jpg",
+    "source": "devlille.jpeg",
+    "sourceHash": "454f86fd075a03097f7d53cd5afac885de2f3c6a5852d74829de5b09b20bfdd6",
+    "width": 2560,
+    "height": 1707,
+    "blurDataURL": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQAgCdASoQAAsAAUAmJagCdDBJCIvJRGtL0DgA/uKfKMYun/yQj92Ggg1FfuNUNAfvS3qrafiv8SlunNObdVfO75ZsqmVxtdChno8m8GqZS1iffYv9If8nnR0Vp5PY9HvZ7kWq6JJ/c0Yj+VzBd3xZHgUxyB+lLpP4Y1TkicFH5WCgMef/GnPkfvgu6PXrI/srf98wGs9e0xGOqrCBk27WoOGHV+rKZMAAAA==",
+    "alt": {
+      "fr": "Julien Gaudet, en chemise rayée, sur la scène de DevLille, devant une diapositive et le sous-titrage en direct de la keynote.",
+      "en": "Julien Gaudet, in a striped shirt, on the DevLille stage, in front of a slide and the keynote’s live captions."
+    },
+    "credit": "Nicolas Detrez",
+    "creditUrl": "https://www.instagram.com/nclsdtrz/",
+    "takenAt": "2026-06-12",
+    "exif": {
+      "camera": "SONY ILCE-7M5",
+      "lens": "FE 85mm F1.4 GM II",
+      "focalLength": 85,
+      "aperture": 1.4,
+      "exposureTime": 0.008,
+      "iso": 160
+    }
+  },
+  {
+    "id": "devlille-2026-2",
+    "file": "devlille-2026-2.jpg",
+    "source": "devlille-1.jpeg",
+    "sourceHash": "3c1783c28758e9cb0f384c8310140877829e42305548a01d198a28431e2c8300",
+    "width": 1707,
+    "height": 2560,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQAgCdASoLABAAAUAmJZACdDBUAXSHjmQnygAA/v8619qYgXOpT9enP8fKa8L3rcqaW1b87SwctNWbin+WfX+G6wFjO08uGQ96uaEH4k04rODXs/wWF/H8FVB6JIzcYwi4WtPMNvlT92/j51s1XaNA1+MxB443APt35//LY20JphEVAAA=",
+    "alt": {
+      "fr": "Julien Gaudet en pied sur la scène de DevLille, micro serre-tête, devant le rideau sombre éclairé en bleu.",
+      "en": "Full-length shot of Julien Gaudet on the DevLille stage, wearing a headset microphone, in front of the dark curtain lit in blue."
+    },
+    "credit": "Nicolas Detrez",
+    "creditUrl": "https://www.instagram.com/nclsdtrz/",
+    "takenAt": "2026-06-12",
+    "exif": {
+      "camera": "SONY ILCE-7M5",
+      "lens": "FE 85mm F1.4 GM II",
+      "focalLength": 85,
+      "aperture": 1.4,
+      "exposureTime": 0.008,
+      "iso": 160
+    }
+  },
+  {
+    "id": "devlille-2026-3",
+    "file": "devlille-2026-3.jpg",
+    "source": "devlille2.jpeg",
+    "sourceHash": "3e42ee30e0335bbd0879a684a32b2daa4e90ca29b4592ad36042d99a37307d49",
+    "width": 2560,
+    "height": 1707,
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAgCdASoQAAsAAUAmJYwCdAYu5vtsru2KAAD+/zq3Cjaf09dw3/4d7szUXvPmCY+KsZpvocXOz3L4e98MYNnTTJGPt3Ux+V+Xp2Y3vPlH7barULYnonIHCe94H1rCyCkL+qxnxplbMhOqusTj9mHDE/XXuHg9Z8YAAA==",
+    "alt": {
+      "fr": "Julien Gaudet, au pupitre, s’adresse à Johnathan Meunier, de dos au premier plan, sur la scène de DevLille.",
+      "en": "Julien Gaudet, at the lectern, talks to Johnathan Meunier, seen from behind in the foreground, on the DevLille stage."
+    },
+    "credit": "Nicolas Detrez",
+    "creditUrl": "https://www.instagram.com/nclsdtrz/",
+    "takenAt": "2026-06-12",
+    "exif": {
+      "camera": "SONY ILCE-7M5",
+      "lens": "FE 85mm F1.4 GM II",
+      "focalLength": 85,
+      "aperture": 1.4,
+      "exposureTime": 0.008,
+      "iso": 160
+    }
+  },
+  {
+    "id": "devlille-2026-4",
+    "file": "devlille-2026-4.jpg",
+    "source": "devlille3.jpeg",
+    "sourceHash": "09178a3111b2acfb73466f5d54097b637d161912ce873f7e3c88d70a732d2daf",
+    "width": 2048,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQAgCdASoQAAwAAUAmJZgCdAYuvuV90261GAAA/sB//9af5rdqvp25PqZgXmbMsMLj/3OXmD/vLKCAK8pv9TrXQ7CBSNP97MMHpajGz964ZvklQrnZjTVbAR704H/psbrR0lvrfE8LLZ2Ijq3XdgAV6m94bJVJrM3TmRBwXzC30l6pvB9rXiA1V42iUIraphQAAA==",
+    "alt": {
+      "fr": "Photo prise depuis la salle : Julien Gaudet et Johnathan Meunier sur la scène de DevLille, sous la diapositive « Or a curent future? » et son sous-titrage.",
+      "en": "Photo taken from the audience: Julien Gaudet and Johnathan Meunier on the DevLille stage, under the “Or a curent future?” slide and its captions."
+    },
+    "takenAt": "2026-06-12"
+  },
+  {
+    "id": "devlille-2026-5",
+    "file": "devlille-2026-5.jpg",
+    "source": "devlille4.jpeg",
+    "sourceHash": "fea57955acdbf32c7b4e005465605d0e9885d21041e13efd2607bd687c85fe1f",
+    "width": 2560,
+    "height": 1707,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAAUAmJZQCdAEN/opd9eOcAAD+/woRb3N6ed0usT36XXh6GwYATuk4mEH2c+cj+zLfm1cMwl1ZEqRLovhoW7sbcP2E5Ylp0AAA",
+    "alt": {
+      "fr": "Vue d’ensemble de l’auditorium de Lille Grand Palais : le public plongé dans le noir face à la scène, où Julien Gaudet et Johnathan Meunier présentent sous un grand écran.",
+      "en": "Wide view of the Lille Grand Palais auditorium: the audience in the dark facing the stage, where Julien Gaudet and Johnathan Meunier present beneath a large screen."
+    },
+    "credit": "Nicolas Detrez",
+    "creditUrl": "https://www.instagram.com/nclsdtrz/",
+    "takenAt": "2026-06-12",
+    "exif": {
+      "camera": "SONY ILCE-7M5",
+      "lens": "35mm F1.4 DG DN | Art 021",
+      "focalLength": 35,
+      "aperture": 1.4,
+      "exposureTime": 0.008,
+      "iso": 160
+    }
+  },
+  {
+    "id": "devlille-2026-6",
+    "file": "devlille-2026-6.jpg",
+    "source": "devlille5.jpeg",
+    "sourceHash": "4139f12dab2d1b4190edfa6d684a6f0b8060b43bf9b2c37811736de3c80de993",
+    "width": 2560,
+    "height": 1707,
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwAgCdASoQAAsAAUAmJYgCdDBOyIhMEkLLkP4AlQAA/vQIumOiNfLyZewY7yL/3r/4sMTnc5jN36xsu4YfxY0ewo/b19s/r1i5Gqn+SxgjTCidstM4/w/gy4dzo/Jfyj4x4A5h/JC04IUUlFrxVMBPn6Q2FjPqYYLT/QwoyTQ3ADrLa9Dv5v+4lBKszZfkcc3dM82nW+hFvAEw/xAgAA==",
+    "alt": {
+      "fr": "Julien Gaudet au centre de la scène et Johnathan Meunier au pupitre, vus derrière les silhouettes du public, sous le sous-titrage projeté.",
+      "en": "Julien Gaudet centre stage and Johnathan Meunier at the lectern, seen past the silhouettes of the audience, under the projected captions."
+    },
+    "credit": "Nicolas Detrez",
+    "creditUrl": "https://www.instagram.com/nclsdtrz/",
+    "takenAt": "2026-06-12",
+    "exif": {
+      "camera": "SONY ILCE-7M5",
+      "lens": "FE 85mm F1.4 GM II",
+      "focalLength": 85,
+      "aperture": 1.6,
+      "exposureTime": 0.00625,
+      "iso": 160
+    }
+  },
+  {
+    "id": "epitech-summit-lille-2026-1",
+    "file": "epitech-summit-lille-2026-1.jpg",
+    "source": "epitechsummit.jpeg",
+    "sourceHash": "40f6e5d3b2a9d7761cd9727658e8ac67b1b594601d9bc076100085f1ac53cf93",
+    "width": 1206,
+    "height": 1608,
+    "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwAgCdASoMABAAAUAmJZACdDiAN5DIigxKn36/GrrFSAD9/Px0N+fzA6Lbs4/hevv8u1Idiwjf4bf/YOkoHCDuwH7d9utgmP2Iu7UJteBOZe+rou3IaExaw3PSKKfMPXdf4zF9HPYaKFOwpNw4e1SwY/9TlU3cMkfC8Pz4VOcKbQqmgrRgVQD5kxs3rTAJPUzOwTjbERFaSC1AAAA=",
+    "alt": {
+      "fr": "Julien Gaudet, en col roulé noir et micro à la main, à côté de la diapositive « Any questions? » à l’Epitech Summit ; au premier plan, des chaises marquées « Réservé ».",
+      "en": "Julien Gaudet, in a black turtleneck holding a microphone, next to the “Any questions?” slide at Epitech Summit; in the foreground, chairs marked “Réservé”."
+    },
+    "takenAt": "2026-02-04"
+  },
+  {
+    "id": "epitech-summit-lille-2026-2",
+    "file": "epitech-summit-lille-2026-2.jpg",
+    "source": "epitech-summit-2.jpeg",
+    "sourceHash": "b9d694e78a30d68f2110d901c99860e51e460669fc3b0b36057414307a2591e6",
+    "width": 1206,
+    "height": 669,
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAQCdASoQAAkAAUAmJbACdADbhDhwhgAAzCMupwiOddtx3wsm3mr2NoB/DnktA9IdrYZrwxKer9p1kxPU59Y+NzutZxd8E9lN+RcuJ0AvxpiP/HbSVR5oP1Qy9zZmUtNfBJEvb971D6h1CO1T5jzhHEYQQ0SLAAA=",
+    "alt": {
+      "fr": "Portrait de Julien Gaudet, en col roulé noir et lunettes, devant une bannière bleue, le regard tourné vers la salle.",
+      "en": "Portrait of Julien Gaudet, in a black turtleneck and glasses, in front of a blue banner, looking towards the room."
+    },
+    "takenAt": "2026-02-22"
+  },
+  {
+    "id": "epitech-summit-lille-2026-3",
+    "file": "epitech-summit-lille-2026-3.jpg",
+    "source": "epitech-summit3.jpeg",
+    "sourceHash": "ddec003617061ef51c1cee1caa0a6d04ffb1f116715cce56c8fb8bc91ecc6fd6",
+    "width": 1206,
+    "height": 674,
+    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwAgCdASoQAAkAAUAmJYwCdH8AEbZ22kA6AAD+wr/tg/qRn0GjJ+Jpd9gdgvThWTevky3/vY+rBt89FsmQn5XN0VOlqe9iNj/qX8SOd/1R7/Xl0XG97AwO6yXxxSPQhDRsGP9OBaG0QI/5t7gq7eT0iiEGxxhvNZX8KSQnS2E9PAAA",
+    "alt": {
+      "fr": "Julien Gaudet, badge « Speaker » de l’Epitech Summit, répond au micro à une question ; à gauche, une personne tient un second micro.",
+      "en": "Julien Gaudet, wearing an Epitech Summit “Speaker” badge, answers a question into the microphone; on the left, someone holds a second microphone."
+    },
+    "takenAt": "2026-02-22"
+  }
+]
