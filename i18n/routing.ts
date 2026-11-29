@@ -21,7 +21,6 @@ export const routing = defineRouting({
     "/projets": { fr: "/projets", en: "/projects" },
     "/photo": "/photo",
     "/conferences": { fr: "/conferences", en: "/talks" },
-    "/conferences/[slug]": { fr: "/conferences/[slug]", en: "/talks/[slug]" },
     "/podcast": "/podcast",
     "/mentions-legales": { fr: "/mentions-legales", en: "/legal-notice" },
   },

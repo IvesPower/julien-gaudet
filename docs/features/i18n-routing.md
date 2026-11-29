@@ -6,16 +6,15 @@ Le site existe en français (langue par défaut) et en anglais, avec des URLs tr
 
 Les dossiers de `app/[locale]/` portent le **chemin interne**, en français. La table `pathnames` de [`i18n/routing.ts`](../../i18n/routing.ts) donne l'URL publique de chaque langue.
 
-| Interne               | FR                       | EN                 |
-| --------------------- | ------------------------ | ------------------ |
-| `/`                   | `/fr`                    | `/en`              |
-| `/parcours`           | `/fr/parcours`           | `/en/experience`   |
-| `/projets`            | `/fr/projets`            | `/en/projects`     |
-| `/photo`              | `/fr/photo`              | `/en/photo`        |
-| `/conferences`        | `/fr/conferences`        | `/en/talks`        |
-| `/conferences/[slug]` | `/fr/conferences/[slug]` | `/en/talks/[slug]` |
-| `/podcast`            | `/fr/podcast`            | `/en/podcast`      |
-| `/mentions-legales`   | `/fr/mentions-legales`   | `/en/legal-notice` |
+| Interne             | FR                     | EN                 |
+| ------------------- | ---------------------- | ------------------ |
+| `/`                 | `/fr`                  | `/en`              |
+| `/parcours`         | `/fr/parcours`         | `/en/experience`   |
+| `/projets`          | `/fr/projets`          | `/en/projects`     |
+| `/photo`            | `/fr/photo`            | `/en/photo`        |
+| `/conferences`      | `/fr/conferences`      | `/en/talks`        |
+| `/podcast`          | `/fr/podcast`          | `/en/podcast`      |
+| `/mentions-legales` | `/fr/mentions-legales` | `/en/legal-notice` |
 
 ## Parcours d'une requête
 
@@ -38,7 +37,7 @@ Cas particuliers gérés par le middleware :
 - **Seule la racine `/` est redirigée.** L'ordre de choix : le cookie `NEXT_LOCALE`, puis l'en-tête `Accept-Language` (avec ses pondérations : `de, en;q=0.8` donne `/en`), sinon `fr`.
 - Une URL qui porte déjà une langue (`/fr/conferences`) n'est jamais redirigée vers l'autre.
 - Le cookie `NEXT_LOCALE` dure un an. next-intl ne le pose que lorsque la langue visitée diffère de celle du navigateur (sélecteur ou lien direct). C'est un cookie de préférence, exempté de consentement.
-- Le sélecteur ([`components/locale-switcher.tsx`](../../components/locale-switcher.tsx)) est le seul Client Component : il lit la page courante et pointe vers la même page dans l'autre langue, slug compris.
+- Le sélecteur ([`components/locale-switcher.tsx`](../../components/locale-switcher.tsx)) est le seul Client Component : il lit la page courante et pointe vers la même page dans l'autre langue (une ancre comme `#devlille-2026` reste dans l'URL de la page, par exemple `/fr/conferences#devlille-2026`, mais n'est pas reportée par le sélecteur).
 
 ## Référencement
 

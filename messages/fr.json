@@ -81,7 +81,31 @@
   },
   "TalksPage": {
     "title": "Conférences",
-    "placeholder": "Mes conférences arrivent bientôt ici."
+    "heading": "Conférences",
+    "description": "Les conférences de Julien Gaudet : chaque talk, chaque session, avec replays, slides et photos.",
+    "intro": "Sur scène, seul ou à deux. Replays, slides et photos.",
+    "sessionize": "Profil Sessionize",
+    "upcoming": "À venir",
+    "past": "Passés",
+    "solo": "Solo",
+    "with": "Avec {names}",
+    "givenIn": "En {language}",
+    "formats": {
+      "talk": "Conférence",
+      "keynote": "Keynote",
+      "bof": "BOF",
+      "meetup": "Meetup",
+      "round-table": "Table ronde"
+    },
+    "links": {
+      "replay": "Voir le replay",
+      "interview": "Interview",
+      "feedback": "Open Feedback",
+      "session-page": "Page de la session",
+      "tickets": "Réserver ma place",
+      "post": "Post LinkedIn",
+      "slides": "Slides"
+    }
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

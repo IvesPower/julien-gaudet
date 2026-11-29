@@ -29,16 +29,4 @@ describe("routing", () => {
       expect(getPathname({ locale: "en", href })).toBe(en);
     },
   );
-
-  it("localizes talk detail pages with their slug", () => {
-    expect(
-      getPathname({
-        locale: "en",
-        href: {
-          pathname: "/conferences/[slug]",
-          params: { slug: "devlille-2026" },
-        },
-      }),
-    ).toBe("/en/talks/devlille-2026");
-  });
 });

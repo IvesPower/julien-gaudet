@@ -81,7 +81,31 @@
   },
   "TalksPage": {
     "title": "Talks",
-    "placeholder": "My talks are coming here soon."
+    "heading": "Talks",
+    "description": "Julien Gaudet’s talks: every talk and every session, with replays, slides and photos.",
+    "intro": "On stage, solo or as a duo. Replays, slides and photos.",
+    "sessionize": "Sessionize profile",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "solo": "Solo",
+    "with": "With {names}",
+    "givenIn": "In {language}",
+    "formats": {
+      "talk": "Talk",
+      "keynote": "Keynote",
+      "bof": "BOF",
+      "meetup": "Meetup",
+      "round-table": "Round table"
+    },
+    "links": {
+      "replay": "Watch the replay",
+      "interview": "Interview",
+      "feedback": "Open Feedback",
+      "session-page": "Session page",
+      "tickets": "Book a seat",
+      "post": "LinkedIn post",
+      "slides": "Slides"
+    }
   },
   "PodcastPage": {
     "title": "Pizza Ananar",
