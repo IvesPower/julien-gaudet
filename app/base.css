@@ -1,0 +1,49 @@
+/*
+ * Element defaults only. Everything else is styled with CSS Modules; colors
+ * and values come from app/tokens.css.
+ */
+html {
+  scroll-padding-top: var(--header-offset);
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 17px/1.6 var(--font-body-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading-stack);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.05;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

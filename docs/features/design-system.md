@@ -1,0 +1,40 @@
+# Système de design
+
+La charte graphique du document de conception, traduite en CSS. Les maquettes Claude Design ([canvas Site perso](https://claude.ai/artifact/R8bTr1kURQiuMejpL1wr5f)) font foi pour l'apparence ; le design du lot est dans [`2026-11-29-lot-ui-integration-design.md`](../superpowers/specs/2026-11-29-lot-ui-integration-design.md).
+
+## Tokens
+
+[`app/tokens.css`](../../app/tokens.css) contient toutes les valeurs : les 9 couleurs de la charte, les transparences du verre, les ombres des matières, les rayons, les durées et la courbe d'animation, et `--header-offset`, l'espace gardé en haut de chaque page pour l'en-tête flottant.
+
+**C'est le seul fichier qui a le droit de contenir une couleur.** Le test [`lib/css-colors.test.ts`](../../lib/css-colors.test.ts) parcourt toutes les feuilles CSS de `app/` et `components/` et échoue sur une couleur écrite en dur (`#hex`, `rgb()`, `hsl()`, nom de couleur). `transparent` et `currentColor` restent permis.
+
+Les polices (Inter 400/500, Inter Tight 500) sont auto-hébergées par `next/font` ([`app/fonts.ts`](../../app/fonts.ts)) ; les feuilles utilisent `--font-body-stack` et `--font-heading-stack`, qui ajoutent le repli `system-ui`.
+
+[`app/base.css`](../../app/base.css) ne contient que les styles par défaut des éléments (corps de texte, titres, liens, focus visible, `prefers-reduced-motion`). Tout le reste passe par des CSS Modules.
+
+## Matières
+
+[`components/ui/materials.module.css`](../../components/ui/materials.module.css) : `glass`, `glassAccent`, `glassDark`, `clayLight`, `clayDark`, `clayAccent` et `field`. Un composant les réutilise avec `composes` :
+
+```css
+.contact {
+  composes: glassAccent from "./ui/materials.module.css";
+  padding: 0 20px;
+}
+```
+
+Trois pièges :
+
+- `composes` est interdit dans un `@media` (Turbopack refuse le build) : composer au niveau racine, puis surcharger dans le `@media`.
+- Une classe composée peut gagner sur la vôtre à spécificité égale (ordre des feuilles). Pour changer le fond d'une matière, ne pas composer et écrire la matière en entier, comme le menu mobile.
+- N'écrire que `backdrop-filter`, jamais avec `-webkit-backdrop-filter` à côté : le compilateur CSS ajoute le préfixe lui-même, et ne garde que la version préfixée si les deux sont écrites, ce qui retire le flou dans Chrome. Le scénario « The navigation is frosted glass » le vérifie.
+
+Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour garder le contraste.
+
+## Gabarit
+
+- **En-tête** ([`components/site-header.tsx`](../../components/site-header.tsx)) : collant, de hauteur nulle, il flotte au-dessus de la page. Monogramme JG (lien vers l'accueil), sections, FR / EN, bouton Contact (`/#contact`). La section courante porte `aria-current="page"` ([`components/nav-link.tsx`](../../components/nav-link.tsx)).
+- **Menu mobile** (sous 760 px) : un bouton `popovertarget` et une `<nav popover>`, sans JavaScript ; Échap et un clic à l'extérieur le ferment. Si le navigateur ne connaît pas `popover`, le menu reste affiché sous l'en-tête.
+- **Cadre** ([`app/[locale]/layout.module.css`](../../app/[locale]/layout.module.css)) : `<main>` garde `--header-offset` en haut et 16 px sur les côtés ; chaque page pose son propre conteneur. `scroll-padding-top` évite qu'une ancre ne finisse sous l'en-tête.
+- **Pied de page** ([`components/site-footer.tsx`](../../components/site-footer.tsx)) : mentions légales et « © année Julien Gaudet » (année du build).
+- **Point de rupture** : `max-width: 760px`, celui des maquettes.

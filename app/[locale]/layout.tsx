@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { LocaleSwitcher } from "@/components/locale-switcher";
-import { SiteNav } from "@/components/site-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { resolveLocale } from "@/lib/locale";
 import { getSiteUrl } from "@/lib/site-url";
+import { body, heading } from "../fonts";
+import "../tokens.css";
+import "../base.css";
+import styles from "./layout.module.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,17 +35,17 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "Layout" });
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${body.variable} ${heading.variable}`}>
       <body>
-        <a href="#main">{t("skipToContent")}</a>
+        <a href="#main" className={styles.skipLink}>
+          {t("skipToContent")}
+        </a>
         <NextIntlClientProvider>
-          <header>
-            <SiteNav />
-            <LocaleSwitcher />
-          </header>
-          <main id="main" tabIndex={-1}>
+          <SiteHeader />
+          <main id="main" tabIndex={-1} className={styles.main}>
             {children}
           </main>
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -8,13 +8,13 @@ Feature: Language switcher
     Then the URL path is "<to>"
 
     Examples:
-      | from             | label    | to                   |
-      | /fr/conferences  | English  | /en/talks            |
-      | /en/legal-notice | Français | /fr/mentions-legales |
+      | from             | label | to                   |
+      | /fr/conferences  | EN    | /en/talks            |
+      | /en/legal-notice | FR    | /fr/mentions-legales |
 
   Scenario: The chosen language is remembered
     Given my browser language is "fr"
     When I open "/fr"
-    And I click the link "English"
+    And I click the link "EN"
     And I open "/"
     Then the URL path is "/en"

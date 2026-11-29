@@ -1,0 +1,222 @@
+/* Floating header: it takes no height, pages keep --header-offset free. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 0;
+}
+
+.bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px 0;
+}
+
+.monogram {
+  composes: glass from "./ui/materials.module.css";
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-height);
+  height: var(--control-height);
+  font-family: var(--font-heading-stack);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-mark);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.nav {
+  composes: glass from "./ui/materials.module.css";
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--control-height);
+  padding: 0 6px;
+  font-size: 15px;
+}
+
+.barLinks,
+.menuLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barLinks {
+  display: flex;
+  align-items: center;
+}
+
+.barLink,
+.locale {
+  display: block;
+  border-radius: 10px;
+  color: var(--color-text);
+  line-height: 40px;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.barLink {
+  padding: 0 14px;
+}
+
+.barLink:hover,
+.locale:hover {
+  color: var(--color-accent);
+  background: var(--nav-link-bg-hover);
+}
+
+.barLink[aria-current="page"] {
+  color: var(--color-accent);
+  background: var(--nav-link-bg-current);
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: var(--nav-divider);
+}
+
+.locales {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.locale {
+  padding: 0 8px;
+  color: var(--color-text-muted);
+}
+
+.locale[aria-current="true"] {
+  color: var(--color-text);
+}
+
+.contact {
+  composes: glassAccent from "./ui/materials.module.css";
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--control-height);
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.burger {
+  composes: glass from "./ui/materials.module.css";
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+}
+
+.menuLink,
+.menuLegal {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.menuLink {
+  font-family: var(--font-heading-stack);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.menuLegal {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.menuLink:hover,
+.menuLegal:hover,
+.menuLink[aria-current="page"],
+.menuLegal[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .barLinks,
+  .divider {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  /* Without popover support the menu stays open under the bar. */
+  /* Not composed from .glass: its translucent background would win. */
+  .menu {
+    display: block;
+    box-sizing: border-box;
+    margin: 10px 12px 0;
+    padding: 10px;
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    background: var(--glass-menu-bg);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-glass);
+    color: var(--color-text);
+  }
+
+  @supports selector(:popover-open) {
+    .menu:not(:popover-open) {
+      display: none;
+    }
+
+    .menu {
+      position: fixed;
+      inset: 78px 12px auto;
+      width: auto;
+      height: auto;
+      max-height: calc(100dvh - 90px);
+      overflow-y: auto;
+      margin: 0;
+    }
+  }
+
+  /* Without popover, the header joins the flow so the open menu pushes the
+     page down instead of covering it; the burger has nothing to do. */
+  @supports not selector(:popover-open) {
+    .header {
+      position: static;
+      height: auto;
+    }
+
+    .burger {
+      display: none;
+    }
+  }
+}

@@ -64,6 +64,7 @@ export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
 export const profileSchema = z.strictObject({
   linkedin: z.url(),
   github: nonEmpty,
+  email: z.email(),
   instagram: z.url().optional(),
   sessionize: z.url().optional(),
 });

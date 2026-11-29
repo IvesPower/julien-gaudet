@@ -4,7 +4,12 @@ import type { PageNamespace } from "@/lib/page-metadata";
 /** Pages still waiting for their content. */
 export type SkeletonNamespace = Exclude<
   PageNamespace,
-  "ExperiencePage" | "ProjectsPage" | "PhotoPage" | "TalksPage" | "PodcastPage"
+  | "ExperiencePage"
+  | "ProjectsPage"
+  | "PhotoPage"
+  | "TalksPage"
+  | "PodcastPage"
+  | "LegalPage"
 >;
 
 /** Placeholder page until the real content and design arrive. */

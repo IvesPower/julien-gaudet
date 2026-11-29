@@ -126,6 +126,7 @@ describe("profileSchema", () => {
       profileSchema.safeParse({
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
+        email: "julien@example.com",
       }).success,
     ).toBe(true);
   });
@@ -135,6 +136,7 @@ describe("profileSchema", () => {
       profileSchema.safeParse({
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
+        email: "julien@example.com",
       }).success,
     ).toBe(true);
   });
@@ -144,6 +146,7 @@ describe("profileSchema", () => {
       rejects(profileSchema)({
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
+        email: "julien@example.com",
         instagram: "julien",
       }),
     ).toBe(true);
@@ -151,7 +154,30 @@ describe("profileSchema", () => {
 
   it("rejects a linkedin that is not a URL", () => {
     expect(
-      rejects(profileSchema)({ linkedin: "juliengaudet", github: "IvesPower" }),
+      rejects(profileSchema)({
+        linkedin: "juliengaudet",
+        github: "IvesPower",
+        email: "julien@example.com",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects a profile without email", () => {
+    expect(
+      rejects(profileSchema)({
+        linkedin: "https://www.linkedin.com/in/juliengaudet/",
+        github: "IvesPower",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects an email that is not an address", () => {
+    expect(
+      rejects(profileSchema)({
+        linkedin: "https://www.linkedin.com/in/juliengaudet/",
+        github: "IvesPower",
+        email: "not-an-email",
+      }),
     ).toBe(true);
   });
 });
@@ -275,6 +301,7 @@ describe("profileSchema sessionize", () => {
       profileSchema.safeParse({
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
+        email: "julien@example.com",
         sessionize: "https://sessionize.com/julien-gaudet/",
       }).success,
     ).toBe(true);

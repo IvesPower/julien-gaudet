@@ -5,16 +5,19 @@
   },
   "Navigation": {
     "label": "Navigation principale",
-    "home": "Accueil",
     "experience": "Parcours",
     "projects": "Projets",
     "photo": "Photo",
     "talks": "Conférences",
     "podcast": "Podcast",
-    "legal": "Mentions légales"
+    "legal": "Mentions légales",
+    "monogram": "Julien Gaudet, accueil",
+    "contact": "Contact",
+    "menu": "Menu",
+    "menuLabel": "Menu principal"
   },
   "LocaleSwitcher": {
-    "label": "English"
+    "group": "Langue"
   },
   "HomePage": {
     "title": "Julien Gaudet",
@@ -135,10 +138,13 @@
   },
   "LegalPage": {
     "title": "Mentions légales",
-    "placeholder": "Les mentions légales arrivent bientôt ici."
+    "updated": "Dernière mise à jour : novembre 2026"
   },
   "NotFoundPage": {
     "title": "Page introuvable",
     "placeholder": "Cette page n'existe pas ou a changé d'adresse."
+  },
+  "Footer": {
+    "copyright": "© {year} Julien Gaudet"
   }
 }

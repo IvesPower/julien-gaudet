@@ -1,0 +1,36 @@
+/* Hidden until focused, then shown above the floating header. */
+.skipLink {
+  composes: glass from "../../components/ui/materials.module.css";
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  z-index: 40;
+  padding: 12px 16px;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+/* Pages set their own container; the frame keeps the header free and a
+   16 px side gutter so no text touches the screen edge. */
+.main {
+  padding: var(--header-offset) 16px 0;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Without popover the header is in the flow (site-header.module.css). */
+@media (max-width: 760px) {
+  @supports not selector(:popover-open) {
+    .main {
+      padding-top: 24px;
+    }
+  }
+}

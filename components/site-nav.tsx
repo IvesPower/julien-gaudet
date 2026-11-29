@@ -1,28 +1,39 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { NavLink } from "@/components/nav-link";
 import type { StaticPathname } from "@/lib/alternates";
+import styles from "./site-header.module.css";
 
-const items = [
-  { href: "/", key: "home" },
+const sections = [
   { href: "/parcours", key: "experience" },
+  { href: "/conferences", key: "talks" },
   { href: "/projets", key: "projects" },
   { href: "/photo", key: "photo" },
-  { href: "/conferences", key: "talks" },
   { href: "/podcast", key: "podcast" },
-  { href: "/mentions-legales", key: "legal" },
 ] as const satisfies ReadonlyArray<{ href: StaticPathname; key: string }>;
 
-export async function SiteNav() {
+/**
+ * Links to the sections: in the floating bar ("bar") or in the phone menu
+ * ("menu"), which also lists the legal notice.
+ */
+export async function SiteNav({ variant }: { variant: "bar" | "menu" }) {
   const t = await getTranslations("Navigation");
+  const linkClass = variant === "bar" ? styles.barLink : styles.menuLink;
   return (
-    <nav aria-label={t("label")}>
-      <ul>
-        {items.map(({ href, key }) => (
-          <li key={href}>
-            <Link href={href}>{t(key)}</Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <ul className={variant === "bar" ? styles.barLinks : styles.menuLinks}>
+      {sections.map(({ href, key }) => (
+        <li key={href}>
+          <NavLink href={href} className={linkClass}>
+            {t(key)}
+          </NavLink>
+        </li>
+      ))}
+      {variant === "menu" && (
+        <li>
+          <NavLink href="/mentions-legales" className={styles.menuLegal}>
+            {t("legal")}
+          </NavLink>
+        </li>
+      )}
+    </ul>
   );
 }

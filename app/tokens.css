@@ -1,0 +1,81 @@
+/*
+ * Design tokens of the charter (local design document, "Tokens CSS").
+ * The only file allowed to contain colors: lib/css-colors.test.ts rejects a
+ * color literal in any other style sheet.
+ */
+:root {
+  --color-bg: #fbf2f1;
+  --color-surface: #f4e1dc;
+  --color-line: #e6d3cd;
+  --color-line-hover: #c9b3ac;
+  --color-accent: #94380c;
+  --color-accent-hover: #7a2d09;
+  --color-text: #141414;
+  --color-text-muted: #5e4a44;
+  --color-white: #ffffff;
+
+  --font-heading-stack: var(--font-heading), system-ui, sans-serif;
+  --font-body-stack: var(--font-body), system-ui, sans-serif;
+  --tracking-heading: -0.035em;
+  --tracking-mark: -0.06em;
+
+  --radius: 12px;
+  --control-height: 52px;
+  --content-max: 1200px;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 520ms;
+  --ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --glass-bg: rgba(255, 255, 255, 0.32);
+  --glass-bg-hover: rgba(255, 255, 255, 0.5);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-accent-bg: rgba(148, 56, 12, 0.9);
+
+  /* Transparencies used by the materials and the navigation (mockups). */
+  --glass-accent-bg-hover: rgba(122, 45, 9, 0.95);
+  --glass-accent-border: 1px solid rgba(255, 255, 255, 0.35);
+  --glass-dark-bg: rgba(255, 255, 255, 0.12);
+  --glass-dark-bg-hover: rgba(255, 255, 255, 0.22);
+  --glass-dark-border: 1px solid rgba(255, 255, 255, 0.3);
+  --glass-dark-blur: blur(18px) saturate(160%);
+  --glass-menu-bg: rgba(251, 242, 241, 0.92);
+  --nav-link-bg-hover: rgba(255, 255, 255, 0.45);
+  --nav-link-bg-current: rgba(255, 255, 255, 0.55);
+  --nav-divider: rgba(94, 74, 68, 0.25);
+
+  --shadow-glass:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.45),
+    inset -3px -4px 8px rgba(94, 74, 68, 0.08),
+    8px 10px 24px rgba(94, 74, 68, 0.14);
+  --shadow-glass-accent:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.18),
+    inset -3px -5px 10px rgba(20, 20, 20, 0.22),
+    8px 10px 24px rgba(148, 56, 12, 0.3);
+  --shadow-glass-dark: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-clay-light:
+    14px 14px 32px rgba(148, 56, 12, 0.12),
+    -10px -10px 24px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.9),
+    inset -4px -4px 10px rgba(94, 74, 68, 0.08);
+  --shadow-clay-dark:
+    16px 16px 36px rgba(94, 74, 68, 0.22),
+    -10px -10px 26px rgba(255, 255, 255, 0.8),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.14),
+    inset -6px -6px 14px rgba(20, 20, 20, 0.35);
+  --shadow-clay-accent:
+    14px 14px 30px rgba(148, 56, 12, 0.25),
+    -8px -8px 22px rgba(255, 255, 255, 0.8),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.2),
+    inset -6px -6px 14px rgba(20, 20, 20, 0.25);
+  --shadow-field:
+    inset 3px 3px 6px rgba(94, 74, 68, 0.08),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+
+  /* Space kept above each page for the floating header. */
+  --header-offset: 120px;
+}

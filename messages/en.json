@@ -5,16 +5,19 @@
   },
   "Navigation": {
     "label": "Main navigation",
-    "home": "Home",
     "experience": "Experience",
     "projects": "Projects",
     "photo": "Photo",
     "talks": "Talks",
     "podcast": "Podcast",
-    "legal": "Legal notice"
+    "legal": "Legal notice",
+    "monogram": "Julien Gaudet, home",
+    "contact": "Contact",
+    "menu": "Menu",
+    "menuLabel": "Main menu"
   },
   "LocaleSwitcher": {
-    "label": "Français"
+    "group": "Language"
   },
   "HomePage": {
     "title": "Julien Gaudet",
@@ -135,10 +138,13 @@
   },
   "LegalPage": {
     "title": "Legal notice",
-    "placeholder": "The legal notice is coming here soon."
+    "updated": "Last updated: November 2026"
   },
   "NotFoundPage": {
     "title": "Page not found",
     "placeholder": "This page doesn't exist or has moved."
+  },
+  "Footer": {
+    "copyright": "© {year} Julien Gaudet"
   }
 }

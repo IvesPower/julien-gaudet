@@ -226,3 +226,7 @@ Then("every episode has a duration and a listen link", async ({ page }) => {
     expect(episode).toEqual({ times: 2, listenLinks: 1 });
   }
 });
+
+Then("the page has a link to {string}", async ({ page }, href: string) => {
+  await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+});
