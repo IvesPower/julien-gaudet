@@ -12,7 +12,12 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useTranslations } from "next-intl";
-import { clampIndex, formatCounter, indexFromHash } from "@/lib/experience-nav";
+import {
+  clampIndex,
+  formatCounter,
+  indexFromHash,
+  keepEntryHash,
+} from "@/lib/experience-nav";
 import styles from "./experience-explorer.module.css";
 
 /** Wider than the mockup's phone breakpoint: the rail + panel layout. */
@@ -32,6 +37,18 @@ function subscribeHash(onChange: () => void) {
   return () => {
     window.removeEventListener("hashchange", onChange);
     window.removeEventListener(ANCHOR_EVENT, onChange);
+  };
+}
+
+/**
+ * Reads the last anchor that named an entry: other anchors of the page
+ * (the skip link's `#main`) keep the selection.
+ */
+function entryHashReader(slugs: readonly string[]): () => string {
+  let last = "";
+  return () => {
+    last = keepEntryHash(window.location.hash, last, slugs);
+    return last;
   };
 }
 
@@ -71,11 +88,8 @@ export function ExperienceExplorer({
     () => window.matchMedia(DESKTOP).matches,
     () => false,
   );
-  const hash = useSyncExternalStore(
-    subscribeHash,
-    () => window.location.hash,
-    () => "",
-  );
+  const readEntryHash = useMemo(() => entryHashReader(slugs), [slugs]);
+  const hash = useSyncExternalStore(subscribeHash, readEntryHash, () => "");
   const current = indexFromHash(hash, slugs);
   const root = useRef<HTMLDivElement>(null);
 

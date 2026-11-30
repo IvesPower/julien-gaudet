@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { clampIndex, formatCounter, indexFromHash } from "./experience-nav";
+import {
+  clampIndex,
+  formatCounter,
+  indexFromHash,
+  keepEntryHash,
+} from "./experience-nav";
 
 const slugs = ["axa-france-2024", "bold-2022"];
 
@@ -39,5 +44,18 @@ describe("formatCounter", () => {
     expect(formatCounter(0, 12)).toBe("01 / 12");
     expect(formatCounter(11, 12)).toBe("12 / 12");
     expect(formatCounter(2, 5)).toBe("03 / 05");
+  });
+});
+
+describe("keepEntryHash", () => {
+  it("takes an anchor that names an entry", () => {
+    expect(keepEntryHash("#bold-2022", "#axa-france-2024", slugs)).toBe(
+      "#bold-2022",
+    );
+  });
+
+  it("keeps the previous entry on any other anchor", () => {
+    expect(keepEntryHash("#main", "#bold-2022", slugs)).toBe("#bold-2022");
+    expect(keepEntryHash("", "#bold-2022", slugs)).toBe("#bold-2022");
   });
 });

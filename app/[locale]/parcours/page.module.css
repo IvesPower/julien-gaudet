@@ -85,22 +85,31 @@
 }
 
 /* Enhanced: the page fills the screen under the header, the rail scrolls
-   inside, both groups share one cell and only the selected entry shows. */
+   inside, both groups share one cell and only the selected entry shows.
+   min-height, not height: an entry taller than the screen (short window,
+   zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
-  height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
+  min-height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
   box-sizing: border-box;
   padding-bottom: 0;
 }
 
 .page[data-enhanced] .side {
   position: static;
+  align-self: stretch;
   max-height: none;
-  height: 100%;
+  min-height: 0;
+}
+
+/* The rail scrolls inside the height the panel gives it: it does not size
+   the row itself. */
+.page[data-enhanced] .side nav {
+  contain: size;
 }
 
 .page[data-enhanced] .panel {
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template: 1fr / minmax(0, 1fr);
 }
 
 .page[data-enhanced] .group {

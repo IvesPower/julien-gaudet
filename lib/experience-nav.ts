@@ -21,3 +21,23 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function formatCounter(index: number, length: number): string {
   return `${pad(index + 1)} / ${pad(length)}`;
 }
+
+/**
+ * The anchor that names the selected entry: `hash` when it names an entry,
+ * else `previous`. Another anchor of the page (the skip link's `#main`)
+ * does not change the selection.
+ */
+export function keepEntryHash(
+  hash: string,
+  previous: string,
+  slugs: readonly string[],
+): string {
+  const slug = hash.startsWith("#") ? hash.slice(1) : hash;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    return previous;
+  }
+  return slugs.includes(decoded) ? hash : previous;
+}

@@ -62,3 +62,20 @@ Then(
     await context.close();
   },
 );
+
+Then("the current entry ends above the footer", async ({ page }) => {
+  const entry = await page.locator("main article:visible").boundingBox();
+  const footer = await page.locator("footer").boundingBox();
+  expect(entry && footer && entry.y + entry.height <= footer.y).toBe(true);
+});
+
+When(
+  "I follow the skip link {string} with the keyboard",
+  async ({ page }, name: string) => {
+    await page.getByRole("link", { name, exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => new URL(page.url()).hash).toBe("#main");
+    // Let the page react to the new anchor before the next check.
+    await page.waitForTimeout(300);
+  },
+);

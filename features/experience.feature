@@ -67,3 +67,14 @@ Feature: Experience page
       | width |
       | 375   |
       | 1440  |
+
+  Scenario: The skip link keeps the selected entry
+    When I open "/fr/parcours#bold-2022"
+    And I follow the skip link "Aller au contenu" with the keyboard
+    Then the current entry contains "BOLD"
+    And the counter reads "03 / 12"
+
+  Scenario: A tall entry stays above the footer on a short screen
+    Given the viewport is 800 by 600 pixels
+    When I open "/en/experience#bold-2022"
+    Then the current entry ends above the footer
