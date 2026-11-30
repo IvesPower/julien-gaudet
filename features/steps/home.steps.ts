@@ -65,3 +65,14 @@ Then(
     await context.close();
   },
 );
+
+Then(
+  "the section {string} has no link {string}",
+  async ({ page }, section: string, name: string) => {
+    await expect(
+      page
+        .getByRole("region", { name: section, exact: true })
+        .getByRole("link", { name, exact: true }),
+    ).toHaveCount(0);
+  },
+);

@@ -126,7 +126,8 @@ L'ordre 2 à 7 est indicatif _(choix du builder)_ : chaque PR de page ne dépend
 | Parcours, Conférences, Photo | Un seul élément visible, changé par JavaScript | Liste complète dans le HTML, panneau ajouté par-dessus (décision 2) |
 | Carrousel de l'accueil       | Carrousel en boucle, entièrement piloté en JS  | Défilement CSS natif, sans boucle ; JS pour flèches et points       |
 | Menu burger                  | État géré en JavaScript                        | Attribut `popover`, sans JavaScript                                 |
-| Formulaire de contact        | Dessiné dans le bloc contact                   | Au lot 5                                                            |
+| Formulaire de contact        | Dessiné dans le bloc contact                   | Au lot 5 ; d'ici là, un bouton « Écrire un e-mail » (mailto)        |
+| Glisser du carrousel         | À la souris et au doigt                        | Au doigt et au trackpad (défilement natif), pas à la souris         |
 | Avatar de l'accueil          | Yeux qui suivent le curseur                    | Image fixe                                                          |
 | Bouton « CV en PDF »         | Sur Parcours                                   | Retiré (décision 6)                                                 |
 | Lien « Accueil »             | Absent de la navigation                        | Le monogramme JG en tient lieu (identique à la maquette)            |

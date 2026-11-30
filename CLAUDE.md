@@ -31,8 +31,9 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/conferences.json` : talks et leurs sessions, tous affichés sur `/conferences` avec une ancre par talk et par session (voir `docs/features/talks.md`).
   - `content/podcast.json` : présentation de Pizza Ananar ; les épisodes viennent du flux RSS, jamais du dépôt (voir `docs/features/podcast.md`).
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
+  - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
-  - `content/profile.json` : liens LinkedIn et GitHub, `email` (contact des mentions légales), et `instagram` (URL facultative, le lien n'apparaît sur `/photo` que s'il est renseigné).
+  - `content/profile.json` : liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil) et `instagram` (lien sur `/photo` et l'accueil), facultatifs : un lien n'apparaît que s'il est renseigné.
 - `messages/fr.json`, `messages/en.json` : textes d'interface (`next-intl`).
 - `app/tokens.css` : seules couleurs et valeurs de design autorisées ; matières (verre, pâte à modeler) dans `components/ui/materials.module.css` (voir `docs/features/design-system.md`).
 - `public/photos/` + `content/photos.json` : tenu à jour par `pnpm photos:meta`, textes écrits à la main (voir `docs/features/photos.md`).

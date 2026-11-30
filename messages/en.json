@@ -29,7 +29,13 @@
     "startIntro": "Click a poster to learn more, or drag to browse.",
     "previousPoster": "Previous poster",
     "nextPoster": "Next poster",
-    "posterLabel": "{title}: open the page"
+    "posterLabel": "{title}: open the page",
+    "contactHeading": "A project, a question?",
+    "contactIntro": "Write to me, I read and answer every message myself.",
+    "contactElsewhere": "Or find me here",
+    "contactEmail": "Send an email",
+    "contactNote": "Your message reaches me by email.",
+    "contactLegal": "Legal notice"
   },
   "ExperiencePage": {
     "title": "Experience",

@@ -29,7 +29,13 @@
     "startIntro": "Clique sur une affiche pour en savoir plus, ou fais glisser pour parcourir.",
     "previousPoster": "Affiche précédente",
     "nextPoster": "Affiche suivante",
-    "posterLabel": "{title} : ouvrir la page"
+    "posterLabel": "{title} : ouvrir la page",
+    "contactHeading": "Un projet, une question ?",
+    "contactIntro": "Écris-moi, je lis et je réponds moi-même.",
+    "contactElsewhere": "Ou retrouve-moi ici",
+    "contactEmail": "Écrire un e-mail",
+    "contactNote": "Ton message m’arrive par e-mail.",
+    "contactLegal": "Mentions légales"
   },
   "ExperiencePage": {
     "title": "Parcours",
