@@ -1,0 +1,145 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  right: 8vw;
+  bottom: 10vh;
+  width: min(50vw, 760px);
+  aspect-ratio: 1.5;
+  border-radius: 50%;
+  background: var(--color-surface);
+  filter: blur(50px);
+}
+
+.avatar {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  z-index: 1;
+  width: min(58vw, 880px, calc(78vh * 1.51));
+  height: auto;
+}
+
+.text {
+  position: absolute;
+  left: 32px;
+  bottom: 40px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 470px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+  white-space: pre-line;
+}
+
+.intro {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.explore {
+  margin-right: 4px;
+}
+
+.shortcut {
+  composes: glass from "../ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.down {
+  composes: glass from "../ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 56px;
+  margin-top: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.down:hover {
+  color: var(--color-text);
+}
+
+/* Text on top, centred; the avatar centred at the bottom. */
+@media (max-width: 1024px) {
+  .text {
+    top: 128px;
+    bottom: auto;
+    left: 50%;
+    align-items: center;
+    width: calc(100% - 40px);
+    max-width: 620px;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  .shortcuts {
+    justify-content: center;
+  }
+
+  .down {
+    display: none;
+  }
+
+  .avatar,
+  .glow {
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* A gap above the posters, and room for the text block above it. */
+  .avatar {
+    bottom: 32px;
+    width: min(94vw, 720px, max(240px, calc((100vh - 500px) * 1.51)));
+  }
+}
+
+@media (max-width: 760px) {
+  .heading {
+    font-size: 38px;
+  }
+}

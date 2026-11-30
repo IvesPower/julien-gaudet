@@ -76,6 +76,20 @@
     inset 3px 3px 6px rgba(94, 74, 68, 0.08),
     inset -3px -3px 6px rgba(255, 255, 255, 0.9);
 
+  /* Home posters (mockup): ink scrim under the title, the clay relief of a
+     poster (no drop shadow), the rust panel of the podcast poster, dots. */
+  --poster-scrim: linear-gradient(
+    to top,
+    rgba(20, 20, 20, 0.8) 0%,
+    rgba(20, 20, 20, 0.2) 45%,
+    rgba(20, 20, 20, 0) 70%
+  );
+  --shadow-poster:
+    inset 4px 4px 10px rgba(255, 255, 255, 0.16),
+    inset -6px -6px 14px rgba(20, 20, 20, 0.3);
+  --poster-panel-accent-bg: rgba(148, 56, 12, 0.88);
+  --dot-bg: rgba(94, 74, 68, 0.35);
+
   /* Space kept above each page for the floating header. */
   --header-offset: 120px;
 }

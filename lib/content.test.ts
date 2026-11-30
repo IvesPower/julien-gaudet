@@ -6,6 +6,7 @@ import {
   ContentError,
   getConferencePhotos,
   getExperiences,
+  getHome,
   getPhotos,
   getPodcast,
   getProfile,
@@ -542,5 +543,152 @@ describe("getPodcast", () => {
     expect(podcast.episodes).toHaveLength(6);
     expect(podcast.tagline).toEqual({ text: "Movies", lang: "en" });
     expect(podcast.intro).toEqual({ text: "Intro", lang: "fr" });
+  });
+});
+
+const poster = (section: string, fields: Record<string, unknown> = {}) => ({
+  section,
+  kicker: { fr: "Accroche", en: "Kicker" },
+  title: { fr: `Titre ${section}`, en: `Title ${section}` },
+  description: { fr: "Description." },
+  cta: { fr: "Voir", en: "See" },
+  fit: "cover",
+  ...fields,
+});
+
+/** A content folder with a home page, both photo collections and a project. */
+async function homeDirs(
+  home: unknown,
+): Promise<{ contentDir: string; publicDir: string }> {
+  const contentDir = await writeContent({
+    "home.json": JSON.stringify(home),
+    "photos.json": JSON.stringify([photo("a")]),
+    "conference-photos.json": JSON.stringify([photo("talk-1")]),
+    "projets/tool.fr.mdx": frontmatter({ name: "tool-one" }),
+    "projets/other.fr.mdx": frontmatter({ name: "tool-two", order: "2" }),
+  });
+  const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+  await mkdir(path.join(publicDir, "photos"));
+  await mkdir(path.join(publicDir, "conferences"));
+  await writeFile(path.join(publicDir, "photos", "a.jpg"), "");
+  await writeFile(path.join(publicDir, "conferences", "talk-1.jpg"), "");
+  return { contentDir, publicDir };
+}
+
+const hero = {
+  heading: { fr: "Créatif,\ncurieux.", en: "Creative,\ncurious." },
+  intro: { fr: "Bonjour." },
+};
+
+describe("getHome", () => {
+  it("resolves the hero and posters in the given language", async () => {
+    const { contentDir, publicDir } = await homeDirs({
+      hero,
+      posters: [poster("experience")],
+    });
+    const home = await getHome("en", contentDir, publicDir);
+    expect(home.hero.heading).toEqual({
+      text: "Creative,\ncurious.",
+      lang: "en",
+    });
+    expect(home.hero.intro).toEqual({ text: "Bonjour.", lang: "fr" });
+    expect(home.posters[0]).toMatchObject({
+      section: "experience",
+      href: "/parcours",
+      title: { text: "Title experience", lang: "en" },
+      description: { text: "Description.", lang: "fr" },
+      fit: "cover",
+    });
+  });
+
+  it("takes a poster image from the photo collections", async () => {
+    const { contentDir, publicDir } = await homeDirs({
+      hero,
+      posters: [
+        poster("photo", { image: { collection: "photos", id: "a" } }),
+        poster("talks", {
+          image: { collection: "conferences", id: "talk-1" },
+        }),
+        poster("podcast", {
+          image: { file: "podcast/logo.webp", width: 900, height: 883 },
+          fit: "contain",
+        }),
+      ],
+    });
+    const [photoPoster, talksPoster, podcastPoster] = (
+      await getHome("fr", contentDir, publicDir)
+    ).posters;
+    expect(photoPoster?.image).toMatchObject({
+      src: "/photos/a.jpg",
+      width: 2560,
+      height: 1440,
+    });
+    expect(photoPoster?.image?.blurDataURL).toMatch(/^data:image\//);
+    expect(talksPoster?.image?.src).toBe("/conferences/talk-1.jpg");
+    expect(talksPoster?.href).toBe("/conferences");
+    expect(podcastPoster?.image).toEqual({
+      src: "/podcast/logo.webp",
+      width: 900,
+      height: 883,
+    });
+  });
+
+  it("does not need the served photo files", async () => {
+    // The home's ISR function is built without public/photos (next.config.ts):
+    // the photo and talks pages already check the files at build time.
+    const { contentDir } = await homeDirs({
+      hero,
+      posters: [poster("photo", { image: { collection: "photos", id: "a" } })],
+    });
+    const emptyPublic = await mkdtemp(path.join(tmpdir(), "public-"));
+    const [photoPoster] = (await getHome("fr", contentDir, emptyPublic))
+      .posters;
+    expect(photoPoster?.image?.src).toBe("/photos/a.jpg");
+  });
+
+  it("fails on an unknown photo id", async () => {
+    const { contentDir, publicDir } = await homeDirs({
+      hero,
+      posters: [
+        poster("photo", { image: { collection: "photos", id: "gone" } }),
+      ],
+    });
+    await expect(getHome("fr", contentDir, publicDir)).rejects.toThrow(
+      'home.json: posters.0.image: unknown photo "gone"',
+    );
+  });
+
+  it("rejects two posters for the same section", async () => {
+    const { contentDir, publicDir } = await homeDirs({
+      hero,
+      posters: [poster("photo"), poster("photo")],
+    });
+    await expect(getHome("fr", contentDir, publicDir)).rejects.toThrow(
+      /duplicate section "photo"/,
+    );
+  });
+
+  it("lists the project names on the projects poster", async () => {
+    const { contentDir, publicDir } = await homeDirs({
+      hero,
+      posters: [poster("projects"), poster("photo")],
+    });
+    const [projects, photoPoster] = (await getHome("fr", contentDir, publicDir))
+      .posters;
+    expect(projects?.projectNames).toEqual(["tool-one", "tool-two"]);
+    expect(photoPoster?.projectNames).toBeUndefined();
+  });
+
+  it("reads the real content folder", async () => {
+    const homes = await Promise.all([getHome("fr"), getHome("en")]);
+    for (const home of homes) {
+      expect(home.posters.map((p) => p.section)).toEqual([
+        "experience",
+        "talks",
+        "projects",
+        "photo",
+        "podcast",
+      ]);
+    }
   });
 });

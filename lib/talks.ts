@@ -58,3 +58,21 @@ export function orderTalks<
     return compareSessionDates(latestA, latestB);
   });
 }
+
+/** The earliest upcoming session across all talks, with its talk. */
+export function getNextSession<
+  S extends { date: SessionDate; upcoming: boolean },
+  T extends { sessions: S[] },
+>(talks: T[]): { talk: T; session: S } | undefined {
+  let next: { talk: T; session: S } | undefined;
+  for (const talk of talks) {
+    for (const session of talk.sessions) {
+      if (!session.upcoming) continue;
+      // compareSessionDates sorts newest first: > 0 means `session` is sooner.
+      if (!next || compareSessionDates(next.session.date, session.date) < 0) {
+        next = { talk, session };
+      }
+    }
+  }
+  return next;
+}

@@ -112,7 +112,7 @@ L'ordre 2 à 7 est indicatif _(choix du builder)_ : chaque PR de page ne dépend
 
 ### Notes par page
 
-- **Accueil** : premier écran (avatar au bureau, « Créatif, obstiné, curieux. », présentation, raccourcis Parcours / Conférences / Podcast, flèche vers la suite) ; carrousel d'affiches en `scroll-snap` horizontal, glissable sans JavaScript ; l'effet « affiche centrale agrandie » en animation liée au défilement CSS là où elle est prise en charge, sinon affiches toutes à la même taille ; flèches et points en JavaScript. Textes des affiches et de l'accroche dans `content/` (`home.<langue>.mdx` ou JSON, au choix du plan). Bandeau « À venir » sous la navigation : le prochain talk de `conferences.json`, masqué après le premier écran ; l'accueil passe en ISR quotidien comme Conférences _(choix du builder)_.
+- **Accueil** : premier écran (avatar au bureau, « Créatif, obstiné, curieux. », présentation, raccourcis Parcours / Conférences / Podcast, flèche vers la suite) ; carrousel d'affiches : sans JavaScript, une rangée en `scroll-snap` horizontal ; avec JavaScript, la pile infinie de la maquette (affiches qui se touchent, profondeur, boucle, glisser souris et doigt, flèches et points), décision du 30 novembre 2026. Textes des affiches et de l'accroche dans `content/` (`home.<langue>.mdx` ou JSON, au choix du plan). Bandeau « À venir » sous la navigation : le prochain talk de `conferences.json`, masqué après le premier écran ; l'accueil passe en ISR quotidien comme Conférences _(choix du builder)_.
 - **Parcours** : besoin d'un champ `logo` facultatif dans le schéma du parcours (sinon monogramme de l'organisation, comme la maquette). Le bouton « CV en PDF » de la maquette est retiré (décision 6) ; seul le lien LinkedIn reste.
 - **Conférences** : un élément de liste par talk ; le panneau montre la session choisie (photo principale, vignettes, crédit, liens). Les ancres de session du lot 4 choisissent talk et session. Talk sans photo : avatar au pupitre.
 - **Projets** : pas d'interaction ; le bloc d'installation (`uv tool install …`) en `<code>` sélectionnable.
@@ -124,9 +124,8 @@ L'ordre 2 à 7 est indicatif _(choix du builder)_ : chaque PR de page ne dépend
 | Sujet                        | Maquette                                       | Intégration                                                         |
 | ---------------------------- | ---------------------------------------------- | ------------------------------------------------------------------- |
 | Parcours, Conférences, Photo | Un seul élément visible, changé par JavaScript | Liste complète dans le HTML, panneau ajouté par-dessus (décision 2) |
-| Carrousel de l'accueil       | Carrousel en boucle, entièrement piloté en JS  | Défilement CSS natif, sans boucle ; JS pour flèches et points       |
 | Menu burger                  | État géré en JavaScript                        | Attribut `popover`, sans JavaScript                                 |
-| Formulaire de contact        | Dessiné dans le bloc contact                   | Au lot 5                                                            |
+| Formulaire de contact        | Dessiné dans le bloc contact                   | Au lot 5 ; d'ici là, un bouton « Écrire un e-mail » (mailto)        |
 | Avatar de l'accueil          | Yeux qui suivent le curseur                    | Image fixe                                                          |
 | Bouton « CV en PDF »         | Sur Parcours                                   | Retiré (décision 6)                                                 |
 | Lien « Accueil »             | Absent de la navigation                        | Le monogramme JG en tient lieu (identique à la maquette)            |

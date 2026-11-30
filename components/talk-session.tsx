@@ -2,27 +2,9 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedTalkLink, ResolvedTalkSession } from "@/lib/content";
+import { formatSessionDate } from "@/lib/format-session-date";
 import { langAttr } from "@/lib/lang-attr";
 import { PhotoFigure } from "./photo-figure";
-
-/**
- * A session date as an `Intl` long date. The authored precision is kept: a
- * year, a month, a day, or a day with a time (Paris time, shown as written).
- */
-function formatSessionDate(date: string, locale: AppLocale): string {
-  const [day = "", time] = date.split("T");
-  const options: Intl.DateTimeFormatOptions =
-    day.length === 4
-      ? { year: "numeric" }
-      : day.length === 7
-        ? { year: "numeric", month: "long" }
-        : { dateStyle: "long" };
-  const formatted = new Intl.DateTimeFormat(locale, {
-    ...options,
-    timeZone: "UTC",
-  }).format(new Date(day.length === 4 ? `${day}-01-01` : day));
-  return time ? `${formatted} ${time}` : formatted;
-}
 
 /** The link text: the authored label for `other`, else the message for its kind. */
 function linkLabel(
