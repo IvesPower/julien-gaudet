@@ -4,7 +4,7 @@ Les photos ont leur propre chemin (script, fichiers servis) : voir [`photos.md`]
 
 ## Les fichiers de `content/`
 
-- `parcours.json` : expériences et formation.
+- `parcours.json` : expériences et formation (logos, monogrammes et ancres : voir [experience.md](experience.md)).
 - `profile.json` : liens LinkedIn, GitHub, Sessionize, `instagram` (facultatif) et `email`, l'adresse de contact affichée dans les mentions légales.
 - `mentions-legales.<langue>.mdx` : le texte des mentions légales ; la page lui passe l'adresse de `profile.json` (`props.email`), à changer à un seul endroit.
 - `projets/<slug>.<langue>.mdx` : un projet par slug.

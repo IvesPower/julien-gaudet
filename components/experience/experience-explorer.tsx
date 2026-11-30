@@ -147,6 +147,24 @@ export function ExperienceRailLink({
 }) {
   const { slugs, enhanced, current, select } = useExplorer();
   const index = slugs.indexOf(slug);
+  const selected = enhanced && index === current;
+  const link = useRef<HTMLAnchorElement>(null);
+
+  // Keep the selected entry visible inside the rail, which scrolls on its
+  // own; the page itself does not move.
+  useEffect(() => {
+    const item = link.current;
+    const rail = item?.closest("nav");
+    if (!selected || !item || !rail) return;
+    const box = item.getBoundingClientRect();
+    const top = box.top - rail.getBoundingClientRect().top + rail.scrollTop;
+    const bottom = top + box.height;
+    if (top < rail.scrollTop) rail.scrollTop = top;
+    else if (bottom > rail.scrollTop + rail.clientHeight) {
+      rail.scrollTop = bottom - rail.clientHeight;
+    }
+  }, [selected]);
+
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!enhanced || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
@@ -156,7 +174,8 @@ export function ExperienceRailLink({
     <a
       href={`#${slug}`}
       className={className}
-      aria-current={enhanced && index === current ? "true" : undefined}
+      ref={link}
+      aria-current={selected ? "true" : undefined}
       onClick={onClick}
     >
       {children}
