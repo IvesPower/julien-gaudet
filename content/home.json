@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "heading": {
+      "fr": "Créatif, obstiné,\ncurieux.",
+      "en": "Creative, stubborn,\ncurious."
+    },
+    "intro": {
+      "fr": "Développeur front chez AXA France. Sur scène, derrière l’objectif et au micro de Pizza Ananar.",
+      "en": "Front-end developer at AXA France. On stage, behind the camera and on the mic of Pizza Ananar."
+    }
+  },
+  "posters": [
+    {
+      "section": "experience",
+      "kicker": { "fr": "Aujourd’hui", "en": "Today" },
+      "title": { "fr": "Parcours", "en": "Experience" },
+      "description": {
+        "fr": "Software Engineer front et Scrum Master chez AXA France, après Lesaffre, BOLD et quatre ans au Québec.",
+        "en": "Front-end Software Engineer and Scrum Master at AXA France, after Lesaffre, BOLD and four years in Quebec."
+      },
+      "cta": { "fr": "Lire le parcours", "en": "Read more" },
+      "image": { "file": "home/experience.jpg", "width": 2000, "height": 1500 },
+      "fit": "cover"
+    },
+    {
+      "section": "talks",
+      "kicker": { "fr": "Sur scène", "en": "On stage" },
+      "title": { "fr": "Conférences", "en": "Talks" },
+      "description": {
+        "fr": "Keynote d’ouverture de DevLille 2026, Epitech Summit, AXA Summits et Don’t be mad, BMAD à Lille.",
+        "en": "DevLille 2026 opening keynote, Epitech Summit, AXA Summits and Don’t be mad, BMAD in Lille."
+      },
+      "cta": { "fr": "Voir les talks", "en": "See the talks" },
+      "image": { "collection": "conferences", "id": "devlille-2026-1" },
+      "fit": "cover"
+    },
+    {
+      "section": "projects",
+      "kicker": { "fr": "Dans le terminal", "en": "In the terminal" },
+      "title": { "fr": "Projets", "en": "Projects" },
+      "description": {
+        "fr": "Des outils open source nés pour monter le podcast : extraits de films, son studio, blancs et « euh » en moins.",
+        "en": "Open source tools born to edit the podcast: film clips, studio sound, fewer silences and “uh”s."
+      },
+      "cta": { "fr": "Voir les projets", "en": "See the projects" },
+      "fit": "cover"
+    },
+    {
+      "section": "photo",
+      "kicker": { "fr": "Derrière l’objectif", "en": "Behind the lens" },
+      "title": { "fr": "Photo", "en": "Photo" },
+      "description": {
+        "fr": "Rues, architecture et paysages, en pleine qualité et au ratio d’origine.",
+        "en": "Streets, architecture and landscapes, full quality and original ratio."
+      },
+      "cta": { "fr": "Voir les photos", "en": "See the photos" },
+      "image": { "collection": "photos", "id": "market-vendor-bulbs" },
+      "fit": "cover"
+    },
+    {
+      "section": "podcast",
+      "kicker": { "fr": "Au micro", "en": "On the mic" },
+      "title": { "fr": "Pizza Ananar", "en": "Pizza Ananar" },
+      "description": {
+        "fr": "Le podcast cinéma co-animé avec Franck : on parle ciné qui a mal vieilli, mais avec amour.",
+        "en": "The film podcast I co-host with Franck: movies that aged badly, discussed with love."
+      },
+      "cta": { "fr": "Écouter", "en": "Listen" },
+      "image": {
+        "file": "podcast/pizza-ananar.webp",
+        "width": 900,
+        "height": 883
+      },
+      "fit": "contain"
+    }
+  ]
+}

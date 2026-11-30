@@ -262,3 +262,67 @@ export const episodeSchema = z.strictObject({
   url: z.url(),
 });
 export type Episode = z.infer<typeof episodeSchema>;
+
+/** The sections a home poster can lead to. */
+export const homeSectionSchema = z.enum([
+  "experience",
+  "talks",
+  "projects",
+  "photo",
+  "podcast",
+]);
+export type HomeSection = z.infer<typeof homeSectionSchema>;
+
+/** A photo of a collection, or a file under `public/home/` or `public/podcast/`. */
+export const posterImageSchema = z.union([
+  z.strictObject({
+    collection: z.enum(["photos", "conferences"]),
+    id: photoIdSchema,
+  }),
+  z.strictObject({
+    file: z
+      .string()
+      .regex(
+        /^(home|podcast)\/[a-z0-9]+(-[a-z0-9]+)*\.(jpg|webp)$/,
+        "expected home/<name>.jpg|webp or podcast/<name>.jpg|webp",
+      ),
+    width: z.int().positive(),
+    height: z.int().positive(),
+  }),
+]);
+export type PosterImage = z.infer<typeof posterImageSchema>;
+
+export const posterSchema = z.strictObject({
+  section: homeSectionSchema,
+  kicker: localizedTextSchema,
+  title: localizedTextSchema,
+  description: localizedTextSchema,
+  cta: localizedTextSchema,
+  image: posterImageSchema.optional(),
+  fit: z.enum(["cover", "contain"]),
+});
+export type Poster = z.infer<typeof posterSchema>;
+
+export const homeSchema = z.strictObject({
+  hero: z.strictObject({
+    heading: localizedTextSchema,
+    intro: localizedTextSchema,
+  }),
+  posters: z
+    .array(posterSchema)
+    .min(1)
+    .superRefine((posters, ctx) => {
+      const seen = new Set<string>();
+      posters.forEach(({ section }, index) => {
+        if (seen.has(section)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `duplicate section "${section}"`,
+            path: [index, "section"],
+          });
+        }
+        seen.add(section);
+      });
+    }),
+});
+export type Home = z.infer<typeof homeSchema>;

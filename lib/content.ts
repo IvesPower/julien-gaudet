@@ -2,7 +2,7 @@ import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import type { z } from "zod";
-import type { AppLocale } from "@/i18n/routing";
+import type { AppLocale, AppPathname } from "@/i18n/routing";
 import {
   type PhotoCollection,
   photoCollections,
@@ -12,6 +12,8 @@ import {
   type Episode,
   type Experience,
   experiencesSchema,
+  type HomeSection,
+  homeSchema,
   type PeriodDate,
   type Photo,
   photosSchema,
@@ -468,5 +470,116 @@ export async function getPodcast(
     listen: podcast.listen,
     follow: podcast.follow,
     episodes: await getEpisodes(podcast.feed, 6, env),
+  };
+}
+
+const sectionPathnames: Record<HomeSection, AppPathname> = {
+  experience: "/parcours",
+  talks: "/conferences",
+  projects: "/projets",
+  photo: "/photo",
+  podcast: "/podcast",
+};
+
+export type ResolvedPosterImage = {
+  src: string;
+  width: number;
+  height: number;
+  blurDataURL?: string;
+};
+
+export type ResolvedPoster = {
+  section: HomeSection;
+  href: AppPathname;
+  kicker: ResolvedText;
+  title: ResolvedText;
+  description: ResolvedText;
+  cta: ResolvedText;
+  image?: ResolvedPosterImage;
+  fit: "cover" | "contain";
+  /** Set on the projects poster only, in display order. */
+  projectNames?: string[];
+};
+
+export type ResolvedHome = {
+  hero: { heading: ResolvedText; intro: ResolvedText };
+  posters: ResolvedPoster[];
+};
+
+/** The home page copy and its section posters, in file order. */
+export async function getHome(
+  locale: AppLocale,
+  contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
+): Promise<ResolvedHome> {
+  const file = "home.json";
+  const home = validate(homeSchema, await readJson(contentDir, file), file);
+  // Load a collection or the projects only when a poster needs them.
+  const cites = (collection: "photos" | "conferences") =>
+    home.posters.some(
+      (p) =>
+        p.image && "collection" in p.image && p.image.collection === collection,
+    );
+  const [gallery, conferences, projects] = await Promise.all([
+    cites("photos")
+      ? getPhotos(locale, contentDir, publicDir).then(
+          (photos) => new Map(photos.map((photo) => [photo.id, photo])),
+        )
+      : new Map<string, ResolvedPhoto>(),
+    cites("conferences")
+      ? getConferencePhotos(locale, contentDir, publicDir)
+      : new Map<string, ResolvedPhoto>(),
+    home.posters.some((p) => p.section === "projects")
+      ? getProjects(locale, contentDir)
+      : [],
+  ]);
+
+  const posters = home.posters.map((poster, index): ResolvedPoster => {
+    let image: ResolvedPosterImage | undefined;
+    if (poster.image && "collection" in poster.image) {
+      const collection =
+        poster.image.collection === "photos" ? gallery : conferences;
+      const photo = collection.get(poster.image.id);
+      if (!photo) {
+        throw new ContentError(
+          file,
+          `posters.${index}.image`,
+          `unknown photo "${poster.image.id}"`,
+        );
+      }
+      image = {
+        src: photo.src,
+        width: photo.width,
+        height: photo.height,
+        blurDataURL: photo.blurDataURL,
+      };
+    } else if (poster.image) {
+      image = {
+        src: `/${poster.image.file}`,
+        width: poster.image.width,
+        height: poster.image.height,
+      };
+    }
+    return {
+      section: poster.section,
+      href: sectionPathnames[poster.section],
+      kicker: resolveText(poster.kicker, locale),
+      title: resolveText(poster.title, locale),
+      description: resolveText(poster.description, locale),
+      cta: resolveText(poster.cta, locale),
+      image,
+      fit: poster.fit,
+      projectNames:
+        poster.section === "projects"
+          ? projects.map((project) => project.name)
+          : undefined,
+    };
+  });
+  return {
+    hero: {
+      heading: resolveText(home.hero.heading, locale),
+      intro: resolveText(home.hero.intro, locale),
+    },
+    posters,
   };
 }
