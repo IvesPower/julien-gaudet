@@ -1,0 +1,100 @@
+/* The mockup's detail panel: dark clay, white text. */
+.entry {
+  composes: clayDark from "../ui/materials.module.css";
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 28px 32px;
+  overflow: hidden;
+}
+
+.heading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  max-width: 780px;
+  padding: 24px 0;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.role {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(30px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.org {
+  margin: 0;
+  font-size: 19px;
+  opacity: 0.92;
+}
+
+.details {
+  composes: glassDark from "../ui/materials.module.css";
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 20px 24px;
+}
+
+.details:hover {
+  background: var(--glass-dark-bg);
+}
+
+.highlights {
+  flex: 2 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tags {
+  flex: 1 1 180px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--tag-dark-bg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .entry {
+    padding: 20px;
+  }
+
+  .highlights {
+    flex-basis: 100%;
+  }
+}

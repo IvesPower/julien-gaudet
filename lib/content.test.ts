@@ -113,8 +113,11 @@ describe("getExperiences", () => {
       }),
       entry({ org: "Lesaffre · Phileo", start: "2023-12" }),
     ]);
-    for (const locale of ["fr", "en"] as const) {
-      const { work, education } = await getExperiences(locale, dir);
+    const both = await Promise.all([
+      getExperiences("fr", dir),
+      getExperiences("en", dir),
+    ]);
+    for (const { work, education } of both) {
       expect(work.map((e) => e.slug)).toEqual([
         "axa-france-2024",
         "lesaffre-phileo-2023",

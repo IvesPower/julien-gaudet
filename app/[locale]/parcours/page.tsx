@@ -1,8 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import { ExperienceEntry } from "@/components/experience-entry";
+import { ExperienceEntry } from "@/components/experience/experience-entry";
+import {
+  ExperienceControls,
+  ExperienceExplorer,
+  ExperienceItem,
+} from "@/components/experience/experience-explorer";
+import { ExperienceRail } from "@/components/experience/experience-rail";
 import { getExperiences, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
+import styles from "./page.module.css";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/parcours">) {
   return pageMetadata(params, "ExperiencePage", "/parcours");
@@ -18,29 +25,65 @@ export default async function Page({
     getProfile(),
   ]);
   const groups = [
-    { key: "work", entries: experiences.work },
-    { key: "education", entries: experiences.education },
+    { key: "work", label: t("groups.work"), entries: experiences.work },
+    {
+      key: "education",
+      label: t("groups.education"),
+      entries: experiences.education,
+    },
   ] as const;
+  const slugs = groups.flatMap((g) => g.entries.map((e) => e.slug));
 
   return (
-    <>
-      <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
-      <p>
-        <a href={profile.linkedin}>{t("linkedin")}</a>
-      </p>
-      {groups.map(({ key, entries }) => (
-        <section key={key} aria-labelledby={`group-${key}`}>
-          <h2 id={`group-${key}`}>{t(`groups.${key}`)}</h2>
-          <ol>
-            {entries.map((entry) => (
-              <li key={`${entry.start}-${entry.org.text}`}>
-                <ExperienceEntry entry={entry} locale={locale} />
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </>
+    <ExperienceExplorer slugs={slugs} className={styles.page}>
+      <div className={styles.side}>
+        <h1 className={styles.title}>{t("title")}</h1>
+        <p className={styles.intro}>{t("intro")}</p>
+        <p className={styles.links}>
+          <a href={profile.linkedin} className={styles.linkedin}>
+            {t("linkedin")}
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </svg>
+          </a>
+        </p>
+        <ExperienceRail groups={groups} locale={locale} />
+      </div>
+      <div className={styles.panel}>
+        <ExperienceControls />
+        {groups.map(({ key, label, entries }) => (
+          <section
+            key={key}
+            className={styles.group}
+            aria-labelledby={`group-${key}`}
+          >
+            <h2 id={`group-${key}`} className={styles.groupTitle}>
+              {label}
+            </h2>
+            <ol className={styles.entries}>
+              {entries.map((entry) => (
+                <ExperienceItem
+                  key={entry.slug}
+                  slug={entry.slug}
+                  className={styles.entry}
+                >
+                  <ExperienceEntry entry={entry} locale={locale} />
+                </ExperienceItem>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </ExperienceExplorer>
   );
 }

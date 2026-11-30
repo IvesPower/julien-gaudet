@@ -1,0 +1,153 @@
+/*
+ * Three states (docs/features/experience.md):
+ * - list: no JavaScript or before hydration, desktop: sticky rail as a table
+ *   of contents, every entry stacked as a dark card;
+ * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
+ *   and one panel filling the screen;
+ * - phone (≤ 760 px): no rail, every entry stacked.
+ */
+.page {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px 16px 28px;
+}
+
+.side {
+  position: sticky;
+  top: var(--header-offset);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--header-offset) - 28px);
+  min-height: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+}
+
+.intro {
+  margin: 6px 0 16px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.linkedin {
+  composes: glass from "../../../components/ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 14px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+
+.groupTitle {
+  margin: 0 0 16px;
+  font-family: var(--font-heading-stack);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Enhanced: the page fills the screen under the header, the rail scrolls
+   inside, both groups share one cell and only the selected entry shows. */
+.page[data-enhanced] {
+  height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
+  box-sizing: border-box;
+  padding-bottom: 0;
+}
+
+.page[data-enhanced] .side {
+  position: static;
+  max-height: none;
+  height: 100%;
+}
+
+.page[data-enhanced] .panel {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.page[data-enhanced] .group {
+  grid-area: 1 / 1;
+  margin: 0;
+  pointer-events: none;
+}
+
+.page[data-enhanced] .entries,
+.page[data-enhanced] .entry {
+  height: 100%;
+}
+
+.page[data-enhanced] .entry {
+  pointer-events: auto;
+}
+
+.page[data-enhanced] .groupTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .page {
+    display: block;
+    padding: 12px 0 24px;
+  }
+
+  .side {
+    position: static;
+    max-height: none;
+    margin-bottom: 24px;
+  }
+
+  .side nav {
+    display: none;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .entries {
+    gap: 16px;
+  }
+}

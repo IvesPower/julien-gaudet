@@ -87,6 +87,15 @@
   --shadow-poster:
     inset 4px 4px 10px rgba(255, 255, 255, 0.16),
     inset -6px -6px 14px rgba(20, 20, 20, 0.3);
+  /* Experience timeline (mockup): selected rail item, logo tile shadow,
+     tag chips on the dark panel. */
+  --rail-item-bg-current: rgba(255, 255, 255, 0.6);
+  --rail-item-border-current: rgba(255, 255, 255, 0.9);
+  --shadow-rail-current:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(94, 74, 68, 0.1);
+  --shadow-org-tile: 0 8px 24px rgba(20, 20, 20, 0.2);
+  --tag-dark-bg: rgba(255, 255, 255, 0.16);
+
   --poster-panel-accent-bg: rgba(148, 56, 12, 0.88);
   --dot-bg: rgba(94, 74, 68, 0.35);
 
