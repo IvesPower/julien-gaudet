@@ -31,6 +31,7 @@ import {
   type Text,
 } from "@/lib/schemas";
 import { isUpcoming, orderTalks, todayInParis } from "@/lib/talks";
+import { featuredSession } from "@/lib/talks-nav";
 
 /**
  * Reads `content/` at build time, validates it and resolves every text in the
@@ -109,6 +110,25 @@ function newestFirst(a: Experience, b: Experience): number {
   );
 }
 
+/** Throws a ContentError naming `field` when `public/<dir>/<name>` is missing. */
+export async function assertPublicFile(
+  publicDir: string,
+  dir: string,
+  name: string,
+  contentFile: string,
+  field: string,
+): Promise<void> {
+  try {
+    await access(path.join(publicDir, dir, name));
+  } catch {
+    throw new ContentError(
+      contentFile,
+      field,
+      `missing file public/${dir}/${name}`,
+    );
+  }
+}
+
 /** "Lesaffre · Phileo", "2023-12" → "lesaffre-phileo-2023". */
 export function experienceSlug(
   org: Experience["org"],
@@ -171,15 +191,13 @@ export async function getExperiences(
   await Promise.all(
     raw.map(async (e, index) => {
       if (e.logo === undefined) return;
-      try {
-        await access(path.join(publicDir, "experience", e.logo));
-      } catch {
-        throw new ContentError(
-          file,
-          `${index}.logo`,
-          `missing file public/experience/${e.logo}`,
-        );
-      }
+      await assertPublicFile(
+        publicDir,
+        "experience",
+        e.logo,
+        file,
+        `${index}.logo`,
+      );
     }),
   );
   raw.forEach((e, index) => {
@@ -414,6 +432,10 @@ export type ResolvedTalkSession = {
   links: ResolvedTalkLink[];
   photos: ResolvedPhoto[];
   upcoming: boolean;
+  /** Public URL of the event logo. */
+  logo?: string;
+  /** Shown when there is no logo. */
+  monogram: string;
 };
 
 export type ResolvedTalk = {
@@ -424,6 +446,8 @@ export type ResolvedTalk = {
   sessions: ResolvedTalkSession[];
   /** True while at least one session is still to come. */
   upcoming: boolean;
+  /** Index of the session opened with the talk (see `featuredSession`). */
+  featured: number;
 };
 
 function resolveSession(
@@ -463,6 +487,9 @@ function resolveSession(
     })),
     photos,
     upcoming: isUpcoming(session.date, today),
+    logo: session.logo && `/experience/${session.logo}`,
+    monogram:
+      session.monogram ?? monogramOf(resolveText(session.event, "fr").text),
   };
 }
 
@@ -485,6 +512,20 @@ export async function getTalks(
   const photoIndex = usesPhotos
     ? await getConferencePhotos(locale, contentDir, publicDir)
     : new Map<string, ResolvedPhoto>();
+  await Promise.all(
+    talks.flatMap((talk, talkIndex) =>
+      talk.sessions.map(async (session, sessionIndex) => {
+        if (session.logo === undefined) return;
+        await assertPublicFile(
+          publicDir,
+          "experience",
+          session.logo,
+          file,
+          `${talkIndex}.sessions.${sessionIndex}.logo`,
+        );
+      }),
+    ),
+  );
   const resolved = talks.map((talk, talkIndex) => ({
     slug: talk.slug,
     title: resolveText(talk.title, locale),
@@ -501,7 +542,10 @@ export async function getTalks(
     ),
   }));
   return orderTalks(resolved, today).map(({ talk, upcoming }) =>
-    Object.assign(talk, { upcoming }),
+    Object.assign(talk, {
+      upcoming,
+      featured: featuredSession(talk.sessions),
+    }),
   );
 }
 

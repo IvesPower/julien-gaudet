@@ -32,6 +32,8 @@ Session :
 - `note` (facultatif) : texte localisé.
 - `links` : tableau, éventuellement vide. `kind` vaut `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets` ou `post` (le libellé vient de `messages/*.json`), ou `other` avec un `label` localisé.
 - `photos` (facultatif) : ids de photos de la collection des conférences (voir plus bas).
+- `logo` (facultatif) : nom d'un fichier de `public/experience/` (le dossier des logos d'organisations), affiché dans la tuile de la session. Un fichier absent fait échouer le build.
+- `monogram` (facultatif) : 1 à 3 caractères, affichés dans la tuile sans logo. Sans lui, les initiales des deux premiers mots de l'événement (texte français).
 
 ## Ajouter un talk
 
@@ -74,7 +76,7 @@ Une session qui cite un `id` inconnu fait échouer le build (`unknown photo "<id
 
 ## Ancres
 
-Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'ancre `#<slug de la session>` (sur son `<li>`). Les sections « à venir » et « passé » ont `#talks-upcoming` et `#talks-past`. Il n'y a pas de page par talk : tout est sur `/conferences`.
+Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'ancre `#<slug de la session>` (sur son `<li>`). Une ancre de talk ouvre le talk sur sa **session mise en avant** : la prochaine session à venir, sinon la plus récente. Une ancre de session ouvre son talk sur cette session. Une ancre inconnue ouvre le premier talk. Les sections « à venir » et « passé » ont `#talks-upcoming` et `#talks-past`. Il n'y a pas de page par talk : tout est sur `/conferences`.
 
 ## À venir et passé
 

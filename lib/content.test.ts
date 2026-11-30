@@ -519,6 +519,72 @@ describe("getTalks", () => {
     });
   });
 
+  it("resolves a session logo and falls back to the event initials", async () => {
+    const dir = await conferences([
+      {
+        slug: "t",
+        title: { fr: "T" },
+        abstract: { fr: "R." },
+        sessions: [
+          talkSession({
+            slug: "a",
+            date: "2026-03-01",
+            logo: "axa-france.webp",
+          }),
+          talkSession({ slug: "b", date: "2026-02-01", monogram: "DL" }),
+          talkSession({
+            slug: "c",
+            date: "2026-01-01",
+            event: "Epitech Summit Lille",
+          }),
+        ],
+      },
+    ]);
+    const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+    await mkdir(path.join(publicDir, "experience"));
+    await writeFile(path.join(publicDir, "experience", "axa-france.webp"), "");
+    const [talk] = await getTalks("fr", "2026-11-20", dir, publicDir);
+    expect(talk?.sessions.map((s) => [s.logo, s.monogram])).toEqual([
+      ["/experience/axa-france.webp", "E"],
+      [undefined, "DL"],
+      [undefined, "ES"],
+    ]);
+  });
+
+  it("fails when a session logo file is missing", async () => {
+    const dir = await conferences([
+      {
+        slug: "t",
+        title: { fr: "T" },
+        abstract: { fr: "R." },
+        sessions: [talkSession({ slug: "a", logo: "nope.webp" })],
+      },
+    ]);
+    const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+    await expect(getTalks("fr", "2026-11-20", dir, publicDir)).rejects.toThrow(
+      /conferences\.json.*0\.sessions\.0\.logo.*public\/experience\/nope\.webp/,
+    );
+  });
+
+  it("features the soonest upcoming session, else the most recent", async () => {
+    const dir = await conferences([
+      {
+        slug: "t",
+        title: { fr: "T" },
+        abstract: { fr: "R." },
+        sessions: [
+          talkSession({ slug: "jan", date: "2026-01-01" }),
+          talkSession({ slug: "sep", date: "2026-09-01" }),
+          talkSession({ slug: "jul", date: "2026-07-01" }),
+        ],
+      },
+    ]);
+    const [soon] = await getTalks("fr", "2026-06-01", dir);
+    expect(soon?.sessions[soon.featured]?.slug).toBe("jul");
+    const [later] = await getTalks("fr", "2027-01-01", dir);
+    expect(later?.sessions[later.featured]?.slug).toBe("sep");
+  });
+
   it("falls back to French for a talk without an English translation", async () => {
     const dir = await conferences(talks);
     const result = await getTalks("en", "2026-11-20", dir);
