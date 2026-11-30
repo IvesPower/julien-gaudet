@@ -79,14 +79,18 @@ export function CarouselControls({
   );
 
   if (!hydrated) return null;
+  // `aria-disabled` rather than `disabled`: a disabled button drops the
+  // keyboard focus to <body> when the end of the track is reached.
   return (
     <div className={styles.controls}>
       <button
         type="button"
         className={styles.arrow}
         aria-label={t("previousPoster")}
-        disabled={active === 0}
-        onClick={() => go(active - 1)}
+        aria-disabled={active === 0}
+        onClick={() => {
+          if (!(active === 0)) go(active - 1);
+        }}
       >
         <span aria-hidden="true">←</span>
       </button>
@@ -102,8 +106,10 @@ export function CarouselControls({
         type="button"
         className={styles.arrow}
         aria-label={t("nextPoster")}
-        disabled={active === count - 1}
-        onClick={() => go(active + 1)}
+        aria-disabled={active === count - 1}
+        onClick={() => {
+          if (!(active === count - 1)) go(active + 1);
+        }}
       >
         <span aria-hidden="true">→</span>
       </button>

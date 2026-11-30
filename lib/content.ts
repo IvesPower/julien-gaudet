@@ -266,6 +266,7 @@ async function loadPhotoCollection(
   locale: AppLocale,
   contentDir: string,
   publicDir: string,
+  checkFiles = true,
 ): Promise<ResolvedPhoto[]> {
   const { json: file, publicSubdir } = photoCollections[collection];
   const photos = validate(photosSchema, await readJson(contentDir, file), file);
@@ -278,14 +279,16 @@ async function loadPhotoCollection(
           "expected <id>.jpg: run pnpm photos:meta",
         );
       }
-      try {
-        await access(path.join(publicDir, publicSubdir, p.file));
-      } catch {
-        throw new ContentError(
-          file,
-          `${index}.file`,
-          `missing file public/${publicSubdir}/${p.file}`,
-        );
+      if (checkFiles) {
+        try {
+          await access(path.join(publicDir, publicSubdir, p.file));
+        } catch {
+          throw new ContentError(
+            file,
+            `${index}.file`,
+            `missing file public/${publicSubdir}/${p.file}`,
+          );
+        }
       }
       return {
         id: p.id,
@@ -520,14 +523,25 @@ export async function getHome(
       (p) =>
         p.image && "collection" in p.image && p.image.collection === collection,
     );
-  const [gallery, conferences, projects] = await Promise.all([
-    cites("photos")
-      ? getPhotos(locale, contentDir, publicDir).then(
-          (photos) => new Map(photos.map((photo) => [photo.id, photo])),
+  // The served files are not checked: the home regenerates daily in a
+  // function built without public/photos (next.config.ts); the photo and
+  // talks pages check them at build time.
+  const photoIndex = async (collection: PhotoCollection) =>
+    new Map(
+      (
+        await loadPhotoCollection(
+          collection,
+          locale,
+          contentDir,
+          publicDir,
+          false,
         )
-      : new Map<string, ResolvedPhoto>(),
+      ).map((photo) => [photo.id, photo]),
+    );
+  const [gallery, conferences, projects] = await Promise.all([
+    cites("photos") ? photoIndex("gallery") : new Map<string, ResolvedPhoto>(),
     cites("conferences")
-      ? getConferencePhotos(locale, contentDir, publicDir)
+      ? photoIndex("conferences")
       : new Map<string, ResolvedPhoto>(),
     home.posters.some((p) => p.section === "projects")
       ? getProjects(locale, contentDir)

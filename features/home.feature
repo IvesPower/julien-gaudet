@@ -75,3 +75,10 @@ Feature: Home page
       | 375   |
       | 1024  |
       | 1440  |
+
+  Scenario: The keyboard keeps its place at the end of the posters
+    When I open "/fr"
+    And I focus the button "Affiche suivante"
+    And I press "Enter" 4 times
+    Then the focused element is the button "Affiche suivante"
+    And the button "Affiche suivante" is disabled

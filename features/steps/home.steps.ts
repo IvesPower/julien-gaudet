@@ -76,3 +76,16 @@ Then(
     ).toHaveCount(0);
   },
 );
+
+When(
+  "I press {string} {int} times",
+  async ({ page }, key: string, times: number) => {
+    for (let i = 0; i < times; i++) {
+      // oxlint-disable-next-line no-await-in-loop -- key presses are sequential.
+      await page.keyboard.press(key);
+      // Let each scroll settle before the next press.
+      // oxlint-disable-next-line no-await-in-loop -- see above.
+      await page.waitForTimeout(400);
+    }
+  },
+);

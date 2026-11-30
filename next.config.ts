@@ -13,8 +13,13 @@ const nextConfig: NextConfig = {
   // The tracer cannot tell that the ISR pages only check the public photo
   // folders for existence, so it would bundle every file of public/photos into
   // both functions. Conferences still needs public/conferences (checked at each
-  // regeneration); the podcast page reads no photo at all.
+  // regeneration); the podcast page reads no photo at all. The home reads the
+  // gallery data without checking its files (lib/content.ts getHome), but its
+  // upcoming talk still checks public/conferences through getTalks. Keys match
+  // routes as substrings: "/[locale]" also matches every page below it, which
+  // is harmless as long as no other ISR page reads public/photos.
   outputFileTracingExcludes: {
+    "/\\[locale\\]": ["public/photos/**/*"],
     "/\\[locale\\]/conferences": ["public/photos/**/*"],
     "/\\[locale\\]/podcast": ["public/photos/**/*", "public/conferences/**/*"],
   },

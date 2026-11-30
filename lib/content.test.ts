@@ -633,6 +633,19 @@ describe("getHome", () => {
     });
   });
 
+  it("does not need the served photo files", async () => {
+    // The home's ISR function is built without public/photos (next.config.ts):
+    // the photo and talks pages already check the files at build time.
+    const { contentDir } = await homeDirs({
+      hero,
+      posters: [poster("photo", { image: { collection: "photos", id: "a" } })],
+    });
+    const emptyPublic = await mkdtemp(path.join(tmpdir(), "public-"));
+    const [photoPoster] = (await getHome("fr", contentDir, emptyPublic))
+      .posters;
+    expect(photoPoster?.image?.src).toBe("/photos/a.jpg");
+  });
+
   it("fails on an unknown photo id", async () => {
     const { contentDir, publicDir } = await homeDirs({
       hero,
