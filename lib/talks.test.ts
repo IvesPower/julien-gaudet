@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   compareSessionDates,
+  getNextSession,
   isUpcoming,
   orderTalks,
   sessionLastDay,
@@ -106,5 +107,31 @@ describe("orderTalks", () => {
       "2026-01-13T18:30",
       "2025-11",
     ]);
+  });
+});
+
+/** A talk whose sessions are given as [date, upcoming] pairs. */
+const talk = (slug: string, sessions: Array<[string, boolean]>) => ({
+  slug,
+  sessions: sessions.map(([date, upcoming]) => ({ date, upcoming })),
+});
+
+describe("getNextSession", () => {
+  it("returns the earliest upcoming session across talks", () => {
+    const later = talk("later", [["2027-05-10", true]]);
+    const sooner = talk("sooner", [
+      ["2027-06-01", true],
+      ["2027-03-02", true],
+      ["2026-01-10", false],
+    ]);
+    const next = getNextSession([later, sooner]);
+    expect(next?.talk.slug).toBe("sooner");
+    expect(next?.session.date).toBe("2027-03-02");
+  });
+
+  it("returns undefined when nothing is upcoming", () => {
+    expect(getNextSession([talk("past", [["2026-11-26", false]])])).toBe(
+      undefined,
+    );
   });
 });
