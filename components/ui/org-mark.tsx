@@ -1,31 +1,30 @@
 import Image from "next/image";
-import type { ResolvedExperience } from "@/lib/content";
 import styles from "./org-mark.module.css";
 
 /**
- * The organisation tile: its logo, else its monogram. Decorative: the
- * organisation name is always written next to it.
+ * An organisation or event tile: its logo, else its monogram. Decorative:
+ * the name is always written next to it.
  */
 export function OrgMark({
-  entry,
+  mark,
   size,
 }: {
-  entry: Pick<ResolvedExperience, "logo" | "monogram">;
+  mark: { logo?: string; monogram: string };
   size: "rail" | "panel";
 }) {
   return (
     <span className={styles[size]} aria-hidden="true">
-      {entry.logo ? (
+      {mark.logo ? (
         <span className={styles.logo}>
           <Image
-            src={entry.logo}
+            src={mark.logo}
             alt=""
             fill
             sizes={size === "rail" ? "22px" : "38px"}
           />
         </span>
       ) : (
-        <span className={styles.monogram}>{entry.monogram}</span>
+        <span className={styles.monogram}>{mark.monogram}</span>
       )}
     </span>
   );

@@ -12,6 +12,7 @@ import {
 } from "react";
 import { useTranslations } from "next-intl";
 import {
+  keepInView,
   replaceAnchor,
   useDesktop,
   usePanelHash,
@@ -130,14 +131,7 @@ export function ExperienceRailLink({
   useEffect(() => {
     const item = link.current;
     const rail = item?.closest("nav");
-    if (!selected || !item || !rail) return;
-    const box = item.getBoundingClientRect();
-    const top = box.top - rail.getBoundingClientRect().top + rail.scrollTop;
-    const bottom = top + box.height;
-    if (top < rail.scrollTop) rail.scrollTop = top;
-    else if (bottom > rail.scrollTop + rail.clientHeight) {
-      rail.scrollTop = bottom - rail.clientHeight;
-    }
+    if (selected && item && rail) keepInView(item, rail);
   }, [selected]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {

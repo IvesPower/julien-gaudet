@@ -55,3 +55,18 @@ export function replaceAnchor(slug: string): void {
   window.history.replaceState(window.history.state, "", `#${slug}`);
   window.dispatchEvent(new Event(ANCHOR_EVENT));
 }
+
+/**
+ * Scrolls `container` (a rail with its own scroll area) just enough to show
+ * `item`; the page itself does not move.
+ */
+export function keepInView(item: HTMLElement, container: HTMLElement): void {
+  const box = item.getBoundingClientRect();
+  const top =
+    box.top - container.getBoundingClientRect().top + container.scrollTop;
+  const bottom = top + box.height;
+  if (top < container.scrollTop) container.scrollTop = top;
+  else if (bottom > container.scrollTop + container.clientHeight) {
+    container.scrollTop = bottom - container.clientHeight;
+  }
+}

@@ -125,7 +125,14 @@
       "tickets": "Réserver ma place",
       "post": "Post LinkedIn",
       "slides": "Slides"
-    }
+    },
+    "rail": "Liste des talks",
+    "previous": "Talk précédent",
+    "next": "Talk suivant",
+    "sessions": "Sessions de ce talk",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "photo": "Photo {n} sur {total}",
+    "avatarStageAlt": "Julien en pâte à modeler, au pupitre"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

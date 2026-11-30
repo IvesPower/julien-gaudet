@@ -125,7 +125,14 @@
       "tickets": "Book a seat",
       "post": "LinkedIn post",
       "slides": "Slides"
-    }
+    },
+    "rail": "Talk list",
+    "previous": "Previous talk",
+    "next": "Next talk",
+    "sessions": "Sessions of this talk",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "photo": "Photo {n} of {total}",
+    "avatarStageAlt": "Clay Julien at the lectern"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

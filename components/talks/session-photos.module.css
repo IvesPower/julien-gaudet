@@ -1,0 +1,50 @@
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* At least this tall: a long title and many chips grow the page rather
+   than squeeze the photo. */
+[data-enhanced] .photos {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+}
+
+[data-enhanced] .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.thumb {
+  box-sizing: border-box;
+  width: 56px;
+  height: 40px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--thumb-border);
+  border-radius: 8px;
+  background: var(--color-text);
+  cursor: pointer;
+}
+
+.thumb[aria-current="true"] {
+  border-color: var(--color-white);
+}
+
+/* Thumbnails keep their ratio too. */
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

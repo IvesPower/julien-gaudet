@@ -4,7 +4,7 @@ import type { ResolvedExperience } from "@/lib/content";
 import { formatPeriod } from "@/lib/format-period";
 import { langAttr } from "@/lib/lang-attr";
 import styles from "./experience-entry.module.css";
-import { OrgMark } from "./org-mark";
+import { OrgMark } from "@/components/ui/org-mark";
 
 /** One job or degree, drawn as the mockup's dark detail panel. */
 export async function ExperienceEntry({
@@ -24,7 +24,7 @@ export async function ExperienceEntry({
     : kind;
   return (
     <article id={entry.slug} className={styles.entry}>
-      <OrgMark entry={entry} size="panel" />
+      <OrgMark mark={entry} size="panel" />
       <div className={styles.heading}>
         <p className={styles.kicker}>
           {label} ·{" "}
