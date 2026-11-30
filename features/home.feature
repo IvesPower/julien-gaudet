@@ -34,14 +34,25 @@ Feature: Home page
       | Photo : ouvrir la page        | /fr/photo       |
       | Pizza Ananar : ouvrir la page | /fr/podcast     |
 
-  Scenario: The arrows move through the posters
+  Scenario: The posters loop in both directions
     When I open "/fr"
-    Then the button "Affiche précédente" is disabled
-    When I click the button "Affiche suivante"
-    Then the posters have scrolled
-    When I click the button "Affiche suivante" 3 more times
-    Then the button "Affiche suivante" is disabled
+    Then the current poster is "Parcours : ouvrir la page"
+    When I click the button "Affiche précédente"
+    Then the current poster is "Pizza Ananar : ouvrir la page"
+    When I click the button "Affiche suivante" 2 more times
+    Then the current poster is "Conférences : ouvrir la page"
     And the button "Affiche précédente" is enabled
+    And the button "Affiche suivante" is enabled
+
+  Scenario: Dragging moves to the next poster
+    When I open "/fr"
+    And I drag the posters 300 pixels to the left
+    Then the current poster is "Conférences : ouvrir la page"
+    And the URL path is "/fr"
+
+  Scenario: The centre poster has no drop shadow
+    When I open "/fr"
+    Then the current poster casts no drop shadow
 
   Scenario: Posters without JavaScript
     Then without JavaScript "/en" lists 5 posters and no button "Next poster"
@@ -76,9 +87,31 @@ Feature: Home page
       | 1024  |
       | 1440  |
 
-  Scenario: The keyboard keeps its place at the end of the posters
+  Scenario: The keyboard keeps its place on the arrows
     When I open "/fr"
     And I focus the button "Affiche suivante"
-    And I press "Enter" 4 times
+    And I press "Enter" 5 times
     Then the focused element is the button "Affiche suivante"
-    And the button "Affiche suivante" is disabled
+    And the current poster is "Parcours : ouvrir la page"
+
+  Scenario Outline: The contact illustration only shows when it has room
+    Given the viewport is <width> pixels wide
+    When I open "/fr"
+    Then the contact illustration is <state>
+
+    Examples:
+      | width | state   |
+      | 375   | hidden  |
+      | 1024  | hidden  |
+      | 1440  | visible |
+
+  Scenario Outline: The home avatar keeps a gap above the posters at <width> by <height> pixels
+    Given the viewport is <width> by <height> pixels
+    When I open "/fr"
+    Then the home avatar ends at least 24 pixels above the posters
+
+    Examples:
+      | width | height |
+      | 375   | 667    |
+      | 375   | 812    |
+      | 768   | 1024   |

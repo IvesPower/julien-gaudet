@@ -7,7 +7,7 @@ La page `/` (`/fr`, `/en`) a trois écrans : le premier écran (avatar au bureau
 1. **Fichier** : `content/home.json`.
 2. **Schéma** : [`lib/schemas.ts`](../../lib/schemas.ts) (`homeSchema`, `posterSchema`, `posterImageSchema`).
 3. **Chargeur** : `getHome(locale)` dans [`lib/content.ts`](../../lib/content.ts) valide le fichier, résout les textes, relie chaque affiche à sa page et retrouve ses images dans les collections de photos.
-4. **Page** : `app/[locale]/page.tsx` affiche [`components/home/`](../../components/home/) : `HomeHero` (et `UpcomingBanner`), `PosterCarousel` (et `CarouselControls`, seul composant client), `ContactBlock`.
+4. **Page** : `app/[locale]/page.tsx` affiche [`components/home/`](../../components/home/) : `HomeHero` (et `UpcomingBanner`), `PosterCarousel` (et `PosterStack`, seul composant client), `ContactBlock`.
 
 Les libellés d'interface (flèches, « Découvrir », « À venir », bloc contact, texte alternatif de l'avatar) sont dans `messages/*.json`, clé `HomePage`.
 
@@ -36,13 +36,17 @@ Sous la navigation, sur le premier écran et à partir de 760 px : la prochaine 
 
 ## Carrousel
 
-- **Sans JavaScript** : une liste `<ol>` de liens dans une piste horizontale à `scroll-snap`. Glisser au doigt, au trackpad, Maj + molette et Tab fonctionnent. Pas de boucle.
-- **Défilement lié** (`animation-timeline: view()`) : l'affiche au centre est en taille pleine avec son panneau (description, appel à l'action) ; les autres sont réduites, assombries, avec leur titre. Sans prise en charge, ou avec `prefers-reduced-motion`, toutes les affiches ont la même taille et montrent leur panneau.
-- **Avec JavaScript** : `CarouselControls` ajoute les flèches (désactivées aux extrémités) et les points (décoratifs). Le glisser à la souris n'est pas implémenté.
+Décision du 30 novembre 2026 (Julien) : le carrousel suit la maquette, infini et en profondeur.
+
+- **Sans JavaScript** : une liste `<ol>` de liens dans une rangée horizontale à `scroll-snap`. Glisser au doigt, au trackpad, Maj + molette et Tab fonctionnent ; toutes les affiches montrent leur panneau.
+- **Avec JavaScript** : `PosterStack` (composant client) remplace la liste par la pile de la maquette. L'affiche du centre est en taille pleine avec son panneau (description, appel à l'action) ; ses voisines rétrécissent (échelles 1 ; 0,8 ; 0,66), se touchent, passent derrière et s'assombrissent, avec leur titre. Au plus deux voisines de chaque côté sont visibles ; les autres sont `inert`. La pile boucle dans les deux sens : chaque affiche est rendue deux fois sur un anneau de 2 × N emplacements, pour que celle qui change de côté passe cachée. Flèches, points (décoratifs) et glisser à la souris ou au doigt ; un glisser ne suit pas le lien de l'affiche.
+- Les affiches n'ont pas d'ombre portée, seulement le relief « pâte à modeler » intérieur (`--shadow-poster`).
+- Avec `prefers-reduced-motion`, les affiches changent de place sans transition.
+- Sur un écran étroit, la hauteur des affiches est plafonnée pour que leurs voisines restent visibles.
 
 ## Bloc contact
 
-Panneau rouille (titre, présentation, avatar qui salue, liens réseaux) et, en attendant le formulaire du lot 5, un bouton « Écrire un e-mail » vers l'adresse de `content/profile.json`. Liens réseaux : LinkedIn, puis Sessionize et Instagram seulement s'ils sont renseignés dans `profile.json`. Le bouton Contact de la navigation mène à cette section (`/#contact`).
+Panneau rouille (titre, présentation, avatar qui salue, liens réseaux). L'avatar n'apparaît que si le panneau lui laisse une colonne à côté du texte (requête de conteneur, 560 px de contenu) ; sinon il recouvrirait le titre et, en attendant le formulaire du lot 5, un bouton « Écrire un e-mail » vers l'adresse de `content/profile.json`. Liens réseaux : LinkedIn, puis Sessionize et Instagram seulement s'ils sont renseignés dans `profile.json`. Le bouton Contact de la navigation mène à cette section (`/#contact`).
 
 ## Images de l'interface
 

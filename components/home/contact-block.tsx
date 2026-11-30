@@ -33,7 +33,7 @@ export async function ContactBlock({ profile }: { profile: Profile }) {
             sizes="300px"
             className={styles.avatar}
           />
-          <div>
+          <div className={styles.copy}>
             <span className={styles.icon} aria-hidden="true">
               <svg
                 width="24"

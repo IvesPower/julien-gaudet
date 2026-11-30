@@ -36,19 +36,60 @@ When(
   },
 );
 
-Then("the button {string} is disabled", async ({ page }, name: string) => {
-  await expect(page.getByRole("button", { name, exact: true })).toBeDisabled();
-});
-
 Then("the button {string} is enabled", async ({ page }, name: string) => {
   await expect(page.getByRole("button", { name, exact: true })).toBeEnabled();
 });
 
-Then("the posters have scrolled", async ({ page }) => {
-  await expect
-    .poll(() => page.locator("#poster-track").evaluate((el) => el.scrollLeft))
-    .toBeGreaterThan(0);
+Then("the current poster is {string}", async ({ page }, name: string) => {
+  await expect(
+    page.locator("[data-current]").getByRole("link", { name, exact: true }),
+  ).toBeVisible();
 });
+
+When(
+  "I drag the posters {int} pixels to the left",
+  async ({ page }, distance: number) => {
+    const stage = page.locator("[data-carousel-stage]");
+    await stage.scrollIntoViewIfNeeded();
+    const box = await stage.boundingBox();
+    if (!box) throw new Error("no carousel stage");
+    const y = box.y + box.height / 2;
+    const x = box.x + box.width / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - distance / 2, y, { steps: 5 });
+    await page.mouse.move(x - distance, y, { steps: 5 });
+    await page.mouse.up();
+  },
+);
+
+Then("the current poster casts no drop shadow", async ({ page }) => {
+  const shadow = await page
+    .locator("[data-current] a")
+    .evaluate((el) => getComputedStyle(el).boxShadow);
+  // Every layer of the shadow must be inset (the clay relief only).
+  const layers = shadow === "none" ? [] : shadow.split(/,(?![^(]*\))/);
+  expect(layers.filter((layer) => !layer.includes("inset"))).toEqual([]);
+});
+
+Then("the contact illustration is {word}", async ({ page }, state: string) => {
+  const image = page.locator("#contact img");
+  await (state === "visible"
+    ? expect(image).toBeVisible()
+    : expect(image).toBeHidden());
+});
+
+Then(
+  "the home avatar ends at least {int} pixels above the posters",
+  async ({ page }, gap: number) => {
+    const avatar = await page
+      .locator('section[aria-labelledby="hero-title"] img')
+      .boundingBox();
+    const posters = await page.locator("#start").boundingBox();
+    if (!avatar || !posters) throw new Error("missing avatar or posters");
+    expect(posters.y - (avatar.y + avatar.height)).toBeGreaterThanOrEqual(gap);
+  },
+);
 
 Then(
   "without JavaScript {string} lists {int} posters and no button {string}",

@@ -1,10 +1,18 @@
 .section {
-  --ch: max(260px, min(480px, calc(100vh - 330px)));
+  /* The mockup's height, capped on narrow screens so the neighbours of the
+     centre poster stay in view (width = 0.667 × height). */
+  --poster-height: max(
+    260px,
+    min(480px, calc(100vh - 330px), calc((100vw - 96px) * 1.5))
+  );
+  --poster-width: calc(var(--poster-height) * 0.667);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-height: 100vh;
   padding: 132px 0 28px;
+  /* The stack's outer posters run past the screen edges. */
+  overflow-x: clip;
   background: var(--color-surface);
   /* The section's own top padding clears the header: land on its top edge. */
   scroll-margin-top: calc(-1 * var(--header-offset));
@@ -25,14 +33,13 @@
   color: var(--color-text-muted);
 }
 
-/* Native horizontal scroll: swipe, trackpad, Shift + wheel and Tab all work
-   without JavaScript. The padding lets the first and last posters reach the
-   centre. */
+/* Without JavaScript: a row of posters that scrolls natively (swipe,
+   trackpad, Shift + wheel, Tab). */
 .track {
   display: flex;
   gap: 24px;
   margin: 0;
-  padding: 40px calc(50% - var(--ch) * 0.333);
+  padding: 40px calc(50% - var(--poster-width) / 2);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -46,9 +53,43 @@
 
 .item {
   flex: none;
-  width: calc(var(--ch) * 0.667);
-  height: var(--ch);
+  width: var(--poster-width);
+  height: var(--poster-height);
   scroll-snap-align: center;
+}
+
+/* With JavaScript: the mockup's stack. Each slot is placed by PosterStack
+   (translate, scale, z-index, opacity); the centre one is [data-current]. */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: calc(var(--poster-height) + 48px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--poster-width);
+  height: var(--poster-height);
+  margin-top: calc(var(--poster-height) / -2);
+  margin-left: calc(var(--poster-width) / -2);
+  filter: brightness(0.72) saturate(0.8);
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity 300ms,
+    filter 300ms;
+}
+
+.slot[data-current] {
+  filter: none;
 }
 
 .poster {
@@ -58,16 +99,18 @@
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--color-text);
-  box-shadow: var(--shadow-poster-current);
+  /* Clay relief only: no drop shadow under the poster. */
+  box-shadow: var(--shadow-poster);
   color: var(--color-white);
   text-decoration: none;
+  -webkit-user-drag: none;
 }
 
 .poster:hover {
   color: var(--color-white);
 }
 
-.item[data-section="podcast"] .poster {
+.poster[data-section="podcast"] {
   background: var(--color-bg);
   color: var(--color-text);
 }
@@ -78,6 +121,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 300ms var(--ease-out);
+}
+
+.slot[data-current] .poster:hover .cover {
+  transform: scale(1.04);
 }
 
 /* The podcast logo on its light poster. */
@@ -110,7 +158,7 @@
   height: 44px;
 }
 
-.item[data-section="podcast"] .chip {
+.poster[data-section="podcast"] .chip {
   background: var(--glass-bg);
   border: var(--glass-border);
   box-shadow: var(--shadow-glass);
@@ -130,7 +178,7 @@
   white-space: pre-line;
 }
 
-/* Kicker and title, shown on the side posters only (see the animations). */
+/* Kicker and title: on the side posters of the stack. */
 .caption {
   position: absolute;
   right: 22px;
@@ -139,6 +187,15 @@
   display: none;
   flex-direction: column;
   gap: 4px;
+}
+
+.slot .caption {
+  display: flex;
+  transition: opacity 250ms;
+}
+
+.slot[data-current] .caption {
+  opacity: 0;
 }
 
 .kicker {
@@ -155,7 +212,8 @@
   letter-spacing: -0.03em;
 }
 
-/* Description and call to action, on the centred poster. */
+/* Description and call to action: on every poster of the plain row, on the
+   centre poster of the stack. */
 .panel {
   composes: glassDark from "../ui/materials.module.css";
   position: absolute;
@@ -166,7 +224,20 @@
   color: var(--color-white);
 }
 
-.item[data-section="podcast"] .panel {
+.slot .panel {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 300ms 140ms,
+    transform 420ms 140ms var(--ease-out);
+}
+
+.slot[data-current] .panel {
+  opacity: 1;
+  transform: none;
+}
+
+.poster[data-section="podcast"] .panel {
   background: var(--poster-panel-accent-bg);
 }
 
@@ -194,79 +265,6 @@
   font-weight: 500;
 }
 
-/* Where an animation can follow each poster's position in the track, the
-   centred poster is full size with its panel, the others smaller and dimmer
-   with their title. Elsewhere (and with reduced motion), every poster has
-   the same size and shows its panel. */
-@supports (animation-timeline: view()) {
-  /* Named on the item: the poster clips its content, which makes it the
-     nearest scroller of the caption and panel for an anonymous view(). */
-  .item {
-    view-timeline: --poster inline;
-    animation: poster-focus linear both;
-    animation-timeline: --poster;
-  }
-
-  .caption {
-    display: flex;
-    animation: side-only linear both;
-    animation-timeline: --poster;
-  }
-
-  .panel {
-    animation: centre-only linear both;
-    animation-timeline: --poster;
-  }
-}
-
-/* A poster's view progress runs over the track width plus its own: the
-   centre is 50 %, a neighbour is roughly 20 % away on a wide screen and 40 %
-   on a phone, so the change is kept within 12 % of the centre. */
-@keyframes poster-focus {
-  0%,
-  38%,
-  62%,
-  100% {
-    filter: brightness(0.72) saturate(0.8);
-    scale: 0.8;
-  }
-
-  50% {
-    filter: none;
-    scale: 1;
-  }
-}
-
-@keyframes side-only {
-  0%,
-  40%,
-  60%,
-  100% {
-    opacity: 1;
-  }
-
-  46%,
-  54% {
-    opacity: 0;
-  }
-}
-
-@keyframes centre-only {
-  0%,
-  40%,
-  60%,
-  100% {
-    opacity: 0;
-    translate: 0 24px;
-  }
-
-  46%,
-  54% {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
 .controls {
   display: flex;
   justify-content: center;
@@ -286,12 +284,6 @@
   cursor: pointer;
 }
 
-.arrow[aria-disabled="true"] {
-  color: var(--color-text-muted);
-  cursor: default;
-  opacity: 0.5;
-}
-
 .dots {
   display: flex;
   gap: 8px;
@@ -304,7 +296,7 @@
   height: 8px;
   border-radius: 4px;
   background: var(--dot-bg);
-  transition: width var(--duration-slow) var(--ease-out);
+  transition: width 300ms;
 }
 
 .dotActive {

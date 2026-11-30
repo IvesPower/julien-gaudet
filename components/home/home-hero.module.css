@@ -131,8 +131,10 @@
     transform: translateX(-50%);
   }
 
+  /* A gap above the posters, and room for the text block above it. */
   .avatar {
-    width: min(94vw, 720px, calc((100vh - 400px) * 1.51));
+    bottom: 32px;
+    width: min(94vw, 720px, max(240px, calc((100vh - 500px) * 1.51)));
   }
 }
 
