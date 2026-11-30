@@ -1,13 +1,13 @@
 # Conférences
 
-La page `/conferences` (`/en/talks` en anglais) liste chaque talk et chacune de ses sessions. Tout vient de `content/conferences.json`. Ajouter un talk ou une session ne touche pas au code. Les formats de date affichés sur la page seront finalisés au lot d'intégration UI.
+La page `/conferences` (`/en/talks` en anglais) liste chaque talk et chacune de ses sessions. Tout vient de `content/conferences.json`. Ajouter un talk ou une session ne touche pas au code. Les dates sont écrites en toutes lettres (« 12 juin 2026 18:30 »), avec la précision du fichier.
 
 ## Le chemin du contenu
 
 1. **Fichier** : `content/conferences.json`, un tableau de talks.
 2. **Schéma** : [`lib/schemas.ts`](../../lib/schemas.ts) (`talkSchema`, `talkSessionSchema`, `talksSchema`). Les types en sont dérivés.
 3. **Chargeur** : `getTalks(locale)` dans [`lib/content.ts`](../../lib/content.ts) valide le fichier, résout les textes dans la langue de la page, rattache les photos et calcule « à venir / passé ». Le tri et le calcul de date sont dans [`lib/talks.ts`](../../lib/talks.ts).
-4. **Page statique** : `app/[locale]/conferences/page.tsx` affiche [`components/talk-article.tsx`](../../components/talk-article.tsx) (un talk) qui contient [`components/talk-session.tsx`](../../components/talk-session.tsx) (une session).
+4. **Page statique** : `app/[locale]/conferences/page.tsx` affiche le rail ([`components/talks/talks-rail.tsx`](../../components/talks/talks-rail.tsx)) et chaque talk ([`components/talks/talk-article.tsx`](../../components/talks/talk-article.tsx)), qui contient ses sessions ([`components/talks/talk-session.tsx`](../../components/talks/talk-session.tsx)).
 
 ## Talk et session
 
@@ -77,6 +77,16 @@ Une session qui cite un `id` inconnu fait échouer le build (`unknown photo "<id
 ## Ancres
 
 Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'ancre `#<slug de la session>` (sur son `<li>`). Une ancre de talk ouvre le talk sur sa **session mise en avant** : la prochaine session à venir, sinon la plus récente. Une ancre de session ouvre son talk sur cette session. Une ancre inconnue ouvre le premier talk. Les sections « à venir » et « passé » ont `#talks-upcoming` et `#talks-past`. Il n'y a pas de page par talk : tout est sur `/conferences`.
+
+## Affichage
+
+La page a trois états, comme le Parcours (voir [`experience.md`](experience.md)) :
+
+- **Sans JavaScript, ou avant l'hydratation, sur ordinateur** : le rail est une table des matières collante, chaque talk est affiché avec toutes ses sessions (une scène sombre avec les photos ou l'avatar au pupitre, puis une carte blanche avec la date, le lieu, les intervenants et les liens).
+- **Avec JavaScript, sur ordinateur** (`[data-enhanced]`) : le rail choisit un talk, affiché seul dans un panneau qui remplit l'écran ; flèches et compteur (`01 / 03`) passent de talk en talk ; des pastilles sous le titre choisissent la session ; une session à plusieurs photos montre une photo à la fois et des vignettes. Les photos ne sont jamais recadrées.
+- **Téléphone (≤ 760 px)** : pas de rail, pas de pastilles ni de vignettes ; tout est empilé.
+
+Une entrée du rail est dessinée à partir de la **session mise en avant** du talk : sa date, sa tuile (`logo` ou `monogram`), son événement et le nombre de sessions. Le code client est dans [`components/talks/talks-explorer.tsx`](../../components/talks/talks-explorer.tsx) et [`components/talks/session-photos.tsx`](../../components/talks/session-photos.tsx) ; la logique pure (ancre → talk et session) dans [`lib/talks-nav.ts`](../../lib/talks-nav.ts). Le lien principal d'une session (bouton rouille) est son replay ou sa billetterie ; les autres liens sont en verre clair.
 
 ## À venir et passé
 

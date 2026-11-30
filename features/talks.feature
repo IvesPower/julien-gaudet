@@ -1,6 +1,8 @@
 Feature: Talks page
   Every talk is one block listing each time it was given, with an anchor
-  per talk and per session.
+  per talk and per session. On a phone, or without JavaScript, every talk
+  and session is on the page; on a desktop with JavaScript, a rail picks the
+  talk shown in a single panel, and chips pick its session.
 
   Scenario Outline: Browse the talks
     When I open "<path>"
@@ -14,21 +16,92 @@ Feature: Talks page
       | /en/talks       | Talks       | Sessionize profile |
 
   Scenario: A talk given several times is a single block
+    Given the viewport is 375 pixels wide
     When I open "/fr/conferences"
     Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" lists 5 sessions
     And the page has exactly one block for that talk
 
-  Scenario: Share a direct link to a session
+  Scenario Outline: Share a direct link to a session at <width> pixels
+    Given the viewport is <width> pixels wide
     When I open "/fr/conferences#devlille-2026"
     Then the session "devlille-2026" is in view
     And the session "devlille-2026" has a link "Voir le replay" to "https://www.youtube.com/watch?v=eiWp1WDnSto&t=11s"
+
+    Examples:
+      | width |
+      | 375   |
+      | 1440  |
 
   Scenario: Talk photos stay out of the gallery
     When I open "/fr/photo"
     Then no image comes from "/conferences/"
 
   Scenario: The language of a session is shown only when it differs from the page
+    Given the viewport is 375 pixels wide
     When I open "/en/talks"
     Then the page does not contain "In English"
     When I open "/fr/conferences"
     Then the session "axa-summit-barcelona-2024" shows "En anglais"
+
+  Scenario: The talks without JavaScript
+    Then without JavaScript "/fr/conferences" lists 3 entries and no button "Talk suivant"
+
+  Scenario: Pick a talk, then a session
+    When I open "/fr/conferences"
+    Then the current entry contains "Don’t be mad, BMAD"
+    And the counter reads "01 / 03"
+    And the button "Talk précédent" is disabled
+    And the current session is "ikivia-2026"
+    When I pick "Concevons-nous toujours" in the rail "Liste des talks"
+    Then the URL hash is "#concevons-nous-toujours-des-applications-pour-les-humains"
+    And the counter reads "02 / 03"
+    And the current session is "devlille-2026"
+    When I pick the session "Epitech Summit Lille"
+    Then the URL hash is "#epitech-summit-lille-2026"
+    And the current session is "epitech-summit-lille-2026"
+    When I click the button "Talk suivant"
+    Then the current entry contains "Popover & Anchor position API"
+    And the button "Talk suivant" is disabled
+
+  Scenario: A talk anchor opens its featured session
+    When I open "/fr/conferences#dont-be-mad-bmad"
+    Then the current session is "ikivia-2026"
+
+  Scenario: A session anchor opens its talk on that session
+    When I open "/en/talks#axa-summit-seville-2025"
+    Then the counter reads "02 / 03"
+    And the current session is "axa-summit-seville-2025"
+
+  Scenario: An unknown anchor opens the first talk
+    When I open "/fr/conferences#nope"
+    Then the current session is "ikivia-2026"
+
+  Scenario: Browse the photos of a session
+    When I open "/fr/conferences#amsterdam-2026"
+    Then the session shows 1 photo and 4 thumbnails
+    And the shown photo is not cropped
+    When I click the button "Photo 2 sur 4"
+    Then the button "Photo 2 sur 4" is the current one
+    And the session shows 1 photo and 4 thumbnails
+
+  Scenario: A session without photo shows the avatar
+    When I open "/fr/conferences#ikivia-2026"
+    Then the session shows the image "Julien en pâte à modeler, au pupitre" and no thumbnail
+
+  Scenario: From desktop to phone without reloading
+    When I open "/fr/conferences"
+    And the viewport becomes 375 pixels wide
+    Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 5 sessions
+    And the list "Sessions de ce talk" is not visible
+    And no button "Photo 2 sur 4" is visible
+
+  Scenario Outline: The talks page at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/en/talks"
+    Then the page does not scroll horizontally
+    And the page has no accessibility violations
+
+    Examples:
+      | width |
+      | 375   |
+      | 1440  |

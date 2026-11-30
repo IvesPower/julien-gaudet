@@ -157,7 +157,7 @@ Then(
   "the talk {string} lists {int} sessions",
   async ({ page }, slug: string, count: number) => {
     lastTalkSlug = slug;
-    await expect(page.locator(`article[id="${slug}"] > ul > li`)).toHaveCount(
+    await expect(page.locator(`article[id="${slug}"] li[id]`)).toHaveCount(
       count,
     );
   },
@@ -169,7 +169,11 @@ Then("the page has exactly one block for that talk", async ({ page }) => {
 });
 
 Then("the session {string} is in view", async ({ page }, slug: string) => {
-  await expect(page.locator(`li[id="${slug}"]`)).toBeInViewport();
+  // In the talks panel the <li> has no box of its own (display: contents):
+  // measure what it renders.
+  await expect(
+    page.locator(`li[id="${slug}"] > :visible`).first(),
+  ).toBeInViewport();
 });
 
 Then(

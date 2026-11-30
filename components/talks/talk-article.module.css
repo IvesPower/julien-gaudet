@@ -203,6 +203,8 @@
   color: var(--color-text);
 }
 
+/* The clay shadows of the dark and the white surfaces. The colours are on
+   the cells themselves, where contrast checkers can read them. */
 [data-enhanced] .talk::before,
 [data-enhanced] .talk::after {
   content: "";
@@ -211,13 +213,11 @@
 
 [data-enhanced] .talk::before {
   grid-area: 1 / 1 / 4 / 3;
-  background: var(--color-text);
   box-shadow: var(--shadow-clay-dark);
 }
 
 [data-enhanced] .talk::after {
   grid-area: 5 / 1 / 7 / 3;
-  background: var(--color-white);
   box-shadow: var(--shadow-clay-light);
 }
 
@@ -240,7 +240,7 @@
   grid-area: stage;
   min-height: 0;
   padding: 18px 20px 12px;
-  background: none;
+  border-radius: var(--radius) var(--radius) 0 0;
   box-shadow: none;
 }
 
@@ -258,6 +258,7 @@
 [data-enhanced] .title {
   grid-area: title;
   padding: 0 20px;
+  background: var(--color-text);
   color: var(--color-white);
   font-size: clamp(24px, 3vw, 44px);
   line-height: 1.05;
@@ -270,6 +271,8 @@
   gap: 6px;
   margin: 0;
   padding: 14px 20px 18px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--color-text);
   list-style: none;
 }
 
@@ -298,14 +301,22 @@
 [data-enhanced] .meta {
   grid-area: meta;
   padding: 18px 22px 6px;
+  border-radius: var(--radius) 0 0 0;
+  background: var(--color-white);
 }
 
 [data-enhanced] .abstract {
   grid-area: abstract;
+  /* The cell is the white surface: it fills its column. */
+  max-width: none;
   padding: 0 22px 18px;
+  border-radius: 0 0 0 var(--radius);
+  background: var(--color-white);
 }
 
 [data-enhanced] .links {
   grid-area: links;
   padding: 18px 22px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-white);
 }
