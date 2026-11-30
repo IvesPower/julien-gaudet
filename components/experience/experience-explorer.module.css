@@ -1,0 +1,37 @@
+/* Counter and arrows, top right of the panel (mockup). */
+.controls {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-white);
+}
+
+.counter {
+  margin-right: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.arrow {
+  composes: glassDark from "../ui/materials.module.css";
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  color: var(--color-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.arrow[aria-disabled="true"]:hover {
+  background: var(--glass-dark-bg);
+}

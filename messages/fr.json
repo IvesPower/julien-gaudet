@@ -57,7 +57,10 @@
       "freelance": "Freelance"
     },
     "present": "aujourd’hui",
-    "tags": "Technologies"
+    "tags": "Technologies",
+    "rail": "Chronologie",
+    "previous": "Élément précédent",
+    "next": "Élément suivant"
   },
   "ProjectsPage": {
     "title": "Projets",

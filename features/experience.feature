@@ -1,7 +1,10 @@
 Feature: Experience page
   The timeline lists jobs and education from the content files, newest first.
+  On a phone, or without JavaScript, every entry is on the page; on a desktop
+  with JavaScript, a rail picks the entry shown in a single panel.
 
-  Scenario Outline: Read the experience timeline
+  Scenario Outline: Read the experience timeline on a phone
+    Given the viewport is 375 pixels wide
     When I open "<path>"
     Then the main heading is "<heading>"
     And the section "<work>" lists 8 entries
@@ -9,9 +12,69 @@ Feature: Experience page
     And the first entry of "<work>" contains "AXA France"
     And the first entry of "<work>" contains "<current>"
     And the page has a link "LinkedIn" to "https://www.linkedin.com/in/juliengaudet/"
+    And the page does not scroll horizontally
     And the page has no accessibility violations
 
     Examples:
       | path           | heading    | work        | education | current      |
       | /fr/parcours   | Parcours   | Expériences | Formation | Poste actuel |
       | /en/experience | Experience | Experience  | Education | Current role |
+
+  Scenario: The timeline without JavaScript
+    Then without JavaScript "/fr/parcours" lists 12 entries and no button "Élément suivant"
+
+  Scenario: Pick an entry in the timeline
+    When I open "/fr/parcours"
+    Then the current entry contains "AXA France"
+    And the counter reads "01 / 12"
+    And the button "Élément précédent" is disabled
+    When I pick "BOLD" in the timeline
+    Then the current entry contains "BOLD"
+    And the URL hash is "#bold-2022"
+    And the counter reads "03 / 12"
+    When I click the button "Élément suivant"
+    Then the current entry contains "Néo Carbone"
+    And the URL hash is "#neo-carbone-2022"
+
+  Scenario: An anchor opens its entry
+    When I open "/en/experience#efficom-2017"
+    Then the current entry contains "Efficom"
+    And the counter reads "09 / 12"
+    And the selected timeline entry is in view
+
+  Scenario: An unknown anchor opens the first entry
+    When I open "/fr/parcours#nope"
+    Then the current entry contains "AXA France"
+
+  Scenario: The last entry has no next one
+    When I open "/fr/parcours#lycee-albert-chatelet-2009"
+    Then the counter reads "12 / 12"
+    And the button "Élément suivant" is disabled
+    And the button "Élément précédent" is enabled
+
+  Scenario: From desktop to phone without reloading
+    When I open "/fr/parcours"
+    And the viewport becomes 375 pixels wide
+    Then the section "Expériences" lists 8 entries
+
+  Scenario Outline: The experience page at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/en/experience"
+    Then the page does not scroll horizontally
+    And the page has no accessibility violations
+
+    Examples:
+      | width |
+      | 375   |
+      | 1440  |
+
+  Scenario: The skip link keeps the selected entry
+    When I open "/fr/parcours#bold-2022"
+    And I follow the skip link "Aller au contenu" with the keyboard
+    Then the current entry contains "BOLD"
+    And the counter reads "03 / 12"
+
+  Scenario: A tall entry stays above the footer on a short screen
+    Given the viewport is 800 by 600 pixels
+    When I open "/en/experience#bold-2022"
+    Then the current entry ends above the footer

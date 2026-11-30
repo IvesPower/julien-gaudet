@@ -26,7 +26,8 @@
         "en": "Speaker: DevLille 2026 opening keynote, Epitech Summit, AXA Summits, Devoxx (BOF)."
       }
     ],
-    "tags": ["React", "CSS", "Scrum", "GenAI"]
+    "tags": ["React", "CSS", "Scrum", "GenAI"],
+    "logo": "axa-france.webp"
   },
   {
     "kind": "work",
@@ -48,7 +49,8 @@
         "en": "New features for a C# ASP.NET MVC Core application for Phileo by Lesaffre."
       }
     ],
-    "tags": ["C#", "ASP.NET MVC"]
+    "tags": ["C#", "ASP.NET MVC"],
+    "logo": "lesaffre.webp"
   },
   {
     "kind": "work",
@@ -176,7 +178,8 @@
         "en": "Methods: Scrum, DevOps, TDD."
       }
     ],
-    "tags": ["React", ".NET Core", "Scrum", "DevOps"]
+    "tags": ["React", ".NET Core", "Scrum", "DevOps"],
+    "monogram": "T3"
   },
   {
     "kind": "work",
@@ -209,7 +212,8 @@
         "en": "WLangage WebDev, C# ASP.NET MVC 4.5 – Core 2, C# WPF .NET Core, HTML5, CSS3, JS, SQL."
       }
     ],
-    "tags": ["C#", "ASP.NET MVC", "WPF", "SQL"]
+    "tags": ["C#", "ASP.NET MVC", "WPF", "SQL"],
+    "logo": "lesaffre.webp"
   },
   {
     "kind": "work",
@@ -249,7 +253,8 @@
         "en": "Hosting"
       },
       "Support"
-    ]
+    ],
+    "logo": "ovh.webp"
   },
   {
     "kind": "education",
@@ -311,7 +316,8 @@
         "en": "Study report: migrating from a CASE tool to the .NET framework."
       }
     ],
-    "tags": ["C# .NET", "Java", "SQL"]
+    "tags": ["C# .NET", "Java", "SQL"],
+    "logo": "cesi.webp"
   },
   {
     "kind": "education",
@@ -335,7 +341,8 @@
         "en": "Sociology, art history, cultural industries analysis, communication."
       }
     ],
-    "tags": []
+    "tags": [],
+    "logo": "universite-de-lille.webp"
   },
   {
     "kind": "education",
@@ -352,6 +359,7 @@
         "en": "General baccalaureate, literature track."
       }
     ],
-    "tags": []
+    "tags": [],
+    "monogram": "AC"
   }
 ]

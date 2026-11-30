@@ -78,9 +78,9 @@ describe("getExperiences", () => {
 
   it("breaks a start tie with the end date, ongoing first", async () => {
     const dir = await timeline([
-      entry({ start: "2022-11", end: "2023-02" }),
-      entry({ start: "2022-11", end: "2024-01" }),
-      entry({ start: "2022-11" }),
+      entry({ start: "2022-11", end: "2023-02", org: "A" }),
+      entry({ start: "2022-11", end: "2024-01", org: "B" }),
+      entry({ start: "2022-11", org: "C" }),
     ]);
     const { work } = await getExperiences("fr", dir);
     expect(work.map((e) => e.end)).toEqual([undefined, "2024-01", "2023-02"]);
@@ -101,6 +101,69 @@ describe("getExperiences", () => {
     await expect(getExperiences("fr", dir)).rejects.toThrow(
       /parcours\.json: 0\.role/,
     );
+  });
+
+  it("gives each entry an anchor from its organisation and start year", async () => {
+    const dir = await timeline([
+      entry({ org: "AXA France", start: "2024-01" }),
+      entry({
+        kind: "education",
+        org: { fr: "Université de Lille", en: "University of Lille" },
+        start: "2012",
+      }),
+      entry({ org: "Lesaffre · Phileo", start: "2023-12" }),
+    ]);
+    const both = await Promise.all([
+      getExperiences("fr", dir),
+      getExperiences("en", dir),
+    ]);
+    for (const { work, education } of both) {
+      expect(work.map((e) => e.slug)).toEqual([
+        "axa-france-2024",
+        "lesaffre-phileo-2023",
+      ]);
+      expect(education[0]?.slug).toBe("universite-de-lille-2012");
+    }
+  });
+
+  it("rejects two entries with the same anchor", async () => {
+    const dir = await timeline([
+      entry({ org: "Lesaffre", start: "2016-01" }),
+      entry({ org: "Lesaffre", start: "2016-09" }),
+    ]);
+    const error = await getExperiences("fr", dir).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ContentError);
+    expect(String(error)).toMatch(/parcours\.json.*lesaffre-2016/);
+  });
+
+  it("resolves a logo to its public URL", async () => {
+    const dir = await timeline([entry({ start: "2015-07", logo: "ovh.webp" })]);
+    const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+    await mkdir(path.join(publicDir, "experience"));
+    await writeFile(path.join(publicDir, "experience", "ovh.webp"), "");
+    const { work } = await getExperiences("fr", dir, publicDir);
+    expect(work[0]?.logo).toBe("/experience/ovh.webp");
+  });
+
+  it("fails when a logo file is missing", async () => {
+    const dir = await timeline([
+      entry({ start: "2015-07", logo: "nope.webp" }),
+    ]);
+    const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
+    await expect(getExperiences("fr", dir, publicDir)).rejects.toThrow(
+      /parcours\.json: 0\.logo/,
+    );
+  });
+
+  it("uses the monogram of the file, else the initials", async () => {
+    const dir = await timeline([
+      entry({ start: "2024-01", org: "Trafic3w", monogram: "T3" }),
+      entry({ start: "2023-01", org: "Néo Carbone" }),
+      entry({ start: "2022-01", org: "BOLD" }),
+      entry({ start: "2021-01", org: "Lycée Albert Châtelet" }),
+    ]);
+    const { work } = await getExperiences("fr", dir);
+    expect(work.map((e) => e.monogram)).toEqual(["T3", "NC", "B", "LA"]);
   });
 
   it("loads the real content", async () => {
