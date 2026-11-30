@@ -21,7 +21,10 @@
   },
   "HomePage": {
     "title": "Julien Gaudet",
-    "placeholder": "I'm building this site. Come back soon."
+    "explore": "Explore",
+    "scrollDown": "Scroll to the next section",
+    "upcoming": "Upcoming",
+    "avatarDeskAlt": "Clay Julien coding on his Mac at his desk"
   },
   "ExperiencePage": {
     "title": "Experience",

@@ -1,0 +1,13 @@
+/* The home page runs edge to edge and under the floating header: undo the
+   frame's top offset and side gutter (app/[locale]/layout.module.css). */
+.home {
+  margin: calc(-1 * var(--header-offset)) -16px 0;
+}
+
+@media (max-width: 760px) {
+  @supports not selector(:popover-open) {
+    .home {
+      margin-top: -24px;
+    }
+  }
+}

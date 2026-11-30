@@ -11,8 +11,8 @@ Feature: Skeleton pages
 
     Examples:
       | path                 | heading                                 | lang |
-      | /fr                  | Julien Gaudet                           | fr   |
-      | /en                  | Julien Gaudet                           | en   |
+      | /fr                  | Créatif, obstiné, curieux.              | fr   |
+      | /en                  | Creative, stubborn, curious.            | en   |
       | /fr/parcours         | Parcours                                | fr   |
       | /en/experience       | Experience                              | en   |
       | /fr/projets          | Projets                                 | fr   |

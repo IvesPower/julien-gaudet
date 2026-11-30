@@ -21,7 +21,10 @@
   },
   "HomePage": {
     "title": "Julien Gaudet",
-    "placeholder": "Je prépare ce site. Revenez bientôt."
+    "explore": "Découvrir",
+    "scrollDown": "Descendre à la section suivante",
+    "upcoming": "À venir",
+    "avatarDeskAlt": "Julien en pâte à modeler, en train de coder sur son Mac à son bureau"
   },
   "ExperiencePage": {
     "title": "Parcours",
