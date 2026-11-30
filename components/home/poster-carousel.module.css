@@ -1,0 +1,319 @@
+.section {
+  --ch: max(260px, min(480px, calc(100vh - 330px)));
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 132px 0 28px;
+  background: var(--color-surface);
+  /* The section's own top padding clears the header: land on its top edge. */
+  scroll-margin-top: calc(-1 * var(--header-offset));
+}
+
+.header {
+  padding: 0 24px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+.intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Native horizontal scroll: swipe, trackpad, Shift + wheel and Tab all work
+   without JavaScript. The padding lets the first and last posters reach the
+   centre. */
+.track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 40px calc(50% - var(--ch) * 0.333);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: none;
+  width: calc(var(--ch) * 0.667);
+  height: var(--ch);
+  scroll-snap-align: center;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-text);
+  box-shadow: var(--shadow-poster-current);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.poster:hover {
+  color: var(--color-white);
+}
+
+.item[data-section="podcast"] .poster {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The podcast logo on its light poster. */
+.logo {
+  position: absolute;
+  top: 16%;
+  left: 12%;
+  width: 76%;
+  height: 48%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--poster-scrim);
+}
+
+.chip {
+  composes: glassDark from "../ui/materials.module.css";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+}
+
+.item[data-section="podcast"] .chip {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Project names on the dark projects poster. */
+.body {
+  position: absolute;
+  top: 26%;
+  right: 24px;
+  left: 24px;
+  font-family: var(--font-heading-stack);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+/* Kicker and title, shown on the side posters only (see the animations). */
+.caption {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.title {
+  font-family: var(--font-heading-stack);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Description and call to action, on the centred poster. */
+.panel {
+  composes: glassDark from "../ui/materials.module.css";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 14px 16px;
+  color: var(--color-white);
+}
+
+.item[data-section="podcast"] .panel {
+  background: var(--poster-panel-accent-bg);
+}
+
+.panelTitle {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-heading-stack);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+.cta {
+  display: inline-flex;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Where an animation can follow each poster's position in the track, the
+   centred poster is full size with its panel, the others smaller and dimmer
+   with their title. Elsewhere (and with reduced motion), every poster has
+   the same size and shows its panel. */
+@supports (animation-timeline: view()) {
+  /* Named on the item: the poster clips its content, which makes it the
+     nearest scroller of the caption and panel for an anonymous view(). */
+  .item {
+    view-timeline: --poster inline;
+    animation: poster-focus linear both;
+    animation-timeline: --poster;
+  }
+
+  .caption {
+    display: flex;
+    animation: side-only linear both;
+    animation-timeline: --poster;
+  }
+
+  .panel {
+    animation: centre-only linear both;
+    animation-timeline: --poster;
+  }
+}
+
+/* A poster's view progress runs over the track width plus its own: the
+   centre is 50 %, a neighbour is roughly 20 % away on a wide screen and 40 %
+   on a phone, so the change is kept within 12 % of the centre. */
+@keyframes poster-focus {
+  0%,
+  38%,
+  62%,
+  100% {
+    filter: brightness(0.72) saturate(0.8);
+    scale: 0.8;
+  }
+
+  50% {
+    filter: none;
+    scale: 1;
+  }
+}
+
+@keyframes side-only {
+  0%,
+  40%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+
+  46%,
+  54% {
+    opacity: 0;
+  }
+}
+
+@keyframes centre-only {
+  0%,
+  40%,
+  60%,
+  100% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  46%,
+  54% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.arrow {
+  composes: glass from "../ui/materials.module.css";
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot,
+.dotActive {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--dot-bg);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.dotActive {
+  width: 24px;
+  background: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .track {
+    gap: 16px;
+  }
+}

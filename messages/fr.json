@@ -24,7 +24,12 @@
     "explore": "Découvrir",
     "scrollDown": "Descendre à la section suivante",
     "upcoming": "À venir",
-    "avatarDeskAlt": "Julien en pâte à modeler, en train de coder sur son Mac à son bureau"
+    "avatarDeskAlt": "Julien en pâte à modeler, en train de coder sur son Mac à son bureau",
+    "startHeading": "Par où commencer ?",
+    "startIntro": "Clique sur une affiche pour en savoir plus, ou fais glisser pour parcourir.",
+    "previousPoster": "Affiche précédente",
+    "nextPoster": "Affiche suivante",
+    "posterLabel": "{title} : ouvrir la page"
   },
   "ExperiencePage": {
     "title": "Parcours",

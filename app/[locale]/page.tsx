@@ -1,4 +1,5 @@
 import { HomeHero } from "@/components/home/home-hero";
+import { PosterCarousel } from "@/components/home/poster-carousel";
 import { getHome, getTalks } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -18,6 +19,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <div className={styles.home}>
       <HomeHero hero={home.hero} next={getNextSession(talks)} />
+      <PosterCarousel posters={home.posters} />
     </div>
   );
 }

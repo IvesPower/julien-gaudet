@@ -24,7 +24,12 @@
     "explore": "Explore",
     "scrollDown": "Scroll to the next section",
     "upcoming": "Upcoming",
-    "avatarDeskAlt": "Clay Julien coding on his Mac at his desk"
+    "avatarDeskAlt": "Clay Julien coding on his Mac at his desk",
+    "startHeading": "Where to start?",
+    "startIntro": "Click a poster to learn more, or drag to browse.",
+    "previousPoster": "Previous poster",
+    "nextPoster": "Next poster",
+    "posterLabel": "{title}: open the page"
   },
   "ExperiencePage": {
     "title": "Experience",
