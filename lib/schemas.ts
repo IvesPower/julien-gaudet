@@ -39,6 +39,16 @@ export const experienceSchema = z
     place: localizedTextSchema.optional(),
     highlights: z.array(localizedTextSchema).min(1),
     tags: z.array(textSchema),
+    /** A file of `public/experience/`; without it, the monogram is shown. */
+    logo: z
+      .string()
+      .regex(
+        /^[a-z0-9]+(-[a-z0-9]+)*\.(webp|png|svg)$/,
+        "expected a lowercase file name in public/experience/",
+      )
+      .optional(),
+    /** Overrides the initials of the organisation. */
+    monogram: z.string().min(1).max(3).optional(),
   })
   .refine(
     ({ start, end }) => end === undefined || endMonth(end) >= startMonth(start),

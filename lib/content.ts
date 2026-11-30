@@ -43,6 +43,8 @@ const defaultContentDir = path.join(process.cwd(), "content");
 export type ResolvedText = { text: string; lang: AppLocale };
 
 export type ResolvedExperience = {
+  /** Page anchor, the same in every language. */
+  slug: string;
   kind: Experience["kind"];
   contract?: Experience["contract"];
   start: PeriodDate;
@@ -52,6 +54,10 @@ export type ResolvedExperience = {
   place?: ResolvedText;
   highlights: ResolvedText[];
   tags: ResolvedText[];
+  /** Public URL of the organisation logo. */
+  logo?: string;
+  /** Shown when there is no logo. */
+  monogram: string;
 };
 
 /** Invalid content: the message names the file and the field. */
@@ -103,20 +109,49 @@ function newestFirst(a: Experience, b: Experience): number {
   );
 }
 
+/** "Lesaffre · Phileo", "2023-12" → "lesaffre-phileo-2023". */
+export function experienceSlug(
+  org: Experience["org"],
+  start: PeriodDate,
+): string {
+  const name = typeof org === "string" ? org : org.fr;
+  const kebab = name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `${kebab}-${start.slice(0, 4)}`;
+}
+
+/** Initials of the first two words: "Néo Carbone" → "NC". */
+export function monogramOf(orgText: string): string {
+  return orgText
+    .split(/\s+/)
+    .filter((word) => /^[\p{L}\p{N}]/u.test(word))
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 function resolveExperience(
   e: Experience,
   locale: AppLocale,
 ): ResolvedExperience {
+  const org = resolveText(e.org, locale);
   return {
+    slug: experienceSlug(e.org, e.start),
     kind: e.kind,
     contract: e.contract,
     start: e.start,
     end: e.end,
     role: resolveText(e.role, locale),
-    org: resolveText(e.org, locale),
+    org,
     place: e.place && resolveText(e.place, locale),
     highlights: e.highlights.map((h) => resolveText(h, locale)),
     tags: e.tags.map((t) => resolveText(t, locale)),
+    logo: e.logo && `/experience/${e.logo}`,
+    monogram: e.monogram ?? monogramOf(resolveText(e.org, "fr").text),
   };
 }
 
@@ -124,13 +159,41 @@ function resolveExperience(
 export async function getExperiences(
   locale: AppLocale,
   contentDir: string = defaultContentDir,
+  publicDir: string = path.join(process.cwd(), "public"),
 ): Promise<{ work: ResolvedExperience[]; education: ResolvedExperience[] }> {
   const file = "parcours.json";
-  const entries = validate(
+  const raw = validate(
     experiencesSchema,
     await readJson(contentDir, file),
     file,
-  ).toSorted(newestFirst); // stable: a full tie keeps the file order
+  );
+  const seen = new Set<string>();
+  await Promise.all(
+    raw.map(async (e, index) => {
+      if (e.logo === undefined) return;
+      try {
+        await access(path.join(publicDir, "experience", e.logo));
+      } catch {
+        throw new ContentError(
+          file,
+          `${index}.logo`,
+          `missing file public/experience/${e.logo}`,
+        );
+      }
+    }),
+  );
+  raw.forEach((e, index) => {
+    const slug = experienceSlug(e.org, e.start);
+    if (seen.has(slug)) {
+      throw new ContentError(
+        file,
+        `${index}.org`,
+        `duplicate anchor ${slug}: two entries share an organisation and a start year`,
+      );
+    }
+    seen.add(slug);
+  });
+  const entries = raw.toSorted(newestFirst); // stable: a full tie keeps the file order
   const group = (kind: Experience["kind"]) =>
     entries
       .filter((e) => e.kind === kind)

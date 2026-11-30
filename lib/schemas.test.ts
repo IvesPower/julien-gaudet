@@ -39,6 +39,20 @@ const rejects =
 describe("experienceSchema", () => {
   const rejected = rejects(experienceSchema);
 
+  it("accepts a logo file name and a monogram", () => {
+    expect(
+      rejected({ ...valid, logo: "axa-france.webp", monogram: "T3" }),
+    ).toBe(false);
+  });
+
+  it("rejects a logo that is not a lowercase file name", () => {
+    expect(rejected({ ...valid, logo: "AXA.png" })).toBe(true);
+  });
+
+  it("rejects a monogram longer than 3 characters", () => {
+    expect(rejected({ ...valid, monogram: "ABCD" })).toBe(true);
+  });
+
   it("accepts a valid experience", () => {
     expect(() => experienceSchema.parse(valid)).not.toThrow();
   });
