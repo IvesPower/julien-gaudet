@@ -120,6 +120,20 @@ describe("projectFrontmatterSchema", () => {
     expect(rejected({ ...clips, status: "done" })).toBe(true);
   });
 
+  it('defaults theme to "ink"', () => {
+    expect(projectFrontmatterSchema.parse(clips).theme).toBe("ink");
+  });
+
+  it('accepts theme "accent"', () => {
+    expect(
+      projectFrontmatterSchema.parse({ ...clips, theme: "accent" }).theme,
+    ).toBe("accent");
+  });
+
+  it('rejects theme "violet"', () => {
+    expect(rejected({ ...clips, theme: "violet" })).toBe(true);
+  });
+
   it("rejects a non-GitHub repo", () => {
     expect(rejected({ ...clips, repo: "https://gitlab.com/x" })).toBe(true);
   });

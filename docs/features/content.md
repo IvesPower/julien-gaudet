@@ -73,6 +73,7 @@ order: 1
 ```
 
 - `status` : `in-development`, `usable` ou `archived`. `platforms` : `macos`, `windows`, `linux`.
+- `theme` : couleur de la carte, `ink` (noir, par défaut) ou `accent` (rouille).
 - `install` est facultatif : sans lui, la page dit que l'installation arrivera avec la première version.
 - `order` fixe l'ordre d'affichage (puis le slug en cas d'égalité).
 - Seuls `tagline` et le corps changent d'une langue à l'autre. Les autres champs doivent être **identiques** dans les deux fichiers.
