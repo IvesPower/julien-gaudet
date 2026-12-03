@@ -75,6 +75,8 @@ Then(
 );
 
 Then("the current entry ends above the footer", async ({ page }) => {
+  // Wait for the single-panel layout (slow to hydrate on a cold CI).
+  await expect(page.locator("main article:visible")).toHaveCount(1);
   const entry = await page.locator("main article:visible").boundingBox();
   const footer = await page.locator("footer").boundingBox();
   expect(entry && footer && entry.y + entry.height <= footer.y).toBe(true);

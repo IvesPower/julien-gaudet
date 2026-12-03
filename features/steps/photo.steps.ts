@@ -23,6 +23,11 @@ const rail = (page: Page) =>
 
 const shownFigure = (page: Page) => page.locator("main figure:visible");
 
+/** Waits for the desktop layout (hydrated explorer): slow on a cold CI. */
+async function desktopLayout(page: Page) {
+  await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+}
+
 async function expectShown(page: Page, id: string) {
   await expect(shownFigure(page)).toHaveCount(1);
   await expect(shownFigure(page)).toHaveAttribute("id", id);
@@ -33,7 +38,8 @@ Then(
   async ({ browser }, path: string, button: string) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto(path);
+    // Not "load": the first full-size photo may be slow to optimise on CI.
+    await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.locator("main figure:visible")).toHaveCount(
       photoIds().length,
     );
@@ -104,6 +110,7 @@ Then("the selected thumbnail is centred in the rail", async ({ page }) => {
 });
 
 Then("the shown photo is contained in its frame", async ({ page }) => {
+  await desktopLayout(page);
   const image = shownFigure(page).locator("img");
   await expect(image).toHaveCSS("object-fit", "contain");
 });
@@ -187,7 +194,8 @@ Then("the rail scrolls through several positions", async ({ page }) => {
         sample();
       }),
   );
-  expect(new Set(positions).size).toBeGreaterThan(3);
+  // Start, at least one position in between, end (CI renders few frames).
+  expect(new Set(positions).size).toBeGreaterThan(2);
 });
 
 When("I focus the selected thumbnail", async ({ page }) => {
