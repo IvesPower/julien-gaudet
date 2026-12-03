@@ -144,9 +144,20 @@
     display: none;
   }
 
+  /* Over the photo, but never in the way of the pointer. */
   .loader {
     grid-area: 1 / 1 / 2 / 3;
     z-index: 1;
+    pointer-events: none;
+  }
+
+  /* The slideshow's time line, under the photo. */
+  .progress {
+    grid-area: 1 / 1 / 2 / 3;
+    align-self: end;
+    z-index: 1;
+    margin-bottom: -8px;
+    pointer-events: none;
   }
 
   .controls {

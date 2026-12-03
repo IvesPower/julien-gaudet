@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import { Then, When } from "./fixtures";
+import { Given, Then, When } from "./fixtures";
 
 type PhotoEntry = { id: string };
 
@@ -104,13 +104,93 @@ async function railCentre(page: Page) {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
+let railTopAfterWheel = 0;
+
+const railTop = (page: Page) => rail(page).evaluate((nav) => nav.scrollTop);
+
 When("I turn the wheel down once over the rail", async ({ page }) => {
-  // Wait for the desktop layout before using its rail.
-  await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+  await desktopLayout(page);
+  const before = await railTop(page);
   const centre = await railCentre(page);
   await page.mouse.move(centre.x, centre.y);
-  await page.mouse.wheel(0, 120);
+  await page.mouse.wheel(0, 240);
+  await expect.poll(() => railTop(page)).not.toBe(before);
+  // Let the native scroll settle before measuring where it stopped.
+  await expect
+    .poll(async () => {
+      const a = await railTop(page);
+      await page.waitForTimeout(150);
+      return (await railTop(page)) === a;
+    })
+    .toBe(true);
+  railTopAfterWheel = await railTop(page);
 });
+
+Then("the rail has scrolled", async ({ page }) => {
+  expect(railTopAfterWheel).toBeGreaterThan(0);
+  expect(await railTop(page)).toBe(railTopAfterWheel);
+});
+
+Then("the rail has not jumped back", async ({ page }) => {
+  await page.waitForTimeout(300);
+  expect(await railTop(page)).toBe(railTopAfterWheel);
+});
+
+Given("the clock is under test control", async ({ page }) => {
+  await page.clock.install();
+});
+
+When("{int} seconds pass", async ({ page }, seconds: number) => {
+  await page.clock.runFor(seconds * 1000);
+});
+
+Then("the URL has no photo anchor", async ({ page }) => {
+  expect(new URL(page.url()).hash).toBe("");
+});
+
+Then("the button {string} is pressed", async ({ page }, name: string) => {
+  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+Then("the button {string} is not pressed", async ({ page }, name: string) => {
+  await expect(page.getByRole("button", { name, exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+});
+
+When("I hover the shown photo", async ({ page }) => {
+  await desktopLayout(page);
+  // Not locator.hover(): it waits for animation frames, which the test
+  // clock holds.
+  const box = await shownFigure(page).locator("img").boundingBox();
+  if (!box) throw new Error("The shown photo is not visible");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+});
+
+When(
+  "the tab is hidden for {int} seconds then shown again",
+  async ({ page }, seconds: number) => {
+    const setHidden = (hidden: boolean) =>
+      page.evaluate((value) => {
+        Object.defineProperty(document, "hidden", {
+          configurable: true,
+          get: () => value,
+        });
+        Object.defineProperty(document, "visibilityState", {
+          configurable: true,
+          get: () => (value ? "hidden" : "visible"),
+        });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, hidden);
+    await setHidden(true);
+    await page.clock.runFor(seconds * 1000);
+    await setHidden(false);
+  },
+);
 
 When("I watch the rail scroll", async ({ page }) => {
   // Record the rail's scroll requests from before the pick. Headless Chrome

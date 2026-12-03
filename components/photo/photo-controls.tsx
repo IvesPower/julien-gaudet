@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { formatCounter } from "@/lib/panel-nav";
 import { usePhotoSelection } from "./photo-selection";
+import { AUTOPLAY_MS } from "./use-autoplay";
 import styles from "./photo-explorer.module.css";
 
 /** ← → or ↑ ↓: the previous or next photo, looping at both ends. */
@@ -54,9 +55,52 @@ function DieIcon() {
   );
 }
 
+/** ⏸ while the slideshow plays, ⏵ while it is off. */
+function PlayPauseIcon({ playing }: { playing: boolean }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      {playing ? (
+        <>
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </>
+      ) : (
+        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+      )}
+    </svg>
+  );
+}
+
 /**
- * The bar beside the caption: Random, the counter, ← and →, then
- * `children` (Instagram, ©).
+ * The time left before the next photo: a thin line that fills up, held
+ * while the slideshow is held, gone while it is off.
+ */
+export function PhotoProgress({ className }: { className?: string }) {
+  const { enhanced, autoplay } = usePhotoSelection();
+  if (!enhanced || !autoplay.playing) return null;
+  return (
+    <div className={`${styles.progress} ${className ?? ""}`} aria-hidden="true">
+      <div
+        key={autoplay.cycle}
+        className={styles.progressFill}
+        style={{
+          animationDuration: `${AUTOPLAY_MS}ms`,
+          animationPlayState: autoplay.paused ? "paused" : "running",
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * The bar beside the caption: play / pause, Random, the counter, ← and →,
+ * then `children` (Instagram, ©).
  */
 export function PhotoControls({
   className,
@@ -66,11 +110,21 @@ export function PhotoControls({
   children: ReactNode;
 }) {
   const t = useTranslations("PhotoPage");
-  const { order, position, enhanced, chooseRandom } = usePhotoSelection();
+  const { order, position, enhanced, chooseRandom, autoplay } =
+    usePhotoSelection();
   if (!enhanced) return null;
   return (
     <div className={className}>
       {children}
+      <button
+        type="button"
+        className={styles.arrow}
+        aria-label={t("autoplay")}
+        aria-pressed={autoplay.playing}
+        onClick={autoplay.toggle}
+      >
+        <PlayPauseIcon playing={autoplay.playing} />
+      </button>
       <button
         type="button"
         className={styles.arrow}

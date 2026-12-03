@@ -104,7 +104,8 @@
     "next": "Next photo",
     "thumb": "Photo {n}: {title}",
     "random": "Random photo",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "autoplay": "Autoplay"
   },
   "TalksPage": {
     "title": "Talks",

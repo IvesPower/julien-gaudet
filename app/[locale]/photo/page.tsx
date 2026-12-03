@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { PhotoFigure } from "@/components/photo/photo-figure";
-import { PhotoControls } from "@/components/photo/photo-controls";
+import {
+  PhotoControls,
+  PhotoProgress,
+} from "@/components/photo/photo-controls";
 import { PhotoLoader } from "@/components/photo/photo-loader";
 import { PhotoRail } from "@/components/photo/photo-rail";
 import { PhotoExplorer, PhotoItem } from "@/components/photo/photo-selection";
@@ -83,6 +86,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
         <div className={styles.loader}>
           <PhotoLoader />
         </div>
+        <PhotoProgress className={styles.progress} />
         <PhotoControls className={styles.controls}>
           {instagram}
           <p className={styles.copyright}>{t("copyright")}</p>

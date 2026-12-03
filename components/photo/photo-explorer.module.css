@@ -102,3 +102,30 @@
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* Time left before the next photo (slideshow). */
+.progress {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--color-line);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation-name: progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

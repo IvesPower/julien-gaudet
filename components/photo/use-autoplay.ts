@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { type Countdown, createCountdown } from "@/lib/countdown";
+
+/** Time each photo stays on screen while the slideshow plays. */
+export const AUTOPLAY_MS = 20_000;
+
+export type Autoplay = {
+  /** True while the slideshow is switched on (the visitor's ⏵ / ⏸). */
+  playing: boolean;
+  toggle: () => void;
+  /** True while the countdown is held (hover, hidden tab, loading…). */
+  paused: boolean;
+  /** Changes each time the countdown starts again (progress bar key). */
+  cycle: string;
+};
+
+/**
+ * The slideshow: calls `onTick` after `AUTOPLAY_MS` of running time. The
+ * countdown starts again on every new photo and every `restartKey` change,
+ * and holds while the photo loads, the pointer is on a photo or the tab is
+ * hidden.
+ */
+export function useAutoplay(options: {
+  /** False until the single-photo layout is on. */
+  enabled: boolean;
+  /** Whether the slideshow plays when the visit starts. */
+  startPlaying: boolean;
+  loaded: boolean;
+  /** The shown photo and the visitor's choices and rail scrolls. */
+  restartKey: string;
+  /** The element whose photos, when hovered, hold the slideshow. */
+  hoverRoot: React.RefObject<HTMLElement | null>;
+  onTick: () => void;
+}): Autoplay {
+  const { enabled, startPlaying, loaded, restartKey, hoverRoot, onTick } =
+    options;
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const playing = enabled && (choice ?? startPlaying);
+  const running = playing && loaded && !hovered && !hidden;
+
+  const tick = useRef(onTick);
+  useEffect(() => {
+    tick.current = onTick;
+  }, [onTick]);
+
+  const countdown = useRef<Countdown | null>(null);
+  useEffect(() => {
+    const created = createCountdown(AUTOPLAY_MS, () => tick.current());
+    created.pause();
+    countdown.current = created;
+    return () => created.stop();
+  }, []);
+
+  // A new photo, a visitor's choice or a rail scroll: the full time again.
+  const lastKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (lastKey.current === restartKey) return;
+    lastKey.current = restartKey;
+    countdown.current?.restart();
+  }, [restartKey]);
+
+  useEffect(() => {
+    if (running) countdown.current?.resume();
+    else countdown.current?.pause();
+  }, [running]);
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  // A mouse on a photo or its caption holds the slideshow (time to read).
+  useEffect(() => {
+    const root = hoverRoot.current;
+    if (!enabled || !root) return undefined;
+    const onOver = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const target = event.target instanceof Element ? event.target : null;
+      setHovered(target?.closest("figure") != null);
+    };
+    const onLeave = () => setHovered(false);
+    root.addEventListener("pointerover", onOver);
+    root.addEventListener("pointerleave", onLeave);
+    return () => {
+      root.removeEventListener("pointerover", onOver);
+      root.removeEventListener("pointerleave", onLeave);
+    };
+  }, [enabled, hoverRoot]);
+
+  return {
+    playing,
+    toggle: () => setChoice(!playing),
+    paused: !running,
+    cycle: restartKey,
+  };
+}

@@ -122,3 +122,62 @@ Feature: Photo page
     When I open "/fr/photo"
     And the loading indicator disappears
     Then the next photo in the rail has been requested
+
+  Scenario: The photo changes on its own every 20 seconds
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And 20 seconds pass
+    Then the counter reads "02 / 90"
+    And the URL has no photo anchor
+
+  Scenario: Pause and play
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    Then the button "Lecture automatique" is pressed
+    When I click the button "Lecture automatique"
+    Then the button "Lecture automatique" is not pressed
+    When 60 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: Reading a photo holds the slideshow
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I hover the shown photo
+    And 60 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: A shared link starts paused
+    When I open the photo page at the second photo's anchor
+    Then the button "Lecture automatique" is not pressed
+
+  Scenario: An unknown anchor starts the slideshow
+    When I open "/fr/photo#nope"
+    Then the button "Lecture automatique" is pressed
+
+  Scenario: A hidden tab holds the slideshow
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And the tab is hidden for 120 seconds then shown again
+    Then the counter reads "01 / 90"
+
+  Scenario: The wheel scrolls the rail without changing the photo
+    When I open "/fr/photo"
+    And I turn the wheel down once over the rail
+    Then the rail has scrolled
+    And the counter reads "01 / 90"
+
+  Scenario: The rail stays where the visitor scrolled it
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I turn the wheel down once over the rail
+    And 2 seconds pass
+    Then the rail has not jumped back
+    And the counter reads "01 / 90"
+    When I press "ArrowRight"
+    Then the counter reads "02 / 90"
+    And the rail has not jumped back

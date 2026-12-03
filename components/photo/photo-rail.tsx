@@ -11,7 +11,6 @@ import {
   useRef,
 } from "react";
 import { useTranslations } from "next-intl";
-import { nearestIndex } from "@/lib/photo-rail";
 import { StepButton } from "./photo-controls";
 import { usePhotoSelection } from "./photo-selection";
 import styles from "./photo-explorer.module.css";
@@ -47,9 +46,9 @@ const RailContext = createContext<RailRefs | null>(null);
 
 /**
  * The thumbnail rail: a scrolling nav of anchor links, in the visit's
- * shuffled order. On desktop, ↑ and ↓ buttons frame it, the selected
- * thumbnail is kept at its centre and a mouse drag picks the thumbnail left
- * at the centre.
+ * shuffled order. On desktop, ↑ and ↓ buttons frame it and the selected
+ * thumbnail is kept at its centre. The wheel, the finger and a mouse drag
+ * scroll it freely; a click chooses.
  */
 export function PhotoRail({
   thumbnails,
@@ -59,7 +58,7 @@ export function PhotoRail({
   className?: string;
 }) {
   const t = useTranslations("PhotoPage");
-  const { order, enhanced, currentId, choose } = usePhotoSelection();
+  const { order, enhanced, notifyRailScroll } = usePhotoSelection();
   const nav = useRef<HTMLElement>(null);
   const centred = useRef(false);
   const byId = useMemo(
@@ -87,8 +86,6 @@ export function PhotoRail({
   useEffect(() => {
     const rail = nav.current;
     if (!enhanced || !rail) return undefined;
-    const links = () => [...rail.querySelectorAll<HTMLElement>("a")];
-
     let drag: { id: number; y: number; top: number; moved: boolean } | null =
       null;
     const onPointerDown = (event: PointerEvent) => {
@@ -107,6 +104,7 @@ export function PhotoRail({
       if (!drag.moved) {
         drag.moved = true;
         rail.setPointerCapture(event.pointerId);
+        notifyRailScroll();
       }
       rail.scrollTop = drag.top - distance;
     };
@@ -128,35 +126,32 @@ export function PhotoRail({
       setTimeout(() => {
         rail.removeEventListener("click", swallowClick, { capture: true });
       });
-      const items = links();
-      const index = nearestIndex(
-        items.map((item) => item.offsetTop + item.offsetHeight / 2),
-        rail.scrollTop + rail.clientHeight / 2,
-      );
-      const item = items[index];
-      const id = order[index];
-      // Same photo: its thumbnail does not re-centre on its own.
-      if (id === currentId && item) {
-        centreInRail(item, rail, !reducedMotion());
-      } else if (id !== undefined) choose(id);
+      notifyRailScroll();
     };
 
     // A link is draggable: its native drag would cancel the pointer events.
     const onDragStart = (event: Event) => event.preventDefault();
 
+    // The wheel and the finger scroll the rail natively (passive).
+    const onScrollGesture = () => notifyRailScroll();
+
     rail.addEventListener("dragstart", onDragStart);
+    rail.addEventListener("wheel", onScrollGesture, { passive: true });
+    rail.addEventListener("touchmove", onScrollGesture, { passive: true });
     rail.addEventListener("pointerdown", onPointerDown);
     rail.addEventListener("pointermove", onPointerMove);
     rail.addEventListener("pointerup", onPointerUp);
     rail.addEventListener("pointercancel", onPointerUp);
     return () => {
       rail.removeEventListener("dragstart", onDragStart);
+      rail.removeEventListener("wheel", onScrollGesture);
+      rail.removeEventListener("touchmove", onScrollGesture);
       rail.removeEventListener("pointerdown", onPointerDown);
       rail.removeEventListener("pointermove", onPointerMove);
       rail.removeEventListener("pointerup", onPointerUp);
       rail.removeEventListener("pointercancel", onPointerUp);
     };
-  }, [enhanced, order, currentId, choose]);
+  }, [enhanced, notifyRailScroll]);
 
   const refs = useMemo(
     () => ({
@@ -215,7 +210,7 @@ function RailLink({
   label: string;
   children: ReactNode;
 }) {
-  const { enhanced, currentId, choose } = usePhotoSelection();
+  const { enhanced, currentId, choose, recentlyScrolled } = usePhotoSelection();
   const railRefs = useContext(RailContext);
   const selected = enhanced && id === currentId;
   const link = useRef<HTMLAnchorElement>(null);
@@ -226,6 +221,8 @@ function RailLink({
     const item = link.current;
     const rail = railRefs?.nav.current;
     if (!selected || !item || !rail || !railRefs) return;
+    // The visitor just scrolled the rail: leave it where they put it.
+    if (railRefs.wasCentred() && recentlyScrolled()) return;
     centreInRail(item, rail, railRefs.wasCentred() && !reducedMotion());
     railRefs.markCentred();
     // A keyboard user on the old thumbnail follows the selection.
@@ -233,7 +230,7 @@ function RailLink({
     if (focused !== item && focused?.parentElement === rail) {
       item.focus({ preventScroll: true });
     }
-  }, [selected, railRefs]);
+  }, [selected, railRefs, recentlyScrolled]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!enhanced || event.metaKey || event.ctrlKey || event.shiftKey) return;

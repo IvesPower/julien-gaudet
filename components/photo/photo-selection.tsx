@@ -20,6 +20,7 @@ import {
   writeLastArrival,
 } from "@/lib/photo-order";
 import { arrowStep, isPhotoKeyTarget } from "@/lib/photo-rail";
+import { type Autoplay, useAutoplay } from "./use-autoplay";
 
 type Selection = {
   /** Photo ids in the order of the content file (and of the HTML). */
@@ -45,7 +46,16 @@ type Selection = {
   advance: (step: -1 | 1, source: "visitor" | "auto") => void;
   /** A visitor's choice of another photo, drawn at random. */
   chooseRandom: () => void;
+  /** The slideshow and its play / pause switch. */
+  autoplay: Autoplay;
+  /** The visitor scrolled the rail: restart the slideshow's countdown. */
+  notifyRailScroll: () => void;
+  /** True within 3 s of the visitor's last rail scroll. */
+  recentlyScrolled: () => boolean;
 };
+
+/** After a visitor scrolls the rail, it is left alone this long (ms). */
+const RAIL_SCROLL_GRACE_MS = 3000;
 
 const SelectionContext = createContext<Selection | null>(null);
 
@@ -222,6 +232,28 @@ export function PhotoExplorer({
     if (id !== undefined) choose(id);
   }, [order, position, choose]);
 
+  // The visitor's rail scrolls: counted (to restart the countdown) and
+  // stamped (to leave the rail where they put it for a moment).
+  const [railScrolls, setRailScrolls] = useState(0);
+  const lastRailScroll = useRef(Number.NEGATIVE_INFINITY);
+  const notifyRailScroll = useCallback(() => {
+    lastRailScroll.current = performance.now();
+    setRailScrolls((n) => n + 1);
+  }, []);
+  const recentlyScrolled = useCallback(
+    () => performance.now() - lastRailScroll.current < RAIL_SCROLL_GRACE_MS,
+    [],
+  );
+
+  const autoplay = useAutoplay({
+    enabled: enhanced,
+    startPlaying: !(arrival?.arrivedFromLink ?? false),
+    loaded,
+    restartKey: `${currentId}|${pick.count}|${railScrolls}`,
+    hoverRoot: root,
+    onTick: () => advance(1, "auto"),
+  });
+
   // An anchor typed or followed (back button, edited URL) is a choice;
   // other anchors of the page (the skip link's #main) change nothing.
   useEffect(() => {
@@ -265,6 +297,9 @@ export function PhotoExplorer({
       choose,
       advance,
       chooseRandom,
+      autoplay,
+      notifyRailScroll,
+      recentlyScrolled,
     }),
     [
       ids,
@@ -279,6 +314,9 @@ export function PhotoExplorer({
       choose,
       advance,
       chooseRandom,
+      autoplay,
+      notifyRailScroll,
+      recentlyScrolled,
     ],
   );
 

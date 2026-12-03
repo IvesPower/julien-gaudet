@@ -104,7 +104,8 @@
     "next": "Photo suivante",
     "thumb": "Photo {n} : {title}",
     "random": "Photo au hasard",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "autoplay": "Lecture automatique"
   },
   "TalksPage": {
     "title": "Conférences",
