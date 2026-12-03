@@ -26,10 +26,14 @@ export type Thumbnail = {
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Scrolls `rail` so that `item` sits at its centre. */
+/**
+ * Scrolls `rail` so that `item` sits at its centre, on both axes: the
+ * vertical rail ignores `left`, the phone's strip ignores `top`.
+ */
 function centreInRail(item: HTMLElement, rail: HTMLElement, smooth: boolean) {
   const top = item.offsetTop + item.offsetHeight / 2 - rail.clientHeight / 2;
-  rail.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+  const left = item.offsetLeft + item.offsetWidth / 2 - rail.clientWidth / 2;
+  rail.scrollTo({ top, left, behavior: smooth ? "smooth" : "instant" });
 }
 
 /** Past this distance (px), a press on the rail is a drag, not a click. */
@@ -66,16 +70,18 @@ export function PhotoRail({
     [thumbnails],
   );
 
-  // When the rail's height changes (late web font, window resize), put the
-  // selected thumbnail back at its centre, instantly. The observer's first
-  // call (same height) does nothing: it would cut a smooth scroll short.
+  // When the rail's size changes (late web font, window resize, rotation),
+  // put the selected thumbnail back at its centre, instantly. The
+  // observer's first call (same size) does nothing: it would cut a smooth
+  // scroll short.
   useEffect(() => {
     const rail = nav.current;
     if (!enhanced || !rail) return undefined;
-    let height = rail.clientHeight;
+    let size = `${rail.clientWidth}x${rail.clientHeight}`;
     const observer = new ResizeObserver(() => {
-      if (rail.clientHeight === height) return;
-      height = rail.clientHeight;
+      const now = `${rail.clientWidth}x${rail.clientHeight}`;
+      if (now === size) return;
+      size = now;
       const item = rail.querySelector<HTMLElement>('a[aria-current="true"]');
       if (item) centreInRail(item, rail, false);
     });

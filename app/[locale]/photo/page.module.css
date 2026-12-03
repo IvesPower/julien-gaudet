@@ -1,10 +1,13 @@
 /*
- * Three states (docs/features/photos.md):
- * - list: no JavaScript or before hydration, desktop: sticky rail of
- *   thumbnails as a table of contents, every photo stacked;
- * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, the
- *   rail and one photo filling the screen, the caption bar under it;
- * - phone (≤ 760 px): no rail, every photo stacked.
+ * Layouts (docs/features/photos.md):
+ * - without JavaScript: every photo stacked; on desktop the rail of
+ *   thumbnails is a sticky table of contents, on a phone it is hidden;
+ * - with JavaScript, desktop: the mockup, the rail and one photo filling the
+ *   screen, the caption and the controls under it;
+ * - with JavaScript, phone (≤ 760 px): one photo, its caption, the strip of
+ *   thumbnails, then the controls.
+ * The JavaScript layouts apply from the first paint (scripting: enabled):
+ * before hydration the frame shows with its loader, no photo yet.
  */
 .page {
   display: grid;
@@ -98,19 +101,57 @@
   margin-top: 24px;
 }
 
-/* Single photo (desktop with JavaScript): the page fills the screen under
-   the header; the photo takes what the caption bar leaves. The figure
-   (photo-figure.module.css) lays its stage and caption on this panel's grid
-   through subgrids. It applies from the first paint, before hydration: the
-   frame and its loader show at once instead of a list that would collapse. */
+/* Single photo, any width: before hydration no photo is chosen yet, only
+   the loader shows. Over the photo, the loader and the slideshow's time
+   line never get in the pointer's way. */
+@media (scripting: enabled) {
+  .page:not([data-enhanced]) .item {
+    display: none;
+  }
+
+  .listFooter {
+    display: none;
+  }
+
+  .loader,
+  .progress {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .loader {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .progress {
+    grid-area: 1 / 1 / 2 / 3;
+    align-self: end;
+    margin-bottom: -8px;
+  }
+
+  .photos,
+  .item:not([hidden]) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    grid-area: 1 / 1 / 3 / 3;
+  }
+}
+
+/* Desktop: the page fills the screen under the header; the photo takes what
+   the caption bar leaves. The panel is a subgrid over columns 2 and 3: the
+   figure (photo-figure.module.css) puts its stage across both and its
+   caption in column 2, beside the controls in column 3. */
 @media (scripting: enabled) and (min-width: 761px) {
   .page {
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     min-height: max(calc(100dvh - var(--header-offset) - 24px), 560px);
     box-sizing: border-box;
-    padding-bottom: 0;
   }
 
   .side {
+    grid-area: 1 / 1 / 3 / 2;
     position: static;
     align-self: stretch;
     max-height: none;
@@ -122,65 +163,91 @@
   }
 
   .panel {
-    display: grid;
-    grid-template:
-      minmax(0, 1fr) auto /
-      minmax(0, 1fr) auto;
-    column-gap: 12px;
-    min-width: 0;
-    padding-bottom: 24px;
-  }
-
-  .photos,
-  .item:not([hidden]) {
+    grid-area: 1 / 2 / 3 / 4;
     display: grid;
     grid-template-rows: subgrid;
     grid-template-columns: subgrid;
-    grid-area: 1 / 1 / 3 / 3;
-  }
-
-  /* Before hydration, no photo is chosen yet: only the loader shows. */
-  .page:not([data-enhanced]) .item {
-    display: none;
-  }
-
-  /* Over the photo, but never in the way of the pointer. */
-  .loader {
-    grid-area: 1 / 1 / 2 / 3;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  /* The slideshow's time line, under the photo. */
-  .progress {
-    grid-area: 1 / 1 / 2 / 3;
-    align-self: end;
-    z-index: 1;
-    margin-bottom: -8px;
-    pointer-events: none;
+    column-gap: 12px;
+    min-width: 0;
   }
 
   .controls {
-    grid-area: 2 / 2 / 3 / 3;
+    grid-area: 2 / 3 / 3 / 4;
     align-self: center;
     margin-top: 12px;
   }
-
-  .listFooter {
-    display: none;
-  }
 }
 
-@media (max-width: 760px) {
+/* Phone: title, intro, photo, caption, strip, controls, one per row. The
+   side column and the panel let their pieces land in those rows. */
+@media (scripting: enabled) and (max-width: 760px) {
   .page {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto min(60vh, 520px) auto auto auto;
     padding: 12px 0 24px;
   }
 
   .side {
+    display: contents;
+  }
+
+  .title {
+    grid-row: 1;
+  }
+
+  .intro {
+    grid-row: 2;
+    margin-bottom: 16px;
+  }
+
+  .panel {
+    grid-area: 3 / 1 / 5 / 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos,
+  .item:not([hidden]),
+  .loader,
+  .progress {
+    grid-column: 1;
+  }
+
+  .railColumn {
+    grid-row: 5;
+    margin-top: 16px;
+  }
+
+  /* The strip has its own height (photo-explorer.module.css). */
+  .railColumn nav {
+    flex: none;
+  }
+
+  .controls {
+    grid-row: 6;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  /* Buttons on the first line, Instagram and © on the next. */
+  .controls::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .controls .instagram,
+  .controls .copyright {
+    order: 2;
+  }
+}
+
+/* Phone, any layout. */
+@media (max-width: 760px) {
+  .side {
     position: static;
     max-height: none;
-    margin-bottom: 16px;
   }
 
   .title {
@@ -189,9 +256,21 @@
 
   .intro {
     display: block;
-    margin: 10px 0 0;
+    margin-top: 10px;
     font-size: 15px;
     color: var(--color-text-muted);
+  }
+}
+
+/* Phone without JavaScript: the stacked list, no rail. */
+@media (scripting: none) and (max-width: 760px) {
+  .page {
+    display: block;
+    padding: 12px 0 24px;
+  }
+
+  .side {
+    margin-bottom: 16px;
   }
 
   .railColumn {

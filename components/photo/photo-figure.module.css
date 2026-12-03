@@ -44,6 +44,9 @@
   position: relative;
   grid-area: 1 / 1 / 2 / 3;
   min-height: 0;
+  /* Vertical scrolling and pinch-zoom stay the browser's; a horizontal
+     swipe changes the photo. */
+  touch-action: pan-y pinch-zoom;
 }
 
 :global([data-enhanced]) .caption {
@@ -56,4 +59,13 @@
   inset: 0;
   height: 100%;
   object-fit: contain;
+}
+
+/* Phone: one column, the caption under the photo. */
+@media (max-width: 760px) {
+  :global([data-enhanced]) .figure,
+  :global([data-enhanced]) .stage,
+  :global([data-enhanced]) .caption {
+    grid-column: 1;
+  }
 }

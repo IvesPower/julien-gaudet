@@ -11,7 +11,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { replaceAnchor, useDesktop } from "@/components/ui/use-anchor-panel";
+import { replaceAnchor } from "@/components/ui/use-anchor-panel";
 import {
   randomOther,
   readLastArrival,
@@ -19,7 +19,7 @@ import {
   wrapIndex,
   writeLastArrival,
 } from "@/lib/photo-order";
-import { arrowStep, isPhotoKeyTarget } from "@/lib/photo-rail";
+import { arrowStep, isPhotoKeyTarget, swipeStep } from "@/lib/photo-rail";
 import { type Autoplay, useAutoplay } from "./use-autoplay";
 
 type Selection = {
@@ -30,9 +30,9 @@ type Selection = {
   currentId: string;
   /** Index of `currentId` in `order`. */
   position: number;
-  /** True once hydrated, shuffled and on a desktop viewport. */
+  /** True once hydrated and shuffled: the single-photo layout is on. */
   enhanced: boolean;
-  /** True once hydrated and the arrival drawn (any viewport). */
+  /** True once hydrated and the arrival drawn (same as `enhanced`). */
   hydrated: boolean;
   /** True once the shown photo's full-size image has loaded. */
   loaded: boolean;
@@ -146,7 +146,7 @@ function preloadPhoto(id: string): void {
 
 /**
  * Turns the server-rendered photo list into the single photo + thumbnail
- * rail, in an order shuffled on every visit. Before hydration and without
+ * rail, in an order shuffled on every visit, at every width. Without
  * JavaScript, every photo stays stacked in the content file's order.
  */
 export function PhotoExplorer({
@@ -158,7 +158,6 @@ export function PhotoExplorer({
   className?: string;
   children: ReactNode;
 }) {
-  const desktop = useDesktop();
   // Random and stored values cannot be part of the prerendered HTML: the
   // arrival is read like an external store, null on the server and during
   // hydration, then drawn once for this mounted page.
@@ -176,7 +175,7 @@ export function PhotoExplorer({
     count: 0,
   });
   const root = useRef<HTMLDivElement>(null);
-  const enhanced = desktop && arrival !== null;
+  const enhanced = arrival !== null;
   const order = arrival?.order ?? ids;
   const currentId = pick.id ?? order[0] ?? "";
 
@@ -264,6 +263,36 @@ export function PhotoExplorer({
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [ids, show]);
+
+  // A finger swiping a photo to the left shows the next one, to the right
+  // the previous one.
+  useEffect(() => {
+    const element = root.current;
+    if (!enhanced || !element) return undefined;
+    let start: { id: number; x: number; y: number } | null = null;
+    const onDown = (event: PointerEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (event.pointerType !== "touch" || !target?.closest("figure")) return;
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    };
+    const onUp = (event: PointerEvent) => {
+      if (!start || event.pointerId !== start.id) return;
+      const step = swipeStep(event.clientX - start.x, event.clientY - start.y);
+      start = null;
+      if (step !== 0) advance(step, "visitor");
+    };
+    const onCancel = () => {
+      start = null;
+    };
+    element.addEventListener("pointerdown", onDown);
+    element.addEventListener("pointerup", onUp);
+    element.addEventListener("pointercancel", onCancel);
+    return () => {
+      element.removeEventListener("pointerdown", onDown);
+      element.removeEventListener("pointerup", onUp);
+      element.removeEventListener("pointercancel", onCancel);
+    };
+  }, [enhanced, advance]);
 
   // ↑ ← previous photo, ↓ → next photo, anywhere on the page.
   useEffect(() => {

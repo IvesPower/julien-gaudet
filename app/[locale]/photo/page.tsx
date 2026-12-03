@@ -87,11 +87,11 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
           <PhotoLoader />
         </div>
         <PhotoProgress className={styles.progress} />
-        <PhotoControls className={styles.controls}>
-          {instagram}
-          <p className={styles.copyright}>{t("copyright")}</p>
-        </PhotoControls>
       </section>
+      <PhotoControls className={styles.controls}>
+        {instagram}
+        <p className={styles.copyright}>{t("copyright")}</p>
+      </PhotoControls>
       <div className={styles.listFooter}>
         {instagram}
         <p className={styles.copyright}>{t("copyright")}</p>

@@ -357,3 +357,92 @@ Then("the next photo in the rail has been requested", async ({ page }) => {
     )
     .toBe(true);
 });
+
+type PhotoSize = { id: string; width: number; height: number };
+
+Then(
+  "without JavaScript at {int} pixels {string} stacks photos that fit and keep their ratio",
+  async ({ browser }, width: number, path: string) => {
+    const sizes: PhotoSize[] = JSON.parse(
+      readFileSync(join(process.cwd(), "content", "photos.json"), "utf8"),
+    );
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width, height: 844 },
+    });
+    const page = await context.newPage();
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const portrait = sizes.find((p) => p.height > p.width);
+    const landscape = sizes.find((p) => p.width > p.height);
+    for (const photo of [sizes[0], portrait, landscape]) {
+      if (!photo) throw new Error("photos.json lacks a portrait or landscape");
+      const image = page.locator(`figure[id="${photo.id}"] img`);
+      // oxlint-disable-next-line no-await-in-loop -- three photos, in order.
+      await image.scrollIntoViewIfNeeded();
+      // oxlint-disable-next-line no-await-in-loop -- see above.
+      const box = await image.boundingBox();
+      if (!box) throw new Error(`${photo.id} is not visible`);
+      expect(box.width).toBeLessThanOrEqual(width);
+      expect(
+        Math.abs(box.width / box.height - photo.width / photo.height),
+      ).toBeLessThan(0.01);
+    }
+    await context.close();
+  },
+);
+
+Then("one photo is shown", async ({ page }) => {
+  await desktopLayout(page);
+  await expect(shownFigure(page)).toHaveCount(1);
+});
+
+Then("the rail is a horizontal strip under the caption", async ({ page }) => {
+  await desktopLayout(page);
+  const nav = rail(page);
+  await expect(nav).toBeVisible();
+  const [strip, caption] = await Promise.all([
+    nav.boundingBox(),
+    shownFigure(page).locator("figcaption").boundingBox(),
+  ]);
+  if (!strip || !caption) throw new Error("The strip or caption is missing");
+  expect(strip.width).toBeGreaterThan(strip.height);
+  expect(strip.y).toBeGreaterThanOrEqual(caption.y + caption.height - 1);
+  const scrolls = await nav.evaluate((n) => n.scrollWidth > n.clientWidth);
+  expect(scrolls).toBe(true);
+});
+
+Then("the controls are under the strip", async ({ page }) => {
+  const [strip, random] = await Promise.all([
+    rail(page).boundingBox(),
+    page
+      .getByRole("button", { name: /^(Photo au hasard|Random photo)$/ })
+      .boundingBox(),
+  ]);
+  if (!strip || !random) throw new Error("The strip or controls are missing");
+  expect(random.y).toBeGreaterThanOrEqual(strip.y + strip.height - 1);
+});
+
+When("I swipe the photo to the left", async ({ page }) => {
+  await desktopLayout(page);
+  const image = shownFigure(page).locator("img");
+  const box = await image.boundingBox();
+  if (!box) throw new Error("The shown photo is not visible");
+  const y = box.y + box.height / 2;
+  const start = box.x + box.width * 0.8;
+  const touch = { pointerType: "touch", pointerId: 7, isPrimary: true };
+  await image.dispatchEvent("pointerdown", {
+    ...touch,
+    clientX: start,
+    clientY: y,
+  });
+  await image.dispatchEvent("pointermove", {
+    ...touch,
+    clientX: start - 60,
+    clientY: y,
+  });
+  await image.dispatchEvent("pointerup", {
+    ...touch,
+    clientX: start - 120,
+    clientY: y,
+  });
+});

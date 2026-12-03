@@ -17,20 +17,12 @@ Feature: Photo page
       | /fr/photo | Derrière l’objectif. | © Julien Gaudet, tous droits réservés. |
       | /en/photo | Behind the lens.     | © Julien Gaudet, all rights reserved.  |
 
-  Scenario: Photos are never cropped on a phone
-    Given the viewport is 390 pixels wide
-    When I open "/fr/photo"
-    Then the first portrait photo keeps its ratio
-    And the first landscape photo keeps its ratio
+  Scenario: Without JavaScript, the stacked photos fit a phone and keep their ratio
+    Then without JavaScript at 390 pixels "/fr/photo" stacks photos that fit and keep their ratio
 
   Scenario: Share a direct link to a photo
     When I open the photo page at the second photo's anchor
     Then the second photo is shown
-
-  Scenario: Photos fit a phone screen
-    Given the viewport is 390 pixels wide
-    When I open "/fr/photo"
-    Then the first photo fits the viewport width and keeps its ratio
 
   Scenario: The photos without JavaScript
     Then without JavaScript "/fr/photo" shows every photo and no button "Photo suivante"
@@ -181,3 +173,23 @@ Feature: Photo page
     When I press "ArrowRight"
     Then the counter reads "02 / 90"
     And the rail has not jumped back
+
+  Scenario: On a phone, the photo, the strip and the controls
+    Given the viewport is 390 pixels wide
+    When I open "/fr/photo"
+    Then one photo is shown
+    And the rail is a horizontal strip under the caption
+    And the controls are under the strip
+    And the page does not scroll horizontally
+
+  Scenario: Tapping a thumbnail of the strip
+    Given the viewport is 390 pixels wide
+    When I open "/fr/photo"
+    And I pick the thumbnail at position 3
+    Then the shown photo is the one at position 3 in the rail
+
+  Scenario: Swiping the photo
+    Given the viewport is 390 pixels wide
+    When I open "/fr/photo"
+    And I swipe the photo to the left
+    Then the counter reads "02 / 90"
