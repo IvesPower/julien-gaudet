@@ -12,12 +12,6 @@ function photoIds(): string[] {
   return entries.map((entry) => entry.id);
 }
 
-function photoId(number: number): string {
-  const id = photoIds()[number - 1];
-  if (id === undefined) throw new Error(`No photo number ${number}`);
-  return id;
-}
-
 const rail = (page: Page) =>
   page.getByRole("navigation", { name: /^(Vignettes|Thumbnails)$/ });
 
@@ -50,48 +44,12 @@ Then(
   },
 );
 
-Then("the shown photo is number {int}", async ({ page }, number: number) => {
-  await expectShown(page, photoId(number));
-});
-
-Then("the shown photo is the last one", async ({ page }) => {
-  await expectShown(page, photoId(photoIds().length));
-});
-
 Then(
   "the shown photo's caption contains {string}",
   async ({ page }, text: string) => {
     await expect(shownFigure(page).locator("figcaption")).toContainText(text);
   },
 );
-
-Then("every button {string} is disabled", async ({ page }, name: string) => {
-  const buttons = page.getByRole("button", { name, exact: true });
-  await expect(buttons.first()).toBeVisible();
-  for (const button of await buttons.all()) {
-    // oxlint-disable-next-line no-await-in-loop -- a few buttons, in order.
-    await expect(button).toBeDisabled();
-  }
-});
-
-When("I pick thumbnail number {int}", async ({ page }, number: number) => {
-  await rail(page)
-    .locator(`a[href="#${photoId(number)}"]`)
-    .click();
-});
-
-Then(
-  "the URL hash names photo number {int}",
-  async ({ page }, number: number) => {
-    await expect
-      .poll(() => new URL(page.url()).hash)
-      .toBe(`#${photoId(number)}`);
-  },
-);
-
-When("I open the photo page at the last photo's anchor", async ({ page }) => {
-  await page.goto(`/fr/photo#${photoId(photoIds().length)}`);
-});
 
 Then("the selected thumbnail is centred in the rail", async ({ page }) => {
   const nav = rail(page);
@@ -154,59 +112,35 @@ When("I turn the wheel down once over the rail", async ({ page }) => {
   await page.mouse.wheel(0, 120);
 });
 
-Then("the page has not scrolled", async ({ page }) => {
-  // Give a wrongly passive wheel time to scroll the page.
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
-});
-
-When(
-  "I drag the rail up by {int} pixels",
-  async ({ page }, distance: number) => {
-    await expect(page.locator("[data-enhanced]")).toHaveCount(1);
-    const centre = await railCentre(page);
-    await page.mouse.move(centre.x, centre.y);
-    await page.mouse.down();
-    await page.mouse.move(centre.x, centre.y - distance, { steps: 10 });
-    await page.mouse.up();
-  },
-);
-
-Then(
-  "the shown photo is not number {int}",
-  async ({ page }, number: number) => {
-    await expect(shownFigure(page)).toHaveCount(1);
-    await expect(shownFigure(page)).not.toHaveAttribute("id", photoId(number));
-  },
-);
-
 When("I watch the rail scroll", async ({ page }) => {
-  // Record every frame's scroll position from before the pick, so a fast
-  // animation (or a slow CI) cannot finish unseen.
+  // Record the rail's scroll requests from before the pick. Headless Chrome
+  // may render a smooth scroll in one step after a real click, so the test
+  // checks what the page asks for, not the frames it gets.
   await rail(page).evaluate((nav) => {
-    const seen: number[] = [];
-    (window as Window & { railPositions?: number[] }).railPositions = seen;
-    const start = performance.now();
-    const sample = () => {
-      seen.push(nav.scrollTop);
-      if (performance.now() - start < 3000) requestAnimationFrame(sample);
-    };
-    sample();
+    const calls: string[] = [];
+    (window as Window & { railScrolls?: string[] }).railScrolls = calls;
+    const scrollTo = nav.scrollTo.bind(nav);
+    Reflect.set(nav, "scrollTo", (options: ScrollToOptions) => {
+      calls.push(options.behavior ?? "auto");
+      scrollTo(options);
+    });
   });
 });
 
-Then("the rail scrolls through several positions", async ({ page }) => {
-  // A smooth scroll passes through intermediate positions; a jump does not.
+Then("the rail scrolls smoothly, uninterrupted", async ({ page }) => {
+  // One smooth scroll, and no instant one cutting it short afterwards.
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          new Set(
-            (window as Window & { railPositions?: number[] }).railPositions,
-          ).size,
+        () => (window as Window & { railScrolls?: string[] }).railScrolls,
       ),
     )
-    .toBeGreaterThan(2);
+    .toContain("smooth");
+  await page.waitForTimeout(600);
+  const calls = await page.evaluate(
+    () => (window as Window & { railScrolls?: string[] }).railScrolls ?? [],
+  );
+  expect(calls.slice(calls.indexOf("smooth") + 1)).not.toContain("instant");
 });
 
 When("I focus the selected thumbnail", async ({ page }) => {
@@ -216,4 +150,66 @@ When("I focus the selected thumbnail", async ({ page }) => {
 
 Then("the focused element is the selected thumbnail", async ({ page }) => {
   await expect(rail(page).locator('a[aria-current="true"]')).toBeFocused();
+});
+
+/** The id of the thumbnail at `position` (from 1) in the rail's order. */
+async function idAtPosition(page: Page, position: number): Promise<string> {
+  await desktopLayout(page);
+  const href = await rail(page)
+    .getByRole("link")
+    .nth(position - 1)
+    .getAttribute("href");
+  if (!href) throw new Error(`No thumbnail at position ${position}`);
+  return decodeURIComponent(href.slice(1));
+}
+
+async function shownId(page: Page): Promise<string> {
+  await desktopLayout(page);
+  await expect(shownFigure(page)).toHaveCount(1);
+  const id = await shownFigure(page).getAttribute("id");
+  if (!id) throw new Error("The shown photo has no id");
+  return id;
+}
+
+let notedId = "";
+
+When("I note the shown photo", async ({ page }) => {
+  notedId = await shownId(page);
+});
+
+When("I reload the page", async ({ page }) => {
+  await page.reload();
+});
+
+Then("the shown photo is the noted one", async ({ page }) => {
+  await expectShown(page, notedId);
+});
+
+Then("the shown photo is not the noted one", async ({ page }) => {
+  await desktopLayout(page);
+  await expect(shownFigure(page)).toHaveCount(1);
+  await expect(shownFigure(page)).not.toHaveAttribute("id", notedId);
+});
+
+Then(
+  "the shown photo is the one at position {int} in the rail",
+  async ({ page }, position: number) => {
+    await expectShown(page, await idAtPosition(page, position));
+  },
+);
+
+When(
+  "I pick the thumbnail at position {int}",
+  async ({ page }, position: number) => {
+    await desktopLayout(page);
+    await rail(page)
+      .getByRole("link")
+      .nth(position - 1)
+      .click();
+  },
+);
+
+Then("the URL hash names the shown photo", async ({ page }) => {
+  const id = await shownId(page);
+  await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`);
 });

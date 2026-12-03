@@ -1,0 +1,256 @@
+"use client";
+
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { replaceAnchor, useDesktop } from "@/components/ui/use-anchor-panel";
+import {
+  randomOther,
+  readLastArrival,
+  shuffledOrder,
+  wrapIndex,
+  writeLastArrival,
+} from "@/lib/photo-order";
+import { arrowStep, isPhotoKeyTarget } from "@/lib/photo-rail";
+
+type Selection = {
+  /** Photo ids in the order of the content file (and of the HTML). */
+  ids: readonly string[];
+  /** Photo ids in this visit's shuffled order. */
+  order: readonly string[];
+  currentId: string;
+  /** Index of `currentId` in `order`. */
+  position: number;
+  /** True once hydrated, shuffled and on a desktop viewport. */
+  enhanced: boolean;
+  /** True when the visit started on a photo named by the URL. */
+  arrivedFromLink: boolean;
+  /** Counts the visitor's own choices (the slideshow restarts on it). */
+  choiceCount: number;
+  /** A visitor's choice: shows `id` and points the URL at it. */
+  choose: (id: string) => void;
+  /** The previous or next photo of the order, looping at both ends. */
+  advance: (step: -1 | 1, source: "visitor" | "auto") => void;
+  /** A visitor's choice of another photo, drawn at random. */
+  chooseRandom: () => void;
+};
+
+const SelectionContext = createContext<Selection | null>(null);
+
+export function usePhotoSelection(): Selection {
+  const selection = useContext(SelectionContext);
+  if (!selection) throw new Error("Used outside <PhotoExplorer>");
+  return selection;
+}
+
+/** The browser's storage, or undefined where reading it throws. */
+function browserStorage(): Storage | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The photo id named by the URL anchor, if it is one of `ids`. */
+function linkedId(ids: readonly string[]): string | undefined {
+  try {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    return ids.includes(id) ? id : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+type Arrival = { order: readonly string[]; arrivedFromLink: boolean };
+
+/**
+ * The visit's arrival, drawn once per mounted page on the client: the
+ * photo named by the link first, else a shuffle that avoids last visit's
+ * arrival photo.
+ */
+function drawArrival(ids: readonly string[]): Arrival {
+  const first = linkedId(ids);
+  if (first) {
+    return { order: shuffledOrder(ids, { first }), arrivedFromLink: true };
+  }
+  const avoid = readLastArrival(browserStorage());
+  return { order: shuffledOrder(ids, { avoid }), arrivedFromLink: false };
+}
+
+const noSubscription = () => () => {};
+
+/**
+ * Turns the server-rendered photo list into the single photo + thumbnail
+ * rail, in an order shuffled on every visit. Before hydration and without
+ * JavaScript, every photo stays stacked in the content file's order.
+ */
+export function PhotoExplorer({
+  ids,
+  className,
+  children,
+}: {
+  ids: string[];
+  className?: string;
+  children: ReactNode;
+}) {
+  const desktop = useDesktop();
+  // Random and stored values cannot be part of the prerendered HTML: the
+  // arrival is read like an external store, null on the server and during
+  // hydration, then drawn once for this mounted page.
+  const [arrivalStore] = useState(() => {
+    let drawn: Arrival | undefined;
+    return () => (drawn ??= drawArrival(ids));
+  });
+  const arrival = useSyncExternalStore(
+    noSubscription,
+    arrivalStore,
+    () => null,
+  );
+  const [pick, setPick] = useState<{ id: string | null; count: number }>({
+    id: null,
+    count: 0,
+  });
+  const root = useRef<HTMLDivElement>(null);
+  const enhanced = desktop && arrival !== null;
+  const order = arrival?.order ?? ids;
+  const currentId = pick.id ?? order[0] ?? "";
+
+  // Remember this visit's arrival photo, so the next visit starts elsewhere.
+  useEffect(() => {
+    if (arrival && !arrival.arrivedFromLink && arrival.order[0]) {
+      writeLastArrival(browserStorage(), arrival.order[0]);
+    }
+  }, [arrival]);
+
+  // The browser jumped to the anchored photo of the full list; once that
+  // photo is the panel, bring the panel back to the top of the page.
+  useEffect(() => {
+    if (enhanced && window.location.hash !== "") {
+      root.current?.scrollIntoView({ block: "start" });
+    }
+  }, [enhanced]);
+
+  const show = useCallback((id: string, visitor: boolean) => {
+    setPick((p) => ({ id, count: visitor ? p.count + 1 : p.count }));
+  }, []);
+
+  const choose = useCallback(
+    (id: string) => {
+      show(id, true);
+      replaceAnchor(id);
+    },
+    [show],
+  );
+
+  const position = Math.max(0, order.indexOf(currentId));
+
+  const advance = useCallback(
+    (step: -1 | 1, source: "visitor" | "auto") => {
+      const id = order[wrapIndex(position + step, order.length)];
+      if (id === undefined) return;
+      if (source === "visitor") choose(id);
+      else show(id, false);
+    },
+    [order, position, choose, show],
+  );
+
+  const chooseRandom = useCallback(() => {
+    const id = order[randomOther(order.length, position)];
+    if (id !== undefined) choose(id);
+  }, [order, position, choose]);
+
+  // An anchor typed or followed (back button, edited URL) is a choice;
+  // other anchors of the page (the skip link's #main) change nothing.
+  useEffect(() => {
+    const onHashChange = () => {
+      const id = linkedId(ids);
+      if (id) show(id, true);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [ids, show]);
+
+  // ↑ ← previous photo, ↓ → next photo, anywhere on the page.
+  useEffect(() => {
+    if (!enhanced) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const step = arrowStep(event.key);
+      if (step === 0 || event.defaultPrevented) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const { altKey, ctrlKey, metaKey, shiftKey } = event;
+      if (!isPhotoKeyTarget({ altKey, ctrlKey, metaKey, shiftKey, target })) {
+        return;
+      }
+      event.preventDefault();
+      advance(step, "visitor");
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [enhanced, advance]);
+
+  const value = useMemo(
+    () => ({
+      ids,
+      order,
+      currentId,
+      position,
+      enhanced,
+      arrivedFromLink: arrival?.arrivedFromLink ?? false,
+      choiceCount: pick.count,
+      choose,
+      advance,
+      chooseRandom,
+    }),
+    [
+      ids,
+      order,
+      currentId,
+      position,
+      enhanced,
+      arrival,
+      pick.count,
+      choose,
+      advance,
+      chooseRandom,
+    ],
+  );
+
+  return (
+    <SelectionContext value={value}>
+      <div
+        ref={root}
+        className={className}
+        data-enhanced={enhanced ? "" : undefined}
+      >
+        {children}
+      </div>
+    </SelectionContext>
+  );
+}
+
+/** A photo of the list, hidden when another photo is shown. */
+export function PhotoItem({
+  id,
+  className,
+  children,
+}: {
+  id: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { enhanced, currentId } = usePhotoSelection();
+  return (
+    <li className={className} hidden={enhanced && id !== currentId}>
+      {children}
+    </li>
+  );
+}

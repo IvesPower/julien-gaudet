@@ -102,7 +102,8 @@
     "current": "Photo affichée",
     "previous": "Photo précédente",
     "next": "Photo suivante",
-    "thumb": "Photo {n} : {title}"
+    "thumb": "Photo {n} : {title}",
+    "random": "Photo au hasard"
   },
   "TalksPage": {
     "title": "Conférences",

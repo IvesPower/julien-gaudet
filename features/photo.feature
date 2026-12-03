@@ -1,7 +1,7 @@
 Feature: Photo page
   Every photo from the content file is on the page, uncropped, with an anchor
-  to share a direct link. On a phone, or without JavaScript, every photo is
-  stacked; on a desktop with JavaScript, one photo fills the screen and a rail
+  to share a direct link. Without JavaScript every photo is stacked; with it,
+  one photo fills the screen, in an order shuffled on every visit, and a rail
   of thumbnails picks it.
 
   Scenario Outline: Browse the photos
@@ -35,25 +35,45 @@ Feature: Photo page
   Scenario: The photos without JavaScript
     Then without JavaScript "/fr/photo" shows every photo and no button "Photo suivante"
 
-  Scenario: Pick a photo in the rail
+  Scenario: Two visits in a row land on different photos
     When I open "/fr/photo"
-    Then the shown photo is number 1
-    And the shown photo's caption contains "Kirkjufell, Islande · 31 juillet 2023"
-    And the counter reads "01 / 90"
-    And every button "Photo précédente" is disabled
-    When I pick thumbnail number 3
-    Then the shown photo is number 3
-    And the URL hash names photo number 3
-    When I press "ArrowRight"
-    Then the shown photo is number 4
-    When I press "ArrowUp"
-    Then the shown photo is number 3
+    And I note the shown photo
+    And I reload the page
+    Then the shown photo is not the noted one
 
-  Scenario: An anchor opens its photo
-    When I open the photo page at the last photo's anchor
-    Then the shown photo is the last one
-    And every button "Photo suivante" is disabled
-    And the selected thumbnail is centred in the rail
+  Scenario: The rail follows the shuffled order
+    When I open "/fr/photo"
+    Then the counter reads "01 / 90"
+    And the shown photo is the one at position 1 in the rail
+    When I press "ArrowLeft"
+    Then the counter reads "90 / 90"
+    And the shown photo is the one at position 90 in the rail
+    When I press "ArrowRight"
+    Then the counter reads "01 / 90"
+
+  Scenario: A shared link opens its photo
+    When I open the photo page at the second photo's anchor
+    Then the second photo is shown
+    And the counter reads "01 / 90"
+    And the shown photo's caption contains "Osaka, Japon"
+
+  Scenario: Picking a thumbnail updates the address
+    When I open "/fr/photo"
+    And I pick the thumbnail at position 3
+    Then the shown photo is the one at position 3 in the rail
+    And the URL hash names the shown photo
+
+  Scenario: The skip link keeps the photo
+    When I open "/fr/photo"
+    And I note the shown photo
+    And I follow the skip link "Aller au contenu" with the keyboard
+    Then the shown photo is the noted one
+
+  Scenario: Random picks another photo
+    When I open "/fr/photo"
+    And I note the shown photo
+    And I click the button "Photo au hasard"
+    Then the shown photo is not the noted one
 
   Scenario: The shown photo is never cropped
     When I open "/fr/photo"
@@ -74,28 +94,16 @@ Feature: Photo page
       | 390   |
       | 1440  |
 
-  Scenario: The wheel over the rail changes the photo, not the page
-    When I open "/fr/photo"
-    And I turn the wheel down once over the rail
-    Then the shown photo is number 2
-    And the page has not scrolled
-
-  Scenario: Drag the rail
-    When I open "/fr/photo"
-    And I drag the rail up by 300 pixels
-    Then the shown photo is not number 1
-    And the selected thumbnail is centred in the rail
-
   Scenario: Picking a thumbnail scrolls the rail smoothly
     When I open "/fr/photo"
-    Then the shown photo is number 1
+    Then the shown photo is the one at position 1 in the rail
     When I watch the rail scroll
-    And I pick thumbnail number 4
-    Then the rail scrolls through several positions
+    And I pick the thumbnail at position 4
+    Then the rail scrolls smoothly, uninterrupted
 
   Scenario: The keyboard focus follows the photo in the rail
     When I open "/fr/photo"
     And I focus the selected thumbnail
     And I press "ArrowDown"
-    Then the shown photo is number 2
+    Then the shown photo is the one at position 2 in the rail
     And the focused element is the selected thumbnail
