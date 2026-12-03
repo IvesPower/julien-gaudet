@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { PhotoFigure } from "@/components/photo-figure";
+import { PhotoFigure } from "@/components/photo/photo-figure";
 import { getPhotos, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";

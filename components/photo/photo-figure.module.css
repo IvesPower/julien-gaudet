@@ -1,0 +1,52 @@
+/*
+ * List layout (no JavaScript, phone): the photo at its own ratio, the
+ * caption under it. Desktop layout ([data-enhanced] on the explorer): the
+ * photo fills the stage and is contained in it, never cropped.
+ */
+.figure {
+  margin: 0;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 12px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-enhanced]) .figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+:global([data-enhanced]) .stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+:global([data-enhanced]) .stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
