@@ -3,10 +3,11 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { ResolvedPhoto } from "@/lib/content";
 import styles from "./talk-photo.module.css";
+import { ExternalLink } from "@/components/ui/external-link";
 
 /** Renders the credit name as a link, or as plain text without a URL. */
 const creditLink = (url: string | undefined) => (chunks: ReactNode) =>
-  url ? <a href={url}>{chunks}</a> : chunks;
+  url ? <ExternalLink href={url}>{chunks}</ExternalLink> : chunks;
 
 /** A talk photo, uncropped, with its anchor (the photo id) and its credit. */
 export async function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {

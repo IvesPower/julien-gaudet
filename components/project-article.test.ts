@@ -1,6 +1,8 @@
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
+import messages from "@/messages/en.json";
 import type { ResolvedProject } from "@/lib/content";
 import { ProjectArticle } from "./project-article";
 
@@ -28,16 +30,22 @@ const labels = {
   github: "View on GitHub",
 };
 
-const render = (project: ResolvedProject) =>
-  renderToStaticMarkup(
-    createElement(ProjectArticle, {
+const render = (project: ResolvedProject) => {
+  // The GitHub link (ExternalLink) reads its screen reader hint from
+  // next-intl.
+  const intl: ComponentProps<typeof NextIntlClientProvider> = {
+    locale: "en",
+    messages,
+    children: createElement(ProjectArticle, {
       project,
       locale: "en",
       labels,
       Body: () =>
         createElement("ul", null, createElement("li", null, "Un point.")),
     }),
-  );
+  };
+  return renderToStaticMarkup(createElement(NextIntlClientProvider, intl));
+};
 
 describe("ProjectArticle", () => {
   it("marks only the French fallback content, not the English labels", () => {

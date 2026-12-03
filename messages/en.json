@@ -1,7 +1,8 @@
 {
   "Layout": {
     "siteName": "Julien Gaudet",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "newTab": "(opens in a new tab)"
   },
   "Navigation": {
     "label": "Main navigation",

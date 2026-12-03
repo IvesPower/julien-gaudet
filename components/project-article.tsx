@@ -2,6 +2,7 @@ import type { MDXContent } from "mdx/types";
 import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedProject } from "@/lib/content";
 import { langAttr } from "@/lib/lang-attr";
+import { ExternalLink } from "@/components/ui/external-link";
 
 /** Interface texts of a project, already translated in the page language. */
 export type ProjectLabels = {
@@ -55,7 +56,7 @@ export function ProjectArticle({
         <dd>{project.license}</dd>
       </dl>
       <p>
-        <a href={project.repo}>{labels.github}</a>
+        <ExternalLink href={project.repo}>{labels.github}</ExternalLink>
       </p>
     </article>
   );

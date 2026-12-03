@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { jsonLdScript, talkEventsJsonLd } from "@/lib/structured-data";
 import styles from "./page.module.css";
+import { ExternalLink } from "@/components/ui/external-link";
 
 // Regenerated daily so a talk moves from "upcoming" to "past" by itself.
 export const revalidate = 86400;
@@ -60,7 +61,7 @@ export default async function Page({
         <p className={styles.intro}>{t("intro")}</p>
         {profile.sessionize ? (
           <p className={styles.links}>
-            <a href={profile.sessionize} className={styles.external}>
+            <ExternalLink href={profile.sessionize} className={styles.external}>
               {t("sessionize")}
               <svg
                 width="15"
@@ -75,7 +76,7 @@ export default async function Page({
               >
                 <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
               </svg>
-            </a>
+            </ExternalLink>
           </p>
         ) : null}
         <TalksRail groups={groups} locale={locale} />

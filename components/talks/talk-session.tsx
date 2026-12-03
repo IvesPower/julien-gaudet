@@ -5,6 +5,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedTalkLink, ResolvedTalkSession } from "@/lib/content";
 import { formatSessionDate } from "@/lib/format-session-date";
 import { langAttr } from "@/lib/lang-attr";
+import { ExternalLink } from "@/components/ui/external-link";
 import { SessionPhotos } from "./session-photos";
 import { TalkPhoto } from "./talk-photo";
 import styles from "./talk-article.module.css";
@@ -154,7 +155,7 @@ export async function TalkSession({
             <ul className={styles.links}>
               {session.links.map((link) => (
                 <li key={`${link.kind}-${link.url}`}>
-                  <a
+                  <ExternalLink
                     href={link.url}
                     className={
                       primaryKinds.has(link.kind)
@@ -164,7 +165,7 @@ export async function TalkSession({
                   >
                     {linkLabel(link, t, locale)}
                     <span aria-hidden="true">↗</span>
-                  </a>
+                  </ExternalLink>
                 </li>
               ))}
             </ul>
