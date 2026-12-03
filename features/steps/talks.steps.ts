@@ -33,15 +33,29 @@ Then(
 Then("the shown photo is not cropped", async ({ page }) => {
   const image = shownSession(page).locator("figure:visible img");
   await expect(image).toHaveCSS("object-fit", "contain");
-  // The whole photo fits in its box: the box is at least as wide and as
-  // tall as the photo drawn at its own ratio.
-  const fits = await image.evaluate((img: HTMLImageElement) => {
-    const ratio = img.naturalWidth / img.naturalHeight;
+  // With object-fit: contain the whole photo is drawn inside the image
+  // box; that box must itself be whole: inside every box around it, up to
+  // the talk panel (an ancestor smaller than the image would cut it).
+  const fits = await image.evaluate((img: HTMLElement) => {
     const box = img.getBoundingClientRect();
-    const drawnWidth = Math.min(box.width, box.height * ratio);
-    return (
-      drawnWidth <= box.width + 0.5 && drawnWidth / ratio <= box.height + 0.5
-    );
+    if (box.width === 0 || box.height === 0) return false;
+    const panel = img.closest("article");
+    for (
+      let node = img.parentElement;
+      node && node !== panel?.parentElement;
+      node = node.parentElement
+    ) {
+      // A display: contents element (the session <li>) has no box.
+      if (getComputedStyle(node).display === "contents") continue;
+      const outer = node.getBoundingClientRect();
+      const inside =
+        box.left >= outer.left - 0.5 &&
+        box.top >= outer.top - 0.5 &&
+        box.right <= outer.right + 0.5 &&
+        box.bottom <= outer.bottom + 0.5;
+      if (!inside) return false;
+    }
+    return true;
   });
   expect(fits).toBe(true);
 });
@@ -81,3 +95,19 @@ Then("the list {string} is not visible", async ({ page }, name: string) => {
 Then("no button {string} is visible", async ({ page }, name: string) => {
   await expect(page.getByRole("button", { name, exact: true })).toHaveCount(0);
 });
+
+Then(
+  "the focus ring of the {word} {string} is white",
+  async ({ page }, role: "link" | "button", name: string) => {
+    // A link of the shown talk (not the light rail), or a panel button.
+    const control =
+      role === "link"
+        ? page
+            .locator("main article:visible")
+            .getByRole("link", { name })
+            .first()
+        : page.getByRole("button", { name, exact: true });
+    await control.focus();
+    await expect(control).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+  },
+);

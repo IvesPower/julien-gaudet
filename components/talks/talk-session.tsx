@@ -147,25 +147,29 @@ export async function TalkSession({
             <p lang={langAttr(session.note, locale)}>{session.note.text}</p>
           ) : null}
         </div>
-        {session.links.length > 0 ? (
-          <ul className={styles.links}>
-            {session.links.map((link) => (
-              <li key={`${link.kind}-${link.url}`}>
-                <a
-                  href={link.url}
-                  className={
-                    primaryKinds.has(link.kind)
-                      ? styles.linkPrimary
-                      : styles.link
-                  }
-                >
-                  {linkLabel(link, t, locale)}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {/* Always rendered: in the panel it is the white cell on the right,
+            even for a session without links yet. */}
+        <div className={styles.actions}>
+          {session.links.length > 0 ? (
+            <ul className={styles.links}>
+              {session.links.map((link) => (
+                <li key={`${link.kind}-${link.url}`}>
+                  <a
+                    href={link.url}
+                    className={
+                      primaryKinds.has(link.kind)
+                        ? styles.linkPrimary
+                        : styles.link
+                    }
+                  >
+                    {linkLabel(link, t, locale)}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </>
   );

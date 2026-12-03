@@ -150,9 +150,13 @@
   margin-top: 4px;
 }
 
+.actions {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
 .links {
   display: flex;
-  flex: 1 1 220px;
   flex-direction: column;
   gap: 8px;
   margin: 0;
@@ -203,8 +207,9 @@
   color: var(--color-text);
 }
 
-/* The clay shadows of the dark and the white surfaces. The colours are on
-   the cells themselves, where contrast checkers can read them. */
+/* The clay surfaces under the cells. The cells repeat their colour so
+   contrast checkers can read it; the surfaces here hide the seams between
+   cells and carry the shadows. */
 [data-enhanced] .talk::before,
 [data-enhanced] .talk::after {
   content: "";
@@ -213,11 +218,13 @@
 
 [data-enhanced] .talk::before {
   grid-area: 1 / 1 / 4 / 3;
+  background: var(--color-text);
   box-shadow: var(--shadow-clay-dark);
 }
 
 [data-enhanced] .talk::after {
   grid-area: 5 / 1 / 7 / 3;
+  background: var(--color-white);
   box-shadow: var(--shadow-clay-light);
 }
 
@@ -231,7 +238,7 @@
 [data-enhanced] .talk > *,
 [data-enhanced] .stage,
 [data-enhanced] .meta,
-[data-enhanced] .links {
+[data-enhanced] .actions {
   position: relative;
   z-index: 1;
 }
@@ -292,6 +299,12 @@
   color: var(--color-white);
 }
 
+/* The accent ring is too dark on the dark stage (WCAG 1.4.11). */
+.chip:focus-visible,
+.stage a:focus-visible {
+  outline-color: var(--color-white);
+}
+
 .chip[aria-current="true"],
 .chip[aria-current="true"]:hover {
   background: var(--color-white);
@@ -314,7 +327,7 @@
   background: var(--color-white);
 }
 
-[data-enhanced] .links {
+[data-enhanced] .actions {
   grid-area: links;
   padding: 18px 22px;
   border-radius: 0 var(--radius) var(--radius) 0;

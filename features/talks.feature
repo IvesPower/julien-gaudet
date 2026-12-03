@@ -84,6 +84,12 @@ Feature: Talks page
     Then the button "Photo 2 sur 4" is the current one
     And the session shows 1 photo and 4 thumbnails
 
+  Scenario: The keyboard focus stays visible on the dark panel
+    When I open "/fr/conferences#amsterdam-2026"
+    Then the focus ring of the link "(Ikivia)" is white
+    And the focus ring of the button "Talk suivant" is white
+    And the focus ring of the button "Photo 2 sur 4" is white
+
   Scenario: A session without photo shows the avatar
     When I open "/fr/conferences#ikivia-2026"
     Then the session shows the image "Julien en pâte à modeler, au pupitre" and no thumbnail

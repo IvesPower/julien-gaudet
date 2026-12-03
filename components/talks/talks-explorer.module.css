@@ -35,3 +35,8 @@
 .arrow[aria-disabled="true"]:hover {
   background: var(--glass-dark-bg);
 }
+
+/* The accent ring is too dark on the dark panel (WCAG 1.4.11). */
+.arrow:focus-visible {
+  outline-color: var(--color-white);
+}
