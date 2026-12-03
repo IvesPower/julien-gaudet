@@ -30,7 +30,7 @@ Session :
 - `coSpeakers` : tableau de noms (vide si Julien est seul).
 - `language` (facultatif) : `fr` ou `en`, langue de la session. Elle n'est affichée que si elle diffère de la langue de la page.
 - `note` (facultatif) : texte localisé.
-- `links` : tableau, éventuellement vide. `kind` vaut `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets` ou `post` (le libellé vient de `messages/*.json`), ou `other` avec un `label` localisé.
+- `links` : tableau, éventuellement vide. `kind` vaut `replay`, `interview`, `slides`, `feedback`, `session-page`, `tickets` ou `post` (le libellé vient de `messages/*.json`), ou `other` avec un `label` localisé. Un lien `tickets` n'est plus affiché une fois la session passée : inutile de l'enlever du fichier.
 - `photos` (facultatif) : ids de photos de la collection des conférences (voir plus bas).
 - `logo` (facultatif) : nom d'un fichier de `public/experience/` (le dossier des logos d'organisations), affiché dans la tuile de la session. Un fichier absent fait échouer le build.
 - `monogram` (facultatif) : 1 à 3 caractères, affichés dans la tuile sans logo. Sans lui, les initiales des deux premiers mots de l'événement (texte français).

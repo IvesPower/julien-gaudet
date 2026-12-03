@@ -566,6 +566,33 @@ describe("getTalks", () => {
     );
   });
 
+  it("drops the ticket link once a session is past", async () => {
+    const tickets = { kind: "tickets", url: "https://example.com/tickets" };
+    const replay = { kind: "replay", url: "https://example.com/replay" };
+    const dir = await conferences([
+      {
+        slug: "t",
+        title: { fr: "T" },
+        abstract: { fr: "R." },
+        sessions: [
+          talkSession({ slug: "soon", date: "2026-12-10", links: [tickets] }),
+          talkSession({
+            slug: "done",
+            date: "2026-11-26T19:00",
+            links: [tickets, replay],
+          }),
+        ],
+      },
+    ]);
+    const [talk] = await getTalks("fr", "2026-12-03", dir);
+    expect(
+      talk?.sessions.map((s) => [s.slug, s.links.map((l) => l.kind)]),
+    ).toEqual([
+      ["soon", ["tickets"]],
+      ["done", ["replay"]],
+    ]);
+  });
+
   it("features the soonest upcoming session, else the most recent", async () => {
     const dir = await conferences([
       {

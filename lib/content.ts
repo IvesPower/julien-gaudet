@@ -469,6 +469,7 @@ function resolveSession(
     }
     return photo;
   });
+  const upcoming = isUpcoming(session.date, today);
   return {
     slug: session.slug,
     event: resolveText(session.event, locale),
@@ -479,14 +480,17 @@ function resolveSession(
     coSpeakers: session.coSpeakers,
     language: session.language,
     note: session.note && resolveText(session.note, locale),
-    links: session.links.map((link) => ({
-      kind: link.kind,
-      url: link.url,
-      label:
-        link.kind === "other" ? resolveText(link.label, locale) : undefined,
-    })),
+    // Booking is over once the session is past.
+    links: session.links
+      .filter((link) => upcoming || link.kind !== "tickets")
+      .map((link) => ({
+        kind: link.kind,
+        url: link.url,
+        label:
+          link.kind === "other" ? resolveText(link.label, locale) : undefined,
+      })),
     photos,
-    upcoming: isUpcoming(session.date, today),
+    upcoming,
     logo: session.logo && `/experience/${session.logo}`,
     monogram:
       session.monogram ?? monogramOf(resolveText(session.event, "fr").text),
