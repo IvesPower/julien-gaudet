@@ -161,6 +161,12 @@
   color: var(--color-white);
 }
 
+/* The rust focus ring would vanish on the ink and rust cards. */
+.github:focus-visible,
+.command:focus-visible {
+  outline-color: var(--color-white);
+}
+
 /* White dimmed below full opacity falls under 4.5:1 on the rust card. */
 .accent .tagline,
 .accent .installLabel,

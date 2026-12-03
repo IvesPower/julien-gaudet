@@ -39,3 +39,13 @@ Feature: Projects page
   Scenario: Copy the install command
     When I open "/fr/projets"
     Then the install command of "podcleaner-clips" is "uv tool install git+https://github.com/IvesPower/podcleaner-clips"
+
+  Scenario Outline: The focus ring shows on a project card
+    When I open "/fr/projets"
+    Then the focus ring of the <target> of "<slug>" is white
+
+    Examples:
+      | target         | slug              |
+      | GitHub link    | podcleaner-editor |
+      | GitHub link    | podcleaner-clips  |
+      | install command | podcleaner-clips |

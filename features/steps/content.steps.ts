@@ -45,6 +45,33 @@ Then(
 );
 
 Then(
+  /^the focus ring of the (GitHub link|install command) of "([^"]+)" is white$/,
+  async ({ page }, target: string, slug: string) => {
+    const card = page.locator(`article[id="${slug}"]`);
+    const element =
+      target === "GitHub link"
+        ? card.getByRole("link", { name: "Voir sur GitHub" })
+        : card.locator("code[tabindex]");
+    // Keyboard focus, so :focus-visible applies as for a visitor.
+    await element.evaluate((el: HTMLElement) => el.focus());
+    await page.keyboard.press("Shift");
+    const ring = await element.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        visible: el.matches(":focus-visible"),
+        color: style.outlineColor,
+        width: style.outlineWidth,
+      };
+    });
+    expect(ring).toEqual({
+      visible: true,
+      color: "rgb(255, 255, 255)",
+      width: "2px",
+    });
+  },
+);
+
+Then(
   "the install command of {string} is {string}",
   async ({ page }, slug: string, command: string) => {
     // Exact text: a prompt written in the DOM would be copied with it.
