@@ -15,13 +15,20 @@ Une seconde collection, les photos de conférences, suit exactement le même tra
 
 ## La page Photo
 
-Trois mises en page, comme Parcours :
+Sans JavaScript, toutes les photos sont empilées dans l'ordre de `photos.json` ; sur ordinateur, le rail de vignettes à gauche sert de sommaire (chaque vignette est un lien vers l'ancre de sa photo). Avec JavaScript, à toutes les largeurs, une seule photo est affichée, entière (`object-fit: contain`). Cette mise en page s'applique dès le premier affichage (`@media (scripting: enabled)`) : avant l'hydratation, le cadre est vide avec l'indicateur de chargement.
 
-- **Liste** (sans JavaScript, ou avant l'hydratation, sur ordinateur) : un rail de vignettes à gauche, qui sert de sommaire (chaque vignette est un lien vers l'ancre de sa photo), et toutes les photos empilées.
-- **Une photo** (ordinateur avec JavaScript, plus de 760 px) : [`components/photo/photo-explorer.tsx`](../../components/photo/photo-explorer.tsx) n'affiche que la photo choisie, entière (`object-fit: contain`), avec sa légende, le compteur `01 / 90`, les flèches ← →, Instagram et le ©. La vignette choisie reste au centre du rail. On change de photo par un clic sur une vignette, les flèches ↑ ↓ du rail et ← → de la barre, les touches ↑ ↓ ← → (hors champ de formulaire), la molette sur le rail (une photo par geste ; le zoom ctrl + molette reste au navigateur) ou en glissant le rail à la souris (la vignette restée au centre est choisie). L'URL suit la photo (`#<id>`, sans nouvelle entrée d'historique) ; une ancre connue à l'ouverture choisit sa photo, une ancre inconnue la première. Seule la vignette choisie est dans l'ordre de tabulation.
-- **Téléphone** (760 px et moins) : pas de rail, le titre et l'introduction, toutes les photos empilées.
+Le code est dans [`components/photo/`](../../components/photo/) : `photo-selection.tsx` (ordre, photo affichée, clavier, balayage, chargement), `use-autoplay.ts` (défilement automatique), `photo-rail.tsx` (rail ou bande), `photo-controls.tsx` (barre de contrôles, barre de temps), `photo-loader.tsx`. La logique pure est dans [`lib/photo-order.ts`](../../lib/photo-order.ts), [`lib/photo-rail.ts`](../../lib/photo-rail.ts) et [`lib/countdown.ts`](../../lib/countdown.ts).
 
-Les vignettes gardent le ratio de leur photo (130 px de large, `aspect-ratio` exact) ; la logique du rail (molette, touches, vignette la plus proche du centre) est dans [`lib/photo-rail.ts`](../../lib/photo-rail.ts).
+- **Ordre** : mélangé à chaque visite, dans le navigateur. La photo d'arrivée n'est jamais celle de la visite précédente (retenue dans `localStorage`, clé `photo:last-arrival` ; sans stockage possible, on mélange sans exclure). Le rail, le compteur `01 / 90`, les flèches et le clavier suivent cet ordre et bouclent aux extrémités.
+- **Lien partagé** : une ancre connue (`/photo#<id>`) ouvre sa photo en tête de l'ordre, défilement automatique en pause. Une ancre inconnue (ou `#main`, le lien d'évitement) ne change rien.
+- **Adresse** : l'URL suit les choix du visiteur (`#<id>`, sans nouvelle entrée d'historique) : vignette, flèche, touche, balayage, Hasard. Le défilement automatique ne la change pas : un rechargement arrive sur une nouvelle photo.
+- **Défilement automatique** : activé à l'arrivée, une photo toutes les 20 s, avec un bouton lecture / pause et une fine barre de temps sous la photo. Le compte à rebours repart à chaque choix du visiteur et à chaque défilement du rail ; il se met en pause tant que la photo charge, que la souris est sur la photo ou sa légende, ou que l'onglet est caché.
+- **Hasard** : un bouton saute à une autre photo tirée au hasard.
+- **Rail** (ordinateur) : la molette, le doigt et le glisser à la souris le font défiler librement ; un clic choisit. La vignette choisie se recentre quand la photo change, sauf dans les 3 s qui suivent un défilement du rail par le visiteur. Seule la vignette choisie est dans l'ordre de tabulation, et le focus la suit.
+- **Téléphone** (760 px et moins) : la photo, sa légende, une bande horizontale de vignettes, puis les contrôles (Instagram et © en dessous). Balayer la photo vers la gauche ou la droite passe à la suivante ou à la précédente.
+- **Chargement** : aucune photo n'est préchargée par le HTML (la première n'est connue qu'après le mélange). Un indicateur s'affiche sur la scène tant que la photo n'est pas arrivée ; dès qu'elle l'est, la suivante dans l'ordre est préchargée à la même taille.
+
+Les vignettes gardent le ratio de leur photo (`aspect-ratio` exact : 130 px de large sur ordinateur, 72 px de haut sur téléphone).
 
 ## Le script `pnpm photos:meta <dossier>`
 
