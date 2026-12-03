@@ -3,6 +3,7 @@ import { PhotoFigure } from "@/components/photo-figure";
 import { getPhotos, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
+import { ExternalLink } from "@/components/ui/external-link";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/photo">) {
   return pageMetadata(params, "PhotoPage", "/photo");
@@ -22,7 +23,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
       <p>{t("intro")}</p>
       {profile.instagram ? (
         <p>
-          <a href={profile.instagram}>{t("instagram")}</a>
+          <ExternalLink href={profile.instagram}>{t("instagram")}</ExternalLink>
         </p>
       ) : null}
       <ol>

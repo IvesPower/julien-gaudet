@@ -4,7 +4,7 @@ import {
   formatCounter,
   indexFromHash,
   keepEntryHash,
-} from "./experience-nav";
+} from "./panel-nav";
 
 const slugs = ["axa-france-2024", "bold-2022"];
 

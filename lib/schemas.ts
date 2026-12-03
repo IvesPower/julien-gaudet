@@ -28,6 +28,17 @@ export type PeriodDate = z.infer<typeof periodDateSchema>;
 const startMonth = (date: string) => (date.length === 4 ? `${date}-01` : date);
 const endMonth = (date: string) => (date.length === 4 ? `${date}-12` : date);
 
+/** An organisation logo: a lowercase file name in `public/experience/`. */
+const logoFileSchema = z
+  .string()
+  .regex(
+    /^[a-z0-9]+(-[a-z0-9]+)*\.(webp|png|svg)$/,
+    "expected a lowercase file name in public/experience/",
+  );
+
+/** One to three characters, shown when there is no logo. */
+const monogramSchema = z.string().min(1).max(3);
+
 export const experienceSchema = z
   .strictObject({
     kind: z.enum(["work", "education"]),
@@ -40,15 +51,9 @@ export const experienceSchema = z
     highlights: z.array(localizedTextSchema).min(1),
     tags: z.array(textSchema),
     /** A file of `public/experience/`; without it, the monogram is shown. */
-    logo: z
-      .string()
-      .regex(
-        /^[a-z0-9]+(-[a-z0-9]+)*\.(webp|png|svg)$/,
-        "expected a lowercase file name in public/experience/",
-      )
-      .optional(),
+    logo: logoFileSchema.optional(),
     /** Overrides the initials of the organisation. */
-    monogram: z.string().min(1).max(3).optional(),
+    monogram: monogramSchema.optional(),
   })
   .refine(
     ({ start, end }) => end === undefined || endMonth(end) >= startMonth(start),
@@ -203,6 +208,10 @@ export const talkSessionSchema = z.strictObject({
   note: localizedTextSchema.optional(),
   links: z.array(talkLinkSchema),
   photos: z.array(photoIdSchema).optional(),
+  /** Event or organiser logo, a file of `public/experience/`. */
+  logo: logoFileSchema.optional(),
+  /** Overrides the initials of the event. */
+  monogram: monogramSchema.optional(),
 });
 export type TalkSession = z.infer<typeof talkSessionSchema>;
 

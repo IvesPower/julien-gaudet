@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Profile } from "@/lib/schemas";
 import styles from "./contact-block.module.css";
+import { ExternalLink } from "@/components/ui/external-link";
 
 /**
  * "A project, a question?": the rust panel with the network links, and an
@@ -59,9 +60,9 @@ export async function ContactBlock({ profile }: { profile: Profile }) {
             <ul className={styles.networks}>
               {networks.map(({ name, url }) => (
                 <li key={name}>
-                  <a href={url} className={styles.network}>
+                  <ExternalLink href={url} className={styles.network}>
                     {name} <span aria-hidden="true">↗</span>
-                  </a>
+                  </ExternalLink>
                 </li>
               ))}
             </ul>

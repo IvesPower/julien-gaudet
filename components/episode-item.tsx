@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import type { Episode } from "@/lib/schemas";
 import { formatDuration } from "@/lib/podcast-feed";
+import { ExternalLink } from "@/components/ui/external-link";
 
 /** The date as an `Intl` medium date, read in UTC like the feed. */
 function formatEpisodeDate(publishedAt: string, locale: AppLocale): string {
@@ -45,9 +46,12 @@ export async function EpisodeItem({
         ) : null}
       </p>
       <p lang="fr">{episode.excerpt}</p>
-      <a href={episode.url} aria-label={t("listen", { title: episode.title })}>
+      <ExternalLink
+        href={episode.url}
+        aria-label={t("listen", { title: episode.title })}
+      >
         {t("listenShort")}
-      </a>
+      </ExternalLink>
     </article>
   );
 }

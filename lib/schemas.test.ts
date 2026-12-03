@@ -343,6 +343,26 @@ describe("talksSchema", () => {
       { ...session, slug: "devfest-2025", event: "DevFest", date: "2025-11" },
     ],
   };
+
+  it("accepts a session logo file name and a monogram", () => {
+    expect(
+      talksSchema.safeParse(
+        withSession({ logo: "axa-france.webp", monogram: "DL" }),
+      ).success,
+    ).toBe(true);
+  });
+
+  it("rejects a session logo that is not a lowercase file name", () => {
+    expect(
+      talksSchema.safeParse(withSession({ logo: "AXA.png" })).success,
+    ).toBe(false);
+  });
+
+  it("rejects a session monogram longer than 3 characters", () => {
+    expect(
+      talksSchema.safeParse(withSession({ monogram: "ABCD" })).success,
+    ).toBe(false);
+  });
   const withSession = (extra: Record<string, unknown>) => [
     { ...talk, sessions: [{ ...session, ...extra }] },
   ];

@@ -12,6 +12,7 @@
     "sessions": [
       {
         "slug": "axa-summit-seville-2025",
+        "logo": "axa-france.webp",
         "event": "AXA Summit 2025",
         "format": "talk",
         "date": "2025-11",
@@ -35,6 +36,7 @@
       },
       {
         "slug": "front-end-and-beers-2026",
+        "monogram": "FB",
         "event": "Front-end & Beers",
         "format": "meetup",
         "date": "2026-01-13T18:30",
@@ -55,6 +57,7 @@
       },
       {
         "slug": "epitech-summit-lille-2026",
+        "monogram": "EP",
         "event": "Epitech Summit Lille",
         "format": "talk",
         "date": "2026-02-04T16:30",
@@ -80,6 +83,7 @@
       },
       {
         "slug": "devoxx-france-2026",
+        "monogram": "DX",
         "event": "Devoxx France 2026",
         "format": "bof",
         "date": "2026-04-23T20:00",
@@ -101,6 +105,7 @@
       },
       {
         "slug": "devlille-2026",
+        "monogram": "DL",
         "event": "DevLille 2026",
         "format": "keynote",
         "date": "2026-06-12",
@@ -150,6 +155,7 @@
     "sessions": [
       {
         "slug": "amsterdam-2026",
+        "logo": "axa-france.webp",
         "event": "Data Science & Software Engineering Summit (AXA)",
         "title": {
           "fr": "Don’t BE MAD, BMAD! How agentic patterns save us from vibe-coding frenzy",
@@ -181,6 +187,7 @@
       },
       {
         "slug": "ikivia-2026",
+        "monogram": "IK",
         "event": "L’IA rejoint l’équipe – Intégrer, tester, développer (Ikivia)",
         "format": "talk",
         "date": "2026-11-26T19:00",
@@ -194,10 +201,15 @@
             "url": "https://www.eventbrite.fr/e/lia-rejoint-lequipe-integrer-tester-developper-tickets-2003049418732"
           },
           {
+            "kind": "replay",
+            "url": "https://www.youtube.com/watch?v=8RmLwSToyME"
+          },
+          {
             "kind": "post",
             "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532017685233164288/"
           }
-        ]
+        ],
+        "photos": ["ikivia-2026-1", "ikivia-2026-2"]
       }
     ]
   },
@@ -214,6 +226,7 @@
     "sessions": [
       {
         "slug": "axa-summit-barcelona-2024",
+        "logo": "axa-france.webp",
         "event": "AXA Software Engineering Summit 2024",
         "format": "talk",
         "date": "2024-11",

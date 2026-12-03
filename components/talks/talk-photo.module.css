@@ -1,0 +1,39 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+/* In the list the box keeps the photo's ratio: nothing is cut. */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.credit {
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.8;
+}
+
+.credit a {
+  color: inherit;
+}
+
+/* In the panel the photo covers the whole dark frame (mockup). */
+[data-enhanced] .figure {
+  height: 100%;
+}
+
+[data-enhanced] .image {
+  width: 100%;
+  height: 100%;
+}
+
+/* Shown next to the thumbnails instead. */
+[data-enhanced] .credit {
+  display: none;
+}

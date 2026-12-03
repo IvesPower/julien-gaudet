@@ -9,48 +9,16 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useSyncExternalStore,
 } from "react";
 import { useTranslations } from "next-intl";
 import {
-  clampIndex,
-  formatCounter,
-  indexFromHash,
-  keepEntryHash,
-} from "@/lib/experience-nav";
+  keepInView,
+  replaceAnchor,
+  useDesktop,
+  usePanelHash,
+} from "@/components/ui/use-anchor-panel";
+import { clampIndex, formatCounter, indexFromHash } from "@/lib/panel-nav";
 import styles from "./experience-explorer.module.css";
-
-/** Wider than the mockup's phone breakpoint: the rail + panel layout. */
-const DESKTOP = "(min-width: 761px)";
-/** Fired after the anchor is changed with history.replaceState. */
-const ANCHOR_EVENT = "experience-anchor";
-
-function subscribeDesktop(onChange: () => void) {
-  const query = window.matchMedia(DESKTOP);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function subscribeHash(onChange: () => void) {
-  window.addEventListener("hashchange", onChange);
-  window.addEventListener(ANCHOR_EVENT, onChange);
-  return () => {
-    window.removeEventListener("hashchange", onChange);
-    window.removeEventListener(ANCHOR_EVENT, onChange);
-  };
-}
-
-/**
- * Reads the last anchor that named an entry: other anchors of the page
- * (the skip link's `#main`) keep the selection.
- */
-function entryHashReader(slugs: readonly string[]): () => string {
-  let last = "";
-  return () => {
-    last = keepEntryHash(window.location.hash, last, slugs);
-    return last;
-  };
-}
 
 type Explorer = {
   slugs: readonly string[];
@@ -83,13 +51,8 @@ export function ExperienceExplorer({
   className?: string;
   children: ReactNode;
 }) {
-  const enhanced = useSyncExternalStore(
-    subscribeDesktop,
-    () => window.matchMedia(DESKTOP).matches,
-    () => false,
-  );
-  const readEntryHash = useMemo(() => entryHashReader(slugs), [slugs]);
-  const hash = useSyncExternalStore(subscribeHash, readEntryHash, () => "");
+  const enhanced = useDesktop();
+  const hash = usePanelHash(slugs);
   const current = indexFromHash(hash, slugs);
   const root = useRef<HTMLDivElement>(null);
 
@@ -105,8 +68,7 @@ export function ExperienceExplorer({
     (index: number) => {
       const slug = slugs[clampIndex(index, slugs.length)];
       if (slug === undefined) return;
-      window.history.replaceState(window.history.state, "", `#${slug}`);
-      window.dispatchEvent(new Event(ANCHOR_EVENT));
+      replaceAnchor(slug);
     },
     [slugs],
   );
@@ -169,14 +131,7 @@ export function ExperienceRailLink({
   useEffect(() => {
     const item = link.current;
     const rail = item?.closest("nav");
-    if (!selected || !item || !rail) return;
-    const box = item.getBoundingClientRect();
-    const top = box.top - rail.getBoundingClientRect().top + rail.scrollTop;
-    const bottom = top + box.height;
-    if (top < rail.scrollTop) rail.scrollTop = top;
-    else if (bottom > rail.scrollTop + rail.clientHeight) {
-      rail.scrollTop = bottom - rail.clientHeight;
-    }
+    if (selected && item && rail) keepInView(item, rail);
   }, [selected]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {

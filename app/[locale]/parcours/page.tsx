@@ -10,6 +10,7 @@ import { getExperiences, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
 import styles from "./page.module.css";
+import { ExternalLink } from "@/components/ui/external-link";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/parcours">) {
   return pageMetadata(params, "ExperiencePage", "/parcours");
@@ -40,7 +41,7 @@ export default async function Page({
         <h1 className={styles.title}>{t("title")}</h1>
         <p className={styles.intro}>{t("intro")}</p>
         <p className={styles.links}>
-          <a href={profile.linkedin} className={styles.linkedin}>
+          <ExternalLink href={profile.linkedin} className={styles.linkedin}>
             {t("linkedin")}
             <svg
               width="15"
@@ -55,7 +56,7 @@ export default async function Page({
             >
               <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
             </svg>
-          </a>
+          </ExternalLink>
         </p>
         <ExperienceRail groups={groups} locale={locale} />
       </div>

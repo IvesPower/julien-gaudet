@@ -5,7 +5,7 @@ import { formatPeriod } from "@/lib/format-period";
 import { langAttr } from "@/lib/lang-attr";
 import { ExperienceRailLink } from "./experience-explorer";
 import styles from "./experience-rail.module.css";
-import { OrgMark } from "./org-mark";
+import { OrgMark } from "@/components/ui/org-mark";
 
 /**
  * The timeline rail: one anchor link per entry, grouped like the page.
@@ -29,7 +29,7 @@ export async function ExperienceRail({
             {entries.map((entry) => (
               <li key={entry.slug}>
                 <ExperienceRailLink slug={entry.slug} className={styles.item}>
-                  <OrgMark entry={entry} size="rail" />
+                  <OrgMark mark={entry} size="rail" />
                   <span className={styles.text}>
                     <span className={styles.when}>
                       {formatPeriod(

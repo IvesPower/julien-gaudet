@@ -18,6 +18,17 @@ When("I pick {string} in the timeline", async ({ page }, text: string) => {
   await timeline(page).getByRole("link").filter({ hasText: text }).click();
 });
 
+When(
+  "I pick {string} in the rail {string}",
+  async ({ page }, text: string, rail: string) => {
+    await page
+      .getByRole("navigation", { name: rail, exact: true })
+      .getByRole("link")
+      .filter({ hasText: text })
+      .click();
+  },
+);
+
 Then("the URL hash is {string}", async ({ page }, hash: string) => {
   await expect.poll(() => new URL(page.url()).hash).toBe(hash);
 });

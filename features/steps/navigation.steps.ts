@@ -47,7 +47,13 @@ Then(
   "the element {string} starts below the header",
   async ({ page }, selector: string) => {
     const bar = page.locator("header nav").first();
-    const target = page.locator(selector);
+    // An element with display: contents (a session in the talks panel) has
+    // no box: measure the first thing it renders.
+    const element = page.locator(selector);
+    const boxless = await element.evaluate(
+      (node) => getComputedStyle(node).display === "contents",
+    );
+    const target = boxless ? element.locator("> :visible").first() : element;
     await expect(target).toBeInViewport();
     const barBox = await bar.boundingBox();
     const targetBox = await target.boundingBox();

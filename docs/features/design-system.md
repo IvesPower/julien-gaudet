@@ -38,3 +38,7 @@ Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour g
 - **Cadre** ([`app/[locale]/layout.module.css`](../../app/[locale]/layout.module.css)) : `<main>` garde `--header-offset` en haut et 16 px sur les côtés ; chaque page pose son propre conteneur. `scroll-padding-top` évite qu'une ancre ne finisse sous l'en-tête.
 - **Pied de page** ([`components/site-footer.tsx`](../../components/site-footer.tsx)) : mentions légales et « © année Julien Gaudet » (année du build).
 - **Point de rupture** : `max-width: 760px`, celui des maquettes.
+
+## Liens vers d'autres sites
+
+Un lien vers un autre site s'ouvre dans un nouvel onglet, pour que le visiteur garde le site ouvert : utiliser [`ExternalLink`](../../components/ui/external-link.tsx) (`target="_blank"`, `rel="noopener noreferrer"` et la description « s’ouvre dans un nouvel onglet » pour les lecteurs d’écran, qui ne change pas le nom du lien). Dans le MDX, les liens `http(s)://` passent par lui automatiquement ([`mdx-components.tsx`](../../mdx-components.tsx)). Les ancres, les liens internes et `mailto:` restent dans l'onglet. Le scénario `features/external-links.feature` vérifie chaque page.

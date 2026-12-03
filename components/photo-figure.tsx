@@ -6,10 +6,11 @@ import type { ResolvedPhoto } from "@/lib/content";
 import { formatExif } from "@/lib/format-exif";
 import { langAttr } from "@/lib/lang-attr";
 import styles from "./photo-figure.module.css";
+import { ExternalLink } from "@/components/ui/external-link";
 
 /** Renders the credit name as a link, or as plain text without a URL. */
 const creditLink = (url: string | undefined) => (chunks: ReactNode) =>
-  url ? <a href={url}>{chunks}</a> : chunks;
+  url ? <ExternalLink href={url}>{chunks}</ExternalLink> : chunks;
 
 /** One photo, uncropped, with its anchor (the photo id) and its caption. */
 export async function PhotoFigure({

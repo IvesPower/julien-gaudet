@@ -316,5 +316,31 @@
       "en": "Julien Gaudet, wearing an Epitech Summit “Speaker” badge, answers a question into the microphone; on the left, someone holds a second microphone."
     },
     "takenAt": "2026-02-22"
+  },
+  {
+    "id": "ikivia-2026-1",
+    "file": "ikivia-2026-1.jpg",
+    "source": "ikivia-1.jpg",
+    "sourceHash": "8883525522e91a9f76a0f17b72c820e39d36d5a43e9d0738ef2af964fe2b4826",
+    "width": 1500,
+    "height": 2000,
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQAgCdASoMABAAAUAmJaACdAYvNax8xYvD10AA/voPqiSRh2GQLdflJqorxa5/IsAWjuY5L6Oe/lMUONGeMxp0k0gfe1VXAImeneEcRGhJBqYLJwAnd0YjIWTUlYGEL6CI/pukK08Fnf38+E/2RegllakqI4A6Hc+w/TNroVHdHmJ7UM9X+pv11cbn3E6IHioK4pZ/5m48AAAA",
+    "alt": {
+      "fr": "Julien Gaudet, micro en main, devant un écran qui affiche un ordinateur rétro, face au public assis sur des chaises jaunes dans la grande halle en briques du Quartier Libre, sous une boule à facettes.",
+      "en": "Julien Gaudet, holding a microphone, in front of a screen showing a retro computer, facing an audience on yellow chairs in the large brick hall of Quartier Libre, under a disco ball."
+    }
+  },
+  {
+    "id": "ikivia-2026-2",
+    "file": "ikivia-2026-2.jpg",
+    "source": "ikivia-2.jpg",
+    "sourceHash": "cdeb4058a7b3b4431c91aa145a814c0bfff57f610c1c0e58c65611434b7af566",
+    "width": 1500,
+    "height": 2000,
+    "blurDataURL": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQAgCdASoMABAAAUAmJZACdB2gDYovuC6oNJxzTuoAAP7vL3xA0OsWJQJaquiqd+Y5RFmiocJU0ksCrlkadvagfep/NYyMdkEsz2IpSyEbZOHE0iQhH/x/ZUxNWCTVM9TuC9JawXol/6NHNIif7+BCdh2rS++tte4gSdRBGv4yDf2G5DUwel7Uo/dPsAvIMF0KYH9x8zUk2IPcTMDAOIAA",
+    "alt": {
+      "fr": "Julien Gaudet au micro à côté d’un écran où l’on lit « N’hésitez pas à expérimenter, et à trouver ce qui fonctionne le mieux pour vos équipes », devant une salle comble au Quartier Libre.",
+      "en": "Julien Gaudet at the microphone next to a screen reading “N’hésitez pas à expérimenter, et à trouver ce qui fonctionne le mieux pour vos équipes” (Don’t hesitate to experiment and find what works best for your teams), in front of a full room at Quartier Libre."
+    }
   }
 ]

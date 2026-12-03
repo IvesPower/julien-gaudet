@@ -8,6 +8,7 @@ import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { jsonLdScript, podcastSeriesJsonLd } from "@/lib/structured-data";
+import { ExternalLink } from "@/components/ui/external-link";
 
 // Regenerated daily to pick up new episodes from the RSS feed.
 export const revalidate = 86400;
@@ -40,7 +41,9 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
         <ul>
           {podcast.listen.map((link) => (
             <li key={link.platform}>
-              <a href={link.url}>{t(`platforms.${link.platform}`)}</a>
+              <ExternalLink href={link.url}>
+                {t(`platforms.${link.platform}`)}
+              </ExternalLink>
             </li>
           ))}
         </ul>
@@ -52,7 +55,9 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
         ))}
         {allEpisodesUrl ? (
           <p>
-            <a href={allEpisodesUrl}>{t("allEpisodes")}</a>
+            <ExternalLink href={allEpisodesUrl}>
+              {t("allEpisodes")}
+            </ExternalLink>
           </p>
         ) : null}
       </section>
@@ -61,7 +66,9 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
         <ul>
           {podcast.follow.map((link) => (
             <li key={link.url}>
-              <a href={link.url}>{t(`networks.${link.network}`)}</a>{" "}
+              <ExternalLink href={link.url}>
+                {t(`networks.${link.network}`)}
+              </ExternalLink>{" "}
               {link.handle}
             </li>
           ))}

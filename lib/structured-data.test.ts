@@ -24,6 +24,7 @@ const session = (
   links: [],
   photos: [],
   upcoming: false,
+  monogram: "E",
   ...fields,
 });
 
@@ -33,6 +34,7 @@ const talk = (sessions: ResolvedTalkSession[]): ResolvedTalk => ({
   abstract: text("An abstract."),
   sessions,
   upcoming: false,
+  featured: 0,
 });
 
 describe("talkEventsJsonLd", () => {

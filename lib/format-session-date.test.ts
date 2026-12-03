@@ -14,4 +14,10 @@ describe("formatSessionDate", () => {
       "26 novembre 2026 19:00",
     );
   });
+
+  it("drops the time when asked", () => {
+    expect(formatSessionDate("2026-11-26T19:00", "fr", { time: false })).toBe(
+      "26 novembre 2026",
+    );
+  });
 });

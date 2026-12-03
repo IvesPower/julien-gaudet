@@ -3,11 +3,13 @@ import type { SessionDate } from "@/lib/schemas";
 
 /**
  * A session date as an `Intl` long date. The authored precision is kept: a
- * year, a month, a day, or a day with a time (Paris time, shown as written).
+ * year, a month, a day, or a day with a time (Paris time, shown as written,
+ * unless `time` is false).
  */
 export function formatSessionDate(
   date: SessionDate,
   locale: AppLocale,
+  { time: withTime = true }: { time?: boolean } = {},
 ): string {
   const [day = "", time] = date.split("T");
   const options: Intl.DateTimeFormatOptions =
@@ -20,5 +22,5 @@ export function formatSessionDate(
     ...options,
     timeZone: "UTC",
   }).format(new Date(day.length === 4 ? `${day}-01-01` : day));
-  return time ? `${formatted} ${time}` : formatted;
+  return time && withTime ? `${formatted} ${time}` : formatted;
 }
