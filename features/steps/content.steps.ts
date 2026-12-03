@@ -45,6 +45,19 @@ Then(
 );
 
 Then(
+  "the install command of {string} is {string}",
+  async ({ page }, slug: string, command: string) => {
+    // Exact text: a prompt written in the DOM would be copied with it.
+    await expect(
+      page
+        .locator(`article[id="${slug}"]`)
+        .getByRole("region", { name: /^(Installation|Install)$/ })
+        .locator("code"),
+    ).toHaveText(command);
+  },
+);
+
+Then(
   "the project {string} links {string} to {string}",
   async ({ page }, slug: string, name: string, href: string) => {
     await expect(

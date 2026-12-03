@@ -161,6 +161,14 @@
   color: var(--color-white);
 }
 
+/* White dimmed below full opacity falls under 4.5:1 on the rust card. */
+.accent .tagline,
+.accent .installLabel,
+.accent .installLater,
+.accent .details dt {
+  opacity: 1;
+}
+
 @media (max-width: 760px) {
   .card {
     padding: 20px;

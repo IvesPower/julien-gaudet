@@ -67,14 +67,23 @@ export function ProjectArticle({
         <p className={styles.tagline}>{project.tagline.text}</p>
         <Body />
       </div>
-      <div className={styles.install}>
-        <p className={styles.installLabel}>{labels.install}</p>
+      <section
+        className={styles.install}
+        aria-labelledby={`${project.slug}-install`}
+      >
+        <h3 id={`${project.slug}-install`} className={styles.installLabel}>
+          {labels.install}
+        </h3>
         {project.install ? (
-          <code className={styles.command}>{project.install}</code>
+          // Focusable so a keyboard can scroll a command longer than the card.
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          <code className={styles.command} tabIndex={0}>
+            {project.install}
+          </code>
         ) : (
           <p className={styles.installLater}>{labels.installLater}</p>
         )}
-      </div>
+      </section>
       <dl className={styles.details}>
         <dt>{labels.platforms}</dt>
         <dd>{labels.platformNames.join(" · ")}</dd>
