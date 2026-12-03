@@ -1,26 +1,29 @@
-import type { ComponentProps } from "react";
+import { type ComponentProps, useId } from "react";
 import { useTranslations } from "next-intl";
-import styles from "./external-link.module.css";
 
 /**
  * A link to another site: it opens in a new tab, so the visitor keeps this
- * site open, and tells screen readers so.
+ * site open. Screen readers hear "opens in a new tab" as the link's
+ * description, so its name stays the visible text.
  */
 export function ExternalLink({
   children,
-  "aria-label": label,
   ...props
 }: Omit<ComponentProps<"a">, "target" | "rel"> & { href: string }) {
   const t = useTranslations("Layout");
+  const hint = useId();
   return (
     <a
       {...props}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={label ? `${label} ${t("newTab")}` : undefined}
+      aria-describedby={hint}
     >
       {children}
-      {label ? null : <span className={styles.hint}> {t("newTab")}</span>}
+      {/* Hidden text still serves as a description (aria-describedby). */}
+      <span id={hint} hidden>
+        {t("newTab")}
+      </span>
     </a>
   );
 }
