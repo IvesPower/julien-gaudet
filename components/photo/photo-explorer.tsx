@@ -17,13 +17,7 @@ import {
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
 import { clampIndex, formatCounter, indexFromHash } from "@/lib/panel-nav";
-import {
-  arrowStep,
-  isPhotoKeyTarget,
-  isRailWheel,
-  nearestIndex,
-  wheelStep,
-} from "@/lib/photo-rail";
+import { arrowStep, isPhotoKeyTarget, nearestIndex } from "@/lib/photo-rail";
 import styles from "./photo-explorer.module.css";
 
 type Explorer = {
@@ -201,7 +195,6 @@ export function PhotoRail({
   const { enhanced, current, select } = useExplorer();
   const nav = useRef<HTMLElement>(null);
   const centred = useRef(false);
-  const lastWheel = useRef(0);
 
   // When the rail's height changes (late web font, window resize), put the
   // selected thumbnail back at its centre, instantly. The observer's first
@@ -224,16 +217,6 @@ export function PhotoRail({
     const rail = nav.current;
     if (!enhanced || !rail) return undefined;
     const links = () => [...rail.querySelectorAll<HTMLElement>("a")];
-
-    // Not passive: the wheel moves the photos, never the page.
-    const onWheel = (event: WheelEvent) => {
-      if (!isRailWheel(event)) return;
-      event.preventDefault();
-      const now = performance.now();
-      const step = wheelStep(event.deltaY, now, lastWheel.current);
-      lastWheel.current = now;
-      if (step !== 0) select(current + step);
-    };
 
     let drag: { id: number; y: number; top: number; moved: boolean } | null =
       null;
@@ -289,14 +272,12 @@ export function PhotoRail({
     // A link is draggable: its native drag would cancel the pointer events.
     const onDragStart = (event: Event) => event.preventDefault();
 
-    rail.addEventListener("wheel", onWheel, { passive: false });
     rail.addEventListener("dragstart", onDragStart);
     rail.addEventListener("pointerdown", onPointerDown);
     rail.addEventListener("pointermove", onPointerMove);
     rail.addEventListener("pointerup", onPointerUp);
     rail.addEventListener("pointercancel", onPointerUp);
     return () => {
-      rail.removeEventListener("wheel", onWheel);
       rail.removeEventListener("dragstart", onDragStart);
       rail.removeEventListener("pointerdown", onPointerDown);
       rail.removeEventListener("pointermove", onPointerMove);
