@@ -103,7 +103,8 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "thumb": "Photo {n}: {title}",
-    "random": "Random photo"
+    "random": "Random photo",
+    "loading": "Loading…"
   },
   "TalksPage": {
     "title": "Talks",

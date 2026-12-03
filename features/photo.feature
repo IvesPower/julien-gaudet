@@ -81,7 +81,7 @@ Feature: Photo page
 
   Scenario: Only the shown photo loads in full size
     When I open "/fr/photo"
-    Then at most 4 full-size photos are loaded
+    Then at most 2 full-size photos are loaded
 
   Scenario Outline: The photo page at <width> pixels
     Given the viewport is <width> pixels wide
@@ -107,3 +107,18 @@ Feature: Photo page
     And I press "ArrowDown"
     Then the shown photo is the one at position 2 in the rail
     And the focused element is the selected thumbnail
+
+  Scenario: Before the script runs, the page already shows the single-photo frame
+    When I open "/fr/photo" with its scripts blocked
+    Then no photo is visible
+    And the loading indicator is visible
+
+  Scenario: The loading indicator goes away once the photo is there
+    When I open "/fr/photo"
+    Then the loading indicator disappears
+    And the shown photo is loaded
+
+  Scenario: The next photo is fetched in advance
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    Then the next photo in the rail has been requested

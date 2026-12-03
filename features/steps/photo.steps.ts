@@ -213,3 +213,67 @@ Then("the URL hash names the shown photo", async ({ page }) => {
   const id = await shownId(page);
   await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`);
 });
+
+/** The loading indicator, found even while hidden. */
+const loader = (page: Page) => page.locator("main output");
+
+When(
+  "I open {string} with its scripts blocked",
+  async ({ page }, path: string) => {
+    // Scripting stays enabled, but the page never hydrates.
+    await page.route("**/_next/static/chunks/**/*.js", (route) =>
+      route.abort(),
+    );
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+  },
+);
+
+Then("no photo is visible", async ({ page }) => {
+  await expect(page.locator("main figure:visible")).toHaveCount(0);
+});
+
+Then("the loading indicator is visible", async ({ page }) => {
+  await expect(loader(page)).toBeVisible();
+});
+
+When("the loading indicator disappears", async ({ page }) => {
+  await desktopLayout(page);
+  await expect(loader(page)).toHaveCount(1);
+  await expect(loader(page)).toBeHidden({ timeout: 15_000 });
+});
+
+Then("the shown photo is loaded", async ({ page }) => {
+  await expect
+    .poll(() =>
+      shownFigure(page)
+        .locator("img")
+        .evaluate(
+          (image) =>
+            image instanceof HTMLImageElement &&
+            image.complete &&
+            image.naturalWidth > 0,
+        ),
+    )
+    .toBe(true);
+});
+
+Then("the next photo in the rail has been requested", async ({ page }) => {
+  const next = await idAtPosition(page, 2);
+  // A full-size request (at least 640 px wide), not the rail's thumbnail.
+  const fragment = `url=%2Fphotos%2F${encodeURIComponent(next)}.jpg&w=`;
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (wanted) =>
+          performance.getEntriesByType("resource").some((entry) => {
+            const at = entry.name.indexOf(wanted);
+            return (
+              at >= 0 &&
+              Number.parseInt(entry.name.slice(at + wanted.length), 10) >= 640
+            );
+          }),
+        fragment,
+      ),
+    )
+    .toBe(true);
+});

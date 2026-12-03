@@ -103,7 +103,8 @@
     "previous": "Photo précédente",
     "next": "Photo suivante",
     "thumb": "Photo {n} : {title}",
-    "random": "Photo au hasard"
+    "random": "Photo au hasard",
+    "loading": "Chargement…"
   },
   "TalksPage": {
     "title": "Conférences",

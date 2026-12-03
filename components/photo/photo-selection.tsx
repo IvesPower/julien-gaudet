@@ -31,6 +31,10 @@ type Selection = {
   position: number;
   /** True once hydrated, shuffled and on a desktop viewport. */
   enhanced: boolean;
+  /** True once hydrated and the arrival drawn (any viewport). */
+  hydrated: boolean;
+  /** True once the shown photo's full-size image has loaded. */
+  loaded: boolean;
   /** True when the visit started on a photo named by the URL. */
   arrivedFromLink: boolean;
   /** Counts the visitor's own choices (the slideshow restarts on it). */
@@ -87,6 +91,48 @@ function drawArrival(ids: readonly string[]): Arrival {
 }
 
 const noSubscription = () => () => {};
+
+/** The full-size image of the photo `id` in the server-rendered list. */
+function photoImage(id: string): HTMLImageElement | null {
+  return document.getElementById(id)?.querySelector("img") ?? null;
+}
+
+/** True once the shown photo's image is there, false on the server. */
+function usePhotoLoaded(id: string, active: boolean): boolean {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const image = active ? photoImage(id) : null;
+      image?.addEventListener("load", onChange);
+      image?.addEventListener("error", onChange);
+      return () => {
+        image?.removeEventListener("load", onChange);
+        image?.removeEventListener("error", onChange);
+      };
+    },
+    [id, active],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const image = active ? photoImage(id) : null;
+      return image !== null && image.complete && image.naturalWidth > 0;
+    },
+    () => false,
+  );
+}
+
+/**
+ * Starts fetching the full-size image of the photo `id` at the size its
+ * `<img>` will ask for (same `sizes` and `srcset`), so showing it is
+ * instant.
+ */
+function preloadPhoto(id: string): void {
+  const image = photoImage(id);
+  if (!image?.srcset) return;
+  const preload = new Image();
+  preload.sizes = image.sizes;
+  preload.srcset = image.srcset;
+}
 
 /**
  * Turns the server-rendered photo list into the single photo + thumbnail
@@ -152,6 +198,14 @@ export function PhotoExplorer({
   );
 
   const position = Math.max(0, order.indexOf(currentId));
+  const hydrated = arrival !== null;
+  const loaded = usePhotoLoaded(currentId, enhanced);
+
+  // Once the shown photo is there, fetch the next one of the order.
+  const nextId = order[wrapIndex(position + 1, order.length)];
+  useEffect(() => {
+    if (loaded && nextId !== undefined) preloadPhoto(nextId);
+  }, [loaded, nextId]);
 
   const advance = useCallback(
     (step: -1 | 1, source: "visitor" | "auto") => {
@@ -204,6 +258,8 @@ export function PhotoExplorer({
       currentId,
       position,
       enhanced,
+      hydrated,
+      loaded,
       arrivedFromLink: arrival?.arrivedFromLink ?? false,
       choiceCount: pick.count,
       choose,
@@ -216,6 +272,8 @@ export function PhotoExplorer({
       currentId,
       position,
       enhanced,
+      hydrated,
+      loaded,
       arrival,
       pick.count,
       choose,

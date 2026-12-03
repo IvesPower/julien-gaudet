@@ -1,0 +1,45 @@
+/* Centred over the stage (its grid cell is set by the page). */
+.loader:not([hidden]) {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.spinner {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-line);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Read by screen readers only. */
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Without JavaScript the page is a stacked list: nothing to wait for. */
+@media (scripting: none) {
+  .loader:not([hidden]) {
+    display: none;
+  }
+}

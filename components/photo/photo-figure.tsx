@@ -20,11 +20,9 @@ const creditLink = (url: string | undefined) => (chunks: ReactNode) =>
 export async function PhotoFigure({
   photo,
   locale,
-  priority,
 }: {
   photo: ResolvedPhoto;
   locale: AppLocale;
-  priority: boolean;
 }) {
   const t = await getTranslations("PhotoPage");
   const exif = formatExif(photo.exif, locale);
@@ -44,7 +42,6 @@ export async function PhotoFigure({
           // Also sizes the blur placeholder: it stays inside the photo.
           style={{ objectFit: "contain" }}
           sizes="(min-width: 761px) calc(100vw - 252px), 100vw"
-          preload={priority}
         />
       </div>
       <figcaption className={styles.caption}>

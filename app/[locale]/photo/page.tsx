@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { PhotoFigure } from "@/components/photo/photo-figure";
 import { PhotoControls } from "@/components/photo/photo-controls";
+import { PhotoLoader } from "@/components/photo/photo-loader";
 import { PhotoRail } from "@/components/photo/photo-rail";
 import { PhotoExplorer, PhotoItem } from "@/components/photo/photo-selection";
 import { getPhotos, getProfile } from "@/lib/content";
@@ -73,16 +74,15 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
       </div>
       <section aria-label={t("current")} className={styles.panel}>
         <ol className={styles.photos}>
-          {photos.map((photo, index) => (
+          {photos.map((photo) => (
             <PhotoItem key={photo.id} id={photo.id} className={styles.item}>
-              <PhotoFigure
-                photo={photo}
-                locale={locale}
-                priority={index === 0}
-              />
+              <PhotoFigure photo={photo} locale={locale} />
             </PhotoItem>
           ))}
         </ol>
+        <div className={styles.loader}>
+          <PhotoLoader />
+        </div>
         <PhotoControls className={styles.controls}>
           {instagram}
           <p className={styles.copyright}>{t("copyright")}</p>
