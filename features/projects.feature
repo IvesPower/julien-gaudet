@@ -11,7 +11,9 @@ Feature: Projects page
     And the project "podcleaner-editor" links "<github>" to "https://github.com/IvesPower/podcleaner-editor"
     And the page does not contain "order:"
     And the page does not contain "status:"
-    And the page has a link "Pizza Ananar" to "<podcast>"
+    And the page has a link to "<podcast>"
+    And the page has a link "IvesPower" to "https://github.com/IvesPower"
+    And the project "podcleaner-clips" shows "uv tool install git+https://github.com/IvesPower/podcleaner-clips"
     And the page has no accessibility violations
 
     Examples:
@@ -22,3 +24,28 @@ Feature: Projects page
   Scenario: Share a direct link to a project
     When I open "/fr/projets#podcleaner-editor"
     Then the project "podcleaner-editor" shows "Raccourcit les blancs de plus d’une seconde."
+
+  Scenario Outline: The projects page at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/projets"
+    Then the page does not scroll horizontally
+    And the page has no accessibility violations
+
+    Examples:
+      | width |
+      | 390   |
+      | 1440  |
+
+  Scenario: Copy the install command
+    When I open "/fr/projets"
+    Then the install command of "podcleaner-clips" is "uv tool install git+https://github.com/IvesPower/podcleaner-clips"
+
+  Scenario Outline: The focus ring shows on a project card
+    When I open "/fr/projets"
+    Then the focus ring of the <target> of "<slug>" is white
+
+    Examples:
+      | target         | slug              |
+      | GitHub link    | podcleaner-editor |
+      | GitHub link    | podcleaner-clips  |
+      | install command | podcleaner-clips |

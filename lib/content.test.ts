@@ -226,6 +226,16 @@ describe("getProjects", () => {
     await expect(getProjects("fr", dir)).rejects.toThrow(/status: differs/);
   });
 
+  it("rejects a theme that differs between languages", async () => {
+    const dir = await writeContent({
+      "projets/a.fr.mdx": frontmatter({ theme: "accent" }),
+      "projets/a.en.mdx": frontmatter(),
+    });
+    await expect(getProjects("fr", dir)).rejects.toThrow(
+      /projets\/a\.en\.mdx.*theme: differs/,
+    );
+  });
+
   it("ignores other files", async () => {
     const dir = await writeContent({
       "projets/a.fr.mdx": frontmatter(),

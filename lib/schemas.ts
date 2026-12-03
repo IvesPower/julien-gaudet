@@ -73,6 +73,8 @@ export const projectFrontmatterSchema = z.strictObject({
   license: nonEmpty,
   install: nonEmpty.optional(),
   order: z.int(),
+  /** Card colour: ink (default) or the rust accent. */
+  theme: z.enum(["ink", "accent"]).default("ink"),
 });
 export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
 

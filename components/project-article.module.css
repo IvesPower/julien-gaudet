@@ -1,0 +1,182 @@
+/* A project card (mockup "Projets"): ink or rust clay, white text. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 28px;
+  scroll-margin-top: var(--header-offset);
+}
+
+.ink {
+  composes: card;
+  composes: clayDark from "./ui/materials.module.css";
+  --card-color: var(--color-text);
+}
+
+.accent {
+  composes: card;
+  composes: clayAccent from "./ui/materials.module.css";
+  --card-color: var(--color-accent);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  composes: glassDark from "./ui/materials.module.css";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-height);
+  height: var(--control-height);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--card-color);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.title {
+  margin: 0 0 -10px;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tagline {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.install {
+  composes: glassDark from "./ui/materials.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.installLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.command {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--code-bg-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* The prompt is drawn, not written: copying the command leaves it out. */
+.command::before {
+  content: "$ ";
+}
+
+.installLater {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.details dt {
+  opacity: 0.75;
+}
+
+.details dd {
+  margin: 0;
+}
+
+.github {
+  composes: glassDark from "./ui/materials.module.css";
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 48px;
+  margin-top: auto;
+  padding: 0 18px;
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.github:hover {
+  color: var(--color-white);
+}
+
+/* The rust focus ring would vanish on the ink and rust cards. */
+.github:focus-visible,
+.command:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* White dimmed below full opacity falls under 4.5:1 on the rust card. */
+.accent .tagline,
+.accent .installLabel,
+.accent .installLater,
+.accent .details dt {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 20px;
+  }
+}
