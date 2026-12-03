@@ -73,3 +73,15 @@ Feature: Photo page
       | width |
       | 390   |
       | 1440  |
+
+  Scenario: The wheel over the rail changes the photo, not the page
+    When I open "/fr/photo"
+    And I turn the wheel down once over the rail
+    Then the shown photo is number 2
+    And the page has not scrolled
+
+  Scenario: Drag the rail
+    When I open "/fr/photo"
+    And I drag the rail up by 300 pixels
+    Then the shown photo is not number 1
+    And the selected thumbnail is centred in the rail

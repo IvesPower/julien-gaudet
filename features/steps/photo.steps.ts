@@ -131,3 +131,43 @@ Then(
     expect(loaded).toBeLessThanOrEqual(count);
   },
 );
+
+async function railCentre(page: Page) {
+  const box = await rail(page).boundingBox();
+  if (!box) throw new Error("The rail is not visible");
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+
+When("I turn the wheel down once over the rail", async ({ page }) => {
+  // Wait for the desktop layout before using its rail.
+  await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+  const centre = await railCentre(page);
+  await page.mouse.move(centre.x, centre.y);
+  await page.mouse.wheel(0, 120);
+});
+
+Then("the page has not scrolled", async ({ page }) => {
+  // Give a wrongly passive wheel time to scroll the page.
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+When(
+  "I drag the rail up by {int} pixels",
+  async ({ page }, distance: number) => {
+    await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+    const centre = await railCentre(page);
+    await page.mouse.move(centre.x, centre.y);
+    await page.mouse.down();
+    await page.mouse.move(centre.x, centre.y - distance, { steps: 10 });
+    await page.mouse.up();
+  },
+);
+
+Then(
+  "the shown photo is not number {int}",
+  async ({ page }, number: number) => {
+    await expect(shownFigure(page)).toHaveCount(1);
+    await expect(shownFigure(page)).not.toHaveAttribute("id", photoId(number));
+  },
+);
