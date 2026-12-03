@@ -20,6 +20,7 @@ import { clampIndex, formatCounter, indexFromHash } from "@/lib/panel-nav";
 import {
   arrowStep,
   isPhotoKeyTarget,
+  isRailWheel,
   nearestIndex,
   wheelStep,
 } from "@/lib/photo-rail";
@@ -202,6 +203,23 @@ export function PhotoRail({
   const centred = useRef(false);
   const lastWheel = useRef(0);
 
+  // When the rail's height changes (late web font, window resize), put the
+  // selected thumbnail back at its centre, instantly. The observer's first
+  // call (same height) does nothing: it would cut a smooth scroll short.
+  useEffect(() => {
+    const rail = nav.current;
+    if (!enhanced || !rail) return undefined;
+    let height = rail.clientHeight;
+    const observer = new ResizeObserver(() => {
+      if (rail.clientHeight === height) return;
+      height = rail.clientHeight;
+      const item = rail.querySelector<HTMLElement>('a[aria-current="true"]');
+      if (item) centreInRail(item, rail, false);
+    });
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [enhanced]);
+
   useEffect(() => {
     const rail = nav.current;
     if (!enhanced || !rail) return undefined;
@@ -209,12 +227,12 @@ export function PhotoRail({
 
     // Not passive: the wheel moves the photos, never the page.
     const onWheel = (event: WheelEvent) => {
+      if (!isRailWheel(event)) return;
       event.preventDefault();
       const now = performance.now();
       const step = wheelStep(event.deltaY, now, lastWheel.current);
-      if (step === 0) return;
       lastWheel.current = now;
-      select(current + step);
+      if (step !== 0) select(current + step);
     };
 
     let drag: { id: number; y: number; top: number; moved: boolean } | null =
@@ -349,18 +367,18 @@ export function PhotoRailLink({
   const link = useRef<HTMLAnchorElement>(null);
 
   // Keep the selected thumbnail at the centre of the rail; the page itself
-  // does not move. The first centring is instant, and so is a re-centring
-  // after the rail resizes (late web font, window resize).
+  // does not move. The first centring is instant.
   useEffect(() => {
     const item = link.current;
     const rail = railRefs?.nav.current;
-    if (!selected || !item || !rail || !railRefs) return undefined;
-    const centre = (smooth: boolean) => centreInRail(item, rail, smooth);
-    centre(railRefs.wasCentred() && !reducedMotion());
+    if (!selected || !item || !rail || !railRefs) return;
+    centreInRail(item, rail, railRefs.wasCentred() && !reducedMotion());
     railRefs.markCentred();
-    const observer = new ResizeObserver(() => centre(false));
-    observer.observe(rail);
-    return () => observer.disconnect();
+    // A keyboard user on the old thumbnail follows the selection.
+    const focused = document.activeElement;
+    if (focused !== item && focused?.parentElement === rail) {
+      item.focus({ preventScroll: true });
+    }
   }, [selected, railRefs]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {

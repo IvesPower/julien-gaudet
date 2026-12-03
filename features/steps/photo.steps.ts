@@ -171,3 +171,30 @@ Then(
     await expect(shownFigure(page)).not.toHaveAttribute("id", photoId(number));
   },
 );
+
+Then("the rail scrolls through several positions", async ({ page }) => {
+  // A smooth scroll passes through intermediate positions; a jump does not.
+  const positions = await rail(page).evaluate(
+    (nav) =>
+      new Promise<number[]>((resolve) => {
+        const seen: number[] = [];
+        const start = performance.now();
+        const sample = () => {
+          seen.push(nav.scrollTop);
+          if (performance.now() - start < 600) requestAnimationFrame(sample);
+          else resolve(seen);
+        };
+        sample();
+      }),
+  );
+  expect(new Set(positions).size).toBeGreaterThan(3);
+});
+
+When("I focus the selected thumbnail", async ({ page }) => {
+  await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+  await rail(page).locator('a[aria-current="true"]').focus();
+});
+
+Then("the focused element is the selected thumbnail", async ({ page }) => {
+  await expect(rail(page).locator('a[aria-current="true"]')).toBeFocused();
+});

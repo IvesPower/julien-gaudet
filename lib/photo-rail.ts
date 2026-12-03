@@ -1,7 +1,11 @@
 /** A wheel movement smaller than this (in pixels) is ignored. */
 export const WHEEL_MIN_DELTA = 8;
-/** At most one photo per wheel gesture: one step per this many ms. */
-export const WHEEL_INTERVAL_MS = 350;
+/**
+ * One photo per wheel gesture: a wheel event starts a new gesture when the
+ * previous one is at least this many ms old (a trackpad flick sends
+ * momentum events every few ms for a second or more).
+ */
+export const WHEEL_GESTURE_GAP_MS = 200;
 
 type Step = -1 | 0 | 1;
 
@@ -22,12 +26,27 @@ export function nearestIndex(
   return best;
 }
 
-/** The step a wheel event asks for, given the time of the last step. */
+/**
+ * The step a wheel event asks for, given the time of the previous wheel
+ * event (any event, stepping or not): only the first event of a gesture.
+ */
 export function wheelStep(deltaY: number, now: number, last: number): Step {
-  if (Math.abs(deltaY) < WHEEL_MIN_DELTA || now - last < WHEEL_INTERVAL_MS) {
+  if (Math.abs(deltaY) < WHEEL_MIN_DELTA || now - last < WHEEL_GESTURE_GAP_MS) {
     return 0;
   }
   return deltaY > 0 ? 1 : -1;
+}
+
+/**
+ * True for a wheel the rail handles: mostly vertical and not a zoom
+ * (ctrl + wheel, trackpad pinch), which stays the browser's.
+ */
+export function isRailWheel(event: {
+  deltaX: number;
+  deltaY: number;
+  ctrlKey: boolean;
+}): boolean {
+  return !event.ctrlKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX);
 }
 
 /** ↑ and ← go to the previous photo, ↓ and → to the next one. */

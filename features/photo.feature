@@ -85,3 +85,16 @@ Feature: Photo page
     And I drag the rail up by 300 pixels
     Then the shown photo is not number 1
     And the selected thumbnail is centred in the rail
+
+  Scenario: Picking a thumbnail scrolls the rail smoothly
+    When I open "/fr/photo"
+    Then the shown photo is number 1
+    When I pick thumbnail number 4
+    Then the rail scrolls through several positions
+
+  Scenario: The keyboard focus follows the photo in the rail
+    When I open "/fr/photo"
+    And I focus the selected thumbnail
+    And I press "ArrowDown"
+    Then the shown photo is number 2
+    And the focused element is the selected thumbnail
