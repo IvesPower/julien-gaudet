@@ -216,7 +216,8 @@ function RailLink({
   label: string;
   children: ReactNode;
 }) {
-  const { enhanced, currentId, choose, recentlyScrolled } = usePhotoSelection();
+  const { enhanced, currentId, choose, recentlyScrolled, lastSource } =
+    usePhotoSelection();
   const railRefs = useContext(RailContext);
   const selected = enhanced && id === currentId;
   const link = useRef<HTMLAnchorElement>(null);
@@ -227,16 +228,21 @@ function RailLink({
     const item = link.current;
     const rail = railRefs?.nav.current;
     if (!selected || !item || !rail || !railRefs) return;
+    // A keyboard user on the old thumbnail follows their own choice; the
+    // slideshow never moves the focus.
+    const focused = document.activeElement;
+    if (
+      lastSource === "visitor" &&
+      focused !== item &&
+      focused?.parentElement === rail
+    ) {
+      item.focus({ preventScroll: true });
+    }
     // The visitor just scrolled the rail: leave it where they put it.
     if (railRefs.wasCentred() && recentlyScrolled()) return;
     centreInRail(item, rail, railRefs.wasCentred() && !reducedMotion());
     railRefs.markCentred();
-    // A keyboard user on the old thumbnail follows the selection.
-    const focused = document.activeElement;
-    if (focused !== item && focused?.parentElement === rail) {
-      item.focus({ preventScroll: true });
-    }
-  }, [selected, railRefs, recentlyScrolled]);
+  }, [selected, railRefs, recentlyScrolled, lastSource]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!enhanced || event.metaKey || event.ctrlKey || event.shiftKey) return;

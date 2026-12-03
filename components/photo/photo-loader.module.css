@@ -1,8 +1,22 @@
 /* Centred over the stage (its grid cell is set by the page). */
+/* It fades in after a short delay, so a photo that arrives at once (the
+   preloaded next one) shows no flash. Without animations (reduced motion),
+   it shows at once. */
 .loader:not([hidden]) {
   display: grid;
   place-items: center;
   pointer-events: none;
+  animation: appear 1ms 200ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .spinner {

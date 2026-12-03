@@ -193,3 +193,40 @@ Feature: Photo page
     When I open "/fr/photo"
     And I swipe the photo to the left
     Then the counter reads "02 / 90"
+
+  Scenario: A photo that fails to load does not stop the slideshow
+    Given the clock is under test control
+    And full-size photos fail to load
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And 20 seconds pass
+    Then the counter reads "02 / 90"
+
+  Scenario: Scrolling the rail restarts the time line only a few times
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I turn the wheel 20 times quickly over the rail
+    Then the time line restarted at most 3 times
+
+  Scenario: Play after a pause gives the photo a full 20 seconds
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And 15 seconds pass
+    And I click the button "Lecture automatique"
+    And I click the button "Lecture automatique"
+    And 6 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: The slideshow does not move the keyboard focus
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I focus the selected thumbnail
+    And 20 seconds pass
+    Then the counter reads "02 / 90"
+    And the focused element is the thumbnail at position 1
+
+  Scenario: The loading indicator waits a moment before showing
+    When I open "/fr/photo"
+    Then the loading indicator shows only after a short delay

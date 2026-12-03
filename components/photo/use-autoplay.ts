@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { type Countdown, createCountdown } from "@/lib/countdown";
 
 /** Time each photo stays on screen while the slideshow plays. */
@@ -37,6 +37,9 @@ export function useAutoplay(options: {
   const { enabled, startPlaying, loaded, restartKey, hoverRoot, onTick } =
     options;
   const [choice, setChoice] = useState<boolean | null>(null);
+  // Each ⏵ gives the shown photo its full time again (bar and timer agree).
+  const [plays, setPlays] = useState(0);
+  const key = `${restartKey}|${plays}`;
   const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
   const playing = enabled && (choice ?? startPlaying);
@@ -58,10 +61,10 @@ export function useAutoplay(options: {
   // A new photo, a visitor's choice or a rail scroll: the full time again.
   const lastKey = useRef<string | null>(null);
   useEffect(() => {
-    if (lastKey.current === restartKey) return;
-    lastKey.current = restartKey;
+    if (lastKey.current === key) return;
+    lastKey.current = key;
     countdown.current?.restart();
-  }, [restartKey]);
+  }, [key]);
 
   useEffect(() => {
     if (running) countdown.current?.resume();
@@ -92,10 +95,16 @@ export function useAutoplay(options: {
     };
   }, [enabled, hoverRoot]);
 
-  return {
-    playing,
-    toggle: () => setChoice(!playing),
-    paused: !running,
-    cycle: restartKey,
-  };
+  return useMemo(
+    () => ({
+      playing,
+      toggle: () => {
+        if (!playing) setPlays((n) => n + 1);
+        setChoice(!playing);
+      },
+      paused: !running,
+      cycle: key,
+    }),
+    [playing, running, key],
+  );
 }

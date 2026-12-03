@@ -446,3 +446,71 @@ When("I swipe the photo to the left", async ({ page }) => {
     clientY: y,
   });
 });
+
+Given("full-size photos fail to load", async ({ page }) => {
+  // Gallery requests at a photo width (≥ 640 px); thumbnails still load.
+  await page.route(/\/_next\/image\?url=%2Fphotos%2F.*&w=(\d+)/, (route) => {
+    const width = Number(new URL(route.request().url()).searchParams.get("w"));
+    return width >= 640 ? route.abort() : route.continue();
+  });
+});
+
+When(
+  "I turn the wheel {int} times quickly over the rail",
+  async ({ page }, times: number) => {
+    await desktopLayout(page);
+    await page.evaluate(() => {
+      const line = document.querySelector(
+        "main [aria-hidden='true'] > div",
+      )?.parentElement;
+      const counter = { added: 0 };
+      (window as Window & { lineRestarts?: { added: number } }).lineRestarts =
+        counter;
+      if (!line) return;
+      new MutationObserver((records) => {
+        for (const record of records) counter.added += record.addedNodes.length;
+      }).observe(line, { childList: true });
+    });
+    const centre = await railCentre(page);
+    await page.mouse.move(centre.x, centre.y);
+    for (let i = 0; i < times; i += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- wheel events, in order.
+      await page.mouse.wheel(0, 30);
+    }
+    await page.waitForTimeout(500);
+  },
+);
+
+Then(
+  "the time line restarted at most {int} times",
+  async ({ page }, most: number) => {
+    const added = await page.evaluate(
+      () =>
+        (window as Window & { lineRestarts?: { added: number } }).lineRestarts
+          ?.added ?? -1,
+    );
+    expect(added).toBeGreaterThanOrEqual(0);
+    expect(added).toBeLessThanOrEqual(most);
+  },
+);
+
+Then(
+  "the focused element is the thumbnail at position {int}",
+  async ({ page }, position: number) => {
+    await expect(
+      rail(page)
+        .getByRole("link")
+        .nth(position - 1),
+    ).toBeFocused();
+  },
+);
+
+Then(
+  "the loading indicator shows only after a short delay",
+  async ({ page }) => {
+    const delay = await loader(page).evaluate(
+      (element) => getComputedStyle(element).animationDelay,
+    );
+    expect(Number.parseFloat(delay)).toBeGreaterThanOrEqual(0.15);
+  },
+);

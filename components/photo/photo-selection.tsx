@@ -34,12 +34,14 @@ type Selection = {
   enhanced: boolean;
   /** True once hydrated and the arrival drawn (same as `enhanced`). */
   hydrated: boolean;
-  /** True once the shown photo's full-size image has loaded. */
+  /** True once the shown photo's full-size image has loaded (or failed). */
   loaded: boolean;
   /** True when the visit started on a photo named by the URL. */
   arrivedFromLink: boolean;
   /** Counts the visitor's own choices (the slideshow restarts on it). */
   choiceCount: number;
+  /** Who chose the shown photo: the visitor, or the slideshow. */
+  lastSource: "visitor" | "auto";
   /** A visitor's choice: shows `id` and points the URL at it. */
   choose: (id: string) => void;
   /** The previous or next photo of the order, looping at both ends. */
@@ -56,6 +58,8 @@ type Selection = {
 
 /** After a visitor scrolls the rail, it is left alone this long (ms). */
 const RAIL_SCROLL_GRACE_MS = 3000;
+/** A scrolling rail restarts the slideshow's countdown at most this often. */
+const RAIL_RESTART_MS = 250;
 
 const SelectionContext = createContext<Selection | null>(null);
 
@@ -107,7 +111,7 @@ function photoImage(id: string): HTMLImageElement | null {
   return document.getElementById(id)?.querySelector("img") ?? null;
 }
 
-/** True once the shown photo's image is there, false on the server. */
+/** True once the shown photo's image has settled, false on the server. */
 function usePhotoLoaded(id: string, active: boolean): boolean {
   const subscribe = useCallback(
     (onChange: () => void) => {
@@ -124,8 +128,10 @@ function usePhotoLoaded(id: string, active: boolean): boolean {
   return useSyncExternalStore(
     subscribe,
     () => {
+      // Settled: loaded, or failed (a broken photo must not stall the
+      // slideshow nor keep the loader up).
       const image = active ? photoImage(id) : null;
-      return image !== null && image.complete && image.naturalWidth > 0;
+      return image !== null && image.complete;
     },
     () => false,
   );
@@ -170,10 +176,11 @@ export function PhotoExplorer({
     arrivalStore,
     () => null,
   );
-  const [pick, setPick] = useState<{ id: string | null; count: number }>({
-    id: null,
-    count: 0,
-  });
+  const [pick, setPick] = useState<{
+    id: string | null;
+    count: number;
+    source: "visitor" | "auto";
+  }>({ id: null, count: 0, source: "auto" });
   const root = useRef<HTMLDivElement>(null);
   const enhanced = arrival !== null;
   const order = arrival?.order ?? ids;
@@ -195,7 +202,11 @@ export function PhotoExplorer({
   }, [enhanced]);
 
   const show = useCallback((id: string, visitor: boolean) => {
-    setPick((p) => ({ id, count: visitor ? p.count + 1 : p.count }));
+    setPick((p) => ({
+      id,
+      count: visitor ? p.count + 1 : p.count,
+      source: visitor ? "visitor" : "auto",
+    }));
   }, []);
 
   const choose = useCallback(
@@ -235,8 +246,14 @@ export function PhotoExplorer({
   // stamped (to leave the rail where they put it for a moment).
   const [railScrolls, setRailScrolls] = useState(0);
   const lastRailScroll = useRef(Number.NEGATIVE_INFINITY);
+  const lastRestart = useRef(Number.NEGATIVE_INFINITY);
   const notifyRailScroll = useCallback(() => {
-    lastRailScroll.current = performance.now();
+    const now = performance.now();
+    lastRailScroll.current = now;
+    // Wheel and touch fire ~60 times a second: restart the countdown (and
+    // re-render) at most every RAIL_RESTART_MS.
+    if (now - lastRestart.current < RAIL_RESTART_MS) return;
+    lastRestart.current = now;
     setRailScrolls((n) => n + 1);
   }, []);
   const recentlyScrolled = useCallback(
@@ -323,6 +340,7 @@ export function PhotoExplorer({
       loaded,
       arrivedFromLink: arrival?.arrivedFromLink ?? false,
       choiceCount: pick.count,
+      lastSource: pick.source,
       choose,
       advance,
       chooseRandom,
@@ -340,6 +358,7 @@ export function PhotoExplorer({
       loaded,
       arrival,
       pick.count,
+      pick.source,
       choose,
       advance,
       chooseRandom,
