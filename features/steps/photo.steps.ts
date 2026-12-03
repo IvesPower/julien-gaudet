@@ -118,6 +118,7 @@ Then("the shown photo is contained in its frame", async ({ page }) => {
 Then(
   "at most {int} full-size photos are loaded",
   async ({ page }, count: number) => {
+    await desktopLayout(page);
     // Let the shown photo load; the hidden ones must not follow.
     await expect(shownFigure(page).locator("img")).toHaveJSProperty(
       "complete",
