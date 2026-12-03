@@ -672,7 +672,7 @@ describe("getTalks", () => {
     const realTalks = await getTalks("fr", "2026-11-28");
     expect(realTalks).toHaveLength(3);
     expect(realTalks.flatMap((talk) => talk.sessions)).toHaveLength(8);
-    expect((await getConferencePhotos("en")).size).toBe(18);
+    expect((await getConferencePhotos("en")).size).toBe(20);
   });
 });
 
