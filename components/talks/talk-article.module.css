@@ -110,6 +110,12 @@
   object-position: bottom right;
 }
 
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .event {
   margin: 0;
   font-size: 14px;
@@ -190,40 +196,34 @@
 
 /* ---- Enhanced: one talk, one session, one panel ---- */
 
+/*
+ * One grid per talk. The shown session's stage spans the first three rows
+ * (a subgrid): the photo covers it edge to edge as in the mockup, under a
+ * scrim, with the top bar, the event, the talk title, the thumbnails and
+ * the chips laid over it. The white card takes the last rows.
+ */
 [data-enhanced] .talk {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-  grid-template-rows: minmax(360px, 1fr) auto auto 14px auto auto;
+  grid-template-rows: minmax(300px, 1fr) auto auto 14px auto auto;
   grid-template-areas:
-    "stage stage"
-    "title title"
+    "photo photo"
+    "title thumbs"
     "chips chips"
     ". ."
     "meta links"
     "abstract links";
-  gap: 0;
   height: 100%;
   color: var(--color-text);
 }
 
-/* The clay surfaces under the cells. The cells repeat their colour so
-   contrast checkers can read it; the surfaces here hide the seams between
-   cells and carry the shadows. */
-[data-enhanced] .talk::before,
+/* The white clay surface under the card cells, which repeat its colour so
+   contrast checkers can read it. */
 [data-enhanced] .talk::after {
   content: "";
-  border-radius: var(--radius);
-}
-
-[data-enhanced] .talk::before {
-  grid-area: 1 / 1 / 4 / 3;
-  background: var(--color-text);
-  box-shadow: var(--shadow-clay-dark);
-}
-
-[data-enhanced] .talk::after {
   grid-area: 5 / 1 / 7 / 3;
+  border-radius: var(--radius);
   background: var(--color-white);
   box-shadow: var(--shadow-clay-light);
 }
@@ -235,37 +235,64 @@
   display: contents;
 }
 
-[data-enhanced] .talk > *,
-[data-enhanced] .stage,
-[data-enhanced] .meta,
-[data-enhanced] .actions {
+[data-enhanced] .stage {
   position: relative;
-  z-index: 1;
+  grid-area: 1 / 1 / 4 / 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: subgrid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
-[data-enhanced] .stage {
-  grid-area: stage;
-  min-height: 0;
-  padding: 18px 20px 12px;
-  border-radius: var(--radius) var(--radius) 0 0;
-  box-shadow: none;
+/* The mockup's scrim, so the text over the photo stays readable. */
+[data-enhanced] .stage:has(.media)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--stage-scrim);
+  pointer-events: none;
 }
 
 [data-enhanced] .stage .media,
 [data-enhanced] .avatarMedia {
-  flex: 1;
+  position: absolute;
+  inset: 0;
   min-height: 0;
 }
 
-[data-enhanced] .stage .media {
-  display: flex;
-  flex-direction: column;
+[data-enhanced] .top {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1 / 3;
+  align-self: start;
+  padding: 18px 20px 0;
+}
+
+[data-enhanced] .caption {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  padding: 0 20px 6px;
+}
+
+[data-enhanced] .talk > .title,
+[data-enhanced] .talk > .chips,
+[data-enhanced] .meta,
+[data-enhanced] .abstract,
+[data-enhanced] .actions {
+  position: relative;
+  z-index: 2;
 }
 
 [data-enhanced] .title {
   grid-area: title;
   padding: 0 20px;
-  background: var(--color-text);
   color: var(--color-white);
   font-size: clamp(24px, 3vw, 44px);
   line-height: 1.05;
@@ -278,8 +305,6 @@
   gap: 6px;
   margin: 0;
   padding: 14px 20px 18px;
-  border-radius: 0 0 var(--radius) var(--radius);
-  background: var(--color-text);
   list-style: none;
 }
 
@@ -332,4 +357,52 @@
   padding: 18px 22px;
   border-radius: 0 var(--radius) var(--radius) 0;
   background: var(--color-white);
+}
+
+/* Tablet: the panel is too narrow for text and buttons side by side; the
+   buttons go above the text, in a row, so the abstract keeps its width. */
+@media (max-width: 1100px) {
+  [data-enhanced] .talk {
+    grid-template-rows: minmax(300px, 1fr) auto auto auto 14px auto auto auto;
+    grid-template-areas:
+      "photo photo"
+      "title title"
+      "thumbs thumbs"
+      "chips chips"
+      ". ."
+      "links links"
+      "meta meta"
+      "abstract abstract";
+  }
+
+  /* The thumbnails go under the title, which keeps the full width. */
+  [data-enhanced] .stage {
+    grid-area: 1 / 1 / 5 / 3;
+  }
+
+  [data-enhanced] .caption {
+    grid-column: 1 / 3;
+  }
+
+  [data-enhanced] .talk::after {
+    grid-area: 6 / 1 / 9 / 3;
+  }
+
+  [data-enhanced] .actions {
+    padding: 18px 22px 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  [data-enhanced] .actions .links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  [data-enhanced] .meta {
+    border-radius: 0;
+  }
+
+  [data-enhanced] .abstract {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
 }

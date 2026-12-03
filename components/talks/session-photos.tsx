@@ -20,10 +20,13 @@ type Thumb = {
  */
 export function SessionPhotos({
   thumbs,
+  credits,
   className,
   children,
 }: {
   thumbs: Thumb[];
+  /** The credit of each photo (or null), shown with the thumbnails. */
+  credits: ReactNode[];
   className?: string;
   /** One server-rendered figure per photo, in `thumbs` order. */
   children: ReactNode;
@@ -34,7 +37,7 @@ export function SessionPhotos({
   const photos = Children.toArray(children);
 
   return (
-    <div className={className}>
+    <div className={`${styles.media} ${className ?? ""}`}>
       <div className={styles.photos}>
         {photos.map((photo, index) => (
           <div
@@ -46,29 +49,39 @@ export function SessionPhotos({
           </div>
         ))}
       </div>
-      {enhanced && thumbs.length > 1 ? (
-        <div className={styles.thumbs}>
-          {thumbs.map((thumb, index) => (
-            <button
-              key={thumb.src}
-              type="button"
-              className={styles.thumb}
-              aria-label={t("photo", { n: index + 1, total: thumbs.length })}
-              aria-current={index === shown ? "true" : undefined}
-              onClick={() => setShown(index)}
-            >
-              <Image
-                src={thumb.src}
-                width={thumb.width}
-                height={thumb.height}
-                alt=""
-                sizes="56px"
-                style={{ objectFit: "contain" }}
-                placeholder="blur"
-                blurDataURL={thumb.blurDataURL}
-              />
-            </button>
-          ))}
+      {enhanced ? (
+        <div className={styles.aside}>
+          {thumbs.length > 1 ? (
+            <div className={styles.thumbs}>
+              {thumbs.map((thumb, index) => (
+                <button
+                  key={thumb.src}
+                  type="button"
+                  className={styles.thumb}
+                  aria-label={t("photo", {
+                    n: index + 1,
+                    total: thumbs.length,
+                  })}
+                  aria-current={index === shown ? "true" : undefined}
+                  onClick={() => setShown(index)}
+                >
+                  <Image
+                    src={thumb.src}
+                    width={thumb.width}
+                    height={thumb.height}
+                    alt=""
+                    sizes="56px"
+                    style={{ objectFit: "cover" }}
+                    placeholder="blur"
+                    blurDataURL={thumb.blurDataURL}
+                  />
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {credits[shown] ? (
+            <p className={styles.credit}>{credits[shown]}</p>
+          ) : null}
         </div>
       ) : null}
     </div>

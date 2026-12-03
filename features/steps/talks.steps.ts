@@ -30,34 +30,23 @@ Then(
   },
 );
 
-Then("the shown photo is not cropped", async ({ page }) => {
+Then("the shown photo fills the dark panel", async ({ page }) => {
   const image = shownSession(page).locator("figure:visible img");
-  await expect(image).toHaveCSS("object-fit", "contain");
-  // With object-fit: contain the whole photo is drawn inside the image
-  // box; that box must itself be whole: inside every box around it, up to
-  // the talk panel (an ancestor smaller than the image would cut it).
-  const fits = await image.evaluate((img: HTMLElement) => {
+  // As in the mockup: the photo covers the whole dark frame, edge to edge.
+  await expect(image).toHaveCSS("object-fit", "cover");
+  const gaps = await image.evaluate((img: HTMLElement) => {
+    const frame = img.closest("li[id]")?.querySelector(":scope > *");
+    if (!frame) return null;
     const box = img.getBoundingClientRect();
-    if (box.width === 0 || box.height === 0) return false;
-    const panel = img.closest("article");
-    for (
-      let node = img.parentElement;
-      node && node !== panel?.parentElement;
-      node = node.parentElement
-    ) {
-      // A display: contents element (the session <li>) has no box.
-      if (getComputedStyle(node).display === "contents") continue;
-      const outer = node.getBoundingClientRect();
-      const inside =
-        box.left >= outer.left - 0.5 &&
-        box.top >= outer.top - 0.5 &&
-        box.right <= outer.right + 0.5 &&
-        box.bottom <= outer.bottom + 0.5;
-      if (!inside) return false;
-    }
-    return true;
+    const outer = frame.getBoundingClientRect();
+    return [
+      box.left - outer.left,
+      box.top - outer.top,
+      outer.right - box.right,
+      outer.bottom - box.bottom,
+    ].map((gap) => Math.abs(Math.round(gap)));
   });
-  expect(fits).toBe(true);
+  expect(gaps).toEqual([0, 0, 0, 0]);
 });
 
 Then(

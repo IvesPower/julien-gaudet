@@ -79,7 +79,7 @@ Feature: Talks page
   Scenario: Browse the photos of a session
     When I open "/fr/conferences#amsterdam-2026"
     Then the session shows 1 photo and 4 thumbnails
-    And the shown photo is not cropped
+    And the shown photo fills the dark panel
     When I click the button "Photo 2 sur 4"
     Then the button "Photo 2 sur 4" is the current one
     And the session shows 1 photo and 4 thumbnails

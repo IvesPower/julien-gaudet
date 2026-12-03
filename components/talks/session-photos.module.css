@@ -4,12 +4,15 @@
   gap: 16px;
 }
 
-/* At least this tall: a long title and many chips grow the page rather
-   than squeeze the photo. */
+/* In the panel: the photos layer fills the stage; the thumbnails and the
+   credit sit next to the talk title. */
+[data-enhanced] .media {
+  display: contents;
+}
+
 [data-enhanced] .photos {
-  position: relative;
-  flex: 1;
-  min-height: 300px;
+  position: absolute;
+  inset: 0;
 }
 
 [data-enhanced] .photo {
@@ -17,12 +20,24 @@
   inset: 0;
 }
 
+.aside {
+  position: relative;
+  z-index: 2;
+  grid-area: thumbs;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 20px;
+  color: var(--color-white);
+}
+
 .thumbs {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
-  padding-top: 10px;
 }
 
 .thumb {
@@ -41,15 +56,37 @@
   border-color: var(--color-white);
 }
 
-/* Thumbnails keep their ratio too. */
 .thumb img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* The accent ring is too dark on the dark stage (WCAG 1.4.11). */
-.thumb:focus-visible {
+.thumb:focus-visible,
+.credit a:focus-visible {
   outline-color: var(--color-white);
+}
+
+.credit {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.credit a {
+  color: inherit;
+}
+
+/* Tablet: under the title, from the left. */
+@media (max-width: 1100px) {
+  .aside {
+    align-items: flex-start;
+    padding-top: 12px;
+  }
+
+  .thumbs {
+    justify-content: flex-start;
+  }
 }

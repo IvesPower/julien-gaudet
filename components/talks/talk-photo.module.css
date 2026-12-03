@@ -5,12 +5,12 @@
   margin: 0;
 }
 
-/* Never cropped: the whole photo, letterboxed on the dark stage. */
+/* In the list the box keeps the photo's ratio: nothing is cut. */
 .image {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .credit {
@@ -23,12 +23,17 @@
   color: inherit;
 }
 
+/* In the panel the photo covers the whole dark frame (mockup). */
 [data-enhanced] .figure {
   height: 100%;
 }
 
 [data-enhanced] .image {
-  flex: 1;
-  min-height: 0;
+  width: 100%;
   height: 100%;
+}
+
+/* Shown next to the thumbnails instead. */
+[data-enhanced] .credit {
+  display: none;
 }

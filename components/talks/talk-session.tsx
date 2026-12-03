@@ -7,7 +7,7 @@ import { formatSessionDate } from "@/lib/format-session-date";
 import { langAttr } from "@/lib/lang-attr";
 import { ExternalLink } from "@/components/ui/external-link";
 import { SessionPhotos } from "./session-photos";
-import { TalkPhoto } from "./talk-photo";
+import { TalkPhoto, TalkPhotoCredit } from "./talk-photo";
 import styles from "./talk-article.module.css";
 
 type Translator = Awaited<ReturnType<typeof getTranslations<"TalksPage">>>;
@@ -91,6 +91,11 @@ export async function TalkSession({
         {session.photos.length > 0 ? (
           <SessionPhotos
             className={styles.media}
+            credits={session.photos.map((photo) =>
+              photo.credit ? (
+                <TalkPhotoCredit key={photo.id} photo={photo} />
+              ) : null,
+            )}
             thumbs={session.photos.map((photo) => ({
               src: photo.src,
               width: photo.width,
@@ -114,21 +119,23 @@ export async function TalkSession({
             />
           </div>
         )}
-        <p className={styles.event}>
-          <span lang={langAttr(session.event, locale)}>
-            {session.event.text}
-          </span>
-          {" · "}
-          {t(`formats.${session.format}`)}
-        </p>
-        {session.title ? (
-          <h4
-            className={styles.sessionTitle}
-            lang={langAttr(session.title, locale)}
-          >
-            {session.title.text}
-          </h4>
-        ) : null}
+        <div className={styles.caption}>
+          <p className={styles.event}>
+            <span lang={langAttr(session.event, locale)}>
+              {session.event.text}
+            </span>
+            {" · "}
+            {t(`formats.${session.format}`)}
+          </p>
+          {session.title ? (
+            <h4
+              className={styles.sessionTitle}
+              lang={langAttr(session.title, locale)}
+            >
+              {session.title.text}
+            </h4>
+          ) : null}
+        </div>
       </div>
       <div className={styles.card}>
         <div className={styles.meta}>

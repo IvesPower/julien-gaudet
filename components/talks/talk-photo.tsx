@@ -1,17 +1,30 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { ExternalLink } from "@/components/ui/external-link";
 import type { ResolvedPhoto } from "@/lib/content";
 import styles from "./talk-photo.module.css";
-import { ExternalLink } from "@/components/ui/external-link";
 
 /** Renders the credit name as a link, or as plain text without a URL. */
 const creditLink = (url: string | undefined) => (chunks: ReactNode) =>
   url ? <ExternalLink href={url}>{chunks}</ExternalLink> : chunks;
 
-/** A talk photo, uncropped, with its anchor (the photo id) and its credit. */
-export async function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
+/** « Photo : <name> », the name linked when the photo has a credit URL. */
+export async function TalkPhotoCredit({ photo }: { photo: ResolvedPhoto }) {
+  if (!photo.credit) return null;
   const t = await getTranslations("PhotoPage");
+  return t.rich("credit", {
+    name: photo.credit,
+    link: creditLink(photo.creditUrl),
+  });
+}
+
+/**
+ * A talk photo with its anchor (the photo id). In the list it keeps its
+ * ratio with its credit underneath; in the panel it covers the dark frame,
+ * as in the mockup, and the credit moves next to the thumbnails.
+ */
+export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
   return (
     <figure id={photo.id} className={styles.figure}>
       <Image
@@ -21,7 +34,7 @@ export async function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
         alt={photo.alt}
         className={styles.image}
         // next/image sizes the blur placeholder from style.objectFit.
-        style={{ objectFit: "contain" }}
+        style={{ objectFit: "cover" }}
         quality={90}
         placeholder="blur"
         blurDataURL={photo.blurDataURL}
@@ -29,10 +42,7 @@ export async function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
       />
       {photo.credit ? (
         <figcaption className={styles.credit}>
-          {t.rich("credit", {
-            name: photo.credit,
-            link: creditLink(photo.creditUrl),
-          })}
+          <TalkPhotoCredit photo={photo} />
         </figcaption>
       ) : null}
     </figure>
