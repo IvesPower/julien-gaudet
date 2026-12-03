@@ -33,8 +33,10 @@ export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
         height={photo.height}
         alt={photo.alt}
         className={styles.image}
-        // next/image sizes the blur placeholder from style.objectFit.
-        style={{ objectFit: "cover" }}
+        // next/image sizes and places the blur placeholder from these.
+        // Framed a little above the middle: in the panel the bottom of the
+        // photo is under the text.
+        style={{ objectFit: "cover", objectPosition: "50% 40%" }}
         quality={90}
         placeholder="blur"
         blurDataURL={photo.blurDataURL}

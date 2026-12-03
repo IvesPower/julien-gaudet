@@ -246,14 +246,24 @@
   overflow: hidden;
 }
 
-/* The mockup's scrim, so the text over the photo stays readable. */
+/* Over the photo, behind the text and buttons: a darkening glass (blur
+   faded in at the top and the bottom by a mask), then fades to black. */
+[data-enhanced] .stage:has(.media)::before,
 [data-enhanced] .stage:has(.media)::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--stage-scrim);
   pointer-events: none;
+}
+
+[data-enhanced] .stage:has(.media)::before {
+  backdrop-filter: var(--stage-glass-filter);
+  mask-image: var(--stage-glass-mask);
+}
+
+[data-enhanced] .stage:has(.media)::after {
+  background: var(--stage-scrim);
 }
 
 [data-enhanced] .stage .media,

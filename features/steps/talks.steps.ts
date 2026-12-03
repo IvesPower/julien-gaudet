@@ -34,6 +34,8 @@ Then("the shown photo fills the dark panel", async ({ page }) => {
   const image = shownSession(page).locator("figure:visible img");
   // As in the mockup: the photo covers the whole dark frame, edge to edge.
   await expect(image).toHaveCSS("object-fit", "cover");
+  // Framed a little above the middle: the bottom is under the text.
+  await expect(image).toHaveCSS("object-position", "50% 40%");
   const gaps = await image.evaluate((img: HTMLElement) => {
     const frame = img.closest("li[id]")?.querySelector(":scope > *");
     if (!frame) return null;
@@ -100,3 +102,15 @@ Then(
     await expect(control).toHaveCSS("outline-color", "rgb(255, 255, 255)");
   },
 );
+
+Then("the text over the photo sits on a darkened glass", async ({ page }) => {
+  // The stage blurs and darkens the photo behind its top and bottom bands.
+  const stage = shownSession(page).locator("> :visible").first();
+  const layer = await stage.evaluate((node) => {
+    const style = getComputedStyle(node, "::before");
+    return { filter: style.backdropFilter, mask: style.maskImage };
+  });
+  expect(layer.filter).toContain("blur");
+  expect(layer.filter).toContain("brightness");
+  expect(layer.mask).toContain("linear-gradient");
+});

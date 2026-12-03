@@ -92,12 +92,25 @@
   --rail-item-bg-current: rgba(255, 255, 255, 0.6);
   --rail-item-border-current: rgba(255, 255, 255, 0.9);
   --thumb-border: rgba(255, 255, 255, 0.25);
-  /* Talks panel: the mockup's scrim over the photo. */
+  /* Talks panel: fades to black at the top (icon, counter, arrows) and at
+     the bottom (event, title, thumbnails, chips) of the photo... */
   --stage-scrim: linear-gradient(
-    to top,
-    rgba(20, 20, 20, 0.85) 0%,
-    rgba(20, 20, 20, 0.25) 45%,
-    rgba(20, 20, 20, 0) 70%
+    to bottom,
+    rgba(20, 20, 20, 0.65) 0,
+    rgba(20, 20, 20, 0) 130px,
+    rgba(20, 20, 20, 0) 40%,
+    rgba(20, 20, 20, 0.55) 65%,
+    rgba(20, 20, 20, 0.92) 100%
+  );
+  /* ...and a darkening glass behind the same bands, faded in by a mask
+     (only its opacity matters). */
+  --stage-glass-filter: blur(16px) brightness(0.8) saturate(1.2);
+  --stage-glass-mask: linear-gradient(
+    to bottom,
+    rgb(20, 20, 20) 0,
+    transparent 110px,
+    transparent 45%,
+    rgb(20, 20, 20) 75%
   );
   --shadow-rail-current:
     inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(94, 74, 68, 0.1);

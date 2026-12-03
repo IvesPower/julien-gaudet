@@ -80,6 +80,7 @@ Feature: Talks page
     When I open "/fr/conferences#amsterdam-2026"
     Then the session shows 1 photo and 4 thumbnails
     And the shown photo fills the dark panel
+    And the text over the photo sits on a darkened glass
     When I click the button "Photo 2 sur 4"
     Then the button "Photo 2 sur 4" is the current one
     And the session shows 1 photo and 4 thumbnails
