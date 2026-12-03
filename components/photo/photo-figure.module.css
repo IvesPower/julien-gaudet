@@ -1,0 +1,59 @@
+/*
+ * List layout (no JavaScript, phone): the photo at its own ratio, the
+ * caption under it. Desktop layout ([data-enhanced] on the explorer): the
+ * photo fills the stage and is contained in it, never cropped.
+ */
+.figure {
+  margin: 0;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 12px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-enhanced]) .figure {
+  /* Lays out on the photo panel's grid (app/[locale]/photo/page.module.css):
+     the stage across both columns, the caption beside the controls. */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: subgrid;
+  grid-area: 1 / 1 / 3 / 3;
+}
+
+:global([data-enhanced]) .stage {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 3;
+  min-height: 0;
+}
+
+:global([data-enhanced]) .caption {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: center;
+}
+
+:global([data-enhanced]) .stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}

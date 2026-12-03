@@ -11,7 +11,17 @@ Une seconde collection, les photos de conférences, suit exactement le même tra
 3. **Textes** : à la main, dans `content/photos.json` (voir plus bas).
 4. **Schéma** : [`lib/schemas.ts`](../../lib/schemas.ts) (`photoSchema`, `photosSchema`) décrit une entrée. Le type `Photo` en est dérivé.
 5. **Chargeur** : `getPhotos(locale)` dans [`lib/content.ts`](../../lib/content.ts) valide le JSON, vérifie que `file` vaut `<id>.jpg` et que le fichier existe dans `public/photos/`, puis résout les textes dans la langue de la page.
-6. **Page statique** : `app/[locale]/photo/page.tsx` affiche chaque photo avec [`components/photo-figure.tsx`](../../components/photo-figure.tsx) (`next/image`, largeur et hauteur réelles, jamais de recadrage, ancre `#<id>`). Le lien Instagram n'apparaît que si `instagram` est renseigné dans `content/profile.json` (URL facultative).
+6. **Page statique** : `app/[locale]/photo/page.tsx` met toutes les photos dans la page avec [`components/photo/photo-figure.tsx`](../../components/photo/photo-figure.tsx) (`next/image`, largeur et hauteur réelles, jamais de recadrage, ancre `#<id>`) et, sous chaque photo, la légende, une ligne « lieu · date », les données de prise de vue et le crédit. Le lien Instagram n'apparaît que si `instagram` est renseigné dans `content/profile.json` (URL facultative).
+
+## La page Photo
+
+Trois mises en page, comme Parcours :
+
+- **Liste** (sans JavaScript, ou avant l'hydratation, sur ordinateur) : un rail de vignettes à gauche, qui sert de sommaire (chaque vignette est un lien vers l'ancre de sa photo), et toutes les photos empilées.
+- **Une photo** (ordinateur avec JavaScript, plus de 760 px) : [`components/photo/photo-explorer.tsx`](../../components/photo/photo-explorer.tsx) n'affiche que la photo choisie, entière (`object-fit: contain`), avec sa légende, le compteur `01 / 90`, les flèches ← →, Instagram et le ©. La vignette choisie reste au centre du rail. On change de photo par un clic sur une vignette, les flèches ↑ ↓ du rail et ← → de la barre, les touches ↑ ↓ ← → (hors champ de formulaire), la molette sur le rail (une photo par geste ; le zoom ctrl + molette reste au navigateur) ou en glissant le rail à la souris (la vignette restée au centre est choisie). L'URL suit la photo (`#<id>`, sans nouvelle entrée d'historique) ; une ancre connue à l'ouverture choisit sa photo, une ancre inconnue la première. Seule la vignette choisie est dans l'ordre de tabulation.
+- **Téléphone** (760 px et moins) : pas de rail, le titre et l'introduction, toutes les photos empilées.
+
+Les vignettes gardent le ratio de leur photo (130 px de large, `aspect-ratio` exact) ; la logique du rail (molette, touches, vignette la plus proche du centre) est dans [`lib/photo-rail.ts`](../../lib/photo-rail.ts).
 
 ## Le script `pnpm photos:meta <dossier>`
 

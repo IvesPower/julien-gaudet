@@ -63,6 +63,8 @@ Then(
 Then(
   "the session shows the image {string} and no thumbnail",
   async ({ page }, alt: string) => {
+    // Wait for the single-panel layout (slow to hydrate on a cold CI).
+    await expect(shownSession(page)).toHaveCount(1);
     await expect(
       shownSession(page).getByRole("img", { name: alt, exact: true }),
     ).toBeVisible();
