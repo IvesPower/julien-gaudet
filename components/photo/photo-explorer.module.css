@@ -1,0 +1,104 @@
+/*
+ * The thumbnail rail scrolls on its own. List layout: a table of contents.
+ * Desktop layout ([data-enhanced]): the selected thumbnail sits at the
+ * centre, the others are smaller and dimmed (mockup).
+ */
+.rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail a {
+  flex: none;
+  display: block;
+  width: 130px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.rail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+:global([data-enhanced]) .rail {
+  container-type: size;
+  cursor: grab;
+  user-select: none;
+}
+
+/* Room above the first and below the last thumbnail, so both can reach the
+   centre of the rail. */
+:global([data-enhanced]) .rail::before,
+:global([data-enhanced]) .rail::after {
+  content: "";
+  flex: none;
+  height: 50cqh;
+}
+
+:global([data-enhanced]) .rail a {
+  opacity: 0.5;
+  transform: scale(0.84);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+:global([data-enhanced]) .rail a[aria-current="true"] {
+  opacity: 1;
+  transform: none;
+  border-color: var(--color-accent);
+}
+
+.railArrow,
+.arrow {
+  composes: glass from "../ui/materials.module.css";
+  flex: none;
+  box-sizing: border-box;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.railArrow {
+  width: 48px;
+  height: 40px;
+}
+
+.arrow {
+  width: 44px;
+  height: 44px;
+}
+
+.railArrow[aria-disabled="true"],
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.railArrow[aria-disabled="true"]:hover,
+.arrow[aria-disabled="true"]:hover {
+  background: var(--glass-bg);
+}
+
+.counter {
+  margin: 0 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}

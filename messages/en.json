@@ -97,7 +97,12 @@
     "intro": "Landscapes, cities and moments caught along my travels, shown exactly as I framed them.",
     "instagram": "Instagram",
     "copyright": "© Julien Gaudet, all rights reserved.",
-    "credit": "Photo: <link>{name}</link>"
+    "credit": "Photo: <link>{name}</link>",
+    "rail": "Thumbnails",
+    "current": "Current photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "thumb": "Photo {n}: {title}"
   },
   "TalksPage": {
     "title": "Talks",

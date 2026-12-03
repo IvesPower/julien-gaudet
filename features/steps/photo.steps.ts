@@ -1,0 +1,133 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page } from "@playwright/test";
+import { Then, When } from "./fixtures";
+
+type PhotoEntry = { id: string };
+
+function photoIds(): string[] {
+  const entries: PhotoEntry[] = JSON.parse(
+    readFileSync(join(process.cwd(), "content", "photos.json"), "utf8"),
+  );
+  return entries.map((entry) => entry.id);
+}
+
+function photoId(number: number): string {
+  const id = photoIds()[number - 1];
+  if (id === undefined) throw new Error(`No photo number ${number}`);
+  return id;
+}
+
+const rail = (page: Page) =>
+  page.getByRole("navigation", { name: /^(Vignettes|Thumbnails)$/ });
+
+const shownFigure = (page: Page) => page.locator("main figure:visible");
+
+async function expectShown(page: Page, id: string) {
+  await expect(shownFigure(page)).toHaveCount(1);
+  await expect(shownFigure(page)).toHaveAttribute("id", id);
+}
+
+Then(
+  "without JavaScript {string} shows every photo and no button {string}",
+  async ({ browser }, path: string, button: string) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(path);
+    await expect(page.locator("main figure:visible")).toHaveCount(
+      photoIds().length,
+    );
+    await expect(
+      page.getByRole("button", { name: button, exact: true }),
+    ).toHaveCount(0);
+    await context.close();
+  },
+);
+
+Then("the shown photo is number {int}", async ({ page }, number: number) => {
+  await expectShown(page, photoId(number));
+});
+
+Then("the shown photo is the last one", async ({ page }) => {
+  await expectShown(page, photoId(photoIds().length));
+});
+
+Then(
+  "the shown photo's caption contains {string}",
+  async ({ page }, text: string) => {
+    await expect(shownFigure(page).locator("figcaption")).toContainText(text);
+  },
+);
+
+Then("every button {string} is disabled", async ({ page }, name: string) => {
+  const buttons = page.getByRole("button", { name, exact: true });
+  await expect(buttons.first()).toBeVisible();
+  for (const button of await buttons.all()) {
+    // oxlint-disable-next-line no-await-in-loop -- a few buttons, in order.
+    await expect(button).toBeDisabled();
+  }
+});
+
+When("I pick thumbnail number {int}", async ({ page }, number: number) => {
+  await rail(page)
+    .locator(`a[href="#${photoId(number)}"]`)
+    .click();
+});
+
+Then(
+  "the URL hash names photo number {int}",
+  async ({ page }, number: number) => {
+    await expect
+      .poll(() => new URL(page.url()).hash)
+      .toBe(`#${photoId(number)}`);
+  },
+);
+
+When("I open the photo page at the last photo's anchor", async ({ page }) => {
+  await page.goto(`/fr/photo#${photoId(photoIds().length)}`);
+});
+
+Then("the selected thumbnail is centred in the rail", async ({ page }) => {
+  const nav = rail(page);
+  const selected = nav.locator('a[aria-current="true"]');
+  await expect(selected).toHaveCount(1);
+  await expect
+    .poll(async () => {
+      const [r, s] = await Promise.all([
+        nav.boundingBox(),
+        selected.boundingBox(),
+      ]);
+      if (!r || !s) return Infinity;
+      return Math.abs(s.y + s.height / 2 - (r.y + r.height / 2));
+    })
+    .toBeLessThanOrEqual(2);
+});
+
+Then("the shown photo is contained in its frame", async ({ page }) => {
+  const image = shownFigure(page).locator("img");
+  await expect(image).toHaveCSS("object-fit", "contain");
+});
+
+Then(
+  "at most {int} full-size photos are loaded",
+  async ({ page }, count: number) => {
+    // Let the shown photo load; the hidden ones must not follow.
+    await expect(shownFigure(page).locator("img")).toHaveJSProperty(
+      "complete",
+      true,
+    );
+    await page.waitForTimeout(500);
+    const loaded = await page
+      .locator("main figure img")
+      .evaluateAll(
+        (images) =>
+          images.filter(
+            (image) =>
+              image instanceof HTMLImageElement &&
+              image.complete &&
+              image.naturalWidth > 0,
+          ).length,
+      );
+    expect(loaded).toBeLessThanOrEqual(count);
+  },
+);
