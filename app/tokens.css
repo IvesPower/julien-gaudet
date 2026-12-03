@@ -120,6 +120,9 @@
   --poster-panel-accent-bg: rgba(148, 56, 12, 0.88);
   --dot-bg: rgba(94, 74, 68, 0.35);
 
+  /* Projects: install command on a dark card. */
+  --code-bg-dark: rgba(20, 20, 20, 0.35);
+
   /* Space kept above each page for the floating header. */
   --header-offset: 120px;
 }

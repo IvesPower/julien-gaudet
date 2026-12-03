@@ -16,6 +16,7 @@ const frenchFallback: ResolvedProject = {
   repo: "https://github.com/IvesPower/tool",
   license: "MIT",
   order: 1,
+  theme: "ink",
   contentLocale: "fr",
 };
 
@@ -52,7 +53,7 @@ describe("ProjectArticle", () => {
     const html = render(frenchFallback);
     expect(html).not.toMatch(/<article[^>]*\slang=/);
     expect(html).toMatch(
-      /<div lang="fr"><p>Une accroche\.<\/p><ul><li>Un point\.<\/li><\/ul><\/div>/,
+      /<div lang="fr"[^>]*><p[^>]*>Une accroche\.<\/p><ul><li>Un point\.<\/li><\/ul><\/div>/,
     );
   });
 
@@ -63,5 +64,24 @@ describe("ProjectArticle", () => {
       contentLocale: "en",
     });
     expect(html).not.toContain("lang=");
+  });
+
+  it("prints the install command without the prompt", () => {
+    const html = render({ ...frenchFallback, install: "uv tool install x" });
+    expect(html).toMatch(/<code[^>]*>uv tool install x<\/code>/);
+    expect(html).not.toContain("$");
+  });
+
+  it("says the install comes later without a command", () => {
+    const html = render(frenchFallback);
+    expect(html).not.toContain("<code");
+    expect(html).toContain(labels.installLater);
+  });
+
+  it("marks the card with its theme", () => {
+    expect(render(frenchFallback)).toMatch(/<article[^>]*data-theme="ink"/);
+    expect(render({ ...frenchFallback, theme: "accent" })).toMatch(
+      /<article[^>]*data-theme="accent"/,
+    );
   });
 });

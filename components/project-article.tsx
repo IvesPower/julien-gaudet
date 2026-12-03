@@ -3,6 +3,8 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedProject } from "@/lib/content";
 import { langAttr } from "@/lib/lang-attr";
 import { ExternalLink } from "@/components/ui/external-link";
+import { GithubIcon } from "@/components/ui/github-icon";
+import styles from "./project-article.module.css";
 
 /** Interface texts of a project, already translated in the page language. */
 export type ProjectLabels = {
@@ -16,7 +18,7 @@ export type ProjectLabels = {
   github: string;
 };
 
-/** A project in full, with an anchor equal to its slug. */
+/** A project in full, as a clay card, with an anchor equal to its slug. */
 export function ProjectArticle({
   project,
   locale,
@@ -30,24 +32,50 @@ export function ProjectArticle({
 }) {
   const headingId = `${project.slug}-title`;
   return (
-    <article id={project.slug} aria-labelledby={headingId}>
-      <h2 id={headingId}>{project.name}</h2>
-      <p>{labels.status}</p>
+    <article
+      id={project.slug}
+      aria-labelledby={headingId}
+      data-theme={project.theme}
+      className={project.theme === "accent" ? styles.accent : styles.ink}
+    >
+      <div className={styles.top}>
+        <span className={styles.icon} aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" />
+          </svg>
+        </span>
+        <p className={styles.status}>{labels.status}</p>
+      </div>
+      <h2 id={headingId} className={styles.title}>
+        {project.name}
+      </h2>
       {/* Only the content may be a French fallback: the labels around it are
           always in the page language. */}
-      <div lang={langAttr({ lang: project.contentLocale }, locale)}>
-        <p>{project.tagline.text}</p>
+      <div
+        lang={langAttr({ lang: project.contentLocale }, locale)}
+        className={styles.content}
+      >
+        <p className={styles.tagline}>{project.tagline.text}</p>
         <Body />
       </div>
-      <dl>
-        <dt>{labels.install}</dt>
-        <dd>
-          {project.install ? (
-            <code>{project.install}</code>
-          ) : (
-            labels.installLater
-          )}
-        </dd>
+      <div className={styles.install}>
+        <p className={styles.installLabel}>{labels.install}</p>
+        {project.install ? (
+          <code className={styles.command}>{project.install}</code>
+        ) : (
+          <p className={styles.installLater}>{labels.installLater}</p>
+        )}
+      </div>
+      <dl className={styles.details}>
         <dt>{labels.platforms}</dt>
         <dd>{labels.platformNames.join(" · ")}</dd>
         <dt>{labels.stack}</dt>
@@ -55,9 +83,11 @@ export function ProjectArticle({
         <dt>{labels.license}</dt>
         <dd>{project.license}</dd>
       </dl>
-      <p>
-        <ExternalLink href={project.repo}>{labels.github}</ExternalLink>
-      </p>
+      <ExternalLink href={project.repo} className={styles.github}>
+        <GithubIcon />
+        {labels.github}
+        <span aria-hidden="true">↗</span>
+      </ExternalLink>
     </article>
   );
 }
