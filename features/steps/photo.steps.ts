@@ -180,23 +180,33 @@ Then(
   },
 );
 
+When("I watch the rail scroll", async ({ page }) => {
+  // Record every frame's scroll position from before the pick, so a fast
+  // animation (or a slow CI) cannot finish unseen.
+  await rail(page).evaluate((nav) => {
+    const seen: number[] = [];
+    (window as Window & { railPositions?: number[] }).railPositions = seen;
+    const start = performance.now();
+    const sample = () => {
+      seen.push(nav.scrollTop);
+      if (performance.now() - start < 3000) requestAnimationFrame(sample);
+    };
+    sample();
+  });
+});
+
 Then("the rail scrolls through several positions", async ({ page }) => {
   // A smooth scroll passes through intermediate positions; a jump does not.
-  const positions = await rail(page).evaluate(
-    (nav) =>
-      new Promise<number[]>((resolve) => {
-        const seen: number[] = [];
-        const start = performance.now();
-        const sample = () => {
-          seen.push(nav.scrollTop);
-          if (performance.now() - start < 600) requestAnimationFrame(sample);
-          else resolve(seen);
-        };
-        sample();
-      }),
-  );
-  // Start, at least one position in between, end (CI renders few frames).
-  expect(new Set(positions).size).toBeGreaterThan(2);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Set(
+            (window as Window & { railPositions?: number[] }).railPositions,
+          ).size,
+      ),
+    )
+    .toBeGreaterThan(2);
 });
 
 When("I focus the selected thumbnail", async ({ page }) => {

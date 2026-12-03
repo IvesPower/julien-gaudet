@@ -89,7 +89,8 @@ Feature: Photo page
   Scenario: Picking a thumbnail scrolls the rail smoothly
     When I open "/fr/photo"
     Then the shown photo is number 1
-    When I pick thumbnail number 4
+    When I watch the rail scroll
+    And I pick thumbnail number 4
     Then the rail scrolls through several positions
 
   Scenario: The keyboard focus follows the photo in the rail
