@@ -279,6 +279,7 @@ export function PhotoExplorer({
     loaded,
     restartKey: `${currentId}|${pick.count}|${railScrolls}`,
     hoverRoot: root,
+    holdOnHover: !fullPageOpen,
     onTick: () => advance(1, "auto"),
   });
 

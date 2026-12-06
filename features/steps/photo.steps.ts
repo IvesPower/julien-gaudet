@@ -687,3 +687,44 @@ Then("the full-page counter holds on one line", async ({ page }) => {
   });
   expect(height).toBeLessThan(1.5);
 });
+
+When("I double-click the shown photo", async ({ page }) => {
+  await desktopLayout(page);
+  await shownFigure(page).locator("img").dblclick();
+});
+
+Then(
+  "the full page leaves only pinch-zoom to the browser",
+  async ({ page }) => {
+    // A real finger's vertical pan would otherwise be taken by the browser
+    // (pointercancel), and the swipe down would never close.
+    await expect(fullPage(page)).toHaveCSS("touch-action", "pinch-zoom");
+  },
+);
+
+Then("the full-page photo stays below the close button", async ({ page }) => {
+  const image = fullPage(page).locator("img");
+  await expect
+    .poll(() =>
+      image.evaluate((i) => i instanceof HTMLImageElement && i.complete),
+    )
+    .toBe(true);
+  const [photo, close] = await Promise.all([
+    image.boundingBox(),
+    fullPage(page)
+      .getByRole("button", {
+        name: /^(Fermer la pleine page|Close full page)$/,
+      })
+      .boundingBox(),
+  ]);
+  if (!photo || !close) throw new Error("No box");
+  expect(photo.y).toBeGreaterThanOrEqual(close.y + close.height);
+});
+
+When("the page still believes the mouse is on its photo", async ({ page }) => {
+  // Safari sends no new pointer event when the dialog opens under a still
+  // cursor: the page keeps the hover it saw on its photo before the click.
+  await shownFigure(page)
+    .locator("img")
+    .dispatchEvent("pointerover", { pointerType: "mouse", bubbles: true });
+});

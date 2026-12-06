@@ -285,7 +285,7 @@ Feature: Photo page
     When I open "/fr/photo"
     And the loading indicator disappears
     And I click the shown photo
-    And I hover the full-page photo
+    And the page still believes the mouse is on its photo
     And 20 seconds pass
     Then the counter reads "02 / 90"
 
@@ -301,3 +301,14 @@ Feature: Photo page
     And the full-page counter holds on one line
     When I swipe the full-page photo down
     Then the full page is closed
+
+  Scenario: A double-click on the photo leaves the full page open
+    When I open "/fr/photo"
+    And I double-click the shown photo
+    Then the full page is open
+
+  Scenario: The full page keeps gestures and the close button clear of the photo
+    When I open "/fr/photo"
+    And I click the shown photo
+    Then the full page leaves only pinch-zoom to the browser
+    And the full-page photo stays below the close button

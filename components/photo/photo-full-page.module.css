@@ -10,6 +10,10 @@
   border: 0;
   background: var(--color-text);
   color: var(--color-white);
+  /* Every pan is ours (swipes change or close the photo); the browser keeps
+     only the pinch-zoom. Without this, a real finger's vertical pan would
+     be the browser's and end in pointercancel. */
+  touch-action: pinch-zoom;
 }
 
 .dialog[open] {
@@ -30,15 +34,15 @@
   }
 }
 
-/* Room for the bar under the photo; a click here (not on the photo)
-   closes. */
+/* Room for the × above and the bar below the photo, so they never sit on
+   a bright part of it; a click here (not on the photo) closes. */
 .stage {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding: 16px 16px 84px;
+  padding: 76px 16px 84px;
 }
 
 /* As large as the stage allows, at its own ratio (the flex stage has a
@@ -51,7 +55,6 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  touch-action: pan-y pinch-zoom;
 }
 
 .close,

@@ -76,8 +76,10 @@ export function PhotoFullPage() {
     };
     // A click beside the photo (the dialog or its stage) closes; the
     // keyboard has Escape and the × button.
-    const onClick = (event: Event) => {
+    const onClick = (event: MouseEvent) => {
       const target = event.target;
+      // The second click of a double-click that opened the full page.
+      if (event.detail > 1) return;
       if (
         target === element ||
         (target instanceof HTMLElement && target.dataset.stage !== undefined)

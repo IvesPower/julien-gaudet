@@ -32,10 +32,20 @@ export function useAutoplay(options: {
   restartKey: string;
   /** The element whose photos, when hovered, hold the slideshow. */
   hoverRoot: React.RefObject<HTMLElement | null>;
+  /** False in full page: the photo fills the screen, hovering it is not
+      reading a caption. */
+  holdOnHover: boolean;
   onTick: () => void;
 }): Autoplay {
-  const { enabled, startPlaying, loaded, restartKey, hoverRoot, onTick } =
-    options;
+  const {
+    enabled,
+    startPlaying,
+    loaded,
+    restartKey,
+    hoverRoot,
+    holdOnHover,
+    onTick,
+  } = options;
   const [choice, setChoice] = useState<boolean | null>(null);
   // Each ⏵ gives the shown photo its full time again (bar and timer agree).
   const [plays, setPlays] = useState(0);
@@ -43,7 +53,7 @@ export function useAutoplay(options: {
   const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
   const playing = enabled && (choice ?? startPlaying);
-  const running = playing && loaded && !hovered && !hidden;
+  const running = playing && loaded && !(hovered && holdOnHover) && !hidden;
 
   const tick = useRef(onTick);
   useEffect(() => {
