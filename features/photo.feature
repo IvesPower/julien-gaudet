@@ -251,6 +251,7 @@ Feature: Photo page
     And I note the shown photo
     And I click the shown photo
     Then the full page shows the noted photo
+    And the full-page photo fits above its controls
     And the page behind does not scroll
     And the page has no accessibility violations
 
@@ -296,5 +297,7 @@ Feature: Photo page
     And the counter reads "02 / 90"
     When I tap the shown photo
     Then the full page is open
+    And the full-page photo fits above its controls
+    And the full-page counter holds on one line
     When I swipe the full-page photo down
     Then the full page is closed

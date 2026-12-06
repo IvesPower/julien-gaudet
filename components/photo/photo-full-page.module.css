@@ -34,14 +34,18 @@
    closes. */
 .stage {
   box-sizing: border-box;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   padding: 16px 16px 84px;
 }
 
+/* As large as the stage allows, at its own ratio (the flex stage has a
+   definite height, so the percentages resolve). */
 .image {
   display: block;
+  flex: none;
   width: auto;
   height: auto;
   max-width: 100%;
@@ -83,6 +87,7 @@
 
 .counter {
   margin: 0 4px;
+  white-space: nowrap;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }

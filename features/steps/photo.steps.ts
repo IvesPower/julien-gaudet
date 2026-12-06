@@ -654,3 +654,36 @@ When("I swipe the full-page photo down", async ({ page }) => {
     clientY: y + 140,
   });
 });
+
+Then("the full-page photo fits above its controls", async ({ page }) => {
+  const image = fullPage(page).locator("img");
+  await expect
+    .poll(() =>
+      image.evaluate((i) => i instanceof HTMLImageElement && i.complete),
+    )
+    .toBe(true);
+  const [photo, bar, viewport] = await Promise.all([
+    image.boundingBox(),
+    fullPage(page)
+      .getByRole("button", { name: /^(Photo suivante|Next photo)$/ })
+      .boundingBox(),
+    Promise.resolve(page.viewportSize()),
+  ]);
+  if (!photo || !bar || !viewport) throw new Error("No box");
+  expect(photo.x).toBeGreaterThanOrEqual(0);
+  expect(photo.x + photo.width).toBeLessThanOrEqual(viewport.width);
+  expect(photo.y).toBeGreaterThanOrEqual(0);
+  expect(photo.y + photo.height).toBeLessThanOrEqual(bar.y);
+});
+
+Then("the full-page counter holds on one line", async ({ page }) => {
+  const counter = fullPage(page).getByText(/^\d{2} \/ \d{2}$/);
+  const height = await counter.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return (
+      element.getBoundingClientRect().height /
+      Number.parseFloat(style.lineHeight)
+    );
+  });
+  expect(height).toBeLessThan(1.5);
+});
