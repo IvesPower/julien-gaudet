@@ -245,3 +245,56 @@ Feature: Photo page
   Scenario: The rail has the site's scrollbar
     When I open "/fr/photo"
     Then the navigation "Vignettes" has the site's scrollbar
+
+  Scenario: Clicking the photo opens it full page
+    When I open "/fr/photo"
+    And I note the shown photo
+    And I click the shown photo
+    Then the full page shows the noted photo
+    And the page behind does not scroll
+    And the page has no accessibility violations
+
+  Scenario: The keyboard opens the full page and gets its focus back
+    When I open "/fr/photo"
+    And I focus the button "Voir en pleine page"
+    And I press "Enter"
+    Then the full page is open
+    When I press "Escape"
+    Then the full page is closed
+    And the focused element is the button "Voir en pleine page"
+    And the page behind scrolls again
+
+  Scenario: Changing photo in full page
+    When I open "/fr/photo"
+    And I click the shown photo
+    And I press "ArrowRight"
+    Then the counter reads "02 / 90"
+    When I click the button "Fermer la pleine page"
+    Then the full page is closed
+    And the shown photo is the one at position 2 in the rail
+
+  Scenario: Clicking outside the photo closes the full page
+    When I open "/fr/photo"
+    And I click the shown photo
+    And I click beside the full-page photo
+    Then the full page is closed
+
+  Scenario: The slideshow goes on in full page
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I click the shown photo
+    And I hover the full-page photo
+    And 20 seconds pass
+    Then the counter reads "02 / 90"
+
+  Scenario: On a phone, swipes in full page
+    Given the viewport is 390 pixels wide
+    When I open "/fr/photo"
+    And I swipe the photo to the left
+    Then the full page is closed
+    And the counter reads "02 / 90"
+    When I tap the shown photo
+    Then the full page is open
+    When I swipe the full-page photo down
+    Then the full page is closed

@@ -568,3 +568,89 @@ Then(
     ).toBeLessThanOrEqual(1);
   },
 );
+
+const fullPage = (page: Page) => page.locator("dialog[open]");
+
+When("I click the shown photo", async ({ page }) => {
+  await desktopLayout(page);
+  await shownFigure(page).locator("img").click();
+});
+
+Then("the full page is open", async ({ page }) => {
+  await expect(fullPage(page)).toHaveCount(1);
+});
+
+Then("the full page is closed", async ({ page }) => {
+  await expect(fullPage(page)).toHaveCount(0);
+});
+
+Then("the full page shows the noted photo", async ({ page }) => {
+  await expect(fullPage(page)).toHaveCount(1);
+  await expect(fullPage(page).locator("img")).toHaveAttribute(
+    "srcset",
+    new RegExp(`%2Fphotos%2F${encodeURIComponent(notedId)}\\.jpg`),
+  );
+});
+
+const rootOverflow = (page: Page) =>
+  page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+
+Then("the page behind does not scroll", async ({ page }) => {
+  await expect.poll(() => rootOverflow(page)).toBe("hidden");
+});
+
+Then("the page behind scrolls again", async ({ page }) => {
+  await expect.poll(() => rootOverflow(page)).not.toBe("hidden");
+});
+
+When("I click beside the full-page photo", async ({ page }) => {
+  const box = await fullPage(page).boundingBox();
+  if (!box) throw new Error("The full page is not open");
+  await page.mouse.click(box.x + 5, box.y + 5);
+});
+
+When("I hover the full-page photo", async ({ page }) => {
+  // Not locator.hover(): it waits for animation frames (test clock).
+  const box = await fullPage(page).locator("img").boundingBox();
+  if (!box) throw new Error("The full-page photo is not visible");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+});
+
+When("I tap the shown photo", async ({ page }) => {
+  await desktopLayout(page);
+  const image = shownFigure(page).locator("img");
+  const box = await image.boundingBox();
+  if (!box) throw new Error("The shown photo is not visible");
+  const at = {
+    clientX: box.x + box.width / 2,
+    clientY: box.y + box.height / 2,
+  };
+  const touch = { pointerType: "touch", pointerId: 9, isPrimary: true, ...at };
+  await image.dispatchEvent("pointerdown", touch);
+  await image.dispatchEvent("pointerup", touch);
+  await image.dispatchEvent("click", at);
+});
+
+When("I swipe the full-page photo down", async ({ page }) => {
+  const image = fullPage(page).locator("img");
+  const box = await image.boundingBox();
+  if (!box) throw new Error("The full-page photo is not visible");
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 3;
+  const touch = { pointerType: "touch", pointerId: 11, isPrimary: true };
+  await image.dispatchEvent("pointerdown", {
+    ...touch,
+    clientX: x,
+    clientY: y,
+  });
+  await image.dispatchEvent("pointermove", {
+    ...touch,
+    clientX: x,
+    clientY: y + 70,
+  });
+  await image.dispatchEvent("pointerup", {
+    ...touch,
+    clientX: x,
+    clientY: y + 140,
+  });
+});

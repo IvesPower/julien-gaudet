@@ -55,6 +55,8 @@
 }
 
 :global([data-enhanced]) .stage img {
+  /* A click opens the full page (photo-full-page.tsx). */
+  cursor: zoom-in;
   position: absolute;
   inset: 0;
   height: 100%;

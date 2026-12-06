@@ -11,7 +11,12 @@ Then("the current entry contains {string}", async ({ page }, text: string) => {
 });
 
 Then("the counter reads {string}", async ({ page }, text: string) => {
-  await expect(page.getByText(text, { exact: true })).toBeVisible();
+  // With the photo's full page open, read its own counter.
+  const dialog = page.locator("dialog[open]");
+  const scope = (await dialog.count()) > 0 ? dialog : page;
+  await expect(
+    scope.getByText(text, { exact: true }).filter({ visible: true }),
+  ).toBeVisible();
 });
 
 When("I pick {string} in the timeline", async ({ page }, text: string) => {

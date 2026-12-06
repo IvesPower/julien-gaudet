@@ -105,7 +105,10 @@
     "thumb": "Photo {n} : {title}",
     "random": "Photo au hasard",
     "loading": "Chargement…",
-    "autoplay": "Lecture automatique"
+    "autoplay": "Lecture automatique",
+    "fullPage": "Voir en pleine page",
+    "closeFullPage": "Fermer la pleine page",
+    "fullPageLabel": "Photo en pleine page"
   },
   "TalksPage": {
     "title": "Conférences",

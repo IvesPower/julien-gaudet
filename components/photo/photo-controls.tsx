@@ -77,6 +77,42 @@ function PlayPauseIcon({ playing }: { playing: boolean }) {
   );
 }
 
+/** Play / pause of the slideshow: the page's bar and the full page. */
+export function PlayPauseButton({ className }: { className: string }) {
+  const t = useTranslations("PhotoPage");
+  const { autoplay } = usePhotoSelection();
+  return (
+    <button
+      type="button"
+      className={className}
+      aria-label={t("autoplay")}
+      aria-pressed={autoplay.playing}
+      onClick={autoplay.toggle}
+    >
+      <PlayPauseIcon playing={autoplay.playing} />
+    </button>
+  );
+}
+
+/** Four corners pointing out: the full-page button's icon. */
+function ExpandIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </svg>
+  );
+}
+
 /**
  * The time left before the next photo: a thin line that fills up, held
  * while the slideshow is held, gone while it is off.
@@ -110,21 +146,13 @@ export function PhotoControls({
   children: ReactNode;
 }) {
   const t = useTranslations("PhotoPage");
-  const { order, position, enhanced, chooseRandom, autoplay } =
+  const { order, position, enhanced, chooseRandom, fullPage } =
     usePhotoSelection();
   if (!enhanced) return null;
   return (
     <div className={className}>
       {children}
-      <button
-        type="button"
-        className={styles.arrow}
-        aria-label={t("autoplay")}
-        aria-pressed={autoplay.playing}
-        onClick={autoplay.toggle}
-      >
-        <PlayPauseIcon playing={autoplay.playing} />
-      </button>
+      <PlayPauseButton className={styles.arrow} />
       <button
         type="button"
         className={styles.arrow}
@@ -132,6 +160,14 @@ export function PhotoControls({
         onClick={chooseRandom}
       >
         <DieIcon />
+      </button>
+      <button
+        type="button"
+        className={styles.arrow}
+        aria-label={t("fullPage")}
+        onClick={fullPage.show}
+      >
+        <ExpandIcon />
       </button>
       <span className={styles.counter}>
         {formatCounter(position, order.length)}

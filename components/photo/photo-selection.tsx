@@ -54,6 +54,8 @@ type Selection = {
   notifyRailScroll: () => void;
   /** True within 3 s of the visitor's last rail scroll. */
   recentlyScrolled: () => boolean;
+  /** The shown photo in a full-window view (photo-full-page.tsx). */
+  fullPage: { open: boolean; show: () => void; close: () => void };
 };
 
 /** After a visitor scrolls the rail, it is left alone this long (ms). */
@@ -261,6 +263,16 @@ export function PhotoExplorer({
     [],
   );
 
+  const [fullPageOpen, setFullPageOpen] = useState(false);
+  const fullPage = useMemo(
+    () => ({
+      open: fullPageOpen,
+      show: () => setFullPageOpen(true),
+      close: () => setFullPageOpen(false),
+    }),
+    [fullPageOpen],
+  );
+
   const autoplay = useAutoplay({
     enabled: enhanced,
     startPlaying: !(arrival?.arrivedFromLink ?? false),
@@ -281,6 +293,34 @@ export function PhotoExplorer({
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [ids, show]);
 
+  // A click (or a tap) on the shown photo opens it full page; not the click
+  // that a browser may send at the end of a swipe.
+  /** True from a swipe until the next press: its closing click opens nothing. */
+  const swiped = useRef(false);
+  useEffect(() => {
+    const element = root.current;
+    if (!enhanced || !element) return undefined;
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const figure = target?.closest("figure");
+      if (
+        !(target instanceof HTMLImageElement) ||
+        figure?.id !== currentId ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        swiped.current
+      ) {
+        swiped.current = false;
+        return;
+      }
+      setFullPageOpen(true);
+    };
+    element.addEventListener("click", onClick);
+    return () => element.removeEventListener("click", onClick);
+  }, [enhanced, currentId]);
+
   // A finger swiping a photo to the left shows the next one, to the right
   // the previous one.
   useEffect(() => {
@@ -289,6 +329,7 @@ export function PhotoExplorer({
     let start: { id: number; x: number; y: number } | null = null;
     const onDown = (event: PointerEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      swiped.current = false;
       if (event.pointerType !== "touch" || !target?.closest("figure")) return;
       start = { id: event.pointerId, x: event.clientX, y: event.clientY };
     };
@@ -296,7 +337,9 @@ export function PhotoExplorer({
       if (!start || event.pointerId !== start.id) return;
       const step = swipeStep(event.clientX - start.x, event.clientY - start.y);
       start = null;
-      if (step !== 0) advance(step, "visitor");
+      if (step === 0) return;
+      swiped.current = true;
+      advance(step, "visitor");
     };
     const onCancel = () => {
       start = null;
@@ -347,6 +390,7 @@ export function PhotoExplorer({
       autoplay,
       notifyRailScroll,
       recentlyScrolled,
+      fullPage,
     }),
     [
       ids,
@@ -365,6 +409,7 @@ export function PhotoExplorer({
       autoplay,
       notifyRailScroll,
       recentlyScrolled,
+      fullPage,
     ],
   );
 
