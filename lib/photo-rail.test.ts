@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   arrowStep,
+  dismissSwipe,
   isPhotoKeyTarget,
   nearestIndex,
   swipeStep,
@@ -36,6 +37,24 @@ describe("swipeStep", () => {
 
   it("leaves a mostly vertical move to the page", () => {
     expect(swipeStep(-80, 120)).toBe(0);
+  });
+});
+
+describe("dismissSwipe", () => {
+  it("closes on a swipe down", () => {
+    expect(dismissSwipe(10, 120)).toBe(true);
+  });
+
+  it("ignores a short move", () => {
+    expect(dismissSwipe(0, 40)).toBe(false);
+  });
+
+  it("ignores a mostly sideways move", () => {
+    expect(dismissSwipe(150, 100)).toBe(false);
+  });
+
+  it("ignores a swipe up", () => {
+    expect(dismissSwipe(0, -120)).toBe(false);
   });
 });
 

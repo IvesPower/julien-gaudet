@@ -28,6 +28,11 @@ export function swipeStep(dx: number, dy: number, threshold = 50): Step {
   return 0;
 }
 
+/** True for a mostly downward swipe, long enough to close the full page. */
+export function dismissSwipe(dx: number, dy: number, threshold = 80): boolean {
+  return dy >= threshold && dy > Math.abs(dx);
+}
+
 /** ↑ and ← go to the previous photo, ↓ and → to the next one. */
 export function arrowStep(key: string): Step {
   if (key === "ArrowUp" || key === "ArrowLeft") return -1;
