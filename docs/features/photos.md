@@ -26,7 +26,7 @@ Le code est dans [`components/photo/`](../../components/photo/) : `photo-selecti
 - **Hasard** : un bouton saute à une autre photo tirée au hasard.
 - **Rail** (ordinateur) : la molette, le doigt et le glisser à la souris le font défiler librement ; un clic choisit. La vignette choisie se recentre quand la photo change, sauf dans les 3 s qui suivent un défilement du rail par le visiteur. Seule la vignette choisie est dans l'ordre de tabulation, et le focus la suit.
 - **Téléphone** (760 px et moins) : la photo, sa légende, une bande horizontale de vignettes, puis les contrôles (Instagram et © en dessous). Balayer la photo vers la gauche ou la droite passe à la suivante ou à la précédente.
-- **Chargement** : aucune photo n'est préchargée par le HTML (la première n'est connue qu'après le mélange). Un indicateur s'affiche sur la scène tant que la photo n'est pas arrivée ; dès qu'elle l'est, la suivante dans l'ordre est préchargée à la même taille.
+- **Chargement** : aucune photo n'est préchargée par le HTML (la première n'est connue qu'après le mélange). Un indicateur fait partie de chaque photo : centré sur elle, il apparaît après 200 ms si elle n'est pas encore arrivée (avant l'hydratation, le cadre vide montre le même indicateur) ; dès qu'elle l'est, la suivante dans l'ordre est préchargée à la même taille.
 
 Les vignettes gardent le ratio de leur photo (`aspect-ratio` exact : 130 px de large sur ordinateur, 72 px de haut sur téléphone).
 

@@ -1,0 +1,38 @@
+/*
+ * The site's scrollbar for lists that scroll on their own (the photo rail
+ * and strip, the Parcours and Conférences rails): always visible, so the
+ * visitor sees where they are; thin, an accent thumb on the line colour.
+ * Compose it: `composes: scrollbar from "…/ui/scrollbar.module.css"`.
+ *
+ * Chrome and Safari draw it through ::-webkit-scrollbar, which also keeps it
+ * on screen with macOS overlay scrollbars. Their standard scrollbar-color
+ * would switch these rules off (MDN), so only the other browsers (Firefox)
+ * get the standard properties.
+ */
+@supports selector(::-webkit-scrollbar) {
+  .scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: var(--color-line);
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--color-accent);
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-line);
+  }
+}

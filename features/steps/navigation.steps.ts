@@ -119,3 +119,39 @@ Then("the phone menu fits in the screen", async ({ page }) => {
     );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+Then(
+  "the navigation {string} has the site's scrollbar",
+  async ({ page }, name: string) => {
+    const nav = page.getByRole("navigation", { name, exact: true });
+    await expect(nav).toBeVisible();
+    // Playwright's Chrome hides scrollbars, so nothing can be measured:
+    // check that one of the rail's classes carries the site's scrollbar
+    // rules (accent thumb, line track).
+    const styled = await nav.evaluate((element) => {
+      const rules: CSSStyleRule[] = [];
+      const collect = (list: CSSRuleList) => {
+        for (const rule of list) {
+          if (rule instanceof CSSStyleRule) rules.push(rule);
+          else if (rule instanceof CSSGroupingRule) collect(rule.cssRules);
+        }
+      };
+      for (const sheet of document.styleSheets) collect(sheet.cssRules);
+      const owns = (suffix: string, value: string) =>
+        rules.some((rule) => {
+          const [selector] = rule.selectorText.split(suffix);
+          return (
+            rule.selectorText.endsWith(suffix) &&
+            selector !== undefined &&
+            element.matches(selector) &&
+            rule.style.background.includes(value)
+          );
+        });
+      return (
+        owns("::-webkit-scrollbar-thumb", "--color-accent") &&
+        owns("::-webkit-scrollbar-track", "--color-line")
+      );
+    });
+    expect(styled).toBe(true);
+  },
+);

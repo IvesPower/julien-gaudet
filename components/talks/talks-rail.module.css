@@ -1,4 +1,5 @@
 .rail {
+  composes: scrollbar from "../ui/scrollbar.module.css";
   position: relative;
   flex: 1;
   min-height: 0;

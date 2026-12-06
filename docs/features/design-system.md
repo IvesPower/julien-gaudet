@@ -31,6 +31,10 @@ Trois pièges :
 
 Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour garder le contraste.
 
+## Barre de défilement
+
+[`components/ui/scrollbar.module.css`](../../components/ui/scrollbar.module.css) : `scrollbar`, la barre de défilement des listes qui défilent seules (rail de la page Photo et sa bande sur téléphone, rails de Parcours et Conférences). Toujours visible pour savoir où l'on en est, fine (6 px), poignée `--color-accent` sur une piste `--color-line`. Chrome et Safari la dessinent avec `::-webkit-scrollbar`, ce qui la garde aussi à l'écran avec les barres flottantes de macOS ; les autres navigateurs (Firefox) reçoivent `scrollbar-width: thin` et `scrollbar-color`, et sur macOS elle n'y apparaît qu'au défilement. Une nouvelle liste défilante la réutilise avec `composes: scrollbar from "…/ui/scrollbar.module.css";`.
+
 ## Gabarit
 
 - **En-tête** ([`components/site-header.tsx`](../../components/site-header.tsx)) : collant, de hauteur nulle, il flotte au-dessus de la page. Monogramme JG (lien vers l'accueil), sections, FR / EN, bouton Contact (`/#contact`). La section courante porte `aria-current="page"` ([`components/nav-link.tsx`](../../components/nav-link.tsx)).

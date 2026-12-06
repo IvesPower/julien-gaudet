@@ -4,22 +4,37 @@ import { useTranslations } from "next-intl";
 import { usePhotoSelection } from "./photo-selection";
 import styles from "./photo-loader.module.css";
 
-/**
- * Shown over the stage until the photo is there: before hydration (the
- * frame is already on screen) and while the shown photo loads. Without
- * JavaScript, CSS hides it: the stacked list needs none.
- */
-export function PhotoLoader() {
+/** A spinner and, for screen readers, "Loading…". */
+function Loader({ hidden, className }: { hidden: boolean; className: string }) {
   const t = useTranslations("PhotoPage");
-  const { hydrated, enhanced, loaded } = usePhotoSelection();
   return (
     // <output> carries the "status" role: screen readers hear the text.
-    <output
-      className={styles.loader}
-      hidden={hydrated && (!enhanced || loaded)}
-    >
+    <output className={className} hidden={hidden}>
       <span className={styles.spinner} aria-hidden="true" />
       <span className={styles.label}>{t("loading")}</span>
     </output>
   );
+}
+
+/**
+ * Part of a photo: centred on it while it is the shown photo and its image
+ * is not there yet. Hidden in the stacked list (no JavaScript).
+ */
+export function PhotoLoader({ id }: { id: string }) {
+  const { enhanced, currentId, loaded } = usePhotoSelection();
+  return (
+    <Loader
+      className={styles.onPhoto}
+      hidden={!(enhanced && currentId === id && !loaded)}
+    />
+  );
+}
+
+/**
+ * The empty frame's spinner, before hydration: no photo is chosen yet.
+ * Without JavaScript, CSS hides it.
+ */
+export function PhotoFrameLoader() {
+  const { hydrated } = usePhotoSelection();
+  return <Loader className={styles.onFrame} hidden={hydrated} />;
 }

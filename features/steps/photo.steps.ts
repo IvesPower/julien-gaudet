@@ -77,10 +77,12 @@ Then(
   "at most {int} full-size photos are loaded",
   async ({ page }, count: number) => {
     await desktopLayout(page);
-    // Let the shown photo load; the hidden ones must not follow.
+    // Let the shown photo load (slow to optimise on a cold CI); the hidden
+    // ones must not follow.
     await expect(shownFigure(page).locator("img")).toHaveJSProperty(
       "complete",
       true,
+      { timeout: 20_000 },
     );
     await page.waitForTimeout(500);
     const loaded = await page
@@ -294,8 +296,8 @@ Then("the URL hash names the shown photo", async ({ page }) => {
   await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`);
 });
 
-/** The loading indicator, found even while hidden. */
-const loader = (page: Page) => page.locator("main output");
+/** The loading indicators on screen (the frame's, or the shown photo's). */
+const visibleLoader = (page: Page) => page.locator("main output:visible");
 
 When(
   "I open {string} with its scripts blocked",
@@ -313,13 +315,14 @@ Then("no photo is visible", async ({ page }) => {
 });
 
 Then("the loading indicator is visible", async ({ page }) => {
-  await expect(loader(page)).toBeVisible();
+  await expect(visibleLoader(page)).toHaveCount(1);
 });
 
 When("the loading indicator disappears", async ({ page }) => {
   await desktopLayout(page);
-  await expect(loader(page)).toHaveCount(1);
-  await expect(loader(page)).toBeHidden({ timeout: 15_000 });
+  // The shown photo carries its own indicator; once loaded, none is left.
+  await expect(shownFigure(page).locator("output")).toHaveCount(1);
+  await expect(visibleLoader(page)).toHaveCount(0, { timeout: 15_000 });
 });
 
 Then("the shown photo is loaded", async ({ page }) => {
@@ -456,27 +459,29 @@ Given("full-size photos fail to load", async ({ page }) => {
 });
 
 When(
-  "I turn the wheel {int} times quickly over the rail",
+  "{int} wheel events reach the rail at once",
   async ({ page }, times: number) => {
     await desktopLayout(page);
-    await page.evaluate(() => {
+    // Dispatched in one go, so the count does not depend on the machine's
+    // speed (a slow CI spaces real wheel turns out).
+    await rail(page).evaluate((nav, count) => {
       const line = document.querySelector(
         "main [aria-hidden='true'] > div",
       )?.parentElement;
       const counter = { added: 0 };
       (window as Window & { lineRestarts?: { added: number } }).lineRestarts =
         counter;
-      if (!line) return;
-      new MutationObserver((records) => {
-        for (const record of records) counter.added += record.addedNodes.length;
-      }).observe(line, { childList: true });
-    });
-    const centre = await railCentre(page);
-    await page.mouse.move(centre.x, centre.y);
-    for (let i = 0; i < times; i += 1) {
-      // oxlint-disable-next-line no-await-in-loop -- wheel events, in order.
-      await page.mouse.wheel(0, 30);
-    }
+      if (line) {
+        new MutationObserver((records) => {
+          for (const record of records) {
+            counter.added += record.addedNodes.length;
+          }
+        }).observe(line, { childList: true });
+      }
+      for (let i = 0; i < count; i += 1) {
+        nav.dispatchEvent(new WheelEvent("wheel", { deltaY: 30 }));
+      }
+    }, times);
     await page.waitForTimeout(500);
   },
 );
@@ -505,12 +510,61 @@ Then(
   },
 );
 
+Given("full-size photos never finish loading", async ({ page }) => {
+  // Gallery requests at a photo width (≥ 640 px) are held; thumbnails load.
+  await page.route(/\/_next\/image\?url=%2Fphotos%2F.*&w=(\d+)/, (route) => {
+    const width = Number(new URL(route.request().url()).searchParams.get("w"));
+    return width >= 640 ? undefined : route.continue();
+  });
+});
+
+/** The loading indicator of the shown photo. */
+const photoLoader = (page: Page) => shownFigure(page).locator("output");
+
+Then(
+  "the loading indicator is inside the shown photo, centred on it",
+  async ({ page }) => {
+    await desktopLayout(page);
+    await expect(photoLoader(page)).toBeVisible();
+    const [spinner, stage] = await Promise.all([
+      photoLoader(page).locator("span").first().boundingBox(),
+      shownFigure(page).locator("img").boundingBox(),
+    ]);
+    if (!spinner || !stage) throw new Error("No spinner or photo box");
+    expect(
+      Math.abs(spinner.x + spinner.width / 2 - (stage.x + stage.width / 2)),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(spinner.y + spinner.height / 2 - (stage.y + stage.height / 2)),
+    ).toBeLessThanOrEqual(2);
+  },
+);
+
 Then(
   "the loading indicator shows only after a short delay",
   async ({ page }) => {
-    const delay = await loader(page).evaluate(
+    const delay = await photoLoader(page).evaluate(
       (element) => getComputedStyle(element).animationDelay,
     );
     expect(Number.parseFloat(delay)).toBeGreaterThanOrEqual(0.15);
+  },
+);
+
+Then(
+  "the icon of the button {string} is centred",
+  async ({ page }, name: string) => {
+    await desktopLayout(page);
+    const button = page.getByRole("button", { name, exact: true });
+    const [outer, icon] = await Promise.all([
+      button.boundingBox(),
+      button.locator("svg").boundingBox(),
+    ]);
+    if (!outer || !icon) throw new Error(`No box for ${name}`);
+    expect(
+      Math.abs(icon.x + icon.width / 2 - (outer.x + outer.width / 2)),
+    ).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(icon.y + icon.height / 2 - (outer.y + outer.height / 2)),
+    ).toBeLessThanOrEqual(1);
   },
 );

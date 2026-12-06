@@ -205,7 +205,7 @@ Feature: Photo page
   Scenario: Scrolling the rail restarts the time line only a few times
     When I open "/fr/photo"
     And the loading indicator disappears
-    And I turn the wheel 20 times quickly over the rail
+    And 20 wheel events reach the rail at once
     Then the time line restarted at most 3 times
 
   Scenario: Play after a pause gives the photo a full 20 seconds
@@ -227,6 +227,21 @@ Feature: Photo page
     Then the counter reads "02 / 90"
     And the focused element is the thumbnail at position 1
 
-  Scenario: The loading indicator waits a moment before showing
+  Scenario: The loading indicator sits on the photo, centred
+    Given full-size photos never finish loading
     When I open "/fr/photo"
-    Then the loading indicator shows only after a short delay
+    Then the loading indicator is inside the shown photo, centred on it
+    And the loading indicator shows only after a short delay
+
+  Scenario Outline: The icon of the button "<button>" is centred
+    When I open "/fr/photo"
+    Then the icon of the button "<button>" is centred
+
+    Examples:
+      | button              |
+      | Lecture automatique |
+      | Photo au hasard     |
+
+  Scenario: The rail has the site's scrollbar
+    When I open "/fr/photo"
+    Then the navigation "Vignettes" has the site's scrollbar

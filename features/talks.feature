@@ -112,3 +112,7 @@ Feature: Talks page
       | width |
       | 375   |
       | 1440  |
+
+  Scenario: The rail has the site's scrollbar
+    When I open "/fr/conferences"
+    Then the navigation "Liste des talks" has the site's scrollbar

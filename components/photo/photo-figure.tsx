@@ -6,6 +6,7 @@ import type { ResolvedPhoto } from "@/lib/content";
 import { formatExif } from "@/lib/format-exif";
 import { langAttr } from "@/lib/lang-attr";
 import { photoMeta } from "@/lib/photo-meta";
+import { PhotoLoader } from "./photo-loader";
 import styles from "./photo-figure.module.css";
 import { ExternalLink } from "@/components/ui/external-link";
 
@@ -43,6 +44,7 @@ export async function PhotoFigure({
           style={{ objectFit: "contain" }}
           sizes="(min-width: 761px) calc(100vw - 252px), 100vw"
         />
+        <PhotoLoader id={photo.id} />
       </div>
       <figcaption className={styles.caption}>
         {photo.caption ? (

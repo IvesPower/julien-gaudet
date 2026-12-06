@@ -1,12 +1,27 @@
-/* Centred over the stage (its grid cell is set by the page). */
-/* It fades in after a short delay, so a photo that arrives at once (the
-   preloaded next one) shows no flash. Without animations (reduced motion),
-   it shows at once. */
-.loader:not([hidden]) {
+/*
+ * Both loaders fade in after a short delay, so a photo that arrives at once
+ * (the preloaded next one) shows no flash. Without animations (reduced
+ * motion), they show at once.
+ */
+.onPhoto:not([hidden]),
+.onFrame:not([hidden]) {
   display: grid;
   place-items: center;
   pointer-events: none;
   animation: appear 1ms 200ms both;
+}
+
+/* Over the photo's stage, centred on the (contained) photo. */
+.onPhoto:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Fills the empty frame's stage cell (its place is set by the page). */
+.onFrame:not([hidden]) {
+  width: 100%;
+  height: 100%;
 }
 
 @keyframes appear {
@@ -53,7 +68,7 @@
 
 /* Without JavaScript the page is a stacked list: nothing to wait for. */
 @media (scripting: none) {
-  .loader:not([hidden]) {
+  .onFrame:not([hidden]) {
     display: none;
   }
 }

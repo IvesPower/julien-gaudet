@@ -4,17 +4,13 @@
  * centre, the others are smaller and dimmed (mockup).
  */
 .rail {
+  composes: scrollbar from "../ui/scrollbar.module.css";
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
 }
 
 .rail a {
@@ -68,6 +64,11 @@
 .railArrow,
 .arrow {
   composes: glass from "../ui/materials.module.css";
+  /* The icon (SVG or arrow glyph) sits at the very centre. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   flex: none;
   box-sizing: border-box;
   color: var(--color-text);
@@ -137,9 +138,10 @@
     display: none;
   }
 
+  /* 72 px thumbnails, room for the scrollbar under them. */
   .rail {
     flex-direction: row;
-    height: 76px;
+    height: 84px;
     overflow: auto hidden;
     container-type: size;
   }

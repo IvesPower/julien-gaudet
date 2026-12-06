@@ -5,7 +5,7 @@ import {
   PhotoControls,
   PhotoProgress,
 } from "@/components/photo/photo-controls";
-import { PhotoLoader } from "@/components/photo/photo-loader";
+import { PhotoFrameLoader } from "@/components/photo/photo-loader";
 import { PhotoRail } from "@/components/photo/photo-rail";
 import { PhotoExplorer, PhotoItem } from "@/components/photo/photo-selection";
 import { getPhotos, getProfile } from "@/lib/content";
@@ -84,7 +84,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
           ))}
         </ol>
         <div className={styles.loader}>
-          <PhotoLoader />
+          <PhotoFrameLoader />
         </div>
         <PhotoProgress className={styles.progress} />
       </section>
