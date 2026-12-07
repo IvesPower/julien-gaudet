@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import { EpisodeItem } from "@/components/episode-item";
+import { EpisodeItem } from "@/components/podcast/episode-item";
 import { Link, getPathname } from "@/i18n/navigation";
 import { getPodcast } from "@/lib/content";
 import { langAttr } from "@/lib/lang-attr";
