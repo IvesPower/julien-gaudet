@@ -93,7 +93,15 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
         {instagram}
         <p className={styles.copyright}>{t("copyright")}</p>
       </PhotoControls>
-      <PhotoFullPage />
+      <PhotoFullPage
+        photos={photos.map((photo) => ({
+          id: photo.id,
+          src: photo.src,
+          width: photo.width,
+          height: photo.height,
+          alt: photo.alt,
+        }))}
+      />
       <div className={styles.listFooter}>
         {instagram}
         <p className={styles.copyright}>{t("copyright")}</p>

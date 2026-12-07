@@ -285,6 +285,7 @@ Feature: Photo page
     When I open "/fr/photo"
     And the loading indicator disappears
     And I click the shown photo
+    And the full-page photo has arrived
     And the page still believes the mouse is on its photo
     And 20 seconds pass
     Then the counter reads "02 / 90"
@@ -312,3 +313,24 @@ Feature: Photo page
     And I click the shown photo
     Then the full page leaves only pinch-zoom to the browser
     And the full-page photo stays below the close button
+
+  Scenario: Opening the full page shows a loader until its photo arrives
+    Given full-size photos never finish loading
+    When I open "/fr/photo"
+    And I open the full page with its button
+    Then the full page shows its loader and no photo yet
+
+  Scenario: The next photo in full page shows a loader, never the previous photo
+    When I open "/fr/photo"
+    And I open the full page with its button
+    And the full-page photo has arrived
+    And full-size photos now never finish loading
+    And I press "ArrowRight"
+    Then the full page shows its loader and no photo yet
+    And the full page is loading the photo at position 2 in the rail
+
+  Scenario: In full page, the next photo is fetched in advance
+    When I open "/fr/photo"
+    And I open the full page with its button
+    And the full-page photo has arrived
+    Then the photo at position 2 in the rail has been requested at full-page size

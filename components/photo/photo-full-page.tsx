@@ -1,25 +1,57 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
+import { wrapIndex } from "@/lib/photo-order";
 import { formatCounter } from "@/lib/panel-nav";
 import { dismissSwipe, swipeStep } from "@/lib/photo-rail";
 import { PlayPauseButton, StepButton } from "./photo-controls";
+import { OverlayLoader } from "./photo-loader";
 import { usePhotoSelection } from "./photo-selection";
 import styles from "./photo-full-page.module.css";
 
+/** What the full page needs to request a photo from the image optimiser. */
+export type FullPagePhoto = {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+/** The `<img>` props of a photo at the window's width (next/image URLs). */
+function fullPageImage(photo: FullPagePhoto) {
+  return getImageProps({
+    src: photo.src,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.alt,
+    sizes: "100vw",
+    quality: 90,
+    loading: "eager",
+  }).props;
+}
+
 /**
  * The shown photo in a full-window <dialog> (modal: focus kept inside,
- * Escape closes, the page behind is inert and does not scroll). Its image
- * reuses the shown figure's optimised `srcset` at the window's width.
+ * Escape closes, the page behind is inert and does not scroll), at the
+ * window's width. Each photo gets its own image, invisible until loaded,
+ * with a centred loader meanwhile: the previous photo never shows in its
+ * place. The next photo of the order is fetched in advance at that size.
  */
-export function PhotoFullPage() {
+export function PhotoFullPage({ photos }: { photos: FullPagePhoto[] }) {
   const t = useTranslations("PhotoPage");
   const { enhanced, currentId, order, position, advance, fullPage } =
     usePhotoSelection();
   const dialog = useRef<HTMLDialogElement>(null);
-  const image = useRef<HTMLImageElement>(null);
-  const { open, close } = fullPage;
+  const { open, close, loaded, markLoaded } = fullPage;
+  const byId = useMemo(
+    () => new Map(photos.map((photo) => [photo.id, photo])),
+    [photos],
+  );
+  const shown = byId.get(currentId);
+  const nextId = order[wrapIndex(position + 1, order.length)];
 
   useEffect(() => {
     const element = dialog.current;
@@ -39,16 +71,16 @@ export function PhotoFullPage() {
     };
   }, [open]);
 
-  // The shown photo, at the window's width (same optimised URLs).
+  // Once the shown photo is there, fetch the next one at the same size.
   useEffect(() => {
-    const target = image.current;
-    const source = document.getElementById(currentId)?.querySelector("img");
-    if (!open || !target || !source) return;
-    target.sizes = "100vw";
-    target.srcset = source.srcset;
-    target.src = source.src;
-    target.alt = source.alt;
-  }, [open, currentId]);
+    const next = nextId === undefined ? undefined : byId.get(nextId);
+    if (!open || !loaded || !next) return;
+    const props = fullPageImage(next);
+    const preload = new Image();
+    preload.sizes = props.sizes ?? "100vw";
+    if (props.srcSet) preload.srcset = props.srcSet;
+    else preload.src = props.src;
+  }, [open, loaded, nextId, byId]);
 
   // A finger: sideways changes the photo, downwards closes.
   useEffect(() => {
@@ -108,9 +140,21 @@ export function PhotoFullPage() {
       onClose={close}
     >
       <div className={styles.stage} data-stage="">
-        {/* A plain <img>: it takes the shown figure's next/image srcset. */}
-        {/* oxlint-disable-next-line nextjs/no-img-element */}
-        <img ref={image} alt="" className={styles.image} />
+        {open && shown ? (
+          // A plain <img> with next/image's props (getImageProps): a new
+          // element per photo (key), shown once loaded.
+          // oxlint-disable-next-line nextjs/no-img-element
+          <img
+            key={shown.id}
+            {...fullPageImage(shown)}
+            alt={shown.alt}
+            className={styles.image}
+            data-loaded={loaded ? "" : undefined}
+            onLoad={() => markLoaded(shown.id)}
+            onError={() => markLoaded(shown.id)}
+          />
+        ) : null}
+        <OverlayLoader hidden={!open || loaded} />
       </div>
       <button
         type="button"

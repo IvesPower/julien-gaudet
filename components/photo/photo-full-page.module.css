@@ -37,6 +37,7 @@
 /* Room for the × above and the bar below the photo, so they never sit on
    a bright part of it; a click here (not on the photo) closes. */
 .stage {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -55,6 +56,14 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  /* Invisible until loaded: the loader shows meanwhile, never an older
+     photo. */
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.image[data-loaded] {
+  opacity: 1;
 }
 
 .close,

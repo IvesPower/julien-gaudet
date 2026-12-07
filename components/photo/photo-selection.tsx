@@ -55,7 +55,15 @@ type Selection = {
   /** True within 3 s of the visitor's last rail scroll. */
   recentlyScrolled: () => boolean;
   /** The shown photo in a full-window view (photo-full-page.tsx). */
-  fullPage: { open: boolean; show: () => void; close: () => void };
+  fullPage: {
+    open: boolean;
+    show: () => void;
+    close: () => void;
+    /** True once the full page's own image of the shown photo is there. */
+    loaded: boolean;
+    /** Called by the full page when its image of `id` loads (or fails). */
+    markLoaded: (id: string) => void;
+  };
 };
 
 /** After a visitor scrolls the rail, it is left alone this long (ms). */
@@ -264,19 +272,24 @@ export function PhotoExplorer({
   );
 
   const [fullPageOpen, setFullPageOpen] = useState(false);
+  const [fullPageLoadedId, setFullPageLoadedId] = useState<string | null>(null);
+  const fullPageLoaded = fullPageLoadedId === currentId;
   const fullPage = useMemo(
     () => ({
       open: fullPageOpen,
       show: () => setFullPageOpen(true),
       close: () => setFullPageOpen(false),
+      loaded: fullPageLoaded,
+      markLoaded: (id: string) => setFullPageLoadedId(id),
     }),
-    [fullPageOpen],
+    [fullPageOpen, fullPageLoaded],
   );
 
   const autoplay = useAutoplay({
     enabled: enhanced,
     startPlaying: !(arrival?.arrivedFromLink ?? false),
-    loaded,
+    // In full page, the slideshow waits for the full page's own image.
+    loaded: fullPageOpen ? fullPageLoaded : loaded,
     restartKey: `${currentId}|${pick.count}|${railScrolls}`,
     hoverRoot: root,
     holdOnHover: !fullPageOpen,

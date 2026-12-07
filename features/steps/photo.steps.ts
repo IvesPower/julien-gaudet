@@ -728,3 +728,83 @@ When("the page still believes the mouse is on its photo", async ({ page }) => {
     .locator("img")
     .dispatchEvent("pointerover", { pointerType: "mouse", bubbles: true });
 });
+
+When("I open the full page with its button", async ({ page }) => {
+  await desktopLayout(page);
+  await page
+    .getByRole("button", { name: /^(Voir en pleine page|View full page)$/ })
+    .click();
+  await expect(fullPage(page)).toHaveCount(1);
+});
+
+/** The full page's photo for the shown photo (one image per photo). */
+const fullPagePhoto = (page: Page) => fullPage(page).locator("img");
+
+When("the full-page photo has arrived", async ({ page }) => {
+  await expect
+    .poll(
+      () =>
+        fullPagePhoto(page).evaluate(
+          (image) =>
+            image instanceof HTMLImageElement &&
+            image.complete &&
+            image.naturalWidth > 0,
+        ),
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+  await expect(fullPage(page).locator("output:visible")).toHaveCount(0);
+});
+
+When("full-size photos now never finish loading", async ({ page }) => {
+  await page.route(/\/_next\/image\?url=%2Fphotos%2F.*&w=(\d+)/, (route) => {
+    const width = Number(new URL(route.request().url()).searchParams.get("w"));
+    return width >= 640 ? undefined : route.continue();
+  });
+});
+
+Then("the full page shows its loader and no photo yet", async ({ page }) => {
+  await expect(fullPage(page).locator("output:visible")).toHaveCount(1, {
+    timeout: 2_000,
+  });
+  // The photo being loaded is invisible: no previous photo stays on show.
+  await expect(fullPagePhoto(page)).toHaveCSS("opacity", "0");
+});
+
+Then(
+  "the full page is loading the photo at position {int} in the rail",
+  async ({ page }, position: number) => {
+    const id = await idAtPosition(page, position);
+    await expect(fullPagePhoto(page)).toHaveAttribute(
+      "srcset",
+      new RegExp(`%2Fphotos%2F${encodeURIComponent(id)}\\.jpg`),
+    );
+  },
+);
+
+Then(
+  "the photo at position {int} in the rail has been requested at full-page size",
+  async ({ page }, position: number) => {
+    const id = await idAtPosition(page, position);
+    const viewport = page.viewportSize();
+    if (!viewport) throw new Error("No viewport");
+    const fragment = `url=%2Fphotos%2F${encodeURIComponent(id)}.jpg&w=`;
+    // At least as wide as the window: the full page's size, not the page's.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ({ wanted, width }) =>
+            performance.getEntriesByType("resource").some((entry) => {
+              const at = entry.name.indexOf(wanted);
+              return (
+                at >= 0 &&
+                Number.parseInt(entry.name.slice(at + wanted.length), 10) >=
+                  width
+              );
+            }),
+          { wanted: fragment, width: viewport.width },
+        ),
+      )
+      .toBe(true);
+  },
+);

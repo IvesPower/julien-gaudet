@@ -16,6 +16,11 @@ function Loader({ hidden, className }: { hidden: boolean; className: string }) {
   );
 }
 
+/** Centred over a positioned stage: the full page's photo while it loads. */
+export function OverlayLoader({ hidden }: { hidden: boolean }) {
+  return <Loader className={styles.onPhoto} hidden={hidden} />;
+}
+
 /**
  * Part of a photo: centred on it while it is the shown photo and its image
  * is not there yet. Hidden in the stacked list (no JavaScript).
