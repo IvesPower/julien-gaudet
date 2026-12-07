@@ -571,6 +571,24 @@ Then(
 
 const fullPage = (page: Page) => page.locator("dialog[open]");
 
+/** Waits for the full-page image (a large photo is slow to optimise on CI). */
+async function fullPagePhotoArrived(page: Page) {
+  await expect
+    .poll(
+      () =>
+        fullPage(page)
+          .locator("img")
+          .evaluate(
+            (image) =>
+              image instanceof HTMLImageElement &&
+              image.complete &&
+              image.naturalWidth > 0,
+          ),
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+}
+
 When("I click the shown photo", async ({ page }) => {
   await desktopLayout(page);
   await shownFigure(page).locator("img").click();
@@ -657,11 +675,7 @@ When("I swipe the full-page photo down", async ({ page }) => {
 
 Then("the full-page photo fits above its controls", async ({ page }) => {
   const image = fullPage(page).locator("img");
-  await expect
-    .poll(() =>
-      image.evaluate((i) => i instanceof HTMLImageElement && i.complete),
-    )
-    .toBe(true);
+  await fullPagePhotoArrived(page);
   const [photo, bar, viewport] = await Promise.all([
     image.boundingBox(),
     fullPage(page)
@@ -704,11 +718,7 @@ Then(
 
 Then("the full-page photo stays below the close button", async ({ page }) => {
   const image = fullPage(page).locator("img");
-  await expect
-    .poll(() =>
-      image.evaluate((i) => i instanceof HTMLImageElement && i.complete),
-    )
-    .toBe(true);
+  await fullPagePhotoArrived(page);
   const [photo, close] = await Promise.all([
     image.boundingBox(),
     fullPage(page)
@@ -741,18 +751,7 @@ When("I open the full page with its button", async ({ page }) => {
 const fullPagePhoto = (page: Page) => fullPage(page).locator("img");
 
 When("the full-page photo has arrived", async ({ page }) => {
-  await expect
-    .poll(
-      () =>
-        fullPagePhoto(page).evaluate(
-          (image) =>
-            image instanceof HTMLImageElement &&
-            image.complete &&
-            image.naturalWidth > 0,
-        ),
-      { timeout: 20_000 },
-    )
-    .toBe(true);
+  await fullPagePhotoArrived(page);
   await expect(fullPage(page).locator("output:visible")).toHaveCount(0);
 });
 
