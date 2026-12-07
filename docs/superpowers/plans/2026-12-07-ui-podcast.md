@@ -65,8 +65,9 @@ Markup (grid `112px minmax(0, 1fr) auto`, gap 20 px, padding 20 px 0, bottom rul
 - [ ] **Step 1: Write the failing tests**
 
 Render with `renderToStaticMarkup` inside `NextIntlClientProvider` (`locale` and `messages/<locale>.json`), as `components/project-article.test.ts` does. Cases:
+
 - `episode-item renders both times and the listen link`: an episode with `durationSeconds: 8760` in `fr` → two `<time>`, `datetime` values `2026-11-11T…` and `PT2H26M`, link `aria-label="Écouter <title>"`.
-- `episode-item without duration shows the date alone`: no `durationSeconds` → exactly one `<time>`, no ` · ` in the output.
+- `episode-item without duration shows the date alone`: no `durationSeconds` → exactly one `<time>`, no `·` in the output.
 - `episode-item keeps the feed in French on the English page`: `en` → `<h3 lang="fr">` and excerpt `lang="fr"`; the link text « Listen » has no `lang`.
 
 - [ ] **Step 2: Run them to verify they fail**
@@ -99,6 +100,7 @@ Expected: PASS.
 - Produces: `PodcastHero({ podcast, locale })`, `FollowGrid({ follow })`, `EditingCard()`: server components.
 
 Sections, in order, matching the mockup (values from `Podcast.dc.html`):
+
 - **Hero** (`--color-bg`): avatar (`flex: 1.2 1 460px`, `max-width: 680px`, `sizes="(max-width: 760px) 94vw, 50vw"`) beside a column (gap 18 px): eyebrow `heading` (14 px 500 accent), `<h1>` tagline (Inter Tight 500, `clamp(36px, 5vw, 68px)`, line-height 1.05, `--tracking-heading`), intro (`max-width: 52ch`, muted), listen `<ul aria-label>` of 48 px buttons (gap 8 px, wrap). Stacks under 760 px. Tagline and intro keep `lang={langAttr(…)}`.
 - **Episodes band** (`aria-labelledby`, `--color-surface`, padding 96 px 20 px, full-bleed per decision 9): logo (`width: min(320px, 70vw)`, centred, 32 px below), head row (h2 `clamp(32px, 4vw, 48px)` + « Tous les épisodes → » `ExternalLink` to `listen[0].url`, 15 px 500, no underline), `<ol>` with top rule, one `<li>` per `EpisodeItem`.
 - **Follow** (`aria-labelledby`, padding 96 px 0): h2, grid `repeat(auto-fill, minmax(260px, 1fr))` gap 12 px of glass cards (min-height 76 px, padding 0 20 px, name Inter Tight 19 px, handle 14 px muted, `↗` accent), then the editing card (margin-top 32 px, padding 20 px 24 px, title Inter Tight 20 px, sentence 15 px muted, `→` accent 20 px).

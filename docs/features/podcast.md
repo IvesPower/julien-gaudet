@@ -1,6 +1,16 @@
 # Podcast
 
-La page `/podcast` présente Pizza Ananar. La présentation vient de `content/podcast.json`, les derniers épisodes viennent du flux RSS. Le format de date des épisodes sera finalisé au lot d'intégration UI.
+La page `/podcast` présente Pizza Ananar. La présentation vient de `content/podcast.json`, les derniers épisodes viennent du flux RSS.
+
+## Mise en page
+
+D'après la maquette « Podcast » :
+
+- **Premier écran** : l'avatar de Julien au micro (`public/avatars/mic.webp`, texte alternatif dans `messages/*.json`), le sur-titre « Un podcast cinéma avec Franck et Julien », l'accroche (`tagline`) comme titre de la page, la présentation (`intro`) et les boutons d'écoute. La première plateforme de `listen` est mise en avant (bouton rouille) et sert aussi au lien « Tous les épisodes ».
+- **Derniers épisodes** : bande rosée avec le logo (`public/podcast/pizza-ananar.webp`), une ligne par épisode (date courte, durée, titre, extrait, bouton « Écouter »). Titres et extraits restent marqués en français sur la page anglaise.
+- **Nous suivre** : une carte par réseau de `follow`, puis une carte vers la page Projets.
+
+Aucun JavaScript côté navigateur : la page est entièrement rendue au build.
 
 ## `content/podcast.json`
 

@@ -1,22 +1,20 @@
-import type { ReactNode } from "react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { EditingCard } from "@/components/podcast/editing-card";
 import { EpisodeItem } from "@/components/podcast/episode-item";
-import { Link, getPathname } from "@/i18n/navigation";
+import { FollowGrid } from "@/components/podcast/follow-grid";
+import { PodcastHero } from "@/components/podcast/podcast-hero";
+import { ExternalLink } from "@/components/ui/external-link";
+import { getPathname } from "@/i18n/navigation";
 import { getPodcast } from "@/lib/content";
-import { langAttr } from "@/lib/lang-attr";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { jsonLdScript, podcastSeriesJsonLd } from "@/lib/structured-data";
-import { ExternalLink } from "@/components/ui/external-link";
+import styles from "./page.module.css";
 
 // Regenerated daily to pick up new episodes from the RSS feed.
 export const revalidate = 86400;
-
-/** Renders `<link>` in the "editing" message as a link to the projects page. */
-function projectsLink(chunks: ReactNode) {
-  return <Link href="/projets">{chunks}</Link>;
-}
 
 export function generateMetadata({ params }: PageProps<"/[locale]/podcast">) {
   return pageMetadata(params, "PodcastPage", "/podcast");
@@ -33,50 +31,44 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
 
   return (
     <>
-      <h1>{t("heading")}</h1>
-      <p lang={langAttr(podcast.tagline, locale)}>{podcast.tagline.text}</p>
-      <p lang={langAttr(podcast.intro, locale)}>{podcast.intro.text}</p>
-      <section aria-labelledby="podcast-listen">
-        <h2 id="podcast-listen">{t("listenOn")}</h2>
-        <ul>
-          {podcast.listen.map((link) => (
-            <li key={link.platform}>
-              <ExternalLink href={link.url}>
-                {t(`platforms.${link.platform}`)}
+      <PodcastHero podcast={podcast} locale={locale} />
+      <section className={styles.band} aria-labelledby="podcast-latest">
+        <div className={styles.inner}>
+          <Image
+            src="/podcast/pizza-ananar.webp"
+            width={900}
+            height={883}
+            alt={t("logoAlt")}
+            sizes="320px"
+            className={styles.logo}
+          />
+          <div className={styles.head}>
+            <h2 id="podcast-latest" className={styles.heading}>
+              {t("latest")}
+            </h2>
+            {allEpisodesUrl ? (
+              <ExternalLink href={allEpisodesUrl} className={styles.all}>
+                {t("allEpisodes")} <span aria-hidden="true">→</span>
               </ExternalLink>
-            </li>
-          ))}
-        </ul>
+            ) : null}
+          </div>
+          <ol className={styles.episodes}>
+            {podcast.episodes.map((episode) => (
+              <li key={episode.url}>
+                <EpisodeItem episode={episode} locale={locale} />
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
-      <section aria-labelledby="podcast-latest">
-        <h2 id="podcast-latest">{t("latest")}</h2>
-        {podcast.episodes.map((episode) => (
-          <EpisodeItem key={episode.url} episode={episode} locale={locale} />
-        ))}
-        {allEpisodesUrl ? (
-          <p>
-            <ExternalLink href={allEpisodesUrl}>
-              {t("allEpisodes")}
-            </ExternalLink>
-          </p>
-        ) : null}
-      </section>
-      <section aria-labelledby="podcast-follow">
-        <h2 id="podcast-follow">{t("follow")}</h2>
-        <ul>
-          {podcast.follow.map((link) => (
-            <li key={link.url}>
-              <ExternalLink href={link.url}>
-                {t(`networks.${link.network}`)}
-              </ExternalLink>{" "}
-              {link.handle}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="podcast-editing">
-        <h2 id="podcast-editing">{t("editing")}</h2>
-        <p>{t.rich("editingText", { link: projectsLink })}</p>
+      <section className={styles.follow} aria-labelledby="podcast-follow">
+        <div className={styles.inner}>
+          <h2 id="podcast-follow" className={styles.heading}>
+            {t("follow")}
+          </h2>
+          <FollowGrid follow={podcast.follow} />
+          <EditingCard />
+        </div>
       </section>
       <script
         type="application/ld+json"

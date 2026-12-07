@@ -169,7 +169,9 @@
       "linktree": "Linktree"
     },
     "editing": "Behind the edit",
-    "editingText": "<link>podcleaner-clips and podcleaner-editor</link> were built for this podcast."
+    "editingText": "podcleaner-clips and podcleaner-editor were built for this podcast.",
+    "avatarMicAlt": "Clay Julien at the Pizza Ananar mic",
+    "logoAlt": "Pizza Ananar, a film podcast"
   },
   "LegalPage": {
     "title": "Legal notice",
