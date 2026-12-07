@@ -1,0 +1,71 @@
+/* One episode row of the podcast page (mockup "Podcast"). */
+.episode {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--color-accent);
+  font-family: var(--font-heading-stack);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.excerpt {
+  max-width: 70ch;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.listen {
+  composes: glass from "../ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 16px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .episode {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .listen {
+    justify-self: start;
+  }
+}

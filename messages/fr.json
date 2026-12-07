@@ -169,7 +169,9 @@
       "linktree": "Linktree"
     },
     "editing": "Les coulisses du montage",
-    "editingText": "<link>podcleaner-clips et podcleaner-editor</link> sont nés pour ce podcast."
+    "editingText": "podcleaner-clips et podcleaner-editor sont nés pour ce podcast.",
+    "avatarMicAlt": "Julien en pâte à modeler, au micro de Pizza Ananar",
+    "logoAlt": "Pizza Ananar, un podcast cinéma"
   },
   "LegalPage": {
     "title": "Mentions légales",

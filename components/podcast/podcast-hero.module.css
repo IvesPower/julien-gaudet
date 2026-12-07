@@ -1,0 +1,105 @@
+/* First screen of the podcast page (mockup "Podcast"). */
+.hero {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--header-offset));
+  padding: 20px 4px 80px;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.avatar {
+  flex: 1.2 1 460px;
+  min-width: 0;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary {
+  composes: button;
+  composes: glassAccent from "../ui/materials.module.css";
+}
+
+.platform {
+  composes: button;
+  composes: glass from "../ui/materials.module.css";
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .avatar,
+  .text {
+    flex: none;
+  }
+}

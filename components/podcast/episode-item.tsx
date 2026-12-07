@@ -1,8 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 import type { Episode } from "@/lib/schemas";
 import { formatDuration } from "@/lib/podcast-feed";
 import { ExternalLink } from "@/components/ui/external-link";
+import { PlayIcon } from "@/components/ui/play-icon";
+import styles from "./episode-item.module.css";
 
 /** The date as an `Intl` medium date, read in UTC like the feed. */
 function formatEpisodeDate(publishedAt: string, locale: AppLocale): string {
@@ -20,36 +22,44 @@ function isoDuration(seconds: number): string {
   return `PT${hours > 0 ? `${hours}H` : ""}${minutes}M`;
 }
 
-/** One podcast episode. Titles and excerpts come from the feed, in French. */
-export async function EpisodeItem({
+/**
+ * One podcast episode row: date and duration, title and excerpt, listen
+ * link. Titles and excerpts come from the feed, in French.
+ */
+export function EpisodeItem({
   episode,
   locale,
 }: {
   episode: Episode;
   locale: AppLocale;
 }) {
-  const t = await getTranslations({ locale, namespace: "PodcastPage" });
+  const t = useTranslations("PodcastPage");
   return (
-    <article>
-      <h3 lang="fr">{episode.title}</h3>
-      <p>
-        <time dateTime={episode.publishedAt}>
+    <article className={styles.episode}>
+      <p className={styles.meta}>
+        <time className={styles.date} dateTime={episode.publishedAt}>
           {formatEpisodeDate(episode.publishedAt, locale)}
         </time>
         {episode.durationSeconds ? (
-          <>
-            {" · "}
-            <time dateTime={isoDuration(episode.durationSeconds)}>
-              {formatDuration(episode.durationSeconds, locale)}
-            </time>
-          </>
+          <time dateTime={isoDuration(episode.durationSeconds)}>
+            {formatDuration(episode.durationSeconds, locale)}
+          </time>
         ) : null}
       </p>
-      <p lang="fr">{episode.excerpt}</p>
+      <div className={styles.body}>
+        <h3 className={styles.title} lang="fr">
+          {episode.title}
+        </h3>
+        <p className={styles.excerpt} lang="fr">
+          {episode.excerpt}
+        </p>
+      </div>
       <ExternalLink
         href={episode.url}
+        className={styles.listen}
         aria-label={t("listen", { title: episode.title })}
       >
+        <PlayIcon size={12} />
         {t("listenShort")}
       </ExternalLink>
     </article>

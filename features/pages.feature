@@ -10,19 +10,19 @@ Feature: Skeleton pages
     And the page has no accessibility violations
 
     Examples:
-      | path                 | heading                                 | lang |
-      | /fr                  | Créatif, obstiné, curieux.              | fr   |
-      | /en                  | Creative, stubborn, curious.            | en   |
-      | /fr/parcours         | Parcours                                | fr   |
-      | /en/experience       | Experience                              | en   |
-      | /fr/projets          | Projets                                 | fr   |
-      | /en/projects         | Projects                                | en   |
-      | /fr/conferences      | Conférences                             | fr   |
-      | /en/talks            | Talks                                   | en   |
-      | /fr/podcast          | Un podcast cinéma avec Franck et Julien | fr   |
-      | /en/podcast          | A film podcast with Franck and Julien   | en   |
-      | /fr/mentions-legales | Mentions légales                        | fr   |
-      | /en/legal-notice     | Legal notice                            | en   |
+      | path                 | heading                                           | lang |
+      | /fr                  | Créatif, obstiné, curieux.                        | fr   |
+      | /en                  | Creative, stubborn, curious.                      | en   |
+      | /fr/parcours         | Parcours                                          | fr   |
+      | /en/experience       | Experience                                        | en   |
+      | /fr/projets          | Projets                                           | fr   |
+      | /en/projects         | Projects                                          | en   |
+      | /fr/conferences      | Conférences                                       | fr   |
+      | /en/talks            | Talks                                             | en   |
+      | /fr/podcast          | On parle ciné qui a mal vieilli, mais avec amour. | fr   |
+      | /en/podcast          | Films that aged badly, discussed with love.       | en   |
+      | /fr/mentions-legales | Mentions légales                                  | fr   |
+      | /en/legal-notice     | Legal notice                                      | en   |
 
   Scenario Outline: A detail page without content is not found
     When I open "<path>"
