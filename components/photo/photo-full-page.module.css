@@ -1,0 +1,111 @@
+/* The whole window, near-black; the photo whole in the middle. */
+.dialog {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-text);
+  color: var(--color-white);
+  /* Every pan is ours (swipes change or close the photo); the browser keeps
+     only the pinch-zoom. Without this, a real finger's vertical pan would
+     be the browser's and end in pointercancel. */
+  touch-action: pinch-zoom;
+}
+
+.dialog[open] {
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: var(--color-text);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Room for the × above and the bar below the photo, so they never sit on
+   a bright part of it; a click here (not on the photo) closes. */
+.stage {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 76px 16px 84px;
+}
+
+/* As large as the stage allows, at its own ratio (the flex stage has a
+   definite height, so the percentages resolve). */
+.image {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* Invisible until loaded: the loader shows meanwhile, never an older
+     photo. */
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.image[data-loaded] {
+  opacity: 1;
+}
+
+.close,
+.button {
+  composes: glassDark from "../ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--color-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.counter {
+  margin: 0 4px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The accent ring is too dark on the near-black page (WCAG 1.4.11). */
+.close:focus-visible,
+.button:focus-visible {
+  outline-color: var(--color-white);
+}

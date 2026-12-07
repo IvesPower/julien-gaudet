@@ -3,11 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { PhotoFigure } from "@/components/photo/photo-figure";
 import {
   PhotoControls,
-  PhotoExplorer,
-  PhotoItem,
-  PhotoRail,
-  PhotoRailLink,
-} from "@/components/photo/photo-explorer";
+  PhotoProgress,
+} from "@/components/photo/photo-controls";
+import { PhotoFrameLoader } from "@/components/photo/photo-loader";
+import { PhotoFullPage } from "@/components/photo/photo-full-page";
+import { PhotoRail } from "@/components/photo/photo-rail";
+import { PhotoExplorer, PhotoItem } from "@/components/photo/photo-selection";
 import { getPhotos, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -28,7 +29,7 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
     getPhotos(locale),
     getProfile(),
   ]);
-  const slugs = photos.map((photo) => photo.id);
+  const ids = photos.map((photo) => photo.id);
 
   const instagram = profile.instagram ? (
     <ExternalLink href={profile.instagram} className={styles.instagram}>
@@ -50,25 +51,16 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
   ) : null;
 
   return (
-    <PhotoExplorer slugs={slugs} className={styles.page}>
+    <PhotoExplorer ids={ids} className={styles.page}>
       <div className={styles.side}>
         <h1 className={styles.title}>{t("heading")}</h1>
         <p className={styles.intro}>{t("intro")}</p>
         <PhotoRail
-          label={t("rail")}
-          previousLabel={t("previous")}
-          nextLabel={t("next")}
           className={styles.railColumn}
-        >
-          {photos.map((photo, index) => (
-            <PhotoRailLink
-              key={photo.id}
-              slug={photo.id}
-              label={t("thumb", {
-                n: index + 1,
-                title: photo.caption?.text ?? photo.alt,
-              })}
-            >
+          thumbnails={photos.map((photo) => ({
+            id: photo.id,
+            title: photo.caption?.text ?? photo.alt,
+            image: (
               <Image
                 src={photo.src}
                 width={THUMB_WIDTH}
@@ -80,31 +72,36 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
                 // loads, so the selected one stays centred in the rail.
                 style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
               />
-            </PhotoRailLink>
-          ))}
-        </PhotoRail>
+            ),
+          }))}
+        />
       </div>
       <section aria-label={t("current")} className={styles.panel}>
         <ol className={styles.photos}>
-          {photos.map((photo, index) => (
-            <PhotoItem key={photo.id} slug={photo.id} className={styles.item}>
-              <PhotoFigure
-                photo={photo}
-                locale={locale}
-                priority={index === 0}
-              />
+          {photos.map((photo) => (
+            <PhotoItem key={photo.id} id={photo.id} className={styles.item}>
+              <PhotoFigure photo={photo} locale={locale} />
             </PhotoItem>
           ))}
         </ol>
-        <PhotoControls
-          previousLabel={t("previous")}
-          nextLabel={t("next")}
-          className={styles.controls}
-        >
-          {instagram}
-          <p className={styles.copyright}>{t("copyright")}</p>
-        </PhotoControls>
+        <div className={styles.loader}>
+          <PhotoFrameLoader />
+        </div>
+        <PhotoProgress className={styles.progress} />
       </section>
+      <PhotoControls className={styles.controls}>
+        {instagram}
+        <p className={styles.copyright}>{t("copyright")}</p>
+      </PhotoControls>
+      <PhotoFullPage
+        photos={photos.map((photo) => ({
+          id: photo.id,
+          src: photo.src,
+          width: photo.width,
+          height: photo.height,
+          alt: photo.alt,
+        }))}
+      />
       <div className={styles.listFooter}>
         {instagram}
         <p className={styles.copyright}>{t("copyright")}</p>

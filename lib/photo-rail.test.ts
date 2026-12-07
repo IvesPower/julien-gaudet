@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   arrowStep,
+  dismissSwipe,
   isPhotoKeyTarget,
-  isRailWheel,
   nearestIndex,
-  wheelStep,
+  swipeStep,
 } from "./photo-rail";
 
 describe("nearestIndex", () => {
@@ -22,44 +22,39 @@ describe("nearestIndex", () => {
   });
 });
 
-describe("wheelStep", () => {
-  it("steps in the direction of the wheel", () => {
-    expect(wheelStep(40, 1000, 0)).toBe(1);
-    expect(wheelStep(-40, 1000, 0)).toBe(-1);
+describe("swipeStep", () => {
+  it("goes to the next photo on a swipe to the left", () => {
+    expect(swipeStep(-80, 10)).toBe(1);
   });
 
-  it("ignores a tiny wheel movement", () => {
-    expect(wheelStep(5, 1000, 0)).toBe(0);
+  it("goes to the previous photo on a swipe to the right", () => {
+    expect(swipeStep(80, 10)).toBe(-1);
   });
 
-  it("steps only on the first event of a gesture", () => {
-    expect(wheelStep(40, 1100, 1000)).toBe(0);
-    expect(wheelStep(40, 1250, 1000)).toBe(1);
+  it("ignores a short move", () => {
+    expect(swipeStep(-30, 0)).toBe(0);
   });
 
-  it("steps once for a long trackpad flick", () => {
-    // Momentum events every 16 ms for one second.
-    let last = 0;
-    let steps = 0;
-    for (let now = 1000; now <= 2000; now += 16) {
-      steps += Math.abs(wheelStep(40, now, last));
-      last = now;
-    }
-    expect(steps).toBe(1);
+  it("leaves a mostly vertical move to the page", () => {
+    expect(swipeStep(-80, 120)).toBe(0);
   });
 });
 
-describe("isRailWheel", () => {
-  it("takes a vertical wheel", () => {
-    expect(isRailWheel({ deltaX: 0, deltaY: 40, ctrlKey: false })).toBe(true);
+describe("dismissSwipe", () => {
+  it("closes on a swipe down", () => {
+    expect(dismissSwipe(10, 120)).toBe(true);
   });
 
-  it("leaves zoom (ctrl + wheel, pinch) to the browser", () => {
-    expect(isRailWheel({ deltaX: 0, deltaY: 40, ctrlKey: true })).toBe(false);
+  it("ignores a short move", () => {
+    expect(dismissSwipe(0, 40)).toBe(false);
   });
 
-  it("leaves a mostly horizontal wheel to the browser", () => {
-    expect(isRailWheel({ deltaX: 50, deltaY: 10, ctrlKey: false })).toBe(false);
+  it("ignores a mostly sideways move", () => {
+    expect(dismissSwipe(150, 100)).toBe(false);
+  });
+
+  it("ignores a swipe up", () => {
+    expect(dismissSwipe(0, -120)).toBe(false);
   });
 });
 

@@ -78,3 +78,7 @@ Feature: Experience page
     Given the viewport is 800 by 600 pixels
     When I open "/en/experience#bold-2022"
     Then the current entry ends above the footer
+
+  Scenario: The rail has the site's scrollbar
+    When I open "/fr/parcours"
+    Then the navigation "Chronologie" has the site's scrollbar

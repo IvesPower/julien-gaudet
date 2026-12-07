@@ -4,17 +4,13 @@
  * centre, the others are smaller and dimmed (mockup).
  */
 .rail {
+  composes: scrollbar from "../ui/scrollbar.module.css";
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
 }
 
 .rail a {
@@ -68,6 +64,11 @@
 .railArrow,
 .arrow {
   composes: glass from "../ui/materials.module.css";
+  /* The icon (SVG or arrow glyph) sits at the very centre. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   flex: none;
   box-sizing: border-box;
   color: var(--color-text);
@@ -101,4 +102,63 @@
   font-size: 13px;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Time left before the next photo (slideshow). */
+.progress {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--color-line);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation-name: progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Phone with JavaScript: the rail is a horizontal strip of thumbnails of
+   the same height, without its ↑ ↓ buttons. */
+@media (scripting: enabled) and (max-width: 760px) {
+  .railArrow {
+    display: none;
+  }
+
+  /* 72 px thumbnails, room for the scrollbar under them. */
+  .rail {
+    flex-direction: row;
+    height: 84px;
+    overflow: auto hidden;
+    container-type: size;
+  }
+
+  .rail a {
+    width: auto;
+    height: 72px;
+  }
+
+  .rail img {
+    width: auto;
+    height: 100%;
+  }
+
+  :global([data-enhanced]) .rail::before,
+  :global([data-enhanced]) .rail::after {
+    width: 50cqw;
+    height: auto;
+  }
 }

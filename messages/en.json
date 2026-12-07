@@ -102,7 +102,13 @@
     "current": "Current photo",
     "previous": "Previous photo",
     "next": "Next photo",
-    "thumb": "Photo {n}: {title}"
+    "thumb": "Photo {n}: {title}",
+    "random": "Random photo",
+    "loading": "Loading…",
+    "autoplay": "Autoplay",
+    "fullPage": "View full page",
+    "closeFullPage": "Close full page",
+    "fullPageLabel": "Full-page photo"
   },
   "TalksPage": {
     "title": "Talks",
