@@ -175,6 +175,14 @@ describe("handleContact", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it("requires a message made only of spaces", async () => {
+    const send = vi.fn<SendEmail>();
+    const state = await handleContact(formWith({ message: "     " }), send);
+    expect(state.status).toBe("invalid");
+    expect(state.status === "invalid" && state.errors.message).toBe("required");
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it("reports unavailable without logging personal data when sending fails", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const send = vi.fn<SendEmail>().mockRejectedValue(new Error("boom"));

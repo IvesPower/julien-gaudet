@@ -80,6 +80,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
   const focusNext = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     readyAt.current = performance.now();
@@ -89,18 +90,21 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
   }, [locale]);
 
   // After an action with JavaScript, move the focus to what changed: the
-  // confirmation, the first field in error, or the start of an emptied form.
+  // confirmation, the first field in error, the send button (enabled again)
+  // after a general error, or the start of an emptied form.
   useEffect(() => {
     if (!focusNext.current) return;
     if (shown.status === "sent") {
       statusRef.current?.focus();
     } else if (shown.status === "invalid") {
       const first = FIELD_ORDER.find((field) => shown.errors[field]);
-      formRef.current
-        ?.querySelector<HTMLElement>(
-          first === "topic" ? "[name=topic]" : `[name=${first}]`,
-        )
-        ?.focus();
+      if (first) {
+        formRef.current?.querySelector<HTMLElement>(`[name=${first}]`)?.focus();
+      } else {
+        submitRef.current?.focus();
+      }
+    } else if (shown.status === "tooFast" || shown.status === "unavailable") {
+      submitRef.current?.focus();
     } else if (shown.status === "idle") {
       formRef.current
         ?.querySelector<HTMLElement>("[name=topic]:checked")
@@ -126,7 +130,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     startTransition(async () => {
       let next: ContactState;
       try {
-        next = await sendContact(shown, form);
+        next = await sendContact(IDLE, form);
       } catch {
         next = { status: "unavailable", values: submitted };
       }
@@ -135,6 +139,16 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
   }
 
   function writeAnother(event: MouseEvent<HTMLAnchorElement>) {
+    // A modified or non-primary click (new tab, new window…) is the browser's.
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
     // With JavaScript, empty the form in place; the link reloads without it.
     event.preventDefault();
     focusNext.current = true;
@@ -289,7 +303,12 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
           {t("contactNote")}{" "}
           <Link href="/mentions-legales">{t("contactLegal")}</Link>
         </p>
-        <button type="submit" disabled={pending} className={styles.submit}>
+        <button
+          ref={submitRef}
+          type="submit"
+          disabled={pending}
+          className={styles.submit}
+        >
           {pending ? t("contactSending") : t("contactSubmit")}{" "}
           <span aria-hidden="true">→</span>
         </button>

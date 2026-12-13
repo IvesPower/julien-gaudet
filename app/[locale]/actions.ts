@@ -5,7 +5,15 @@ import { createSender } from "@/lib/contact-sender";
 
 export async function sendContact(
   _previous: ContactState,
-  form: FormData,
+  // A server action is a public endpoint: anything can be posted to it.
+  form: unknown,
 ): Promise<ContactState> {
+  if (!(form instanceof FormData)) {
+    return {
+      status: "invalid",
+      values: { topic: "", name: "", email: "", message: "" },
+      errors: {},
+    };
+  }
   return handleContact(form, createSender());
 }

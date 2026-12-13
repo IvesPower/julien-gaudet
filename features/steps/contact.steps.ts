@@ -15,6 +15,11 @@ function topic(page: Page, name: string) {
   return contact(page).getByRole("radio", { name, exact: true });
 }
 
+/** Matches any text that contains `text`. */
+function containing(text: string) {
+  return new RegExp(text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`));
+}
+
 When("I take my time", async ({ page }) => {
   await page.clock.fastForward(5000);
 });
@@ -68,7 +73,7 @@ Then(
   async ({ page }, name: string, error: string) => {
     await expect(field(page, name)).toHaveAttribute("aria-invalid", "true");
     await expect(field(page, name)).toHaveAccessibleDescription(
-      new RegExp(error.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)),
+      containing(error),
     );
   },
 );
@@ -76,6 +81,38 @@ Then(
 Then("the field {string} is focused", async ({ page }, name: string) => {
   await expect(field(page, name)).toBeFocused();
 });
+
+Then("the button {string} is focused", async ({ page }, name: string) => {
+  await expect(
+    contact(page).getByRole("button", { name, exact: true }),
+  ).toBeFocused();
+});
+
+Then("the confirmation is focused", async ({ page }) => {
+  await expect(contact(page).getByRole("status")).toBeFocused();
+});
+
+When(
+  "I bring the contact form to the {word} state",
+  async ({ page }, state: string) => {
+    const send = contact(page).getByRole("button", {
+      name: "Envoyer",
+      exact: true,
+    });
+    if (state === "error") {
+      await send.click();
+      await expect(field(page, "Nom")).toHaveAttribute("aria-invalid", "true");
+      return;
+    }
+    if (state !== "sent") throw new Error(`Unknown contact state: ${state}`);
+    await field(page, "Nom").fill("Ada Lovelace");
+    await field(page, "E-mail").fill("ada@example.com");
+    await field(page, "Message").fill("Bonjour Julien, on en parle ?");
+    await page.clock.fastForward(5000);
+    await send.click();
+    await expect(contact(page).getByRole("status")).toBeVisible();
+  },
+);
 
 Then(
   "the field {string} contains {string}",
@@ -120,5 +157,31 @@ Then(
     await contact(page).getByRole("link", { name: link, exact: true }).click();
     await expect(field(page, name)).toHaveValue("");
     await context.close();
+  },
+);
+
+Then(
+  "without JavaScript, sending from {string} with no name shows the error {string} and keeps the email and message",
+  async ({ browser }, path: string, error: string) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const page = await context.newPage();
+      await page.goto(path);
+      await field(page, "E-mail").fill("ada@example.com");
+      await field(page, "Message").fill("Bonjour Julien, on en parle ?");
+      await contact(page)
+        .getByRole("button", { name: "Envoyer", exact: true })
+        .click();
+      await expect(field(page, "Nom")).toHaveAttribute("aria-invalid", "true");
+      await expect(field(page, "Nom")).toHaveAccessibleDescription(
+        containing(error),
+      );
+      await expect(field(page, "E-mail")).toHaveValue("ada@example.com");
+      await expect(field(page, "Message")).toHaveValue(
+        "Bonjour Julien, on en parle ?",
+      );
+    } finally {
+      await context.close();
+    }
   },
 );

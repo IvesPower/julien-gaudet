@@ -12,6 +12,7 @@ Feature: Contact form
     And I take my time
     And I click the button "<send>"
     Then I see "<sent>"
+    And the confirmation is focused
     And the contact block has no accessibility violations
 
     Examples:
@@ -37,6 +38,7 @@ Feature: Contact form
     And I fill in "Message" with "Bonjour Julien, on en parle ?"
     And I click the button "Envoyer"
     Then I see "Ton message est parti un peu vite. Vérifie-le, puis renvoie-le."
+    And the button "Envoyer" is focused
     And the field "Message" contains "Bonjour Julien, on en parle ?"
 
   @mail-dry-run
@@ -50,6 +52,7 @@ Feature: Contact form
     And I take my time
     And I click the button "Envoyer"
     Then I see "Le message n’est pas parti. Réessaie dans quelques minutes, ou écris-moi sur LinkedIn."
+    And the button "Envoyer" is focused
     And the topic "Un projet" is selected
     And the field "Nom" contains "Ada Lovelace"
     And the field "E-mail" contains "ada@example.com"
@@ -70,6 +73,9 @@ Feature: Contact form
   @mail-dry-run
   Scenario: Send a message without JavaScript
     Then without JavaScript, sending from "/fr" shows "Merci, message envoyé !"
+
+  Scenario: A missing name is pointed out without JavaScript
+    Then without JavaScript, sending from "/fr" with no name shows the error "Indique ton nom." and keeps the email and message
 
   @mail-dry-run
   Scenario: Write another message without JavaScript
@@ -107,3 +113,21 @@ Feature: Contact form
     Given the viewport is 390 pixels wide
     When I open "/fr"
     Then the page has no accessibility violations
+
+  # Axe looks at the contact block only: once scrolled to the form, the JG
+  # monogram of the translucent header fails contrast over the rust panel, a
+  # known issue outside this feature.
+  @mail-dry-run
+  Scenario Outline: The <state> form at <width> pixels
+    Given the clock is under test control
+    And the viewport is <width> pixels wide
+    When I open "/fr"
+    And I bring the contact form to the <state> state
+    Then the contact block has no accessibility violations
+
+    Examples:
+      | width | state |
+      | 390   | error |
+      | 390   | sent  |
+      | 1440  | error |
+      | 1440  | sent  |
