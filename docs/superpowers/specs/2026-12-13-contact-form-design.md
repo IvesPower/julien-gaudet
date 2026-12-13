@@ -102,7 +102,7 @@ Les textes FR et EN vont dans `messages/*.json`, clé `HomePage` comme le reste 
 - **Champ piège** : s'il est rempli, la Server Action répond comme si l'envoi avait réussi, sans rien envoyer. Le robot ne sait pas qu'il a été repéré.
 - **Délai minimal** : le script client mesure dans le navigateur le temps écoulé depuis que le formulaire est devenu utilisable, et l'envoie dans un champ caché, en millisecondes. Il n'y a pas d'heure absolue, donc pas de souci d'horloge. Sous 3 secondes _(choix du builder pour la valeur)_, le serveur n'envoie rien et répond par une erreur visible : « Ton message est parti un peu vite. Vérifie-le, puis renvoie-le. ». Le texte reste dans les champs. Un humain pressé (remplissage automatique, message collé) ne perd ainsi jamais son message, quitte à ce qu'un robot qui exécute le JavaScript comprenne qu'il a été repéré _(choix du builder, pour respecter l'anti-objectif du message perdu)_. Sans JavaScript, ce champ est vide et l'envoi est accepté. L'accueil étant prérendu, le serveur ne peut pas fournir lui-même cette heure. Les envois sans JavaScript restent protégés par le champ piège et le pare-feu.
 - **Limite par IP** : la règle de limitation de débit du pare-feu Vercel. Valeurs proposées _(choix du builder)_ :
-  - conditions : méthode `POST`, chemin `/fr` ou `/en`, en-tête `Next-Action` présent ;
+  - conditions : méthode `POST`, chemin qui ne commence pas par `/_vercel/`. Le site n'a pas d'autre point d'entrée `POST`, et un envoi sans JavaScript est un `POST` multipart sans en-tête `Next-Action` (l'identifiant de l'action est dans le corps), que Next.js peut aussi accepter sur un autre chemin de page : une condition sur cet en-tête ou sur `/fr` et `/en` le laisserait passer ;
   - limite : 5 requêtes par IP sur une fenêtre de 10 minutes ;
   - action : refus (`429`).
 
@@ -153,6 +153,7 @@ La rédaction exacte, FR puis EN, est faite par le builder et relue par Julien d
 - Créer le compte Resend, avec l'adresse qui recevra les messages, et une clé d'API.
 - Ajouter `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` dans Vercel (Production et Preview).
 - Créer la règle de limitation de débit dans le pare-feu Vercel, d'après `docs/features/contact.md`.
+- La vérifier sur une preview : six `POST` multipart envoyés avec `curl` à `/fr` de la preview, le sixième doit répondre `429` (commande dans `docs/features/contact.md`).
 
 ## Laissé au builder
 

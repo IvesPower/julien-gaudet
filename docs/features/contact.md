@@ -50,9 +50,21 @@ La variable est ignorée quand `VERCEL_ENV=production`. [`playwright.config.ts`]
 À créer dans Vercel (projet, Firewall, règle personnalisée) :
 
 - **Nom** : `contact-form`
-- **Si** : méthode `POST`, **et** chemin égal à `/fr` ou `/en`, **et** l'en-tête `next-action` existe
+- **Si** : méthode `POST`, **et** le chemin ne commence pas par `/_vercel/`
 - **Alors** : limite de débit (rate limit), fenêtre fixe de 10 minutes, 5 requêtes, clé `IP`
 - **Action** : refuser (`deny`, réponse 429)
+
+Pourquoi tous les `POST` : le site n'a pas d'autre point d'entrée `POST` que ce formulaire, et un envoi sans JavaScript est un `POST` multipart ordinaire, sans en-tête `Next-Action` (l'identifiant de l'action est dans le corps) et pas forcément sur `/fr` ou `/en`. Une règle limitée à cet en-tête ou à ces chemins le laisserait passer. Les chemins `/_vercel/` (outils de Vercel, comme Web Analytics) restent hors de la règle.
+
+Vérification sur un déploiement de preview, une fois la règle créée : envoyer six `POST` multipart à `/fr` depuis la même IP. Les cinq premiers passent, le sixième doit répondre `429`. Ces requêtes ne portent pas d'identifiant d'action : aucun e-mail ne part.
+
+```sh
+for i in 1 2 3 4 5 6; do
+  curl -s -o /dev/null -w "%{http_code}\n" -F probe=1 "https://<preview>.vercel.app/fr"
+done
+```
+
+Si la preview est protégée (Vercel Authentication), ajouter l'en-tête de contournement de la protection, ou faire le test sur une preview publique.
 
 Écart connu : Next.js rapporte un refus 429 comme n'importe quel appel rejeté. Le visiteur voit donc le même message « pas envoyé, réessaie dans quelques minutes » que pour une panne, pas un texte dédié.
 
