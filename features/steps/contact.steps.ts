@@ -1,0 +1,124 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { type Browser, expect, type Page } from "@playwright/test";
+import { Then, When } from "./fixtures";
+
+/** Every contact step looks inside the contact block only. */
+function contact(page: Page) {
+  return page.locator("#contact");
+}
+
+function field(page: Page, name: string) {
+  return contact(page).getByRole("textbox", { name, exact: true });
+}
+
+function topic(page: Page, name: string) {
+  return contact(page).getByRole("radio", { name, exact: true });
+}
+
+When("I take my time", async ({ page }) => {
+  await page.clock.fastForward(5000);
+});
+
+When("I choose the topic {string}", async ({ page }, name: string) => {
+  // The radio is visually hidden: click its chip, as a visitor would.
+  await contact(page)
+    .locator("label")
+    .filter({ has: page.getByRole("radio", { name, exact: true }) })
+    .click();
+});
+
+When("I focus the topic {string}", async ({ page }, name: string) => {
+  await topic(page, name).focus();
+});
+
+When(
+  "I fill in {string} with {string}",
+  async ({ page }, name: string, value: string) => {
+    await field(page, name).fill(value);
+  },
+);
+
+When(
+  "I click the link {string} in the contact block",
+  async ({ page }, name: string) => {
+    await contact(page).getByRole("link", { name, exact: true }).click();
+  },
+);
+
+Then("the topic {string} is selected", async ({ page }, name: string) => {
+  await expect(topic(page, name)).toBeChecked();
+});
+
+Then("I see {string}", async ({ page }, text: string) => {
+  await expect(contact(page).getByText(text)).toBeVisible();
+});
+
+// Scoped to the block: once scrolled to the form, the translucent header sits
+// over the rust panel, which is not what these scenarios check.
+Then("the contact block has no accessibility violations", async ({ page }) => {
+  const results = await new AxeBuilder({ page })
+    .include("#contact")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+Then(
+  "the field {string} shows the error {string}",
+  async ({ page }, name: string, error: string) => {
+    await expect(field(page, name)).toHaveAttribute("aria-invalid", "true");
+    await expect(field(page, name)).toHaveAccessibleDescription(
+      new RegExp(error.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)),
+    );
+  },
+);
+
+Then("the field {string} is focused", async ({ page }, name: string) => {
+  await expect(field(page, name)).toBeFocused();
+});
+
+Then(
+  "the field {string} contains {string}",
+  async ({ page }, name: string, value: string) => {
+    await expect(field(page, name)).toHaveValue(value);
+  },
+);
+
+Then("the field {string} is empty", async ({ page }, name: string) => {
+  await expect(field(page, name)).toHaveValue("");
+});
+
+/** Without JavaScript, opens `path` and sends a valid message. */
+async function sendWithoutJavaScript(browser: Browser, path: string) {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(path);
+  const fr = path.startsWith("/fr");
+  await field(page, fr ? "Nom" : "Name").fill("Ada Lovelace");
+  await field(page, fr ? "E-mail" : "Email").fill("ada@example.com");
+  await field(page, "Message").fill("Hello Julien, shall we talk?");
+  await contact(page)
+    .getByRole("button", { name: fr ? "Envoyer" : "Send", exact: true })
+    .click();
+  return { context, page };
+}
+
+Then(
+  "without JavaScript, sending from {string} shows {string}",
+  async ({ browser }, path: string, text: string) => {
+    const { context, page } = await sendWithoutJavaScript(browser, path);
+    await expect(contact(page).getByText(text)).toBeVisible();
+    expect(new URL(page.url()).hash).toBe("#contact");
+    await context.close();
+  },
+);
+
+Then(
+  "without JavaScript, {string} after sending from {string} empties the field {string}",
+  async ({ browser }, link: string, path: string, name: string) => {
+    const { context, page } = await sendWithoutJavaScript(browser, path);
+    await contact(page).getByRole("link", { name: link, exact: true }).click();
+    await expect(field(page, name)).toHaveValue("");
+    await context.close();
+  },
+);

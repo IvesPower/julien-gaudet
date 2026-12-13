@@ -25,7 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <div className={styles.home}>
       <HomeHero hero={home.hero} next={getNextSession(talks)} />
       <PosterCarousel posters={home.posters} />
-      <ContactBlock profile={profile} />
+      <ContactBlock profile={profile} locale={locale} />
     </div>
   );
 }

@@ -12,9 +12,10 @@ const externalBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
 
 export default defineConfig({
   testDir,
-  // Scenarios tagged @fixture-feed need the build made by `pnpm build:e2e`
-  // (podcast fixture feed): skip them against a deployed site.
-  grepInvert: externalBaseUrl ? /@fixture-feed/ : undefined,
+  // Against a deployed site, skip the scenarios tagged @fixture-feed (they
+  // need the podcast fixture feed of `pnpm build:e2e`) and @mail-dry-run
+  // (they send messages, which only the local dry run absorbs).
+  grepInvert: externalBaseUrl ? /@fixture-feed|@mail-dry-run/ : undefined,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
@@ -29,6 +30,8 @@ export default defineConfig({
     : {
         command: "pnpm start",
         port: 3000,
+        // The contact form sends nothing: messages go to the dry run.
+        env: { ...process.env, CONTACT_DRY_RUN: "1" },
         // Always start a fresh server: a leftover one would serve an old build.
         reuseExistingServer: false,
       },

@@ -72,7 +72,6 @@ Feature: Home page
   Scenario: Ways to reach Julien
     When I open "/en"
     Then the section "A project, a question?" has a link "LinkedIn" to "https://www.linkedin.com/in/juliengaudet/"
-    And the section "A project, a question?" has a link "Send an email" to "mailto:julien.gaudet.iv@gmail.com"
     And the section "A project, a question?" has no link "Instagram"
 
   Scenario Outline: The home page at <width> pixels
