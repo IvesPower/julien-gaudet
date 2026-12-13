@@ -11,6 +11,6 @@ Feature: Legal notice
     And the page has no accessibility violations
 
     Examples:
-      | path                 | heading          | data                |
+      | path                 | heading          | data                 |
       | /fr/mentions-legales | Mentions légales | Données personnelles |
-      | /en/legal-notice     | Legal notice     | Personal data       |
+      | /en/legal-notice     | Legal notice     | Personal data        |
