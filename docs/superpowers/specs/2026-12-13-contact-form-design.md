@@ -106,7 +106,7 @@ Les textes FR et EN vont dans `messages/*.json`, clé `HomePage` comme le reste 
   - limite : 5 requêtes par IP sur une fenêtre de 10 minutes ;
   - action : refus (`429`).
 
-  Comme la règle vit dans le tableau de bord Vercel, la documentation (`docs/features/contact.md`) en donne les réglages exacts. Côté interface, un refus `429` affiche « Trop de messages d'un coup. Réessaie dans quelques minutes. ». Sans JavaScript, le visiteur voit la page d'erreur du pare-feu : c'est accepté.
+  Comme la règle vit dans le tableau de bord Vercel, la documentation (`docs/features/contact.md`) en donne les réglages exacts. Côté interface, Next.js signale un refus `429` comme n'importe quel appel rejeté : le visiteur voit donc le même message que pour un échec d'envoi, « Le message n'est pas parti. Réessaie dans quelques minutes, ou écris-moi sur LinkedIn. » (écart relevé au plan, validé le 13 décembre 2026). Sans JavaScript, le visiteur voit la page d'erreur du pare-feu : c'est accepté.
 
 ### Mentions légales
 
