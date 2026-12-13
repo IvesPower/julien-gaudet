@@ -46,7 +46,7 @@ Décision du 30 novembre 2026 (Julien) : le carrousel suit la maquette, infini e
 
 ## Bloc contact
 
-Panneau rouille (titre, présentation, avatar qui salue, liens réseaux). L'avatar n'apparaît que si le panneau lui laisse une colonne à côté du texte (requête de conteneur, 560 px de contenu) ; sinon il recouvrirait le titre et, en attendant le formulaire du lot 5, un bouton « Écrire un e-mail » vers l'adresse de `content/profile.json`. Liens réseaux : LinkedIn, puis Sessionize et Instagram seulement s'ils sont renseignés dans `profile.json`. Le bouton Contact de la navigation mène à cette section (`/#contact`).
+Panneau rouille (titre, présentation, avatar qui salue, liens réseaux). L'avatar n'apparaît que si le panneau lui laisse une colonne à côté du texte (requête de conteneur, 560 px de contenu) ; sinon il recouvrirait le titre. À côté du panneau, le formulaire de contact (`ContactForm`, composant client qui fonctionne aussi sans JavaScript) : voir [`contact.md`](contact.md). Liens réseaux : LinkedIn, puis Sessionize et Instagram seulement s'ils sont renseignés dans `profile.json`. Le bouton Contact de la navigation mène à cette section (`/#contact`).
 
 ## Images de l'interface
 
