@@ -34,9 +34,43 @@
     "contactHeading": "A project, a question?",
     "contactIntro": "Write to me, I read and answer every message myself.",
     "contactElsewhere": "Or find me here",
-    "contactEmail": "Send an email",
-    "contactNote": "Your message reaches me by email.",
-    "contactLegal": "Legal notice"
+    "contactNote": "Your message reaches me by email; nothing is stored on the site.",
+    "contactLegal": "Legal notice",
+    "contactTopicLegend": "What do you want to talk about?",
+    "contactTopics": {
+      "talk": "A talk",
+      "project": "A project",
+      "question": "A question"
+    },
+    "contactName": "Name",
+    "contactEmailLabel": "Email",
+    "contactMessage": "Message",
+    "contactHoneypot": "Leave this field empty",
+    "contactSubmit": "Send",
+    "contactSending": "Sending…",
+    "contactSentTitle": "Thanks, message sent!",
+    "contactSentBody": "I’ll get back to you soon.",
+    "contactAnother": "Write another message",
+    "contactErrors": {
+      "topic": {
+        "invalid": "Please choose a topic."
+      },
+      "name": {
+        "required": "Please enter your name.",
+        "tooLong": "Your name can be at most 100 characters."
+      },
+      "email": {
+        "required": "Please enter your email.",
+        "invalid": "This email doesn’t look valid."
+      },
+      "message": {
+        "required": "Please write your message.",
+        "tooShort": "Your message needs at least 10 characters.",
+        "tooLong": "Your message can be at most 5,000 characters."
+      }
+    },
+    "contactTooFast": "Your message went out a little fast. Check it, then send it again.",
+    "contactUnavailable": "Your message wasn’t sent. Try again in a few minutes, or reach me on LinkedIn."
   },
   "ExperiencePage": {
     "title": "Experience",

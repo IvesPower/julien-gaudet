@@ -34,9 +34,43 @@
     "contactHeading": "Un projet, une question ?",
     "contactIntro": "Écris-moi, je lis et je réponds moi-même.",
     "contactElsewhere": "Ou retrouve-moi ici",
-    "contactEmail": "Écrire un e-mail",
-    "contactNote": "Ton message m’arrive par e-mail.",
-    "contactLegal": "Mentions légales"
+    "contactNote": "Ton message m’arrive par e-mail, rien n’est stocké sur le site.",
+    "contactLegal": "Mentions légales",
+    "contactTopicLegend": "De quoi veux-tu parler ?",
+    "contactTopics": {
+      "talk": "Une conférence",
+      "project": "Un projet",
+      "question": "Une question"
+    },
+    "contactName": "Nom",
+    "contactEmailLabel": "E-mail",
+    "contactMessage": "Message",
+    "contactHoneypot": "Ne pas remplir ce champ",
+    "contactSubmit": "Envoyer",
+    "contactSending": "Envoi…",
+    "contactSentTitle": "Merci, message envoyé !",
+    "contactSentBody": "Je te réponds au plus vite.",
+    "contactAnother": "Écrire un autre message",
+    "contactErrors": {
+      "topic": {
+        "invalid": "Choisis un sujet."
+      },
+      "name": {
+        "required": "Indique ton nom.",
+        "tooLong": "Ton nom doit faire au plus 100 caractères."
+      },
+      "email": {
+        "required": "Indique ton e-mail.",
+        "invalid": "Cet e-mail n’a pas l’air valide."
+      },
+      "message": {
+        "required": "Écris ton message.",
+        "tooShort": "Ton message doit faire au moins 10 caractères.",
+        "tooLong": "Ton message doit faire au plus 5 000 caractères."
+      }
+    },
+    "contactTooFast": "Ton message est parti un peu vite. Vérifie-le, puis renvoie-le.",
+    "contactUnavailable": "Le message n’est pas parti. Réessaie dans quelques minutes, ou écris-moi sur LinkedIn."
   },
   "ExperiencePage": {
     "title": "Parcours",

@@ -5,10 +5,12 @@ Feature: Legal notice
     When I open "<path>"
     Then the main heading is "<heading>"
     And the page contains "Vercel Inc."
+    And the page contains "<data>"
+    And the page contains "Resend"
     And the page has a link to "mailto:julien.gaudet.iv@gmail.com"
     And the page has no accessibility violations
 
     Examples:
-      | path                 | heading          |
-      | /fr/mentions-legales | Mentions légales |
-      | /en/legal-notice     | Legal notice     |
+      | path                 | heading          | data                 |
+      | /fr/mentions-legales | Mentions légales | Données personnelles |
+      | /en/legal-notice     | Legal notice     | Personal data        |

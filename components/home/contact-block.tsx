@@ -1,15 +1,22 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import type { Profile } from "@/lib/schemas";
 import styles from "./contact-block.module.css";
+import { ContactForm } from "./contact-form";
 import { ExternalLink } from "@/components/ui/external-link";
 
 /**
- * "A project, a question?": the rust panel with the network links, and an
- * email link where the contact form will arrive (lot 5).
+ * "A project, a question?": the rust panel with the network links, and the
+ * contact form.
  */
-export async function ContactBlock({ profile }: { profile: Profile }) {
+export async function ContactBlock({
+  profile,
+  locale,
+}: {
+  profile: Profile;
+  locale: AppLocale;
+}) {
   const t = await getTranslations("HomePage");
   const networks = [
     { name: "LinkedIn", url: profile.linkedin },
@@ -69,13 +76,7 @@ export async function ContactBlock({ profile }: { profile: Profile }) {
           </div>
         </div>
         <div className={styles.side}>
-          <a href={`mailto:${profile.email}`} className={styles.email}>
-            {t("contactEmail")} <span aria-hidden="true">→</span>
-          </a>
-          <p className={styles.note}>
-            {t("contactNote")}{" "}
-            <Link href="/mentions-legales">{t("contactLegal")}</Link>
-          </p>
+          <ContactForm locale={locale} />
         </div>
       </div>
     </section>
