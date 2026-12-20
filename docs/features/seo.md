@@ -52,6 +52,7 @@ Vercel Web Analytics : `<Analytics />` (`@vercel/analytics/next`) dans `app/[loc
 
 - [ ] Activer Web Analytics dans le tableau de bord Vercel (projet → Analytics).
 - [ ] Vérifier que `https://<domaine>/robots.txt` autorise le site et pointe vers le sitemap.
+- [ ] Dans Vercel (projet → Domains), rediriger `julien-gaudet.vercel.app` vers le domaine (308) : `robots.txt` est le même sur tous les hôtes, et sans cette redirection `vercel.app` serait aussi ouvert à Google.
 - [ ] Ajouter le domaine dans Google Search Console (vérification par enregistrement DNS chez Cloudflare), puis y soumettre `/sitemap.xml`.
 - [ ] Passer l'accueil dans le test des résultats enrichis de Google (données `Person`).
 - [ ] Mettre l'adresse du site dans le champ « site web » de LinkedIn, GitHub et Sessionize, et dans les fiches d'orateur (DevLille…).
@@ -60,4 +61,4 @@ Vercel Web Analytics : `<Analytics />` (`@vercel/analytics/next`) dans `app/[loc
 ## Tests
 
 - Unitaires : [`lib/seo.test.ts`](../../lib/seo.test.ts) (sitemap, robots selon l'environnement), [`lib/structured-data.test.ts`](../../lib/structured-data.test.ts) (`Person`, références `@id`), [`lib/og-tokens.test.ts`](../../lib/og-tokens.test.ts).
-- Gherkin : [`features/seo.feature`](../../features/seo.feature) (description et `Person` de l'accueil, sitemap, robots fermé en local, balises Open Graph, une image PNG par page, y compris `/en/talks`) et [`features/legal.feature`](../../features/legal.feature) (mention de Vercel Web Analytics).
+- Gherkin : [`features/seo.feature`](../../features/seo.feature) (description et `Person` de l'accueil, sitemap, robots fermé en local — tagué `@local-build`, ignoré contre un site déployé —, balises Open Graph, une image PNG par page, y compris `/en/talks`) et [`features/legal.feature`](../../features/legal.feature) (mention de Vercel Web Analytics).

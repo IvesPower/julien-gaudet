@@ -58,7 +58,7 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 - `pnpm check:static` : après `pnpm build`, échoue si une page de `app/[locale]/` n'est plus prérendue.
 - `pnpm photos:meta [--collection conferences] <dossier>` : synchronise un dossier d'originaux avec `public/photos/` et `content/photos.json` (galerie, par défaut) ou, avec `--collection conferences`, avec `public/conferences/` et `content/conference-photos.json`.
 - `PODCAST_FEED_FILE=<chemin>` : variable d'environnement lue au build (pas au démarrage) ; le flux du podcast vient alors d'un fichier local au lieu du réseau. `pnpm build:e2e` la fixe sur `features/fixtures/podcast-feed.xml`, comme la CI.
-- `CONTACT_DRY_RUN=1` : variable d'environnement de test, lue à l'exécution ; le formulaire de contact n'envoie plus d'e-mail (ignorée quand `VERCEL_ENV=production`). `playwright.config.ts` la fixe pour le serveur de test ; les scénarios `@mail-dry-run` sont ignorés contre un site déployé. Le formulaire réel lit `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` (voir `docs/features/contact.md`).
+- `CONTACT_DRY_RUN=1` : variable d'environnement de test, lue à l'exécution ; le formulaire de contact n'envoie plus d'e-mail (ignorée quand `VERCEL_ENV=production`). `playwright.config.ts` la fixe pour le serveur de test ; les scénarios `@mail-dry-run` sont ignorés contre un site déployé, comme `@local-build` (robots fermé). Le formulaire réel lit `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` (voir `docs/features/contact.md`).
 
 ## MCP du projet
 

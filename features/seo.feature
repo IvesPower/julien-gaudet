@@ -17,6 +17,7 @@ Feature: Search and sharing
     And the response contains "/fr/mentions-legales"
     And the response contains 'hreflang="x-default"'
 
+  @local-build
   Scenario: A local build is closed to search engines
     When I fetch "/robots.txt"
     Then the response contains "Disallow: /"
