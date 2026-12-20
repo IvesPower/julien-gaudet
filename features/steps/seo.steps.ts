@@ -68,3 +68,18 @@ Then(
     );
   },
 );
+
+Then(
+  "the {string} image answers as {string}",
+  async ({ page, request }, property: string, type: string) => {
+    const url = await page
+      .locator(`meta[property="${property}"]`)
+      .getAttribute("content");
+    expect(url).toBeTruthy();
+    // The image URL is absolute on metadataBase; fetch its path from the test server.
+    const { pathname, search } = new URL(url ?? "");
+    const response = await request.get(`${pathname}${search}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe(type);
+  },
+);

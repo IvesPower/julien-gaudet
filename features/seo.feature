@@ -33,3 +33,17 @@ Feature: Search and sharing
       | /fr/conferences | Conférences   | fr_FR  |
       | /en/talks       | Talks         | en_US  |
       | /fr             | Julien Gaudet | fr_FR  |
+
+  Scenario Outline: Every page has a share image
+    When I open "<path>"
+    Then the "og:image" image answers as "image/png"
+
+    Examples:
+      | path             |
+      | /fr              |
+      | /en/experience   |
+      | /fr/projets      |
+      | /en/photo        |
+      | /en/talks        |
+      | /fr/podcast      |
+      | /en/legal-notice |
