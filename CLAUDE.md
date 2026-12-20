@@ -33,12 +33,13 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
   - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
-  - `content/profile.json` : liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil) et `instagram` (lien sur `/photo` et l'accueil), facultatifs : un lien n'apparaît que s'il est renseigné.
+  - `content/profile.json` : métier (`jobTitle`) et employeur (`worksFor`) pour les données `Person` et les images de partage, liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil) et `instagram` (lien sur `/photo` et l'accueil), facultatifs : un lien n'apparaît que s'il est renseigné.
 - `messages/fr.json`, `messages/en.json` : textes d'interface (`next-intl`).
 - `app/[locale]/actions.ts` : Server Action `sendContact` du formulaire de contact.
 - `lib/contact.ts` : validation, anti-spam et construction de l'e-mail du formulaire ; `lib/contact-sender.ts` : envoi par Resend (voir `docs/features/contact.md`).
 - `app/tokens.css` : seules couleurs et valeurs de design autorisées ; matières (verre, pâte à modeler) dans `components/ui/materials.module.css` (voir `docs/features/design-system.md`).
 - `public/photos/` + `content/photos.json` : tenu à jour par `pnpm photos:meta`, textes écrits à la main (voir `docs/features/photos.md`).
+- `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `lib/og-image.tsx` + un `opengraph-image.tsx` par page : sitemap, robots (fermé tant que la production est sur `vercel.app`) et images de partage ; polices et avatars PNG dans `assets/` (voir `docs/features/seo.md`).
 - `features/` : scénarios Gherkin et steps Playwright BDD.
 - `docs/features/` : documentation des features.
 
