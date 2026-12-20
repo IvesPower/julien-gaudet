@@ -22,6 +22,7 @@ describe("isKnownPath", () => {
     "/projets/anything",
     "/conferences/x/opengraph-image",
     "/opengraph-image/x",
+    "/photo/opengraph-imagefoo",
   ])("does not know %s", (path) => {
     expect(isKnownPath(path)).toBe(false);
   });

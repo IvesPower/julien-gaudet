@@ -69,7 +69,7 @@ D'où une réécriture dans [`proxy.ts`](../../proxy.ts) :
 
 [`app/[locale]/introuvable`](../../app/[locale]/introuvable/page.tsx) est une page prérendue par langue, en `noindex`, hors de `pathnames` et du sitemap. Elle répond 404 même appelée directement, puisque `/introuvable` n'est pas un chemin connu.
 
-**Chemins connus** : les clés de `routing.pathnames`, et l'image de partage de chacune (dernier segment qui commence par `opengraph-image`, servie sous le chemin interne, par exemple `/en/conferences/opengraph-image…`). **Une nouvelle route sans extension qui n'est pas une page** (un autre fichier de métadonnées, une route handler) doit être ajoutée à `isKnownPath`, sinon elle part en 404. Le scénario « Every page has a share image » de `features/seo.feature` vérifie les 14 images.
+**Chemins connus** : les clés de `routing.pathnames`, et l'image de partage de chacune (dernier segment `opengraph-image`, avec ou sans suffixe `-…`, servie sous le chemin interne, par exemple `/en/conferences/opengraph-image…`). **Une nouvelle route sans extension qui n'est pas une page** (un autre fichier de métadonnées, une route handler) doit être ajoutée à `isKnownPath`, sinon elle part en 404. Le scénario « Every page has a share image » de `features/seo.feature` vérifie les 14 images.
 
 **URL à point** (`/wp-login.php`) : le matcher du proxy les ignore. `dynamicParams = false` sur `app/[locale]/layout.tsx` les envoie vers la 404 racine statique ([`app/not-found.tsx`](../../app/not-found.tsx)), en français faute de langue dans l'URL, avec ses textes tirés de `messages/fr.json`.
 

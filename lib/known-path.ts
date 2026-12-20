@@ -12,7 +12,7 @@ const pages = new Set<string>(Object.keys(routing.pathnames));
 /**
  * Whether an internal path (locale removed, e.g. "/conferences") is served by
  * the app: a page of routing.pathnames, or the share image of one of them
- * (its last segment starts with "opengraph-image", hash suffix included).
+ * (its last segment is "opengraph-image", or that name with a "-" hash suffix).
  * Any other route without a file extension must be added here, or the proxy
  * rewrites it to the 404 page.
  */
@@ -21,5 +21,7 @@ export function isKnownPath(internalPath: string): boolean {
   const slash = internalPath.lastIndexOf("/");
   const parent = slash === 0 ? "/" : internalPath.slice(0, slash);
   const last = internalPath.slice(slash + 1);
-  return last.startsWith("opengraph-image") && pages.has(parent);
+  const isShareImage =
+    last === "opengraph-image" || last.startsWith("opengraph-image-");
+  return isShareImage && pages.has(parent);
 }
