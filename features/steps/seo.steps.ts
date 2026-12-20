@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Then } from "./fixtures";
+import { Then, When } from "./fixtures";
 
 Then("the meta description is {string}", async ({ page }, text: string) => {
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
@@ -28,3 +28,13 @@ Then(
     expect(node?.sameAs).toContain(url);
   },
 );
+
+When("I fetch {string}", async ({ request, fetchedBody }, path: string) => {
+  const response = await request.get(path);
+  expect(response.ok()).toBe(true);
+  fetchedBody.current = await response.text();
+});
+
+Then("the response contains {string}", ({ fetchedBody }, text: string) => {
+  expect(fetchedBody.current).toContain(text);
+});
