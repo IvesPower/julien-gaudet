@@ -4,11 +4,20 @@ import type {
   ResolvedTalk,
   ResolvedTalkSession,
 } from "./content";
+import type { Profile } from "./schemas";
 import {
   jsonLdScript,
+  personJsonLd,
   podcastSeriesJsonLd,
   talkEventsJsonLd,
 } from "./structured-data";
+
+const site = new URL("https://example.com");
+const self = {
+  "@type": "Person",
+  "@id": "https://example.com/#person",
+  name: "Julien Gaudet",
+};
 
 const text = (value: string) => ({ text: value, lang: "en" as const });
 
@@ -47,6 +56,7 @@ describe("talkEventsJsonLd", () => {
         ]),
       ],
       "https://example.com/en/conferences",
+      site,
     );
     expect(events).toEqual([]);
   });
@@ -62,6 +72,7 @@ describe("talkEventsJsonLd", () => {
         ]),
       ],
       "https://example.com/en/conferences",
+      site,
     );
     expect(event).toMatchObject({
       "@type": "Event",
@@ -74,7 +85,7 @@ describe("talkEventsJsonLd", () => {
     });
     expect(event?.url).toMatch(/#devlille-2026$/);
     expect(event?.performer).toEqual([
-      { "@type": "Person", name: "Julien Gaudet" },
+      self,
       { "@type": "Person", name: "Johnathan Meunier" },
     ]);
   });
@@ -83,6 +94,7 @@ describe("talkEventsJsonLd", () => {
     const [event] = talkEventsJsonLd(
       [talk([session({ title: text("BMAD in Amsterdam") })])],
       "https://example.com/en/conferences",
+      site,
     );
     expect(event?.name).toBe("BMAD in Amsterdam");
   });
@@ -92,7 +104,7 @@ describe("podcastSeriesJsonLd", () => {
   it("describes the series", () => {
     const podcast: ResolvedPodcast = {
       feed: "https://example.com/rss",
-      hosts: ["Julien Gaudet", "Someone"],
+      hosts: ["Franck", "Julien"],
       tagline: text("Movies and pizza"),
       intro: text("Intro"),
       listen: [{ platform: "spotify", url: "https://example.com/spotify" }],
@@ -100,7 +112,7 @@ describe("podcastSeriesJsonLd", () => {
       episodes: [],
     };
     expect(
-      podcastSeriesJsonLd(podcast, "https://example.com/en/podcast"),
+      podcastSeriesJsonLd(podcast, "https://example.com/en/podcast", site),
     ).toMatchObject({
       "@type": "PodcastSeries",
       name: "Pizza Ananar",
@@ -110,10 +122,69 @@ describe("podcastSeriesJsonLd", () => {
       inLanguage: "fr",
       sameAs: ["https://example.com/spotify"],
       author: [
-        { "@type": "Person", name: "Julien Gaudet" },
-        { "@type": "Person", name: "Someone" },
+        { "@type": "Person", name: "Franck" },
+        {
+          "@type": "Person",
+          "@id": "https://example.com/#person",
+          name: "Julien",
+        },
       ],
     });
+  });
+});
+
+describe("personJsonLd", () => {
+  const profile: Profile = {
+    linkedin: "https://www.linkedin.com/in/juliengaudet/",
+    github: "IvesPower",
+    email: "a@example.com",
+    jobTitle: { fr: "Développeur front", en: "Front-end developer" },
+    worksFor: "AXA France",
+  };
+
+  it("describes Julien as a Person with a stable id", () => {
+    expect(personJsonLd(profile, "https://example.com/en", site, "en")).toEqual(
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://example.com/#person",
+        name: "Julien Gaudet",
+        url: "https://example.com/en",
+        jobTitle: "Front-end developer",
+        worksFor: { "@type": "Organization", name: "AXA France" },
+        sameAs: [
+          "https://www.linkedin.com/in/juliengaudet/",
+          "https://github.com/IvesPower",
+        ],
+      },
+    );
+  });
+
+  it("adds Sessionize and Instagram to sameAs only when set", () => {
+    const person = personJsonLd(
+      {
+        ...profile,
+        sessionize: "https://sessionize.com/julien-gaudet/",
+        instagram: "https://instagram.com/x",
+      },
+      "https://example.com/fr",
+      site,
+      "fr",
+    );
+    expect(person.sameAs).toEqual([
+      "https://www.linkedin.com/in/juliengaudet/",
+      "https://github.com/IvesPower",
+      "https://sessionize.com/julien-gaudet/",
+      "https://instagram.com/x",
+    ]);
+    expect(person.jobTitle).toBe("Développeur front");
+  });
+
+  it("never gives an address or a location", () => {
+    const json = JSON.stringify(
+      personJsonLd(profile, "https://example.com/fr", site, "fr"),
+    );
+    expect(json).not.toMatch(/address|homeLocation|Lille/);
   });
 });
 

@@ -73,7 +73,9 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLdScript(podcastSeriesJsonLd(podcast, pageUrl)),
+          __html: jsonLdScript(
+            podcastSeriesJsonLd(podcast, pageUrl, getSiteUrl()),
+          ),
         }}
       />
     </>
