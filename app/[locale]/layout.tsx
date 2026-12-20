@@ -12,6 +12,10 @@ import "../tokens.css";
 import "../base.css";
 import styles from "./layout.module.css";
 
+// Only the locales below exist: any other first segment (a dotted URL such as
+// /wp-login.php, outside the proxy matcher) gets the static root 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

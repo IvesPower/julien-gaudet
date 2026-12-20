@@ -25,6 +25,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 ## Structure
 
 - `app/[locale]/…` : pages uniquement, elles lisent `content/` sans contenu en dur.
+- `proxy.ts` + `lib/known-path.ts` : langue et URL traduites (next-intl), puis réécriture de tout chemin inconnu vers la 404 prérendue `app/[locale]/introuvable` (statut 404) ; une route sans extension qui n'est pas une page doit être ajoutée à `isKnownPath` (voir `docs/features/i18n-routing.md`).
 - `content/` : MDX (un fichier par langue : `slug.fr.mdx`, `slug.en.mdx`) et JSON, validés par `lib/schemas.ts` et lus par `lib/content.ts` (voir `docs/features/content.md`). Ajouter un talk, un projet ou une photo ne doit pas toucher au code.
   - `content/parcours.json` : expériences et formation ; logos dans `public/experience/`, une ancre par entrée (voir `docs/features/experience.md`).
   - `content/projets/<slug>.<langue>.mdx` : un projet par slug, tous affichés sur `/projets` (pas de page par projet pour l'instant).

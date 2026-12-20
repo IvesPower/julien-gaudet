@@ -28,3 +28,13 @@ Feature: Language detection
   Scenario: Trailing slash
     When I open "/fr/conferences/"
     Then the URL path is "/fr/conferences"
+
+  Scenario: An English pathname under the French locale is redirected
+    When I open "/fr/talks"
+    Then the URL path is "/fr/conferences"
+
+  Scenario: An English sub-path under the French locale is a French 404
+    When I open "/fr/talks/x"
+    Then the response status is 404
+    And the main heading is "Page introuvable"
+    And the page language is "fr"

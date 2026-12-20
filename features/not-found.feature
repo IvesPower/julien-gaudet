@@ -18,3 +18,28 @@ Feature: Page not found
     Then the URL path is "/en/nope"
     And the response status is 404
     And the main heading is "Page not found"
+
+  Scenario Outline: The 404 page is complete without JavaScript
+    When I fetch the raw HTML of "<path>"
+    Then the raw response status is 404
+    And the raw HTML has the language "<lang>"
+    And the raw HTML has the main heading "<heading>"
+    And the raw HTML has the title "<heading> · Julien Gaudet"
+
+    Examples:
+      | path                 | heading          | lang |
+      | /fr/nope             | Page introuvable | fr   |
+      | /en/nope             | Page not found   | en   |
+      | /fr/projets/anything | Page introuvable | fr   |
+      | /en/talks/anything   | Page not found   | en   |
+
+  Scenario: The 404 page itself is not indexed
+    When I fetch the raw HTML of "/fr/introuvable"
+    Then the raw response status is 404
+    And the raw HTML has the robots meta "noindex"
+
+  Scenario: A dotted URL gets the static 404
+    When I fetch the raw HTML of "/wp-login.php"
+    Then the raw response status is 404
+    And the raw HTML has the main heading "Page introuvable"
+    And the raw HTML has the title "Page introuvable"

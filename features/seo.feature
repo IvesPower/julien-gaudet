@@ -40,11 +40,18 @@ Feature: Search and sharing
     Then the "og:image" image answers as "image/png"
 
     Examples:
-      | path             |
-      | /fr              |
-      | /en/experience   |
-      | /fr/projets      |
-      | /en/photo        |
-      | /en/talks        |
-      | /fr/podcast      |
-      | /en/legal-notice |
+      | path                 |
+      | /fr                  |
+      | /en                  |
+      | /fr/parcours         |
+      | /en/experience       |
+      | /fr/projets          |
+      | /en/projects         |
+      | /fr/photo            |
+      | /en/photo            |
+      | /fr/conferences      |
+      | /en/talks            |
+      | /fr/podcast          |
+      | /en/podcast          |
+      | /fr/mentions-legales |
+      | /en/legal-notice     |

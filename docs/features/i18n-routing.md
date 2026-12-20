@@ -20,7 +20,7 @@ Les dossiers de `app/[locale]/` portent le **chemin interne**, en français. La 
 
 Exemple : `GET /en/talks`.
 
-1. **`proxy.ts`** reçoit la requête (le matcher ignore `/_next`, `/api` et les fichiers avec une extension) et la passe au middleware next-intl.
+1. **`proxy.ts`** reçoit la requête (le matcher ignore `/_next`, `/api` et les fichiers avec une extension) et la passe au middleware next-intl. Si le chemin interne obtenu n'existe pas, il le réécrit vers la page 404 (voir plus bas).
 2. Le middleware lit la langue dans l'URL (`en`) et **réécrit** `/en/talks` vers le chemin interne `/en/conferences`. Le visiteur voit toujours `/en/talks`.
 3. Next.js sert `app/[locale]/conferences/page.tsx` avec `locale = "en"`. La page est déjà générée au build : rien n'est calculé à la requête.
 4. La page appelle `resolveLocale(params)` ([`lib/locale.ts`](../../lib/locale.ts)) : langue inconnue → 404, sinon `setRequestLocale`, indispensable au rendu statique.
@@ -30,7 +30,12 @@ Cas particuliers gérés par le middleware :
 
 - `/en/conferences` (chemin d'une autre langue) est redirigé vers `/en/talks`.
 - `/fr/conferences/` (slash final) est redirigé vers `/fr/conferences`.
-- Une URL inconnue (`/fr/nope`) passe par `app/[locale]/[...rest]` et affiche la 404 dans la langue de l'URL.
+- `/fr/talks` (chemin anglais sous la langue française) est redirigé vers `/fr/conferences`. Un sous-chemin (`/fr/talks/x`) n'est pas traduit : next-intl ne connaît que les chemins exacts, et c'est une 404.
+- Une URL inconnue (`/fr/nope`, `/en/talks/x`) affiche la 404 dans la langue de l'URL, avec le statut 404 (voir « Page 404 »).
+
+### Redirections : 307
+
+Les redirections de next-intl sont temporaires (307), et on les garde ainsi. Celle de la racine `/` dépend du cookie et de la langue du navigateur : elle doit rester temporaire, sinon un navigateur ou un moteur la mémoriserait pour tout le monde. Passer les autres (`/en/conferences` → `/en/talks`, personne ne tape ces URL) en 308 ne rapporterait presque rien. Décision du 20 décembre 2026.
 
 ## Choix de la langue
 
@@ -52,24 +57,22 @@ Chaque page déclare son URL canonique et ses alternatives `hreflang` (`fr`, `en
 5. Ajouter les deux URLs dans `features/pages.feature`.
 6. Vérifier : `pnpm build && pnpm check:static && pnpm test:e2e`.
 
-## Limite connue : la 404 dépend de JavaScript
+## Page 404
 
-Une URL inconnue (`/fr/nope`, `/en/projects/x`) renvoie bien un statut 404, mais le HTML envoyé par le serveur est un shell vide (`<html id="__next_error__">`) : le titre « Page introuvable » et l'attribut `lang` n'apparaissent qu'après l'hydratation. C'est le comportement de Next 16.4 quand `notFound()` est levé au rendu d'une route dynamique (chemin `errorRecovery` de `app-render`), reproduit dans une app minimale sans next-intl. Une route fourre-tout statique (`dynamicParams = false`) servirait une 404 complète, mais seulement en français.
+Une URL inconnue doit arriver complète, sans JavaScript : statut 404, `lang`, `<h1>` et `<title>` dans la langue de l'URL. Next 16.4 et 16.5 ne le font pas quand `notFound()` est levé au rendu d'une route dynamique : le serveur envoie un shell vide (`<html id="__next_error__">`) et le titre n'apparaît qu'après l'hydratation (essais du 20 décembre 2026, voir [le design](../superpowers/specs/2026-12-20-not-found-design.md)).
 
-Décision du 23 novembre 2026 : on garde ce comportement pour le lot 1 et on le revoit au lot 5 (finitions, audit d'accessibilité). Pistes : version corrigée de Next, ou réécriture dans `proxy.ts` vers des 404 prérendues par langue. Le scénario à réactiver alors :
+D'où une réécriture dans [`proxy.ts`](../../proxy.ts) :
 
-```gherkin
-Scenario Outline: The 404 page is complete without JavaScript
-  When I fetch the raw HTML of "<path>"
-  Then the raw response status is 404
-  And the raw HTML has the language "<lang>"
-  And the raw HTML has the main heading "<heading>"
+1. Le middleware next-intl traite la requête. Une redirection repart telle quelle.
+2. Le proxy lit le chemin interne : l'en-tête `x-middleware-rewrite` de next-intl, ou l'URL de la requête quand next-intl n'a rien réécrit (chemin identique dans les deux langues, comme `/fr/nope`).
+3. Si [`isKnownPath`](../../lib/known-path.ts) ne le connaît pas, il réécrit vers `/{langue}/introuvable` avec `{ status: 404 }` (forme prévue par Next pour un proxy). Le cookie `NEXT_LOCALE` éventuel est conservé.
 
-  Examples:
-    | path                 | heading          | lang |
-    | /fr/nope             | Page introuvable | fr   |
-    | /en/nope             | Page not found   | en   |
-    | /fr/projets/anything | Page introuvable | fr   |
-```
+[`app/[locale]/introuvable`](../../app/[locale]/introuvable/page.tsx) est une page prérendue par langue, en `noindex`, hors de `pathnames` et du sitemap. Elle répond 404 même appelée directement, puisque `/introuvable` n'est pas un chemin connu.
 
-Ses steps lisent la réponse avec `request.get(path)` (sans navigateur) et cherchent `<html … lang="…">` et `<h1>…</h1>` dans le texte.
+**Chemins connus** : les clés de `routing.pathnames`, et l'image de partage de chacune (dernier segment `opengraph-image`, avec ou sans suffixe `-…`, servie sous le chemin interne, par exemple `/en/conferences/opengraph-image…`). **Une nouvelle route sans extension qui n'est pas une page** (un autre fichier de métadonnées, une route handler) doit être ajoutée à `isKnownPath`, sinon elle part en 404. Le scénario « Every page has a share image » de `features/seo.feature` vérifie les 14 images.
+
+**URL à point** (`/wp-login.php`) : le matcher du proxy les ignore. `dynamicParams = false` sur `app/[locale]/layout.tsx` les envoie vers la 404 racine statique ([`app/not-found.tsx`](../../app/not-found.tsx)), en français faute de langue dans l'URL, avec ses textes tirés de `messages/fr.json`.
+
+`app/[locale]/not-found.tsx` et `app/[locale]/[...rest]` restent comme filet ; la page `introuvable` réutilise le composant de `not-found.tsx`.
+
+Scénarios : `features/not-found.feature` (HTML brut sans navigateur, `noindex`, URL à point) et `proxy.test.ts`.
