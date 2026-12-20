@@ -20,3 +20,16 @@ Feature: Search and sharing
   Scenario: A local build is closed to search engines
     When I fetch "/robots.txt"
     Then the response contains "Disallow: /"
+
+  Scenario Outline: A shared page has its Open Graph tags
+    When I open "<path>"
+    Then the meta property "og:title" is "<title>"
+    And the meta property "og:locale" is "<locale>"
+    And the meta property "og:url" ends with "<path>"
+    And the meta name "twitter:card" is "summary_large_image"
+
+    Examples:
+      | path            | title         | locale |
+      | /fr/conferences | Conférences   | fr_FR  |
+      | /en/talks       | Talks         | en_US  |
+      | /fr             | Julien Gaudet | fr_FR  |

@@ -38,3 +38,33 @@ When("I fetch {string}", async ({ request, fetchedBody }, path: string) => {
 Then("the response contains {string}", ({ fetchedBody }, text: string) => {
   expect(fetchedBody.current).toContain(text);
 });
+
+Then(
+  "the meta property {string} is {string}",
+  async ({ page }, property: string, value: string) => {
+    await expect(page.locator(`meta[property="${property}"]`)).toHaveAttribute(
+      "content",
+      value,
+    );
+  },
+);
+
+Then(
+  "the meta property {string} ends with {string}",
+  async ({ page }, property: string, suffix: string) => {
+    const content = await page
+      .locator(`meta[property="${property}"]`)
+      .getAttribute("content");
+    expect(content?.endsWith(suffix)).toBe(true);
+  },
+);
+
+Then(
+  "the meta name {string} is {string}",
+  async ({ page }, name: string, value: string) => {
+    await expect(page.locator(`meta[name="${name}"]`)).toHaveAttribute(
+      "content",
+      value,
+    );
+  },
+);
