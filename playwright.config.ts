@@ -14,8 +14,11 @@ export default defineConfig({
   testDir,
   // Against a deployed site, skip the scenarios tagged @fixture-feed (they
   // need the podcast fixture feed of `pnpm build:e2e`) and @mail-dry-run
-  // (they send messages, which only the local dry run absorbs).
-  grepInvert: externalBaseUrl ? /@fixture-feed|@mail-dry-run/ : undefined,
+  // (they send messages, which only the local dry run absorbs) and
+  // @local-build (robots.txt is closed only outside production on a domain).
+  grepInvert: externalBaseUrl
+    ? /@fixture-feed|@mail-dry-run|@local-build/
+    : undefined,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

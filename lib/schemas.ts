@@ -79,6 +79,10 @@ export const projectFrontmatterSchema = z.strictObject({
 export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
 
 export const profileSchema = z.strictObject({
+  /** Job title, shown in structured data and share images. */
+  jobTitle: localizedTextSchema,
+  /** Employer name, for the `Person` structured data. */
+  worksFor: nonEmpty,
   linkedin: z.url(),
   github: nonEmpty,
   email: z.email(),

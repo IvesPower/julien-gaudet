@@ -152,6 +152,8 @@ describe("profileSchema", () => {
   it("accepts the profile", () => {
     expect(
       profileSchema.safeParse({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "julien@example.com",
@@ -162,6 +164,8 @@ describe("profileSchema", () => {
   it("accepts a profile without instagram", () => {
     expect(
       profileSchema.safeParse({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "julien@example.com",
@@ -172,6 +176,8 @@ describe("profileSchema", () => {
   it("rejects an instagram that is not a URL", () => {
     expect(
       rejects(profileSchema)({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "julien@example.com",
@@ -183,7 +189,20 @@ describe("profileSchema", () => {
   it("rejects a linkedin that is not a URL", () => {
     expect(
       rejects(profileSchema)({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "juliengaudet",
+        github: "IvesPower",
+        email: "julien@example.com",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects a profile without job title", () => {
+    expect(
+      rejects(profileSchema)({
+        worksFor: "AXA France",
+        linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "julien@example.com",
       }),
@@ -193,6 +212,8 @@ describe("profileSchema", () => {
   it("rejects a profile without email", () => {
     expect(
       rejects(profileSchema)({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
       }),
@@ -202,6 +223,8 @@ describe("profileSchema", () => {
   it("rejects an email that is not an address", () => {
     expect(
       rejects(profileSchema)({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "not-an-email",
@@ -327,6 +350,8 @@ describe("profileSchema sessionize", () => {
   it("accepts a sessionize URL", () => {
     expect(
       profileSchema.safeParse({
+        jobTitle: { fr: "Développeur front" },
+        worksFor: "AXA France",
         linkedin: "https://www.linkedin.com/in/juliengaudet/",
         github: "IvesPower",
         email: "julien@example.com",

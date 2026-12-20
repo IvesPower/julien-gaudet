@@ -105,7 +105,7 @@ export default async function Page({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLdScript(talkEventsJsonLd(talks, pageUrl)),
+          __html: jsonLdScript(talkEventsJsonLd(talks, pageUrl, getSiteUrl())),
         }}
       />
     </TalksExplorer>
