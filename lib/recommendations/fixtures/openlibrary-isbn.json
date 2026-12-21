@@ -1,0 +1,25 @@
+{
+  "ISBN:9780571364886": {
+    "url": "http://openlibrary.org/books/OL31860818M/Klara_and_the_Sun",
+    "key": "/books/OL31860818M",
+    "title": "Klara and the Sun",
+    "subtitle": "A Novel",
+    "authors": [
+      {
+        "url": "http://openlibrary.org/authors/OL28493A/Kazuo_Ishiguro",
+        "name": "Kazuo Ishiguro"
+      }
+    ],
+    "publish_date": "Mar 02, 2021",
+    "cover": {
+      "small": "https://covers.openlibrary.org/b/id/12727446-S.jpg",
+      "medium": "https://covers.openlibrary.org/b/id/12727446-M.jpg",
+      "large": "https://covers.openlibrary.org/b/id/12727446-L.jpg"
+    },
+    "identifiers": {
+      "isbn_10": ["0593396561"],
+      "isbn_13": ["9780593396568", "978-0-571-36488-6"],
+      "openlibrary": ["OL31860818M"]
+    }
+  }
+}

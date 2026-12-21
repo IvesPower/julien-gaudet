@@ -6,6 +6,7 @@ import {
   getLastFilm,
   isRecommended,
   parseLastFilm,
+  parseRatedFilms,
   readFeed,
 } from "./letterboxd-feed";
 
@@ -72,6 +73,17 @@ describe("parseLastFilm", () => {
     expect(() =>
       parseLastFilm(feedWithItem(filmItem({ rating: "7.0" }))),
     ).toThrow(/rating/);
+  });
+});
+
+describe("parseRatedFilms", () => {
+  it("returns every rated entry in feed order", () => {
+    const films = parseRatedFilms(fixture);
+    expect(films.map((f) => f.title)).toEqual([
+      "Avengers: Doomsday",
+      "In Waves",
+    ]);
+    expect(films[0]).toEqual(parseLastFilm(fixture));
   });
 });
 
