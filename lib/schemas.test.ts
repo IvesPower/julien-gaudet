@@ -6,6 +6,9 @@ import {
   podcastSchema,
   profileSchema,
   projectFrontmatterSchema,
+  recoCoverSchema,
+  recoMonthFileSchema,
+  recoMonthSchema,
   talksSchema,
 } from "./schemas";
 
@@ -537,5 +540,83 @@ describe("podcastSchema", () => {
         follow: [{ ...podcast.follow[0], network: "x" }],
       }).success,
     ).toBe(false);
+  });
+});
+
+const month = (items: unknown[], extra: object = {}) => ({ items, ...extra });
+
+const cover = (file: string) =>
+  recoCoverSchema.safeParse({ file, width: 1, height: 1 }).success;
+
+describe("recommendations", () => {
+  const film = {
+    id: "perfect-days",
+    category: "film",
+    title: { fr: "Perfect Days" },
+    year: 2023,
+    creator: "Wim Wenders",
+    rating: 4.5,
+    favorite: true,
+    url: "https://letterboxd.com/ivespower/film/perfect-days/",
+    cover: {
+      file: "recommandations/2026-12/perfect-days.webp",
+      width: 400,
+      height: 600,
+    },
+  };
+
+  it("parses a valid month", () => {
+    const parsed = recoMonthSchema.parse(month([film]));
+    expect(parsed.items[0]?.favorite).toBe(true);
+  });
+
+  it("defaults favorite to false", () => {
+    const { favorite: _, ...plain } = film;
+    expect(recoMonthSchema.parse(month([plain])).items[0]?.favorite).toBe(
+      false,
+    );
+  });
+
+  it.each([4.3, 0, 5.5])("rejects the rating %s", (rating) => {
+    expect(
+      recoMonthSchema.safeParse(month([{ ...film, rating }])).success,
+    ).toBe(false);
+  });
+
+  it("refuses a favorite rated 2.5 or less", () => {
+    const result = recoMonthSchema.safeParse(month([{ ...film, rating: 2.5 }]));
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(["items", 0, "favorite"]);
+    expect(result.error?.issues[0]?.message).toBe(
+      "a favorite must be rated above 2.5",
+    );
+  });
+
+  it("refuses two items with the same id", () => {
+    const dune = { ...film, id: "dune", favorite: false };
+    const result = recoMonthSchema.safeParse(month([dune, dune]));
+    expect(result.error?.issues[0]?.message).toBe('duplicate item "dune"');
+  });
+
+  const playlist = (url: string) =>
+    recoMonthSchema.safeParse(
+      month([], { playlist: { url, cover: film.cover } }),
+    ).success;
+
+  it("accepts only covers of the recommendations folders", () => {
+    expect(cover("photos/x.webp")).toBe(false);
+    expect(cover("recommandations/2026-12/perfect-days.webp")).toBe(true);
+    expect(cover("recommandations/recap/2026/digger.webp")).toBe(true);
+  });
+
+  it("names month files YYYY-MM.json", () => {
+    expect(recoMonthFileSchema.safeParse("2026-12.json").success).toBe(true);
+    expect(recoMonthFileSchema.safeParse("2026-13.json").success).toBe(false);
+    expect(recoMonthFileSchema.safeParse("decembre.json").success).toBe(false);
+  });
+
+  it("takes a playlist on Apple Music only", () => {
+    expect(playlist("https://music.apple.com/fr/playlist/x/pl.1")).toBe(true);
+    expect(playlist("https://open.spotify.com/playlist/1")).toBe(false);
   });
 });
