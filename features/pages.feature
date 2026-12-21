@@ -27,13 +27,14 @@ Feature: Skeleton pages
   Scenario Outline: A detail page without content is not found
     When I open "<path>"
     Then the response status is 404
-    And the main heading is "<heading>"
+    And the main heading is "404"
+    And the page title is "<title> · Julien Gaudet"
     And the page language is "<lang>"
 
     Examples:
-      | path                  | heading          | lang |
-      | /fr/projets/anything  | Page introuvable | fr   |
-      | /en/talks/anything    | Page not found   | en   |
+      | path                 | title            | lang |
+      | /fr/projets/anything | Page introuvable | fr   |
+      | /en/talks/anything   | Page not found   | en   |
 
   Scenario: The skip link is the first thing the keyboard reaches
     When I open "/fr"

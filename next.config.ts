@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [90],
     deviceSizes: [640, 1080, 1600, 2048, 2560],
+    // Posters of the last Letterboxd film, on the 404 ticket.
+    remotePatterns: [
+      { protocol: "https", hostname: "a.ltrbxd.com", pathname: "/resized/**" },
+    ],
   },
   // The tracer cannot tell that the ISR pages only check the public photo
   // folders for existence, so it would bundle every file of public/photos into

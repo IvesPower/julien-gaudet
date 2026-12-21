@@ -1,0 +1,107 @@
+/* Two columns: « 404 », the joke and the button on the left, the ticket on
+   the right. DOM order (404, joke, ticket, button) is the phone order. */
+.page {
+  display: grid;
+  grid-template-areas:
+    "intro ticket"
+    "actions ticket";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: var(--content-max);
+  min-height: calc(100svh - var(--header-offset) - 160px);
+  margin: 0 auto;
+  padding: 48px 0 96px;
+}
+
+.alone {
+  grid-template-areas:
+    "intro"
+    "actions";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+
+.screen {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mark {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(120px, 22vw, 300px);
+  font-weight: 700;
+  letter-spacing: var(--tracking-mark);
+  line-height: 0.9;
+}
+
+.joke {
+  max-width: 32ch;
+  margin: 16px 0 0;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.4;
+}
+
+.ticket {
+  grid-area: ticket;
+  display: flex;
+  justify-content: center;
+}
+
+.actions {
+  grid-area: actions;
+  align-self: start;
+  margin: 32px 0 0;
+}
+
+.home {
+  composes: glassAccent from "../../../components/ui/materials.module.css";
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-areas:
+      "intro"
+      "ticket"
+      "actions";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 32px;
+    min-height: 0;
+    padding: 24px 0 64px;
+  }
+
+  .alone {
+    grid-template-areas:
+      "intro"
+      "actions";
+  }
+
+  .actions {
+    margin: 0;
+  }
+}
