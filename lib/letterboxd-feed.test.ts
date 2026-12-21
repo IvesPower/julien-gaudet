@@ -59,6 +59,15 @@ describe("parseLastFilm", () => {
     expect(film?.posterUrl).toBeUndefined();
   });
 
+  it("drops a poster outside the allowed /resized/ path", () => {
+    const film = parseLastFilm(
+      feedWithItem(
+        filmItem({ poster: "https://a.ltrbxd.com/sm/upload/x.jpg" }),
+      ),
+    );
+    expect(film?.posterUrl).toBeUndefined();
+  });
+
   it("throws on an out-of-range rating", () => {
     expect(() =>
       parseLastFilm(feedWithItem(filmItem({ rating: "7.0" }))),

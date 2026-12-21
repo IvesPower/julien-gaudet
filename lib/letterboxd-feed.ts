@@ -3,7 +3,10 @@ import { XMLParser } from "fast-xml-parser";
 import { z } from "zod";
 import { lastFilmSchema, type LastFilm } from "@/lib/schemas";
 
+// Must match images.remotePatterns in next.config.ts, or the image optimizer
+// refuses the poster.
 const POSTER_HOST = "a.ltrbxd.com";
+const POSTER_PATH = "/resized/";
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -25,13 +28,15 @@ function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-/** First poster of the description, kept only on the Letterboxd image host. */
+/** First poster of the description, kept only where next/image may load it. */
 function posterOf(descriptionHtml: string): string | undefined {
   const src = /<img[^>]*\ssrc="([^"]+)"/.exec(descriptionHtml)?.[1];
   if (!src) return undefined;
   try {
     const url = new URL(src);
-    return url.protocol === "https:" && url.hostname === POSTER_HOST
+    return url.protocol === "https:" &&
+      url.hostname === POSTER_HOST &&
+      url.pathname.startsWith(POSTER_PATH)
       ? url.href
       : undefined;
   } catch {
