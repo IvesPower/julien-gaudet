@@ -10,7 +10,7 @@ D'après la maquette « ticket de cinéma » (piste B, voir [le design](../super
 - **À droite, le ticket** : « Le dernier film que j'ai vu », l'affiche, le titre (lien vers la critique sur Letterboxd, nouvel onglet), l'année, la note en étoiles (lue « Note : 2 sur 5 » par les lecteurs d'écran), la souche « Rang 4 · Place 04 » et la date de visionnage.
 - **Le tampon** : « Recommandé » si la note est strictement supérieure à 2,5, « Déconseillé » sinon.
 - **Sur téléphone** (≤ 760 px) : tout s'empile, « 404 », blague, ticket, bouton.
-- **Le ticket suit la souris** : il pivote selon la position du pointeur et revient à plat quand il sort. La souris est suivie sur un cadre fixe et seul l'intérieur pivote : sinon un bord incliné s'éloigne de la souris, qui « sort » du ticket, et le ticket tremble. Rien sur écran tactile ni avec `prefers-reduced-motion`. C'est le seul JavaScript de la page ; sans lui, le ticket est complet.
+- **Le ticket suit la souris** : il pivote selon la position du pointeur et revient à plat quand il sort. Le ticket rejoint toujours l'angle visé en douceur (`--duration-slow`, `--ease-out`) : la souris entre par un bord, là où l'inclinaison est la plus forte, et un suivi direct ferait un à-coup. La souris est suivie sur un cadre fixe et seul l'intérieur pivote : sinon un bord incliné s'éloigne de la souris, qui « sort » du ticket, et le ticket tremble. Rien sur écran tactile ni avec `prefers-reduced-motion`. C'est le seul JavaScript de la page ; sans lui, le ticket est complet.
 
 La critique elle-même n'est jamais affichée, seul le lien y mène.
 

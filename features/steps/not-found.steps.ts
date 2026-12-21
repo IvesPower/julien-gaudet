@@ -58,6 +58,17 @@ When(
   },
 );
 
+When(
+  "the mouse enters the ticket {string} by its top-left corner",
+  async ({ page }, name: string) => {
+    const box = await frameOf(page, name).boundingBox();
+    expect(box, "the ticket is laid out").not.toBeNull();
+    if (!box) return;
+    await page.mouse.move(box.x - 20, box.y - 20);
+    await page.mouse.move(box.x + 6, box.y + 6);
+  },
+);
+
 When("I move the mouse away from the ticket", async ({ page }) => {
   await page.mouse.move(5, 5, { steps: 5 });
 });
@@ -98,4 +109,15 @@ Then("the ticket {string} stays tilted", async ({ page }, name: string) => {
   }
   expect(tilts).not.toContain("0deg");
   expect(tilts).not.toContain("");
+});
+
+Then("the ticket {string} is still turning", async ({ page }, name: string) => {
+  // Just after the mouse comes in, the ticket has not reached its tilt yet:
+  // it eases towards it instead of jumping.
+  await page.waitForTimeout(60);
+  const early = await transformOf(page, name);
+  await page.waitForTimeout(800);
+  const settled = await transformOf(page, name);
+  expect(isFlat(settled), "the ticket ends up tilted").toBe(false);
+  expect(early).not.toBe(settled);
 });

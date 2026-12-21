@@ -89,6 +89,12 @@ Feature: Page not found
     Then the ticket "Le dernier film que j'ai vu" is flat
 
   @fixture-feed
+  Scenario: The ticket eases into its tilt when the mouse enters by a corner
+    When I open "/fr/nope"
+    And the mouse enters the ticket "Le dernier film que j'ai vu" by its top-left corner
+    Then the ticket "Le dernier film que j'ai vu" is still turning
+
+  @fixture-feed
   Scenario: The ticket does not wobble when the mouse is near its edge
     When I open "/fr/nope"
     And I move the mouse to the very corner of the ticket "Le dernier film que j'ai vu"
