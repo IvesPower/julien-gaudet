@@ -142,6 +142,15 @@ Given("the clock is under test control", async ({ page }) => {
   await page.clock.install();
 });
 
+// An installed clock still flows with real time: a slow runner then adds
+// its own delays to "N seconds pass". Paused, the page's time moves only
+// when a step says so.
+When("the clock stops", async ({ page }) => {
+  // pauseAt() cannot go back in time: stop a moment ahead of the page.
+  const now = await page.evaluate(() => Date.now());
+  await page.clock.pauseAt(now + 1000);
+});
+
 When("{int} seconds pass", async ({ page }, seconds: number) => {
   await page.clock.runFor(seconds * 1000);
 });
