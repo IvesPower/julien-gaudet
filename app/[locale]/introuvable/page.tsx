@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FilmTicket } from "@/components/not-found/film-ticket";
+import { TicketTilt } from "@/components/not-found/ticket-tilt";
 import { Link } from "@/i18n/navigation";
 import { getProfile } from "@/lib/content";
 import { getLastFilm } from "@/lib/letterboxd-feed";
@@ -39,7 +40,9 @@ export default async function Page({
       </div>
       {film && (
         <div className={styles.ticket}>
-          <FilmTicket film={film} locale={locale} />
+          <TicketTilt>
+            <FilmTicket film={film} locale={locale} />
+          </TicketTilt>
         </div>
       )}
       <p className={styles.actions}>

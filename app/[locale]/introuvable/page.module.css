@@ -57,6 +57,7 @@
   grid-area: ticket;
   display: flex;
   justify-content: center;
+  perspective: 900px;
 }
 
 .actions {

@@ -4,6 +4,7 @@
   width: 100%;
   max-width: 460px;
   padding: 28px;
+  transform-style: preserve-3d;
   background: var(--color-surface);
   border: 2px dashed var(--color-line-hover);
   border-radius: var(--radius);
@@ -121,7 +122,8 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transform: rotate(-12deg);
+  /* Raised off the ticket, so it stands out when the ticket tilts. */
+  transform: translateZ(40px) rotate(-12deg);
 }
 
 @media (max-width: 760px) {

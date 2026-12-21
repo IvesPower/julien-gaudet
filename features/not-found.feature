@@ -79,3 +79,18 @@ Feature: Page not found
       | width |
       | 375   |
       | 1280  |
+
+  @fixture-feed
+  Scenario: The ticket tilts under the mouse and comes back flat
+    When I open "/fr/nope"
+    And I move the mouse to the top-left corner of the ticket "Le dernier film que j'ai vu"
+    Then the ticket "Le dernier film que j'ai vu" is tilted
+    When I move the mouse away from the ticket
+    Then the ticket "Le dernier film que j'ai vu" is flat
+
+  @fixture-feed
+  Scenario: The ticket stays flat with reduced motion
+    Given I prefer reduced motion
+    When I open "/fr/nope"
+    And I move the mouse to the top-left corner of the ticket "Le dernier film que j'ai vu"
+    Then the ticket "Le dernier film que j'ai vu" is flat
