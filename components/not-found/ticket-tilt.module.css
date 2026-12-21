@@ -1,8 +1,13 @@
 /* The ticket follows the pointer directly while hovered and eases back flat
    when it leaves. Only `transform` is animated. */
-.tilt {
+/* Tracks the pointer and never moves; it gives its child the perspective. */
+.frame {
   width: 100%;
   max-width: 460px;
+  perspective: 900px;
+}
+
+.tilt {
   transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
 }

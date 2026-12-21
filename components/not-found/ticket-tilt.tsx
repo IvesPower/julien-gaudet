@@ -14,9 +14,13 @@ function clamp(value: number): number {
  * Tilts the server-rendered ticket towards the mouse, like a ticket held in
  * the hand. Touch pointers and reduced motion leave it flat. Only writes two
  * CSS variables, at most once per frame; the CSS does the transform.
+ *
+ * The pointer is tracked on a frame that never moves, and only the inner
+ * element rotates: a tilted edge recedes, and if it were the tracked element
+ * the pointer would leave it, flattening the ticket and making it wobble.
  */
 export function TicketTilt({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
@@ -24,8 +28,8 @@ export function TicketTilt({ children }: { children: ReactNode }) {
   function setTilt(x: string, y: string) {
     cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
-      ref.current?.style.setProperty("--tilt-x", x);
-      ref.current?.style.setProperty("--tilt-y", y);
+      inner.current?.style.setProperty("--tilt-x", x);
+      inner.current?.style.setProperty("--tilt-y", y);
     });
   }
 
@@ -45,12 +49,13 @@ export function TicketTilt({ children }: { children: ReactNode }) {
 
   return (
     <div
-      ref={ref}
-      className={styles.tilt}
+      className={styles.frame}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      {children}
+      <div ref={inner} className={styles.tilt}>
+        {children}
+      </div>
     </div>
   );
 }
