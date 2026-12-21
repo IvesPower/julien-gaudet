@@ -166,6 +166,7 @@ Feature: Photo page
     Given the clock is under test control
     When I open "/fr/photo"
     And the loading indicator disappears
+    And the clock stops
     And I turn the wheel down once over the rail
     And 2 seconds pass
     Then the rail has not jumped back
