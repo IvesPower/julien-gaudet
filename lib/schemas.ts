@@ -88,6 +88,11 @@ export const profileSchema = z.strictObject({
   email: z.email(),
   instagram: z.url().optional(),
   sessionize: z.url().optional(),
+  /** Letterboxd username: the 404 shows the last film rated there. */
+  letterboxd: z
+    .string()
+    .regex(/^[A-Za-z0-9_]+$/, "expected a Letterboxd username")
+    .optional(),
 });
 export type Profile = z.infer<typeof profileSchema>;
 
@@ -171,6 +176,19 @@ export const sessionDateSchema = z
     "expected YYYY, YYYY-MM, YYYY-MM-DD or YYYY-MM-DDTHH:mm",
   );
 export type SessionDate = z.infer<typeof sessionDateSchema>;
+
+/** Last film rated on Letterboxd, read from the public RSS feed. */
+export const lastFilmSchema = z.strictObject({
+  title: nonEmpty,
+  year: z.int().min(1870),
+  watchedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD"),
+  rating: z.number().min(0.5).max(5).multipleOf(0.5),
+  /** Letterboxd page of the review. */
+  reviewUrl: z.url(),
+  /** Poster on the Letterboxd image host (a.ltrbxd.com), if any. */
+  posterUrl: z.url().optional(),
+});
+export type LastFilm = z.infer<typeof lastFilmSchema>;
 
 export const talkFormatSchema = z.enum([
   "talk",

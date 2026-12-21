@@ -9,8 +9,10 @@ jobs:
     name: ci
     runs-on: ubuntu-latest
     env:
-      # Tests never reach the network: the podcast feed is read from a local file.
+      # Tests never reach the network: the podcast and Letterboxd feeds are read
+      # from local files.
       PODCAST_FEED_FILE: features/fixtures/podcast-feed.xml
+      LETTERBOXD_FEED_FILE: features/fixtures/letterboxd-feed.xml
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

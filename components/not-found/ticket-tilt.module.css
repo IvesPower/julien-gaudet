@@ -1,0 +1,23 @@
+/* The ticket always eases towards the pointer's tilt: the mouse enters by an
+   edge, where the tilt is largest, so following it directly would jump.
+   Only `transform` is animated. */
+
+/* Tracks the pointer and never moves; it gives its child the perspective. */
+.frame {
+  width: 100%;
+  max-width: 460px;
+  perspective: 900px;
+}
+
+.tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+    transition: none;
+  }
+}

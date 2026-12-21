@@ -214,7 +214,17 @@
   },
   "NotFoundPage": {
     "title": "Page introuvable",
-    "placeholder": "Cette page n'existe pas ou a changé d'adresse."
+    "placeholder": "Cette page n'existe pas ou a changé d'adresse.",
+    "screen": "Salle",
+    "joke": "Cette page n'existe pas. Ce film, si.",
+    "home": "Retour à l'accueil",
+    "lastFilm": "Le dernier film que j'ai vu",
+    "seat": "Rang 4 · Place 04",
+    "watched": "Vu le {date}",
+    "recommended": "Recommandé",
+    "notRecommended": "Déconseillé",
+    "rating": "Note : {rating, number} sur 5",
+    "posterAlt": "Affiche de {title}"
   },
   "Footer": {
     "copyright": "© {year} Julien Gaudet"

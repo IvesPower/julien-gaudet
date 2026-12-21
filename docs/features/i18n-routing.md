@@ -73,6 +73,6 @@ D'où une réécriture dans [`proxy.ts`](../../proxy.ts) :
 
 **URL à point** (`/wp-login.php`) : le matcher du proxy les ignore. `dynamicParams = false` sur `app/[locale]/layout.tsx` les envoie vers la 404 racine statique ([`app/not-found.tsx`](../../app/not-found.tsx)), en français faute de langue dans l'URL, avec ses textes tirés de `messages/fr.json`.
 
-`app/[locale]/not-found.tsx` et `app/[locale]/[...rest]` restent comme filet ; la page `introuvable` réutilise le composant de `not-found.tsx`.
+`app/[locale]/not-found.tsx` et `app/[locale]/[...rest]` restent comme filet (titre et texte simples). La page `introuvable` a sa propre mise en page, le ticket de cinéma : voir [la page 404](not-found.md).
 
 Scénarios : `features/not-found.feature` (HTML brut sans navigateur, `noindex`, URL à point) et `proxy.test.ts`.

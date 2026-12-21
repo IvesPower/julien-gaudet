@@ -60,3 +60,7 @@ Then(
     expect(match?.[1]).toContain(value);
   },
 );
+
+Then("the raw HTML contains {string}", ({ rawResponse }, text: string) => {
+  expect(rawBody(rawResponse)).toContain(text);
+});

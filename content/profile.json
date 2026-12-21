@@ -1,8 +1,12 @@
 {
-  "jobTitle": { "fr": "Développeur front", "en": "Front-end developer" },
+  "jobTitle": {
+    "fr": "Développeur front",
+    "en": "Front-end developer"
+  },
   "worksFor": "AXA France",
   "linkedin": "https://www.linkedin.com/in/juliengaudet/",
   "github": "IvesPower",
   "email": "julien.gaudet.iv@gmail.com",
-  "sessionize": "https://sessionize.com/julien-gaudet/"
+  "sessionize": "https://sessionize.com/julien-gaudet/",
+  "letterboxd": "IvesPower"
 }

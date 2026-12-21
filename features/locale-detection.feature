@@ -36,5 +36,6 @@ Feature: Language detection
   Scenario: An English sub-path under the French locale is a French 404
     When I open "/fr/talks/x"
     Then the response status is 404
-    And the main heading is "Page introuvable"
+    And the main heading is "404"
+    And the page title is "Page introuvable · Julien Gaudet"
     And the page language is "fr"

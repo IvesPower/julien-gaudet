@@ -1,0 +1,138 @@
+.ticket {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  transform-style: preserve-3d;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-line-hover);
+  border-radius: var(--radius);
+  color: var(--color-text);
+}
+
+/* The right side stays free for the stamp. */
+.heading {
+  margin: 0 0 20px;
+  padding-right: 150px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.film {
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.film:not(:has(.poster)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.details {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-hover);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-base);
+}
+
+.link:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.year {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+}
+
+.stars {
+  margin: 12px 0 0;
+  color: var(--color-accent);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+/* Read by screen readers instead of the star glyphs. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--color-line-hover);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Sits across the ticket's top edge, clear of the title. */
+.stamp {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 3px solid var(--color-accent);
+  border-radius: 6px;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  font-family: var(--font-heading-stack);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Raised off the ticket, so it stands out when the ticket tilts. */
+  transform: translateZ(40px) rotate(-12deg);
+}
+
+@media (max-width: 760px) {
+  .ticket {
+    padding: 22px;
+  }
+
+  .stamp {
+    right: 8px;
+    font-size: 13px;
+  }
+}

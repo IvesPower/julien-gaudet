@@ -149,6 +149,26 @@ describe("projectFrontmatterSchema", () => {
 });
 
 describe("profileSchema", () => {
+  const base = {
+    jobTitle: { fr: "Développeur front" },
+    worksFor: "AXA France",
+    linkedin: "https://www.linkedin.com/in/juliengaudet/",
+    github: "IvesPower",
+    email: "julien@example.com",
+  };
+
+  it("accepts a Letterboxd username", () => {
+    expect(
+      profileSchema.safeParse({ ...base, letterboxd: "IvesPower" }).success,
+    ).toBe(true);
+  });
+
+  it("rejects a Letterboxd username with a space", () => {
+    expect(rejects(profileSchema)({ ...base, letterboxd: "ives power" })).toBe(
+      true,
+    );
+  });
+
   it("accepts the profile", () => {
     expect(
       profileSchema.safeParse({
