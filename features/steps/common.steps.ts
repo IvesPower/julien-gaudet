@@ -33,6 +33,10 @@ Then("the main heading is {string}", async ({ page }, text: string) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(text);
 });
 
+Then("the page title is {string}", async ({ page }, title: string) => {
+  await expect(page).toHaveTitle(title);
+});
+
 Then("the page language is {string}", async ({ page }, lang: string) => {
   await expect(page.locator("html")).toHaveAttribute("lang", lang);
 });

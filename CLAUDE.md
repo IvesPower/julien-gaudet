@@ -26,6 +26,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 
 - `app/[locale]/…` : pages uniquement, elles lisent `content/` sans contenu en dur.
 - `proxy.ts` + `lib/known-path.ts` : langue et URL traduites (next-intl), puis réécriture de tout chemin inconnu vers la 404 prérendue `app/[locale]/introuvable` (statut 404) ; une route sans extension qui n'est pas une page doit être ajoutée à `isKnownPath` (voir `docs/features/i18n-routing.md`).
+- `app/[locale]/introuvable` + `lib/letterboxd-feed.ts` : la 404 « ticket de cinéma » avec le dernier film noté sur Letterboxd, lu au build et régénéré chaque jour (voir `docs/features/not-found.md`).
 - `content/` : MDX (un fichier par langue : `slug.fr.mdx`, `slug.en.mdx`) et JSON, validés par `lib/schemas.ts` et lus par `lib/content.ts` (voir `docs/features/content.md`). Ajouter un talk, un projet ou une photo ne doit pas toucher au code.
   - `content/parcours.json` : expériences et formation ; logos dans `public/experience/`, une ancre par entrée (voir `docs/features/experience.md`).
   - `content/projets/<slug>.<langue>.mdx` : un projet par slug, tous affichés sur `/projets` (pas de page par projet pour l'instant).
@@ -34,7 +35,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
   - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
-  - `content/profile.json` : métier (`jobTitle`) et employeur (`worksFor`) pour les données `Person` et les images de partage, liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil) et `instagram` (lien sur `/photo` et l'accueil), facultatifs : un lien n'apparaît que s'il est renseigné.
+  - `content/profile.json` : métier (`jobTitle`) et employeur (`worksFor`) pour les données `Person` et les images de partage, liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil), `instagram` (lien sur `/photo` et l'accueil) et `letterboxd` (pseudo, film de la 404), facultatifs : un lien n'apparaît que s'il est renseigné.
 - `messages/fr.json`, `messages/en.json` : textes d'interface (`next-intl`).
 - `app/[locale]/actions.ts` : Server Action `sendContact` du formulaire de contact.
 - `lib/contact.ts` : validation, anti-spam et construction de l'e-mail du formulaire ; `lib/contact-sender.ts` : envoi par Resend (voir `docs/features/contact.md`).
@@ -50,7 +51,7 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 
 - `pnpm dev` : serveur de développement.
 - `pnpm build` puis `pnpm start` : build de production et serveur local.
-- `pnpm build:e2e` : `pnpm build` avec `PODCAST_FEED_FILE` sur la fixture du flux, à lancer avant `pnpm test:e2e`.
+- `pnpm build:e2e` : `pnpm build` avec `PODCAST_FEED_FILE` et `LETTERBOXD_FEED_FILE` sur les fixtures des flux, à lancer avant `pnpm test:e2e`.
 - `pnpm lint` : Oxlint avec les types, les avertissements font échouer.
 - `pnpm format` / `pnpm format:check` : Prettier, écriture ou vérification.
 - `pnpm typecheck` : génère les types des routes (`next typegen`) puis `tsc --noEmit`.
@@ -59,6 +60,7 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 - `pnpm check:static` : après `pnpm build`, échoue si une page de `app/[locale]/` n'est plus prérendue.
 - `pnpm photos:meta [--collection conferences] <dossier>` : synchronise un dossier d'originaux avec `public/photos/` et `content/photos.json` (galerie, par défaut) ou, avec `--collection conferences`, avec `public/conferences/` et `content/conference-photos.json`.
 - `PODCAST_FEED_FILE=<chemin>` : variable d'environnement lue au build (pas au démarrage) ; le flux du podcast vient alors d'un fichier local au lieu du réseau. `pnpm build:e2e` la fixe sur `features/fixtures/podcast-feed.xml`, comme la CI.
+- `LETTERBOXD_FEED_FILE=<chemin>` : comme `PODCAST_FEED_FILE`, pour le flux Letterboxd de la 404 ; `pnpm build:e2e` la fixe sur `features/fixtures/letterboxd-feed.xml`, comme la CI.
 - `CONTACT_DRY_RUN=1` : variable d'environnement de test, lue à l'exécution ; le formulaire de contact n'envoie plus d'e-mail (ignorée quand `VERCEL_ENV=production`). `playwright.config.ts` la fixe pour le serveur de test ; les scénarios `@mail-dry-run` sont ignorés contre un site déployé, comme `@local-build` (robots fermé). Le formulaire réel lit `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` (voir `docs/features/contact.md`).
 
 ## MCP du projet

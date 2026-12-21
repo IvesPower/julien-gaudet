@@ -214,7 +214,17 @@
   },
   "NotFoundPage": {
     "title": "Page not found",
-    "placeholder": "This page doesn't exist or has moved."
+    "placeholder": "This page doesn't exist or has moved.",
+    "screen": "Screen",
+    "joke": "This page doesn't exist. This film does.",
+    "home": "Back to home",
+    "lastFilm": "The last film I watched",
+    "seat": "Row 4 · Seat 04",
+    "watched": "Watched {date}",
+    "recommended": "Recommended",
+    "notRecommended": "Not recommended",
+    "rating": "Rating: {rating, number} out of 5",
+    "posterAlt": "Poster of {title}"
   },
   "Footer": {
     "copyright": "© {year} Julien Gaudet"
