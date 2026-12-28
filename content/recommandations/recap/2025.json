@@ -1,0 +1,468 @@
+{
+  "topFilms": [
+    {
+      "rank": 1,
+      "title": "The Life of Chuck",
+      "year": 2024,
+      "url": "https://boxd.it/vMTu",
+      "rating": 4.5
+    },
+    {
+      "rank": 2,
+      "title": "Escape from the 21st Century",
+      "year": 2024,
+      "url": "https://boxd.it/LcC0",
+      "rating": 4
+    },
+    {
+      "rank": 3,
+      "title": "Bugonia",
+      "year": 2025,
+      "url": "https://boxd.it/qeWY",
+      "rating": 4
+    },
+    {
+      "rank": 4,
+      "title": "A House of Dynamite",
+      "year": 2025,
+      "url": "https://boxd.it/NcXc",
+      "rating": 4
+    },
+    {
+      "rank": 5,
+      "title": "Yoroï",
+      "year": 2025,
+      "url": "https://boxd.it/Qlcg",
+      "rating": 4
+    },
+    {
+      "rank": 6,
+      "title": "Superman",
+      "year": 2025,
+      "url": "https://boxd.it/E9IU",
+      "rating": 4
+    },
+    {
+      "rank": 7,
+      "title": "Bridget Jones: Mad About the Boy",
+      "year": 2025,
+      "url": "https://boxd.it/Mu9s",
+      "rating": 4
+    },
+    {
+      "rank": 8,
+      "title": "F1",
+      "year": 2025,
+      "url": "https://boxd.it/yjVM",
+      "rating": 4
+    },
+    {
+      "rank": 9,
+      "title": "Wake Up Dead Man",
+      "year": 2025,
+      "url": "https://boxd.it/uAKS",
+      "rating": 4
+    },
+    {
+      "rank": 10,
+      "title": "Train Dreams",
+      "year": 2025,
+      "url": "https://boxd.it/LdDo",
+      "rating": 4
+    },
+    {
+      "rank": 11,
+      "title": "We Live in Time",
+      "year": 2024,
+      "url": "https://boxd.it/FC5u",
+      "rating": 4
+    },
+    {
+      "rank": 12,
+      "title": "Love Is Overrated",
+      "year": 2025,
+      "url": "https://boxd.it/Ewga",
+      "rating": 4
+    },
+    {
+      "rank": 13,
+      "title": "Mickey 17",
+      "year": 2025,
+      "url": "https://boxd.it/q1Dk",
+      "rating": 3.5
+    },
+    {
+      "rank": 14,
+      "title": "One Battle After Another",
+      "year": 2025,
+      "url": "https://boxd.it/DUHM",
+      "rating": 3.5
+    },
+    {
+      "rank": 15,
+      "title": "Weapons",
+      "year": 2025,
+      "url": "https://boxd.it/EMTM",
+      "rating": 3.5
+    },
+    {
+      "rank": 16,
+      "title": "Frankenstein",
+      "year": 2025,
+      "url": "https://boxd.it/Ecsg",
+      "rating": 3.5
+    },
+    {
+      "rank": 17,
+      "title": "A Big Bold Beautiful Journey",
+      "year": 2025,
+      "url": "https://boxd.it/Lcle",
+      "rating": 3.5
+    },
+    {
+      "rank": 18,
+      "title": "Caught Stealing",
+      "year": 2025,
+      "url": "https://boxd.it/LnyS",
+      "rating": 3.5
+    },
+    {
+      "rank": 19,
+      "title": "Together",
+      "year": 2025,
+      "url": "https://boxd.it/LdFE",
+      "rating": 3.5
+    },
+    {
+      "rank": 20,
+      "title": "The Apprentice",
+      "year": 2024,
+      "url": "https://boxd.it/IPqG",
+      "rating": 3.5
+    },
+    {
+      "rank": 21,
+      "title": "The Ties That Bind Us",
+      "year": 2024,
+      "url": "https://boxd.it/Fuoo",
+      "rating": 3.5
+    },
+    {
+      "rank": 22,
+      "title": "A Normal Family",
+      "year": 2023,
+      "url": "https://boxd.it/AM2K",
+      "rating": 3.5
+    },
+    {
+      "rank": 23,
+      "title": "Materialists",
+      "year": 2025,
+      "url": "https://boxd.it/GZlW",
+      "rating": 3
+    },
+    {
+      "rank": 24,
+      "title": "The Running Man",
+      "year": 2025,
+      "url": "https://boxd.it/u36A",
+      "rating": 3
+    },
+    {
+      "rank": 25,
+      "title": "Dog 51",
+      "year": 2025,
+      "url": "https://boxd.it/MhAA",
+      "rating": 3
+    },
+    {
+      "rank": 26,
+      "title": "Thunderbolts*",
+      "year": 2025,
+      "url": "https://boxd.it/BfbQ",
+      "rating": 3
+    },
+    {
+      "rank": 27,
+      "title": "The Incredible Shrinking Man",
+      "year": 2025,
+      "url": "https://boxd.it/KRVg",
+      "rating": 3
+    },
+    {
+      "rank": 28,
+      "title": "How to Make a Killing",
+      "year": 2024,
+      "url": "https://boxd.it/JWI0",
+      "rating": 3
+    },
+    {
+      "rank": 29,
+      "title": "Final Destination Bloodlines",
+      "year": 2025,
+      "url": "https://boxd.it/l5y4",
+      "rating": 3
+    },
+    {
+      "rank": 30,
+      "title": "The Secret Agent",
+      "year": 2025,
+      "url": "https://boxd.it/KkUE",
+      "rating": 3
+    },
+    {
+      "rank": 31,
+      "title": "Leave One Day",
+      "year": 2025,
+      "url": "https://boxd.it/MK6k",
+      "rating": 3
+    },
+    {
+      "rank": 32,
+      "title": "Little Amélie or the Character of Rain",
+      "year": 2025,
+      "url": "https://boxd.it/prg0",
+      "rating": 3
+    },
+    {
+      "rank": 33,
+      "title": "A Complete Unknown",
+      "year": 2024,
+      "url": "https://boxd.it/oBYa",
+      "rating": 3
+    },
+    {
+      "rank": 34,
+      "title": "Black Bag",
+      "year": 2025,
+      "url": "https://boxd.it/KRbM",
+      "rating": 3
+    },
+    {
+      "rank": 35,
+      "title": "Nino",
+      "year": 2025,
+      "url": "https://boxd.it/O7uw",
+      "rating": 3
+    },
+    {
+      "rank": 36,
+      "title": "Avatar: Fire and Ash",
+      "year": 2025,
+      "url": "https://boxd.it/2W7s",
+      "rating": 2.5
+    },
+    {
+      "rank": 37,
+      "title": "Companion",
+      "year": 2025,
+      "url": "https://boxd.it/F04o",
+      "rating": 2.5
+    },
+    {
+      "rank": 38,
+      "title": "The Fantastic 4: First Steps",
+      "year": 2025,
+      "url": "https://boxd.it/mP6C",
+      "rating": 2.5
+    },
+    {
+      "rank": 39,
+      "title": "Mission: Impossible – The Final Reckoning",
+      "year": 2025,
+      "url": "https://boxd.it/l7A2",
+      "rating": 2.5
+    },
+    {
+      "rank": 40,
+      "title": "28 Years Later",
+      "year": 2025,
+      "url": "https://boxd.it/FEGM",
+      "rating": 2.5
+    },
+    {
+      "rank": 41,
+      "title": "Predator: Badlands",
+      "year": 2025,
+      "url": "https://boxd.it/LeK6",
+      "rating": 2.5
+    },
+    {
+      "rank": 42,
+      "title": "Ballerina",
+      "year": 2025,
+      "url": "https://boxd.it/jKqG",
+      "rating": 2.5
+    },
+    {
+      "rank": 43,
+      "title": "Zootopia 2",
+      "year": 2025,
+      "url": "https://boxd.it/F0vO",
+      "rating": 2.5
+    },
+    {
+      "rank": 44,
+      "title": "Sirāt",
+      "year": 2025,
+      "url": "https://boxd.it/HxJo",
+      "rating": 2.5
+    },
+    {
+      "rank": 45,
+      "title": "Eddington",
+      "year": 2025,
+      "url": "https://boxd.it/o6MC",
+      "rating": 2.5
+    },
+    {
+      "rank": 46,
+      "title": "KPop Demon Hunters",
+      "year": 2025,
+      "url": "https://boxd.it/ufwK",
+      "rating": 2.5
+    },
+    {
+      "rank": 47,
+      "title": "Mercato",
+      "year": 2025,
+      "url": "https://boxd.it/KXgI",
+      "rating": 2.5
+    },
+    {
+      "rank": 48,
+      "title": "Sinners",
+      "year": 2025,
+      "url": "https://boxd.it/KQMM",
+      "rating": 2
+    },
+    {
+      "rank": 49,
+      "title": "You Found Me",
+      "year": 2025,
+      "url": "https://boxd.it/I7D2",
+      "rating": 2
+    },
+    {
+      "rank": 50,
+      "title": "How to Train Your Dragon",
+      "year": 2025,
+      "url": "https://boxd.it/F7Je",
+      "rating": 2
+    },
+    {
+      "rank": 51,
+      "title": "Jurassic World Rebirth",
+      "year": 2025,
+      "url": "https://boxd.it/KUeE",
+      "rating": 2
+    },
+    {
+      "rank": 52,
+      "title": "The Little Sister",
+      "year": 2025,
+      "url": "https://boxd.it/AicU",
+      "rating": 1.5
+    },
+    {
+      "rank": 53,
+      "title": "Now You See Me: Now You Don't",
+      "year": 2025,
+      "url": "https://boxd.it/f3i2",
+      "rating": 1
+    },
+    {
+      "rank": 54,
+      "title": "It Was Just an Accident",
+      "year": 2025,
+      "url": "https://boxd.it/TX2k",
+      "rating": 1
+    },
+    {
+      "rank": 55,
+      "title": "The Housemaid",
+      "year": 2025,
+      "url": "https://boxd.it/QFEO",
+      "rating": 1
+    }
+  ],
+  "catchUps": [
+    {
+      "rank": 1,
+      "title": "La La Land",
+      "year": 2016,
+      "url": "https://boxd.it/a5fa",
+      "rating": 4.5
+    },
+    {
+      "rank": 2,
+      "title": "Babylon",
+      "year": 2022,
+      "url": "https://boxd.it/mM02",
+      "rating": 4.5
+    },
+    {
+      "rank": 3,
+      "title": "Your Name.",
+      "year": 2016,
+      "url": "https://boxd.it/cUqs",
+      "rating": 4.5
+    },
+    {
+      "rank": 4,
+      "title": "Klaus",
+      "year": 2019,
+      "url": "https://boxd.it/ipoi",
+      "rating": 4.5
+    },
+    {
+      "rank": 5,
+      "title": "Souleymane's Story",
+      "year": 2024,
+      "url": "https://boxd.it/HQVy",
+      "rating": 3.5
+    },
+    {
+      "rank": 6,
+      "title": "Last Action Hero",
+      "year": 1993,
+      "url": "https://boxd.it/1YhW",
+      "rating": 3.5
+    },
+    {
+      "rank": 7,
+      "title": "The Seed of the Sacred Fig",
+      "year": 2024,
+      "url": "https://boxd.it/MKo4",
+      "rating": 3
+    },
+    {
+      "rank": 8,
+      "title": "The Da Vinci Code",
+      "year": 2006,
+      "url": "https://boxd.it/2a3i",
+      "rating": 2.5
+    },
+    {
+      "rank": 9,
+      "title": "The Party",
+      "year": 1980,
+      "url": "https://boxd.it/2aYy",
+      "rating": 2.5
+    },
+    {
+      "rank": 10,
+      "title": "Here",
+      "year": 2024,
+      "url": "https://boxd.it/zscS",
+      "rating": 2.5
+    },
+    {
+      "rank": 11,
+      "title": "Meet the Leroys",
+      "year": 2024,
+      "url": "https://boxd.it/Ar6Q",
+      "rating": 2
+    }
+  ]
+}
