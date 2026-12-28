@@ -171,9 +171,28 @@ describe("getRecommendations", () => {
   });
 
   it("shows a recap year that has no month", async () => {
-    const dirs = await setup({}, { "2024": { topFilms: [], catchUps: [] } });
+    const film = { rank: 1, title: "A", year: 2024, url: "https://boxd.it/a" };
+    const dirs = await setup(
+      {},
+      { "2024": { topFilms: [], catchUps: [film] } },
+    );
     const { years } = await load(dirs);
     expect(years.map((y) => y.year)).toEqual(["2024"]);
+  });
+
+  it("leaves out a year with nothing to recap", async () => {
+    const dirs = await setup(
+      {
+        "2027-01.json": [
+          item("a", "2027-01"),
+          item("b", "2027-01", { rating: 2 }),
+        ],
+      },
+      { "2024": { topFilms: [], catchUps: [] } },
+    );
+    const { months, years } = await load(dirs);
+    expect(months).toHaveLength(1);
+    expect(years).toEqual([]);
   });
 
   it("is empty without any file", async () => {

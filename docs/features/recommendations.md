@@ -27,7 +27,7 @@ Une œuvre (`items`) :
 
 **Le verdict est calculé** : coup de cœur si `favorite`, recommandé au-dessus de 2,5, déconseillé à 2,5 ou moins. Un mois sans coup de cœur est valable.
 
-Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres et la playlist. Chaque mois et chaque année a son ancre (`#2026-11`, `#2026`) ; l'ancre d'un mois replié l'ouvre.
+Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres et la playlist. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur. Chaque mois et chaque année a son ancre (`#2026-11`, `#2026`) ; l'ancre d'un mois replié l'ouvre.
 
 ## Commandes
 
@@ -35,11 +35,11 @@ Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a 
 pnpm recos:add 2026-11 film "Club Kid" --creator "Jordan Firstman" --favorite
 ```
 
-- **Film** : note, année, affiche et lien viennent du flux Letterboxd, qui ne garde qu'une dizaine de films. Pour un film plus ancien, donner `--cover`, `--year`, `--rating` et `--url`.
+- **Film** : note, année, affiche et lien viennent du flux Letterboxd, qui ne garde qu'une dizaine de films. Pour un film plus ancien, donner `--title`, `--cover`, `--year`, `--rating` et `--url`.
 - **Livre** : `book <isbn>` interroge Open Library. Pour une édition qu'il ne connaît pas (fréquent en français), donner `--title`, `--year`, `--creator`, `--url` et `--cover` : il n'est alors pas interrogé.
 - **Série, jeu** : tout à la main. **Playlist** : `playlist <url> --cover <pochette>`.
 - `--cover` accepte une URL ou un fichier local, utile pour une image à détourer. Le script l'enregistre en WebP de 600 px au plus.
-- Relancer la commande pour la même œuvre la remplace.
+- Relancer la commande pour la même œuvre la corrige : coup de cœur, phrase, titre anglais et plateforme sont gardés s'ils ne sont pas redonnés (`--no-favorite` retire le coup de cœur).
 
 ## Récap annuel
 

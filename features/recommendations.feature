@@ -36,6 +36,7 @@ Feature: Recommendations page
   Scenario: Share a direct link to a year
     When I open "/fr/recommandations#2025"
     Then the heading "Récap 2025" is in view
+    And the element "#2025" lands right below the header
 
   Scenario Outline: The page at <width> pixels
     Given the viewport is <width> pixels wide

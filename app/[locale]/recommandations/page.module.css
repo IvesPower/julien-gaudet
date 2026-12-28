@@ -42,11 +42,6 @@
   text-decoration: none;
 }
 
-.month,
-.folded {
-  scroll-margin-top: var(--header-offset);
-}
-
 .kicker {
   margin: 0;
   color: var(--color-accent);

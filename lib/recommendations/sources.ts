@@ -37,12 +37,18 @@ export function findFilm(
   return {
     id: slugify(film.title),
     category: "film",
-    title: { fr: film.title },
+    // Letterboxd titles are in English: keep them on the English page.
+    title: { fr: film.title, en: film.title },
     year: film.year,
     rating: film.rating,
     url: film.reviewUrl,
     coverUrl: film.posterUrl,
   };
+}
+
+/** The title of a film the feed does not have; a link is not a title. */
+export function titleFromQuery(query: string): RecoItem["title"] | undefined {
+  return /^https?:\/\//i.test(query.trim()) ? undefined : { fr: query };
 }
 
 const bookSchema = z.object({

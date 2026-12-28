@@ -259,7 +259,7 @@ export async function getRecommendations(
   ]
     .toSorted()
     .toReversed();
-  const years = yearIds.map((year): ResolvedRecapYear => {
+  const allYears = yearIds.map((year): ResolvedRecapYear => {
     const favorites = months
       .filter((m) => m.month.startsWith(`${year}-`))
       .flatMap((m) => m.favorites);
@@ -278,6 +278,15 @@ export async function getRecommendations(
       },
     };
   });
+  // A year without favorites or lists yet would only show its heading.
+  const years = allYears.filter((year) =>
+    [
+      year.topFilms ?? [],
+      year.catchUps ?? [],
+      year.filmFavorites,
+      ...Object.values(year.favorites),
+    ].some((list) => list.length > 0),
+  );
   return { months, years };
 }
 

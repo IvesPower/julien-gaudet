@@ -21,14 +21,14 @@ Then run one command per work, from the repository root:
 | Work | Command |
 | --- | --- |
 | Film (rated on Letterboxd lately) | `pnpm recos:add <YYYY-MM> film "<title or review link>" --creator "<director>"` |
-| Film no longer in the feed (~10 last entries) | add `--cover <poster-url> --year <n> --rating <n> --url <letterboxd-url>` |
+| Film no longer in the feed (~10 last entries) | add `--title "<title>" --cover <poster-url> --year <n> --rating <n> --url <letterboxd-url>` |
 | Book | `pnpm recos:add <YYYY-MM> book <isbn> --rating <n> [--title "<French title>"]` |
 | Book unknown to Open Library (most French editions) | add `--title "<French title>" --year <n> --creator "<author>" --url <page> --cover <image-url>` |
 | Series | `pnpm recos:add <YYYY-MM> series --title "<title>" --year <n> --creator "<creator>" --platform "<Apple TV+…>" --rating <n> --url <url> --cover <image-url>` |
 | Game | same as a series with `game`, `--creator "<studio>"`, `--platform "<PC, Switch…>"` |
 | Playlist | `pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <artwork-url>` |
 
-Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work replaces it. `--cover` and `--poster` also take the path of a local file, for an image whose margins had to be trimmed.
+Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work corrects it: the favorite, the sentence, the English title and the platform are kept unless given again (`--no-favorite` clears the favorite). `--cover` and `--poster` also take the path of a local file, for an image whose margins had to be trimmed.
 
 - The film rating, year, poster and review link come from Julien's Letterboxd feed; the director does not: ask or look it up and say where it comes from.
 - A book: find the ISBN of the edition he read (ask, or look it up and confirm with him). Open Library gives the original title: pass `--title` with the French title when he read it in French.

@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { bookFromOpenLibrary, findFilm, slugify } from "./sources";
+import {
+  bookFromOpenLibrary,
+  findFilm,
+  slugify,
+  titleFromQuery,
+} from "./sources";
 
 const feed = readFileSync(
   resolve(__dirname, "../../features/fixtures/letterboxd-feed.xml"),
@@ -15,7 +20,8 @@ describe("findFilm", () => {
   const avengers = {
     id: "avengers-doomsday",
     category: "film",
-    title: { fr: "Avengers: Doomsday" },
+    // Letterboxd titles are in English.
+    title: { fr: "Avengers: Doomsday", en: "Avengers: Doomsday" },
     year: 2026,
     rating: 2,
     url: "https://letterboxd.com/ivespower/film/avengers-doomsday/",
@@ -37,6 +43,18 @@ describe("findFilm", () => {
 
   it("finds nothing for an unknown film", () => {
     expect(findFilm(feed, "Heat")).toBeUndefined();
+  });
+});
+
+describe("titleFromQuery", () => {
+  it("takes a typed title in French only", () => {
+    expect(titleFromQuery("Le Samouraï")).toEqual({ fr: "Le Samouraï" });
+  });
+
+  it("never takes a link for a title", () => {
+    expect(
+      titleFromQuery("https://letterboxd.com/ivespower/film/ran/"),
+    ).toBeUndefined();
   });
 });
 

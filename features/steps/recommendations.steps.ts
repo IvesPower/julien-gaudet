@@ -41,3 +41,16 @@ When("I unfold {string} with the keyboard", async ({ page }, name: string) => {
   await page.locator("summary").filter({ hasText: name }).focus();
   await page.keyboard.press("Enter");
 });
+
+Then(
+  "the element {string} lands right below the header",
+  async ({ page }, selector: string) => {
+    // An id made of digits is not a valid #id selector.
+    const target = page.locator(`[id="${selector.slice(1)}"]`);
+    // --header-offset is 120px: allow for rounding, not for a second offset.
+    await expect
+      .poll(async () => Math.round((await target.boundingBox())?.y ?? -1))
+      .toBeGreaterThanOrEqual(68);
+    expect((await target.boundingBox())?.y).toBeLessThanOrEqual(125);
+  },
+);

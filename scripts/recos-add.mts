@@ -9,11 +9,15 @@ import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
 import { readFeed } from "../lib/letterboxd-feed.ts";
 import { readImage, writeCover } from "../lib/recommendations/cover.ts";
-import { upsertItem } from "../lib/recommendations/month-file.ts";
+import {
+  keepHandWritten,
+  upsertItem,
+} from "../lib/recommendations/month-file.ts";
 import {
   bookFromOpenLibrary,
   findFilm,
   slugify,
+  titleFromQuery,
 } from "../lib/recommendations/sources.ts";
 import {
   profileSchema,
@@ -30,6 +34,8 @@ const usage = `Usage:
   pnpm recos:add <YYYY-MM> series|game --title <fr> --year <n> --creator <s> --rating <n> --url <url> --cover <image-url> [--platform <s>]
   pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <image-url>
 Common: --favorite --note <fr> --note-en <en> --title-en <en> --id <kebab-case>
+Running it again for the same pick keeps its favorite, sentence, English title and platform unless given again; --no-favorite clears the favorite.
+A film out of the feed given by its link also needs --title.
 Any of --title --year --creator --rating --url --cover overrides what a source found.
 An <image-url> may also be the path of a local file.`;
 
@@ -39,6 +45,7 @@ function fail(message: string): never {
 }
 
 const { values: flags, positionals } = parseArgs({
+  allowNegative: true,
   allowPositionals: true,
   options: {
     title: { type: "string" },
@@ -50,7 +57,7 @@ const { values: flags, positionals } = parseArgs({
     url: { type: "string" },
     cover: { type: "string" },
     id: { type: "string" },
-    favorite: { type: "boolean", default: false },
+    favorite: { type: "boolean" },
     note: { type: "string" },
     "note-en": { type: "string" },
   },
@@ -118,7 +125,7 @@ try {
         `Film "${source}" is not in the last entries of the Letterboxd feed: pass --cover and the details by hand.`,
       );
     }
-    found = film ?? { category: "film", title: { fr: source } };
+    found = film ?? { category: "film", title: titleFromQuery(source) };
   } else if (category.data === "book") {
     if (!source) fail("A book needs its ISBN.");
     // Open Library knows few French editions: with every detail given by hand,
@@ -143,34 +150,34 @@ try {
 
   const titleFr = flags.title ?? found.title?.fr;
   if (!titleFr) fail("Missing --title.");
-  // Letterboxd titles are in English: keep them on the English page.
-  const titleEn =
-    flags["title-en"] ??
-    (category.data === "film" ? found.title?.fr : undefined);
   const id = flags.id ?? slugify(titleFr);
   const coverUrl = flags.cover ?? found.coverUrl;
   if (!coverUrl) fail("Missing --cover.");
+
+  const data = await readMonth();
+  const { titleEn, ...handWritten } = keepHandWritten(
+    data.items.find((item) => item.id === id),
+    {
+      titleEn: flags["title-en"],
+      platform: flags.platform,
+      favorite: flags.favorite,
+      noteFr: flags.note,
+      noteEn: flags["note-en"],
+    },
+  );
+  const englishTitle = titleEn ?? found.title?.en;
 
   const draft = {
     id,
     category: category.data,
     title: {
       fr: titleFr,
-      ...(titleEn ? { en: titleEn } : {}),
+      ...(englishTitle ? { en: englishTitle } : {}),
     },
     year: toNumber(flags.year) ?? found.year,
     creator: flags.creator ?? found.creator,
-    ...(flags.platform ? { platform: flags.platform } : {}),
     rating: toNumber(flags.rating) ?? found.rating,
-    favorite: flags.favorite,
-    ...(flags.note
-      ? {
-          note: {
-            fr: flags.note,
-            ...(flags["note-en"] ? { en: flags["note-en"] } : {}),
-          },
-        }
-      : {}),
+    ...handWritten,
     url: flags.url ?? found.url,
   };
   const missing = (["year", "creator", "rating", "url"] as const).filter(
@@ -180,7 +187,6 @@ try {
     fail(`Missing ${missing.map((key) => `--${key}`).join(", ")}.`);
   }
 
-  const data = await readMonth();
   const cover = await saveCover(coverUrl, id);
   await writeMonth(
     upsertItem(

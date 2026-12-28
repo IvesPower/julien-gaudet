@@ -44,11 +44,7 @@ export default async function Page({
         )}
       </div>
       {latest ? (
-        <section
-          id={latest.month}
-          className={styles.month}
-          aria-labelledby="latest-month"
-        >
+        <section id={latest.month} aria-labelledby="latest-month">
           <p className={styles.kicker}>{t("latestMonth")}</p>
           <h2 id="latest-month" className={styles.heading}>
             {formatMonth(latest.month, locale)}
