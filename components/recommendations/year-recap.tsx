@@ -91,7 +91,7 @@ export function YearRecap({
                       width={film.cover.width}
                       height={film.cover.height}
                       quality={90}
-                      sizes="(max-width: 760px) 150px, 220px"
+                      sizes="(max-width: 760px) 150px, 240px"
                     />
                   ) : (
                     <span aria-hidden="true" className={styles.noPoster}>
