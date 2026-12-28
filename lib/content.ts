@@ -8,6 +8,7 @@ import {
   photoCollections,
 } from "@/lib/photos/collections";
 import { getEpisodes } from "@/lib/podcast-feed";
+import { getLatestCovers, type ResolvedCover } from "@/lib/recommendations";
 import {
   type Episode,
   type Experience,
@@ -594,6 +595,7 @@ const sectionPathnames: Record<HomeSection, AppPathname> = {
   projects: "/projets",
   photo: "/photo",
   podcast: "/podcast",
+  recommendations: "/recommandations",
 };
 
 export type ResolvedPosterImage = {
@@ -614,6 +616,8 @@ export type ResolvedPoster = {
   fit: "cover" | "contain";
   /** Set on the projects poster only, in display order. */
   projectNames?: string[];
+  /** Set on the recommendations poster only: covers of the latest month. */
+  covers?: ResolvedCover[];
 };
 
 export type ResolvedHome = {
@@ -650,13 +654,16 @@ export async function getHome(
         )
       ).map((photo) => [photo.id, photo]),
     );
-  const [gallery, conferences, projects] = await Promise.all([
+  const [gallery, conferences, projects, covers] = await Promise.all([
     cites("photos") ? photoIndex("gallery") : new Map<string, ResolvedPhoto>(),
     cites("conferences")
       ? photoIndex("conferences")
       : new Map<string, ResolvedPhoto>(),
     home.posters.some((p) => p.section === "projects")
       ? getProjects(locale, contentDir)
+      : [],
+    home.posters.some((p) => p.section === "recommendations")
+      ? getLatestCovers(4, contentDir)
       : [],
   ]);
 
@@ -699,6 +706,7 @@ export async function getHome(
         poster.section === "projects"
           ? projects.map((project) => project.name)
           : undefined,
+      covers: poster.section === "recommendations" ? covers : undefined,
     };
   });
   return {

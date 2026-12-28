@@ -19,6 +19,9 @@ const paths: Record<HomeSection, string[]> = {
     "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z",
     "M5 11a7 7 0 0 0 14 0M12 18v3",
   ],
+  recommendations: [
+    "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z",
+  ],
 };
 
 /** The icon of a home section, decorative. */

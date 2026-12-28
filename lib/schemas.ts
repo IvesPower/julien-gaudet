@@ -401,6 +401,7 @@ export const homeSectionSchema = z.enum([
   "projects",
   "photo",
   "podcast",
+  "recommendations",
 ]);
 export type HomeSection = z.infer<typeof homeSectionSchema>;
 

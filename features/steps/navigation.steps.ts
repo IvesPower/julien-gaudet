@@ -155,3 +155,20 @@ Then(
     expect(styled).toBe(true);
   },
 );
+
+Then("the header fits on one line inside the screen", async ({ page }) => {
+  const width = page.viewportSize()?.width ?? 0;
+  const bar = page.locator("header nav").first().locator("..");
+  const boxes = await bar.evaluate((node) =>
+    Array.from(node.children)
+      .map((child) => child.getBoundingClientRect())
+      .filter((box) => box.width > 0)
+      .map(({ left, right, height }) => ({ left, right, height })),
+  );
+  expect(boxes.length).toBeGreaterThan(2);
+  for (const { left, right, height } of boxes) {
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(width);
+    expect(height).toBeLessThanOrEqual(56);
+  }
+});

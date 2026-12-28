@@ -138,7 +138,7 @@ Julien a choisi la 2, complétée par un skill Claude du projet pour piloter la 
 
 - `i18n/routing.ts` : `"/recommandations": { fr: "/recommandations", en: "/recommendations" }`.
 - Navigation : sixième lien « Recos » / « Picks », après Podcast. La barre doit tenir à toutes les largeurs au-dessus du point de bascule ; sinon le menu burger arrive plus tôt (valeur à vérifier dans le plan).
-- Accueil : `homeSectionSchema` gagne la section, `content/home.json` une affiche. **Son visuel est une mosaïque des couvertures du dernier mois publié** (elle change chaque mois sans toucher à `home.json`), résolue au build comme l'affiche des projets. Sa mise en page passe par une petite maquette validée par Julien avant intégration.
+- Accueil : `homeSectionSchema` gagne la section, `content/home.json` une affiche. **Son visuel est une mosaïque des couvertures du dernier mois publié** (elle change chaque mois sans toucher à `home.json`), résolue au build comme l'affiche des projets. Mise en page choisie par Julien sur maquette : **l'éventail**, quatre couvertures entières qui se chevauchent sur la pâte à modeler terracotta, coup de cœur devant.
 - `opengraph-image.tsx` de la page, entrée du sitemap, `isKnownPath` si besoin.
 - Mentions légales : une ligne sur les couvertures et affiches (« © leurs ayants droit »).
 - Doc : `docs/features/recommendations.md`, entrée dans le CLAUDE.md du projet (structure et commandes), roadmap du document de conception.
