@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
 import { readFeed } from "../lib/letterboxd-feed.ts";
-import { writeCover } from "../lib/recommendations/cover.ts";
+import { readImage, writeCover } from "../lib/recommendations/cover.ts";
 import { upsertItem } from "../lib/recommendations/month-file.ts";
 import {
   bookFromOpenLibrary,
@@ -30,7 +30,8 @@ const usage = `Usage:
   pnpm recos:add <YYYY-MM> series|game --title <fr> --year <n> --creator <s> --rating <n> --url <url> --cover <image-url> [--platform <s>]
   pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <image-url>
 Common: --favorite --note <fr> --note-en <en> --title-en <en> --id <kebab-case>
-Any of --title --year --creator --rating --url --cover overrides what a source found.`;
+Any of --title --year --creator --rating --url --cover overrides what a source found.
+An <image-url> may also be the path of a local file.`;
 
 function fail(message: string): never {
   console.error(`${message}\n\n${usage}`);
@@ -66,15 +67,9 @@ const monthFile = fileURLToPath(
 );
 const publicDir = fileURLToPath(new URL("public/", root));
 
-async function download(url: string): Promise<Buffer> {
-  const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-  return Buffer.from(await res.arrayBuffer());
-}
-
 async function saveCover(url: string, name: string) {
   const file = `recommandations/${month}/${name}.webp`;
-  const size = await writeCover(await download(url), `${publicDir}${file}`);
+  const size = await writeCover(await readImage(url), `${publicDir}${file}`);
   return { file, ...size };
 }
 

@@ -1,9 +1,9 @@
-import { mkdtemp } from "node:fs/promises";
+import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { writeCover } from "./cover";
+import { readImage, writeCover } from "./cover";
 
 const png = (width: number, height: number) =>
   sharp({
@@ -35,5 +35,13 @@ describe("writeCover", () => {
       width: 300,
       height: 450,
     });
+  });
+});
+
+describe("readImage", () => {
+  it("reads a local file", async () => {
+    const file = path.join(await mkdtemp(path.join(tmpdir(), "cover-")), "x");
+    await writeFile(file, "image");
+    expect((await readImage(file)).toString()).toBe("image");
   });
 });

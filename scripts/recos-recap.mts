@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
-import { writeCover } from "../lib/recommendations/cover.ts";
+import { readImage, writeCover } from "../lib/recommendations/cover.ts";
 import {
   buildRecap,
   type ExportFilm,
@@ -54,7 +54,7 @@ const exportDir =
 
 const posters = new Map<number, string>();
 for (const value of flags.poster) {
-  const match = /^(\d+)=(https:\/\/.+)$/.exec(value);
+  const match = /^(\d+)=(.+)$/.exec(value);
   if (!match?.[1] || !match[2]) fail(`Invalid --poster "${value}".`);
   posters.set(Number(match[1]), match[2]);
 }
@@ -113,12 +113,7 @@ async function posterOf(
   const file = `recommandations/recap/${year}/${slugify(film.title)}.webp`;
   const url = posters.get(film.rank);
   if (url) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-    const size = await writeCover(
-      Buffer.from(await res.arrayBuffer()),
-      join(publicDir, file),
-    );
+    const size = await writeCover(await readImage(url), join(publicDir, file));
     return { file, ...size };
   }
   const kept = previous.get(film.url);
