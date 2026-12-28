@@ -5,70 +5,120 @@
       "title": "The Life of Chuck",
       "year": 2024,
       "url": "https://boxd.it/vMTu",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2025/the-life-of-chuck.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 2,
       "title": "Escape from the 21st Century",
       "year": 2024,
       "url": "https://boxd.it/LcC0",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/escape-from-the-21st-century.webp",
+        "width": 400,
+        "height": 600
+      }
     },
     {
       "rank": 3,
       "title": "Bugonia",
       "year": 2025,
       "url": "https://boxd.it/qeWY",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/bugonia.webp",
+        "width": 420,
+        "height": 600
+      }
     },
     {
       "rank": 4,
       "title": "A House of Dynamite",
       "year": 2025,
       "url": "https://boxd.it/NcXc",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/a-house-of-dynamite.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 5,
       "title": "Yoroï",
       "year": 2025,
       "url": "https://boxd.it/Qlcg",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/yoroi.webp",
+        "width": 450,
+        "height": 600
+      }
     },
     {
       "rank": 6,
       "title": "Superman",
       "year": 2025,
       "url": "https://boxd.it/E9IU",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/superman.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 7,
       "title": "Bridget Jones: Mad About the Boy",
       "year": 2025,
       "url": "https://boxd.it/Mu9s",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/bridget-jones-mad-about-the-boy.webp",
+        "width": 379,
+        "height": 600
+      }
     },
     {
       "rank": 8,
       "title": "F1",
       "year": 2025,
       "url": "https://boxd.it/yjVM",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/f1.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 9,
       "title": "Wake Up Dead Man",
       "year": 2025,
       "url": "https://boxd.it/uAKS",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/wake-up-dead-man.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 10,
       "title": "Train Dreams",
       "year": 2025,
       "url": "https://boxd.it/LdDo",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2025/train-dreams.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 11,

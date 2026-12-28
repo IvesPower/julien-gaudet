@@ -5,70 +5,120 @@
       "title": "Digger",
       "year": 2026,
       "url": "https://boxd.it/LwDC",
-      "rating": 5
+      "rating": 5,
+      "cover": {
+        "file": "recommandations/recap/2026/digger.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 2,
       "title": "The Odyssey",
       "year": 2026,
       "url": "https://boxd.it/QFQU",
-      "rating": 5
+      "rating": 5,
+      "cover": {
+        "file": "recommandations/recap/2026/the-odyssey.webp",
+        "width": 406,
+        "height": 600
+      }
     },
     {
       "rank": 3,
       "title": "I Swear",
       "year": 2025,
       "url": "https://boxd.it/Og8k",
-      "rating": 5
+      "rating": 5,
+      "cover": {
+        "file": "recommandations/recap/2026/i-swear.webp",
+        "width": 400,
+        "height": 600
+      }
     },
     {
       "rank": 4,
       "title": "In Waves",
       "year": 2026,
       "url": "https://boxd.it/zJOa",
-      "rating": 5
+      "rating": 5,
+      "cover": {
+        "file": "recommandations/recap/2026/in-waves.webp",
+        "width": 441,
+        "height": 600
+      }
     },
     {
       "rank": 5,
       "title": "28 Years Later: The Bone Temple",
       "year": 2026,
       "url": "https://boxd.it/MwlA",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2026/28-years-later-the-bone-temple.webp",
+        "width": 400,
+        "height": 600
+      }
     },
     {
       "rank": 6,
       "title": "Marty Supreme",
       "year": 2025,
       "url": "https://boxd.it/Off0",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2026/marty-supreme.webp",
+        "width": 382,
+        "height": 600
+      }
     },
     {
       "rank": 7,
       "title": "Just an Illusion",
       "year": 2026,
       "url": "https://boxd.it/S23S",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2026/just-an-illusion.webp",
+        "width": 440,
+        "height": 600
+      }
     },
     {
       "rank": 8,
       "title": "The American Dream",
       "year": 2026,
       "url": "https://boxd.it/QA34",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2026/the-american-dream.webp",
+        "width": 443,
+        "height": 600
+      }
     },
     {
       "rank": 9,
       "title": "The Drama",
       "year": 2026,
       "url": "https://boxd.it/OA2w",
-      "rating": 4.5
+      "rating": 4.5,
+      "cover": {
+        "file": "recommandations/recap/2026/the-drama.webp",
+        "width": 384,
+        "height": 600
+      }
     },
     {
       "rank": 10,
       "title": "Project Hail Mary",
       "year": 2026,
       "url": "https://boxd.it/pEeQ",
-      "rating": 4
+      "rating": 4,
+      "cover": {
+        "file": "recommandations/recap/2026/project-hail-mary.webp",
+        "width": 405,
+        "height": 600
+      }
     },
     {
       "rank": 11,
