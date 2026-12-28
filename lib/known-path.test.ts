@@ -2,16 +2,20 @@ import { describe, expect, it } from "vitest";
 import { isKnownPath, NOT_FOUND_PATHNAME } from "./known-path";
 
 describe("isKnownPath", () => {
-  it.each(["/", "/parcours", "/conferences", "/mentions-legales"])(
-    "knows the page %s",
-    (path) => {
-      expect(isKnownPath(path)).toBe(true);
-    },
-  );
+  it.each([
+    "/",
+    "/parcours",
+    "/conferences",
+    "/mentions-legales",
+    "/recommandations",
+  ])("knows the page %s", (path) => {
+    expect(isKnownPath(path)).toBe(true);
+  });
 
   it.each([
     "/opengraph-image",
     "/conferences/opengraph-image",
+    "/recommandations/opengraph-image",
     "/conferences/opengraph-image-1x2y3z",
   ])("knows the share image %s", (path) => {
     expect(isKnownPath(path)).toBe(true);

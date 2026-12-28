@@ -11,6 +11,7 @@
     "photo": "Photo",
     "talks": "Conférences",
     "podcast": "Podcast",
+    "recommendations": "Recos",
     "legal": "Mentions légales",
     "monogram": "Julien Gaudet, accueil",
     "contact": "Contact",
@@ -211,6 +212,44 @@
   "LegalPage": {
     "title": "Mentions légales",
     "updated": "Dernière mise à jour : novembre 2026"
+  },
+  "RecommendationsPage": {
+    "title": "Recommandations",
+    "description": "Les films, livres, séries, jeux et playlists de Julien Gaudet, mois par mois : ses coups de cœur et ce qu'il déconseille.",
+    "intro": "Ce que je regarde, lis, écoute et joue. Un mois à la fois, avec ce que j'ai adoré et ce que je déconseille.",
+    "latestMonth": "Le dernier mois",
+    "previousMonths": "Les mois précédents",
+    "category": {
+      "film": "Film",
+      "series": "Série",
+      "book": "Livre",
+      "game": "Jeu vidéo"
+    },
+    "verdict": {
+      "favorite": "Coup de cœur",
+      "recommended": "Recommandé",
+      "notRecommended": "Déconseillé"
+    },
+    "count": {
+      "favorite": "{count, plural, one {# coup de cœur} other {# coups de cœur}}",
+      "recommended": "{count, plural, one {# recommandé} other {# recommandés}}",
+      "notRecommended": "{count, plural, one {# déconseillé} other {# déconseillés}}"
+    },
+    "rating": "Note : {rating, number} sur 5",
+    "coverAlt": "Couverture de {title}",
+    "playlist": "Playlist du mois",
+    "listen": "Écouter sur Apple Music",
+    "recap": "Récap {year}",
+    "topFilms": "Top films de l'année",
+    "topFilmsMore": "Les films {from} à {to}",
+    "catchUps": "Rattrapages",
+    "yearFavorites": {
+      "film": "Coups de cœur films",
+      "book": "Coups de cœur livres",
+      "series": "Coups de cœur séries",
+      "game": "Coups de cœur jeux vidéo"
+    },
+    "empty": "Les premières recommandations arrivent bientôt."
   },
   "NotFoundPage": {
     "title": "Page introuvable",

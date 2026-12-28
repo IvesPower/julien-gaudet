@@ -143,6 +143,10 @@ try {
 
   const titleFr = flags.title ?? found.title?.fr;
   if (!titleFr) fail("Missing --title.");
+  // Letterboxd titles are in English: keep them on the English page.
+  const titleEn =
+    flags["title-en"] ??
+    (category.data === "film" ? found.title?.fr : undefined);
   const id = flags.id ?? slugify(titleFr);
   const coverUrl = flags.cover ?? found.coverUrl;
   if (!coverUrl) fail("Missing --cover.");
@@ -152,7 +156,7 @@ try {
     category: category.data,
     title: {
       fr: titleFr,
-      ...(flags["title-en"] ? { en: flags["title-en"] } : {}),
+      ...(titleEn ? { en: titleEn } : {}),
     },
     year: toNumber(flags.year) ?? found.year,
     creator: flags.creator ?? found.creator,

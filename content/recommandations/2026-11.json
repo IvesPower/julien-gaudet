@@ -11,7 +11,7 @@
     {
       "id": "club-kid",
       "category": "film",
-      "title": { "fr": "Club Kid" },
+      "title": { "fr": "Club Kid", "en": "Club Kid" },
       "year": 2026,
       "creator": "Jordan Firstman",
       "rating": 4,
@@ -29,7 +29,10 @@
     {
       "id": "le-sommet-des-dieux-tome-2",
       "category": "book",
-      "title": { "fr": "Le Sommet des dieux, tome 2" },
+      "title": {
+        "fr": "Le Sommet des dieux, tome 2",
+        "en": "The Summit of the Gods, Vol. 2"
+      },
       "year": 2010,
       "creator": "Jirô Taniguchi et Baku Yumemakura",
       "rating": 5,
@@ -47,7 +50,10 @@
     {
       "id": "wayward-pines-tome-2-rebellion",
       "category": "book",
-      "title": { "fr": "Wayward Pines, tome 2 : Rébellion" },
+      "title": {
+        "fr": "Wayward Pines, tome 2 : Rébellion",
+        "en": "Wayward (Wayward Pines, Book 2)"
+      },
       "year": 2024,
       "creator": "Blake Crouch",
       "rating": 4,
@@ -65,7 +71,7 @@
     {
       "id": "midsommar",
       "category": "film",
-      "title": { "fr": "Midsommar" },
+      "title": { "fr": "Midsommar", "en": "Midsommar" },
       "year": 2019,
       "creator": "Ari Aster",
       "rating": 3.5,
@@ -83,7 +89,7 @@
     {
       "id": "hope",
       "category": "film",
-      "title": { "fr": "Hope" },
+      "title": { "fr": "Hope", "en": "Hope" },
       "year": 2026,
       "creator": "Na Hong-jin",
       "rating": 2.5,
@@ -101,7 +107,10 @@
     {
       "id": "absolute-batman-tome-3",
       "category": "book",
-      "title": { "fr": "Absolute Batman, tome 3" },
+      "title": {
+        "fr": "Absolute Batman, tome 3",
+        "en": "Absolute Batman, Vol. 3"
+      },
       "year": 2026,
       "creator": "Scott Snyder et Nick Dragotta",
       "rating": 2,

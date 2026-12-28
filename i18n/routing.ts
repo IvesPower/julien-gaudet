@@ -22,6 +22,10 @@ export const routing = defineRouting({
     "/photo": "/photo",
     "/conferences": { fr: "/conferences", en: "/talks" },
     "/podcast": "/podcast",
+    "/recommandations": {
+      fr: "/recommandations",
+      en: "/recommendations",
+    },
     "/mentions-legales": { fr: "/mentions-legales", en: "/legal-notice" },
   },
 });

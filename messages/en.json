@@ -11,6 +11,7 @@
     "photo": "Photo",
     "talks": "Talks",
     "podcast": "Podcast",
+    "recommendations": "Picks",
     "legal": "Legal notice",
     "monogram": "Julien Gaudet, home",
     "contact": "Contact",
@@ -211,6 +212,44 @@
   "LegalPage": {
     "title": "Legal notice",
     "updated": "Last updated: November 2026"
+  },
+  "RecommendationsPage": {
+    "title": "Recommendations",
+    "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
+    "intro": "What I watch, read, listen to and play. One month at a time, with what I loved and what I would skip.",
+    "latestMonth": "Latest month",
+    "previousMonths": "Previous months",
+    "category": {
+      "film": "Film",
+      "series": "Series",
+      "book": "Book",
+      "game": "Video game"
+    },
+    "verdict": {
+      "favorite": "Favorite",
+      "recommended": "Recommended",
+      "notRecommended": "Not recommended"
+    },
+    "count": {
+      "favorite": "{count, plural, one {# favorite} other {# favorites}}",
+      "recommended": "{count} recommended",
+      "notRecommended": "{count} not recommended"
+    },
+    "rating": "Rating: {rating, number} out of 5",
+    "coverAlt": "Cover of {title}",
+    "playlist": "Playlist of the month",
+    "listen": "Listen on Apple Music",
+    "recap": "{year} recap",
+    "topFilms": "Top films of the year",
+    "topFilmsMore": "Films {from} to {to}",
+    "catchUps": "Catch-ups",
+    "yearFavorites": {
+      "film": "Favorite films",
+      "book": "Favorite books",
+      "series": "Favorite series",
+      "game": "Favorite video games"
+    },
+    "empty": "The first picks are coming soon."
   },
   "NotFoundPage": {
     "title": "Page not found",
