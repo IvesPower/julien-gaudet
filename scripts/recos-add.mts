@@ -26,6 +26,7 @@ import {
 const usage = `Usage:
   pnpm recos:add <YYYY-MM> film <title|letterboxd-review-url> --creator <director> [--cover <image-url>]
   pnpm recos:add <YYYY-MM> book <isbn> --rating <n>
+    (edition unknown to Open Library: add --title --year --creator --url --cover)
   pnpm recos:add <YYYY-MM> series|game --title <fr> --year <n> --creator <s> --rating <n> --url <url> --cover <image-url> [--platform <s>]
   pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <image-url>
 Common: --favorite --note <fr> --note-en <en> --title-en <en> --id <kebab-case>
@@ -125,14 +126,22 @@ try {
     found = film ?? { category: "film", title: { fr: source } };
   } else if (category.data === "book") {
     if (!source) fail("A book needs its ISBN.");
-    const isbn = source.replaceAll("-", "");
-    const json: unknown = await (
-      await fetch(
-        `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`,
-        { signal: AbortSignal.timeout(20_000) },
-      )
-    ).json();
-    found = bookFromOpenLibrary(json, isbn);
+    // Open Library knows few French editions: with every detail given by hand,
+    // it is not asked.
+    const byHand =
+      flags.title && flags.year && flags.creator && flags.url && flags.cover;
+    if (byHand) {
+      found = { category: "book" };
+    } else {
+      const isbn = source.replaceAll("-", "");
+      const json: unknown = await (
+        await fetch(
+          `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`,
+          { signal: AbortSignal.timeout(20_000) },
+        )
+      ).json();
+      found = bookFromOpenLibrary(json, isbn);
+    }
   } else {
     found = { category: category.data };
   }

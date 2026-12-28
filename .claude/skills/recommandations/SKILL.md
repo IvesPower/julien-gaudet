@@ -23,6 +23,7 @@ Then run one command per work, from the repository root:
 | Film (rated on Letterboxd lately) | `pnpm recos:add <YYYY-MM> film "<title or review link>" --creator "<director>"` |
 | Film no longer in the feed (~10 last entries) | add `--cover <poster-url> --year <n> --rating <n> --url <letterboxd-url>` |
 | Book | `pnpm recos:add <YYYY-MM> book <isbn> --rating <n> [--title "<French title>"]` |
+| Book unknown to Open Library (most French editions) | add `--title "<French title>" --year <n> --creator "<author>" --url <page> --cover <image-url>` |
 | Series | `pnpm recos:add <YYYY-MM> series --title "<title>" --year <n> --creator "<creator>" --platform "<Apple TV+…>" --rating <n> --url <url> --cover <image-url>` |
 | Game | same as a series with `game`, `--creator "<studio>"`, `--platform "<PC, Switch…>"` |
 | Playlist | `pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <artwork-url>` |
@@ -31,7 +32,9 @@ Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<e
 
 - The film rating, year, poster and review link come from Julien's Letterboxd feed; the director does not: ask or look it up and say where it comes from.
 - A book: find the ISBN of the edition he read (ask, or look it up and confirm with him). Open Library gives the original title: pass `--title` with the French title when he read it in French.
-- A series or a game: propose a cover image URL (official artwork) and wait for his OK before running the command.
+- Whenever a cover URL is not given by the feed or Open Library: take official artwork (distributor, publisher), open the image to check it is the right work, show it to Julien and wait for his OK before running the command.
+- Babelio refuses automated reading (403): ask him for the rating of a book.
+- For a film out of the feed, the rating and his review are in `reviews.csv` of his Letterboxd export, when he has a recent one.
 - Ask only for what is missing, in one message.
 
 Once the month is written, show Julien the list (title, rating, verdict, favorite, sentence) and wait for his OK.

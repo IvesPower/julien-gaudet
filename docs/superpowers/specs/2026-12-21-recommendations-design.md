@@ -23,7 +23,7 @@ Julien accepte que la page ressemble à un blog (le document de conception exclu
   - **Coup de cœur** : choisi par Julien, indépendant de la note. Un coup de cœur est forcément recommandé (note > 2,5), le schéma le vérifie.
   - Un mois peut ne contenir que des déconseillés ; la page doit rester belle dans ce cas (pas de rangée de coups de cœur vide).
 - **Ancres** : chaque mois (`#2026-12`) et chaque année (`#2026`) ; un lien vers un mois replié ouvre ce mois.
-- **Le lot sort avec du vrai contenu** : décembre 2026, rempli avec Julien grâce au skill (son premier usage), et les récaps 2025 et 2026 tirés de son export. Les scénarios BDD tournent sur ce contenu, comme pour les autres pages. Sans aucun mois publié, la page affiche une phrase d'attente _(choix de Claude ; cas qui ne doit pas arriver en production)_.
+- **Le lot sort avec du vrai contenu** : novembre 2026 (mois terminé, choix de Julien du 28 décembre 2026), rempli avec Julien grâce au skill (son premier usage), et les récaps 2025 et 2026 tirés de son export. Les scénarios BDD tournent sur ce contenu, comme pour les autres pages. Sans aucun mois publié, la page affiche une phrase d'attente _(choix de Claude ; cas qui ne doit pas arriver en production)_.
 - **Mise à jour aidée** :
   - un script `pnpm recos:add` qui prépare une fiche et sa couverture (détail plus bas) ;
   - un script `pnpm recos:recap` qui lit les listes de l'export Letterboxd ;
