@@ -32,6 +32,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/projets/<slug>.<langue>.mdx` : un projet par slug, tous affichés sur `/projets` (pas de page par projet pour l'instant).
   - `content/conferences.json` : talks et leurs sessions, tous affichés sur `/conferences` avec une ancre par talk et par session (voir `docs/features/talks.md`).
   - `content/podcast.json` : présentation de Pizza Ananar ; les épisodes viennent du flux RSS, jamais du dépôt (voir `docs/features/podcast.md`).
+  - `content/recommandations/` : un fichier par mois (`AAAA-MM.json`) et un récap par année (`recap/AAAA.json`), couvertures dans `public/recommandations/` ; écrits par `pnpm recos:add` et `pnpm recos:recap`, ou par le skill `recommandations` (voir `docs/features/recommendations.md`).
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
   - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
@@ -59,6 +60,8 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 - `pnpm test:e2e` : scénarios Gherkin (`features/`) avec Playwright BDD et `axe`, contre `pnpm start` (lancer `pnpm build:e2e` avant). `PLAYWRIGHT_BASE_URL=<url>` les lance contre un site déployé, sans les scénarios `@fixture-feed`.
 - `pnpm check:static` : après `pnpm build`, échoue si une page de `app/[locale]/` n'est plus prérendue.
 - `pnpm photos:meta [--collection conferences] <dossier>` : synchronise un dossier d'originaux avec `public/photos/` et `content/photos.json` (galerie, par défaut) ou, avec `--collection conferences`, avec `public/conferences/` et `content/conference-photos.json`.
+- `pnpm recos:add <AAAA-MM> <film|book|series|game|playlist> …` : ajoute ou remplace une œuvre d'un mois et télécharge sa couverture.
+- `pnpm recos:recap <AAAA> <dossier-export-letterboxd>` : construit le récap d'une année.
 - `PODCAST_FEED_FILE=<chemin>` : variable d'environnement lue au build (pas au démarrage) ; le flux du podcast vient alors d'un fichier local au lieu du réseau. `pnpm build:e2e` la fixe sur `features/fixtures/podcast-feed.xml`, comme la CI.
 - `LETTERBOXD_FEED_FILE=<chemin>` : comme `PODCAST_FEED_FILE`, pour le flux Letterboxd de la 404 ; `pnpm build:e2e` la fixe sur `features/fixtures/letterboxd-feed.xml`, comme la CI.
 - `CONTACT_DRY_RUN=1` : variable d'environnement de test, lue à l'exécution ; le formulaire de contact n'envoie plus d'e-mail (ignorée quand `VERCEL_ENV=production`). `playwright.config.ts` la fixe pour le serveur de test ; les scénarios `@mail-dry-run` sont ignorés contre un site déployé, comme `@local-build` (robots fermé). Le formulaire réel lit `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` (voir `docs/features/contact.md`).

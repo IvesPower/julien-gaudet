@@ -28,7 +28,7 @@ Then run one command per work, from the repository root:
 | Game | same as a series with `game`, `--creator "<studio>"`, `--platform "<PC, Switch…>"` |
 | Playlist | `pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <artwork-url>` |
 
-Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work replaces it.
+Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work replaces it. `--cover` and `--poster` also take the path of a local file, for an image whose margins had to be trimmed.
 
 - The film rating, year, poster and review link come from Julien's Letterboxd feed; the director does not: ask or look it up and say where it comes from.
 - A book: find the ISBN of the edition he read (ask, or look it up and confirm with him). Open Library gives the original title: pass `--title` with the French title when he read it in French.

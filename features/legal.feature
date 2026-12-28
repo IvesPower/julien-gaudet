@@ -7,11 +7,12 @@ Feature: Legal notice
     And the page contains "Vercel Inc."
     And the page contains "<data>"
     And the page contains "Resend"
+    And the page contains "<covers>"
     And the page contains "<analytics>"
     And the page has a link to "mailto:julien.gaudet.iv@gmail.com"
     And the page has no accessibility violations
 
     Examples:
-      | path                 | heading          | data                 | analytics            |
-      | /fr/mentions-legales | Mentions légales | Données personnelles | Vercel Web Analytics |
-      | /en/legal-notice     | Legal notice     | Personal data        | Vercel Web Analytics |
+      | path                 | heading          | data                 | analytics            | covers |
+      | /fr/mentions-legales | Mentions légales | Données personnelles | Vercel Web Analytics | appartiennent à leurs ayants droit |
+      | /en/legal-notice     | Legal notice     | Personal data        | Vercel Web Analytics | belong to their rights holders |
