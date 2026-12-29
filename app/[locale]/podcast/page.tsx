@@ -108,10 +108,12 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
       )}
       <section className={styles.follow} aria-labelledby="podcast-follow">
         <div className={styles.inner}>
-          <h2 id="podcast-follow" className={styles.heading}>
-            {t("follow")}
-          </h2>
-          <FollowGrid follow={podcast.follow} />
+          <div className={styles.followCard}>
+            <h2 id="podcast-follow" className={styles.heading}>
+              {t("follow")}
+            </h2>
+            <FollowGrid follow={podcast.follow} />
+          </div>
           <EditingCard />
         </div>
       </section>

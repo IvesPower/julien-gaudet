@@ -24,6 +24,7 @@ Feature: Pizza Ananar page
     Then the film ranked 1 of "<season 2>" is "Independence Day"
     And the film ranked 23 of "<season 2>" is "Resident Evil"
     And every film of "<season 2>" has a rating
+    And the section "<season 2>" says "<whose>"
     And the recap "<season 1>" is not shown
     When I click the button "<previous>"
     Then the film ranked 1 of "<season 1>" is "Die Hard"
@@ -31,9 +32,9 @@ Feature: Pizza Ananar page
     And the URL hash is "#saison-1"
 
     Examples:
-      | path        | season 2 | season 1 | previous          |
-      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente |
-      | /en/podcast | Season 2 | Season 1 | Previous season   |
+      | path        | season 2 | season 1 | previous          | whose |
+      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente | C'est le top de Julien, pas celui de Franck. |
+      | /en/podcast | Season 2 | Season 1 | Previous season   | This is Julien's ranking, not Franck's. |
 
   Scenario Outline: The podcast page at <width> pixels
     Given the viewport is <width> pixels wide

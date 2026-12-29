@@ -210,7 +210,7 @@
     "logoAlt": "Pizza Ananar, un podcast cinéma",
     "seasonsTitle": "Le top de la saison",
     "seasonName": "Saison {season}",
-    "seasonsIntro": "Tous les films de la saison, du meilleur au pire.",
+    "seasonsIntro": "Tous les films de la saison, du meilleur au pire. C'est le top de Julien, pas celui de Franck.",
     "seasonWheel": {
       "label": "Saison",
       "newer": "Saison suivante",
