@@ -29,12 +29,13 @@ Feature: Recommendations page
     Then the list "<profiles>" has a link "Letterboxd" to "https://letterboxd.com/IvesPower/"
     And the list "<profiles>" has a link "Babelio" to "https://www.babelio.com/monprofil.php?id_user=2363700"
     And the list "<profiles>" has a link "Apple Music" to "https://music.apple.com/profile/julien441"
+    And the section "<profiles>" says "<words>"
     And the list "<profiles>" closes the page
 
     Examples:
-      | path                | profiles    |
-      | /fr/recommandations | Mes profils |
-      | /en/recommendations | My profiles |
+      | path                | profiles    | words |
+      | /fr/recommandations | Mes profils | Si tu veux me suivre directement, voilà mes profils culturels |
+      | /en/recommendations | My profiles | If you want to follow me directly, here are my culture profiles |
 
   Scenario Outline: One year at a time, picked with the arrows
     When I open "<path>"

@@ -294,11 +294,7 @@ const seasonCoverSchema = recoCoverSchema.extend({
 /** `content/podcast-saisons/<n>.json`, written by `pnpm podcast:season`. */
 export const podcastSeasonSchema = z.strictObject({
   films: z
-    .array(
-      recapFilmSchema
-        .omit({ rating: true })
-        .extend({ cover: seasonCoverSchema.optional() }),
-    )
+    .array(recapFilmSchema.extend({ cover: seasonCoverSchema.optional() }))
     .min(1),
 });
 export type PodcastSeason = z.infer<typeof podcastSeasonSchema>;

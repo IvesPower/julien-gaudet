@@ -46,11 +46,12 @@ export async function getPodcastSeasons(
       );
       return {
         season: Number(season),
-        films: films.map(({ rank, title, year, url, cover }) => ({
+        films: films.map(({ rank, title, year, url, rating, cover }) => ({
           rank,
           title,
           year,
           url,
+          rating,
           cover: cover && {
             src: `/${cover.file}`,
             width: cover.width,

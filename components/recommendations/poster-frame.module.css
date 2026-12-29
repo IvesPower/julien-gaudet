@@ -1,34 +1,49 @@
-/* Every poster in the same 2:3 frame, whole: a blurred copy of the poster
-   fills what its own ratio leaves empty (mockup). */
+/* Every poster whole and centered in the same 2:3 frame. A faint blurred copy
+   behind it softens what its own ratio leaves empty, like a colored shadow. */
 .frame {
   position: relative;
-  display: block;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
   aspect-ratio: 2 / 3;
-  border-radius: 8px;
-  background: var(--color-text);
 }
 
-.fill,
-.image {
+.fill {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  border-radius: 8px;
+  opacity: 0.4;
+  filter: blur(10px);
 }
 
-.fill {
-  object-fit: cover;
-  filter: blur(18px) brightness(0.8);
-  transform: scale(1.2);
+/* Exactly the size of the poster: wide ones fill the width, tall ones the
+   height. */
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: box-shadow 220ms ease;
+}
+
+.wide {
+  composes: art;
+  width: 100%;
+}
+
+.tall {
+  composes: art;
+  height: 100%;
 }
 
 .image {
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-/* A gleam that crosses the poster when its card is under the mouse. */
-.frame::after {
+/* A faint gleam that crosses the poster when its card is under the mouse. */
+.art::after {
   position: absolute;
   inset: 0;
   background: var(--poster-gleam);
@@ -37,9 +52,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :hover > .frame::after,
-  article:hover .frame::after {
+  li:hover .art {
+    box-shadow: var(--shadow-poster-hover);
+  }
+
+  li:hover .art::after,
+  article:hover .art::after {
     transform: translateX(110%);
-    transition: transform 700ms var(--ease-out);
+    transition: transform 900ms var(--ease-out);
   }
 }

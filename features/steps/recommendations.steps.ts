@@ -302,3 +302,19 @@ Then(
     expect(await growth(page, poster(page, rank, recap))).toBeCloseTo(0, 1);
   },
 );
+
+Then(
+  "every film of {string} has a rating",
+  async ({ page }, season: string) => {
+    const films = region(page, season).locator("[data-rank]");
+    const rated = films.filter({ hasText: /sur 5|out of 5/ });
+    await expect(rated).toHaveCount(await films.count());
+  },
+);
+
+Then(
+  "the section {string} says {string}",
+  async ({ page }, name: string, words: string) => {
+    await expect(region(page, name)).toContainText(words);
+  },
+);

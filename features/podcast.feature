@@ -23,6 +23,7 @@ Feature: Pizza Ananar page
     When I open "<path>"
     Then the film ranked 1 of "<season 2>" is "Independence Day"
     And the film ranked 23 of "<season 2>" is "Resident Evil"
+    And every film of "<season 2>" has a rating
     And the recap "<season 1>" is not shown
     When I click the button "<previous>"
     Then the film ranked 1 of "<season 1>" is "Die Hard"

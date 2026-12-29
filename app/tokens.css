@@ -90,9 +90,9 @@
   /* Recommendations: gleam and shadows of a card or a poster under the mouse. */
   --poster-gleam: linear-gradient(
     105deg,
-    rgba(255, 255, 255, 0) 38%,
-    rgba(255, 255, 255, 0.38) 50%,
-    rgba(255, 255, 255, 0) 62%
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0) 70%
   );
   --shadow-card-hover: 0 14px 34px rgba(94, 74, 68, 0.18);
   --shadow-poster-hover: 0 18px 40px rgba(94, 74, 68, 0.35);

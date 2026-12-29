@@ -85,7 +85,7 @@ export default async function Page({
           ))}
         </PeriodExplorer>
       )}
-      <Profiles profile={profile} className={styles.block} />
+      <Profiles profile={profile} className={styles.profiles} />
     </div>
   );
 }

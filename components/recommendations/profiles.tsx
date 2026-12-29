@@ -31,10 +31,14 @@ export function Profiles({
   ] as const;
   if (links.every(({ url }) => !url)) return null;
   return (
-    <section className={className} aria-labelledby="my-profiles">
+    <section
+      className={`${styles.block} ${className ?? ""}`}
+      aria-labelledby="my-profiles"
+    >
       <h2 id="my-profiles" className={styles.heading}>
         {t("profiles")}
       </h2>
+      <p className={styles.text}>{t("profilesText")}</p>
       <ul className={styles.list} aria-labelledby="my-profiles">
         {links.map(
           ({ network, name, kind, url }) =>

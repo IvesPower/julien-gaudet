@@ -1,6 +1,6 @@
 // Writes the films of a Pizza Ananar season (content/podcast-saisons/<n>.json)
 // from the Letterboxd list "pizza-ananar-saison-<n>" of a data export, with
-// posters for the top 3.
+// Julien's ratings and posters for the top 3.
 // Usage: pnpm podcast:season <n> <export-folder> [--poster <rank>=<image> …]
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -13,7 +13,10 @@ import {
   expandHome,
   parsePosterFlags,
 } from "../lib/recommendations/export-options.ts";
-import { parseListExport } from "../lib/recommendations/letterboxd-export.ts";
+import {
+  parseListExport,
+  parseRatings,
+} from "../lib/recommendations/letterboxd-export.ts";
 import { slugify } from "../lib/recommendations/sources.ts";
 import { type PodcastSeason, podcastSeasonSchema } from "../lib/schemas.ts";
 
@@ -42,6 +45,9 @@ try {
       "utf8",
     ),
   );
+  const ratings = parseRatings(
+    await readFile(join(expandHome(folder), "ratings.csv"), "utf8"),
+  );
   // Posters of the current file, by film link, kept on a new run.
   const previous = new Map(
     existsSync(seasonFile)
@@ -65,6 +71,8 @@ try {
           year,
           url,
         };
+        const rating = ratings.get(url);
+        if (rating !== undefined) film.rating = rating;
         if (position > POSTERS) return film;
         const source = posters.get(position);
         if (source) {

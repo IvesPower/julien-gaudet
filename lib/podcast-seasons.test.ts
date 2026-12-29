@@ -10,6 +10,7 @@ const film = (rank: number) => ({
   title: `Film ${rank}`,
   year: 1996,
   url: `https://boxd.it/${rank}`,
+  rating: 4.5,
 });
 
 async function setup(files: Record<string, unknown>): Promise<string> {
@@ -32,7 +33,10 @@ describe("getPodcastSeasons", () => {
     });
     const seasons = await getPodcastSeasons(dir);
     expect(seasons.map((s) => s.season)).toEqual([10, 2, 1]);
-    expect(seasons[2]?.films[1]?.title).toBe("Film 2");
+    expect(seasons[2]?.films[1]).toMatchObject({
+      title: "Film 2",
+      rating: 4.5,
+    });
   });
 
   it("is empty without a season file", async () => {

@@ -225,6 +225,7 @@
     "title": "Recommendations",
     "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
     "profiles": "My profiles",
+    "profilesText": "If you want to follow me directly, here are my culture profiles: Letterboxd for films, Babelio for books, Apple Music for music, of course!",
     "networks": {
       "letterboxd": "Films",
       "babelio": "Books and comics",

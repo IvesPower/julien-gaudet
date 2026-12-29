@@ -5,6 +5,7 @@
       "title": "Die Hard",
       "year": 1988,
       "url": "https://boxd.it/2a7u",
+      "rating": 4,
       "cover": {
         "file": "podcast/saison-1/die-hard.webp",
         "width": 438,
@@ -16,6 +17,7 @@
       "title": "Demolition Man",
       "year": 1993,
       "url": "https://boxd.it/1XVm",
+      "rating": 3.5,
       "cover": {
         "file": "podcast/saison-1/demolition-man.webp",
         "width": 299,
@@ -27,6 +29,7 @@
       "title": "Jingle All the Way",
       "year": 1996,
       "url": "https://boxd.it/1Z58",
+      "rating": 3.5,
       "cover": {
         "file": "podcast/saison-1/jingle-all-the-way.webp",
         "width": 438,
@@ -37,85 +40,99 @@
       "rank": 4,
       "title": "Transformers",
       "year": 2007,
-      "url": "https://boxd.it/280c"
+      "url": "https://boxd.it/280c",
+      "rating": 3.5
     },
     {
       "rank": 5,
       "title": "Now You See Me",
       "year": 2013,
-      "url": "https://boxd.it/2Bsu"
+      "url": "https://boxd.it/2Bsu",
+      "rating": 3.5
     },
     {
       "rank": 6,
       "title": "Small Soldiers",
       "year": 1998,
-      "url": "https://boxd.it/1TzQ"
+      "url": "https://boxd.it/1TzQ",
+      "rating": 3.5
     },
     {
       "rank": 7,
       "title": "Wild Wild West",
       "year": 1999,
-      "url": "https://boxd.it/205y"
+      "url": "https://boxd.it/205y",
+      "rating": 3
     },
     {
       "rank": 8,
       "title": "Taken",
       "year": 2008,
-      "url": "https://boxd.it/1ZXa"
+      "url": "https://boxd.it/1ZXa",
+      "rating": 3
     },
     {
       "rank": 9,
       "title": "Fast & Furious",
       "year": 2009,
-      "url": "https://boxd.it/1Pnm"
+      "url": "https://boxd.it/1Pnm",
+      "rating": 2.5
     },
     {
       "rank": 10,
       "title": "Superman Returns",
       "year": 2006,
-      "url": "https://boxd.it/28J2"
+      "url": "https://boxd.it/28J2",
+      "rating": 2.5
     },
     {
       "rank": 11,
       "title": "Jurassic World",
       "year": 2015,
-      "url": "https://boxd.it/4n0g"
+      "url": "https://boxd.it/4n0g",
+      "rating": 2
     },
     {
       "rank": 12,
       "title": "Final Destination",
       "year": 2000,
-      "url": "https://boxd.it/1YrC"
+      "url": "https://boxd.it/1YrC",
+      "rating": 2
     },
     {
       "rank": 13,
       "title": "I Know What You Did Last Summer",
       "year": 1997,
-      "url": "https://boxd.it/2588"
+      "url": "https://boxd.it/2588",
+      "rating": 2
     },
     {
       "rank": 14,
       "title": "The Running Man",
       "year": 1987,
-      "url": "https://boxd.it/29q6"
+      "url": "https://boxd.it/29q6",
+      "rating": 2
     },
     {
       "rank": 15,
       "title": "Fantastic Four",
       "year": 2005,
-      "url": "https://boxd.it/1XVw"
+      "url": "https://boxd.it/1XVw",
+      "rating": 2
     },
     {
       "rank": 16,
       "title": "Batman Forever",
       "year": 1995,
-      "url": "https://boxd.it/2ara"
+      "url": "https://boxd.it/2ara",
+      "rating": 1.5
     },
     {
       "rank": 17,
       "title": "Eragon",
       "year": 2006,
-      "url": "https://boxd.it/26Fs"
+      "url": "https://boxd.it/26Fs",
+      "rating": 0.5
     }
   ]
 }

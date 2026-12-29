@@ -1,11 +1,22 @@
-/* Links to Julien's profiles, closing the page (mockup). */
+/* Links to Julien's profiles, on a colored card closing the page. */
+.block {
+  composes: clayAccent from "../ui/materials.module.css";
+  padding: 32px;
+}
+
 .heading {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-family: var(--font-heading-stack);
-  font-size: 28px;
+  font-size: clamp(26px, 3vw, 40px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: var(--tracking-heading);
+}
+
+.text {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  font-size: 18px;
 }
 
 .list {
@@ -18,19 +29,26 @@
 }
 
 .link {
-  composes: glass from "../ui/materials.module.css";
   display: flex;
   align-items: center;
   gap: 12px;
   box-sizing: border-box;
   min-height: 56px;
   padding: 8px 18px 8px 14px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.25;
   text-decoration: none;
+  transition: background-color var(--duration-base);
+}
+
+.link:focus-visible {
+  outline-color: var(--color-white);
 }
 
 .link:hover {
+  background: var(--color-white);
   color: var(--color-text);
 }
 
@@ -47,4 +65,10 @@
 .kind {
   color: var(--color-text-muted);
   font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .block {
+    padding: 24px;
+  }
 }
