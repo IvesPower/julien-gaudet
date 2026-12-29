@@ -59,7 +59,7 @@ export function YearRecap({
   locale: AppLocale;
 }) {
   const t = useTranslations("RecommendationsPage");
-  const { year, topFilms, catchUps, filmFavorites, favorites } = recap;
+  const { topFilms, catchUps, filmFavorites, favorites } = recap;
   const posters = topFilms?.slice(0, POSTERS) ?? [];
   const more = topFilms?.slice(POSTERS) ?? [];
   const lists = [
@@ -69,14 +69,7 @@ export function YearRecap({
     ["game", favorites.game],
   ] as const;
   return (
-    <section
-      id={year}
-      className={styles.recap}
-      aria-labelledby={`recap-${year}`}
-    >
-      <h2 id={`recap-${year}`} className={styles.heading}>
-        {t("recap", { year })}
-      </h2>
+    <>
       {posters.length > 0 && (
         <>
           <h3 className={styles.subheading}>{t("topFilms")}</h3>
@@ -102,12 +95,14 @@ export function YearRecap({
                     {film.rank}
                   </span>
                 </div>
-                <ExternalLink href={film.url} className={styles.filmTitle}>
-                  {film.title}
-                </ExternalLink>
-                {film.rating !== undefined && (
-                  <RatingStars rating={film.rating} />
-                )}
+                <div>
+                  <ExternalLink href={film.url} className={styles.filmTitle}>
+                    {film.title}
+                  </ExternalLink>
+                  {film.rating !== undefined && (
+                    <RatingStars rating={film.rating} />
+                  )}
+                </div>
               </li>
             ))}
           </ol>
@@ -141,6 +136,6 @@ export function YearRecap({
             </div>
           ),
       )}
-    </section>
+    </>
   );
 }

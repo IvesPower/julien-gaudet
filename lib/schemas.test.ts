@@ -172,6 +172,16 @@ describe("profileSchema", () => {
     );
   });
 
+  it.each([
+    ["babelio", "https://www.babelio.com/monprofil.php?id_user=1"],
+    ["appleMusic", "https://music.apple.com/profile/someone"],
+  ])("accepts a %s profile on its own site only", (key, url) => {
+    expect(profileSchema.safeParse({ ...base, [key]: url }).success).toBe(true);
+    expect(rejects(profileSchema)({ ...base, [key]: "https://a.com/x" })).toBe(
+      true,
+    );
+  });
+
   it("accepts the profile", () => {
     expect(
       profileSchema.safeParse({

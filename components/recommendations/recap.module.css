@@ -1,19 +1,4 @@
 /* Recap of a year: ranked posters, then plain lists. */
-.recap {
-  margin-top: 72px;
-  padding-top: 32px;
-  border-top: 1px solid var(--color-line);
-}
-
-.heading {
-  margin: 0;
-  font-family: var(--font-heading-stack);
-  font-size: clamp(32px, 4vw, 56px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-heading);
-}
-
 .subheading {
   margin: 32px 0 16px;
   font-family: var(--font-heading-stack);
@@ -24,38 +9,42 @@
 .posters {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 28px 20px;
+  gap: 0 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Posters differ a little in ratio: whole, standing on the same line. */
+/* Posters differ a little in ratio. Each one is whole and fills its column;
+   the posters of a row stand on the same line. */
+.posters li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding-bottom: 28px;
+}
+
+/* Wraps the poster exactly: the rank number holds on to its corner. */
 .poster {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 2 / 3;
+  align-self: end;
   margin-bottom: 10px;
 }
 
 .poster img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  max-height: 100%;
   border-radius: 8px;
 }
 
 .noPoster {
   display: flex;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
   align-items: flex-end;
+  box-sizing: border-box;
+  aspect-ratio: 2 / 3;
   padding: 14px;
+  border-radius: 8px;
   background: var(--color-text);
   color: var(--color-white);
   font-family: var(--font-heading-stack);
@@ -89,7 +78,7 @@
 }
 
 .more {
-  margin-top: 28px;
+  margin-top: 0;
 }
 
 .more summary {
@@ -122,6 +111,7 @@
 
 @media (max-width: 760px) {
   .posters {
+    grid-template-rows: auto auto;
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 150px;

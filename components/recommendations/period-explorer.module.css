@@ -1,0 +1,126 @@
+/* A heading whose month or year turns like a wheel (mockup). */
+.heading {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin-bottom: 20px;
+}
+
+.panelHeading {
+  composes: heading;
+  margin-bottom: 24px;
+}
+
+.period {
+  /* On a phone, the month goes to the next line whole. */
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wheel {
+  --row: 1.25em;
+
+  box-sizing: border-box;
+  height: calc(var(--row) * 2.1);
+  padding: calc(var(--row) * 0.55) 0.08em;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  font-family: var(--font-heading-stack);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  cursor: ns-resize;
+  /* The neighbours fade out above and below. */
+  mask-image: linear-gradient(
+    transparent,
+    var(--color-text) 34%,
+    var(--color-text) 66%,
+    transparent
+  );
+}
+
+/* The mask would cut an outline around the wheel: ring its row instead. */
+.wheel:focus-visible {
+  outline: 0;
+}
+
+.wheel:focus-visible .row[data-current] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  line-height: 1;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  opacity: 0.7;
+  transition: opacity var(--duration-base);
+}
+
+.row[data-current] {
+  opacity: 1;
+}
+
+.arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arrow {
+  composes: glass from "../ui/materials.module.css";
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The longest month and its arrows on the narrowest phones. */
+@media (max-width: 360px) {
+  .wheel {
+    font-size: 27px;
+  }
+}

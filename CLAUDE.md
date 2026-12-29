@@ -36,7 +36,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
   - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
-  - `content/profile.json` : métier (`jobTitle`) et employeur (`worksFor`) pour les données `Person` et les images de partage, liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil), `instagram` (lien sur `/photo` et l'accueil) et `letterboxd` (pseudo, film de la 404), facultatifs : un lien n'apparaît que s'il est renseigné.
+  - `content/profile.json` : métier (`jobTitle`) et employeur (`worksFor`) pour les données `Person` et les images de partage, liens LinkedIn et GitHub, `email` (contact des mentions légales), `sessionize` (lien sur `/conferences` et l'accueil), `instagram` (lien sur `/photo` et l'accueil), `letterboxd` (pseudo, film de la 404 et profil sur `/recommandations`), `babelio` et `appleMusic` (profils sur `/recommandations`), facultatifs : un lien n'apparaît que s'il est renseigné.
 - `messages/fr.json`, `messages/en.json` : textes d'interface (`next-intl`).
 - `app/[locale]/actions.ts` : Server Action `sendContact` du formulaire de contact.
 - `lib/contact.ts` : validation, anti-spam et construction de l'e-mail du formulaire ; `lib/contact-sender.ts` : envoi par Resend (voir `docs/features/contact.md`).

@@ -217,8 +217,24 @@
     "title": "Recommendations",
     "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
     "intro": "What I watch, read, listen to and play. One month at a time, with what I loved and what I would skip.",
-    "latestMonth": "Latest month",
-    "previousMonths": "Previous months",
+    "profiles": "My profiles",
+    "networks": {
+      "letterboxd": "Films",
+      "babelio": "Books and comics",
+      "appleMusic": "Playlists"
+    },
+    "monthsTitle": "My picks",
+    "monthWheel": {
+      "label": "Month",
+      "newer": "Next month",
+      "older": "Previous month"
+    },
+    "yearsTitle": "My recap",
+    "yearWheel": {
+      "label": "Year",
+      "newer": "Next year",
+      "older": "Previous year"
+    },
     "category": {
       "film": "Film",
       "series": "Series",
@@ -230,14 +246,10 @@
       "recommended": "Recommended",
       "notRecommended": "Not recommended"
     },
-    "count": {
-      "favorite": "{count, plural, one {# favorite} other {# favorites}}",
-      "recommended": "{count} recommended",
-      "notRecommended": "{count} not recommended"
-    },
     "rating": "Rating: {rating, number} out of 5",
     "coverAlt": "Cover of {title}",
-    "playlist": "Playlist of the month",
+    "playlistTag": "Playlist",
+    "playlist": "The {month} playlist",
     "listen": "Listen on Apple Music",
     "recap": "{year} recap",
     "topFilms": "Top films of the year",

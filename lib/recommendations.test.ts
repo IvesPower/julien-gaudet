@@ -97,11 +97,6 @@ describe("getRecommendations", () => {
       ["c", "not-recommended"],
     ]);
     expect(month?.favorites[0]?.verdict).toBe("favorite");
-    expect(month?.counts).toEqual({
-      favorite: 1,
-      recommended: 1,
-      notRecommended: 1,
-    });
   });
 
   it("keeps a month of disappointments without favorites", async () => {

@@ -93,6 +93,9 @@ export const profileSchema = z.strictObject({
     .string()
     .regex(/^[A-Za-z0-9_]+$/, "expected a Letterboxd username")
     .optional(),
+  /** Profiles linked from the recommendations, shown only when given. */
+  babelio: z.url({ hostname: /^(www\.)?babelio\.com$/ }).optional(),
+  appleMusic: z.url({ hostname: /^music\.apple\.com$/ }).optional(),
 });
 export type Profile = z.infer<typeof profileSchema>;
 

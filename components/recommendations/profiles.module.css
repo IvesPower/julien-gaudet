@@ -1,0 +1,47 @@
+/* Links to Julien's profiles, under the intro (mockup). */
+.label {
+  margin: 28px 0 10px;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  composes: glass from "../ui/materials.module.css";
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 8px 18px 8px 14px;
+  color: var(--color-text);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.link svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.name {
+  display: block;
+  font-weight: 500;
+}
+
+.kind {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}

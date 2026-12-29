@@ -4,6 +4,7 @@ import { ExternalLink } from "@/components/ui/external-link";
 import type { AppLocale } from "@/i18n/routing";
 import { langAttr } from "@/lib/lang-attr";
 import type { ResolvedRecoItem, RecoVerdict } from "@/lib/recommendations";
+import { KindTag } from "./kind-tag";
 import { RatingStars } from "./rating-stars";
 import styles from "./picks.module.css";
 
@@ -44,7 +45,7 @@ export function PickCard({
         sizes={favorite ? "(max-width: 760px) 90vw, 280px" : "96px"}
       />
       <div className={styles.body}>
-        <p className={styles.category}>{t(`category.${item.category}`)}</p>
+        <KindTag kind={item.category}>{t(`category.${item.category}`)}</KindTag>
         <h3
           id={headingId}
           className={styles.title}

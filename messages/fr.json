@@ -217,8 +217,24 @@
     "title": "Recommandations",
     "description": "Les films, livres, séries, jeux et playlists de Julien Gaudet, mois par mois : ses coups de cœur et ce qu'il déconseille.",
     "intro": "Ce que je regarde, lis, écoute et joue. Un mois à la fois, avec ce que j'ai adoré et ce que je déconseille.",
-    "latestMonth": "Le dernier mois",
-    "previousMonths": "Les mois précédents",
+    "profiles": "Mes profils",
+    "networks": {
+      "letterboxd": "Films",
+      "babelio": "Livres et BD",
+      "appleMusic": "Playlists"
+    },
+    "monthsTitle": "Mes recos",
+    "monthWheel": {
+      "label": "Mois",
+      "newer": "Mois suivant",
+      "older": "Mois précédent"
+    },
+    "yearsTitle": "Mon récap",
+    "yearWheel": {
+      "label": "Année",
+      "newer": "Année suivante",
+      "older": "Année précédente"
+    },
     "category": {
       "film": "Film",
       "series": "Série",
@@ -230,14 +246,10 @@
       "recommended": "Recommandé",
       "notRecommended": "Déconseillé"
     },
-    "count": {
-      "favorite": "{count, plural, one {# coup de cœur} other {# coups de cœur}}",
-      "recommended": "{count, plural, one {# recommandé} other {# recommandés}}",
-      "notRecommended": "{count, plural, one {# déconseillé} other {# déconseillés}}"
-    },
     "rating": "Note : {rating, number} sur 5",
     "coverAlt": "Couverture de {title}",
-    "playlist": "Playlist du mois",
+    "playlistTag": "Playlist",
+    "playlist": "La playlist {vowel, select, true {d''{month}} other {de {month}}}",
     "listen": "Écouter sur Apple Music",
     "recap": "Récap {year}",
     "topFilms": "Top films de l'année",

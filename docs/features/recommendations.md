@@ -1,6 +1,6 @@
 # Recommandations
 
-La page `/recommandations` (`/fr/recommandations`, `/en/recommendations`) montre ce que Julien regarde, lit, écoute et joue : le dernier mois publié, les mois précédents repliés, puis un récap par année. Tout vient de `content/recommandations/` ; ajouter un mois ne touche pas au code.
+La page `/recommandations` (`/fr/recommandations`, `/en/recommendations`) montre ce que Julien regarde, lit, écoute et joue : ses profils, un mois de recommandations, puis le récap d'une année. Le mois et l'année se choisissent en faisant défiler la fin du titre, comme une roulette. Tout vient de `content/recommandations/` ; ajouter un mois ne touche pas au code.
 
 Le plus simple est de donner les œuvres à Claude : le skill du projet [`recommandations`](../../.claude/skills/recommandations/SKILL.md) lance les commandes ci-dessous et demande ce qui manque.
 
@@ -27,7 +27,15 @@ Une œuvre (`items`) :
 
 **Le verdict est calculé** : coup de cœur si `favorite`, recommandé au-dessus de 2,5, déconseillé à 2,5 ou moins. Un mois sans coup de cœur est valable.
 
-Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres et la playlist. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur. Chaque mois et chaque année a son ancre (`#2026-11`, `#2026`) ; l'ancre d'un mois replié l'ouvre.
+Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres, et la playlist en vinyle sur toute la largeur. Un tag (icône et couleur) distingue films, livres, séries et jeux. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur. Chaque mois et chaque année a son ancre (`#2026-11`, `#2026`) ; elle règle la roulette sur ce mois ou cette année.
+
+## La roulette
+
+[`period-explorer.tsx`](../../components/recommendations/period-explorer.tsx) affiche un seul mois (« Mes recos Novembre 2026 ») et une seule année (« Mon récap 2026 ») à la fois. On tourne à la molette, au doigt, avec les flèches à l'écran ou au clavier (↑ plus récent, ↓ plus ancien, Début, Fin), et l'URL suit. Sans JavaScript, tous les mois et toutes les années restent sur la page. **Avec un seul mois ou une seule année, il n'y a pas de roulette**, seulement le titre.
+
+## Les profils
+
+Sous l'intro, les liens viennent de `content/profile.json` : `letterboxd` (pseudo), `babelio` et `appleMusic` (adresse complète du profil). Un lien n'apparaît que s'il est renseigné.
 
 ## Commandes
 

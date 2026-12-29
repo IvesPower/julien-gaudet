@@ -1,8 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { MonthPicks } from "@/components/recommendations/month-picks";
-import { OpenHashDetails } from "@/components/recommendations/open-hash-details";
+import {
+  PeriodExplorer,
+  PeriodPanel,
+} from "@/components/recommendations/period-explorer";
+import { Profiles } from "@/components/recommendations/profiles";
 import { YearRecap } from "@/components/recommendations/year-recap";
-import { ExternalLink } from "@/components/ui/external-link";
 import { getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { formatMonth } from "@/lib/month-label";
@@ -25,76 +28,62 @@ export default async function Page({
     getRecommendations(locale),
     getProfile(),
   ]);
-  const [latest, ...previous] = months;
+  const wheel = (key: "monthWheel" | "yearWheel") => ({
+    label: t(`${key}.label`),
+    newer: t(`${key}.newer`),
+    older: t(`${key}.older`),
+  });
 
   return (
     <div className={styles.page}>
-      <div className={styles.head}>
-        <div>
-          <h1 className={styles.title}>{t("title")}</h1>
-          <p className={styles.intro}>{t("intro")}</p>
-        </div>
-        {profile.letterboxd && (
-          <ExternalLink
-            href={`https://letterboxd.com/${profile.letterboxd}/`}
-            className={styles.profile}
-          >
-            Letterboxd
-          </ExternalLink>
-        )}
-      </div>
-      {latest ? (
-        <section id={latest.month} aria-labelledby="latest-month">
-          <p className={styles.kicker}>{t("latestMonth")}</p>
-          <h2 id="latest-month" className={styles.heading}>
-            {formatMonth(latest.month, locale)}
-          </h2>
-          <MonthPicks month={latest} locale={locale} />
-        </section>
-      ) : (
-        <p>{t("empty")}</p>
-      )}
-      {previous.length > 0 && (
-        <section className={styles.previous} aria-labelledby="previous-months">
-          <h2 id="previous-months" className={styles.heading}>
-            {t("previousMonths")}
-          </h2>
-          {previous.map((month) => (
-            <details
+      <h1 className={styles.title}>{t("title")}</h1>
+      <p className={styles.intro}>{t("intro")}</p>
+      <Profiles profile={profile} />
+      {months.length > 0 ? (
+        <PeriodExplorer
+          className={styles.block}
+          title={t("monthsTitle")}
+          labels={wheel("monthWheel")}
+          periods={months.map(({ month }) => ({
+            id: month,
+            label: formatMonth(month, locale),
+          }))}
+        >
+          {months.map((month) => (
+            <PeriodPanel
               key={month.month}
               id={month.month}
-              className={styles.folded}
+              name={formatMonth(month.month, locale)}
+              title={t("monthsTitle")}
+              label={formatMonth(month.month, locale)}
             >
-              <summary>
-                <span className={styles.monthName}>
-                  {formatMonth(month.month, locale)}
-                </span>{" "}
-                <span className={styles.summary}>
-                  {[
-                    month.counts.favorite > 0 &&
-                      t("count.favorite", { count: month.counts.favorite }),
-                    month.counts.recommended > 0 &&
-                      t("count.recommended", {
-                        count: month.counts.recommended,
-                      }),
-                    month.counts.notRecommended > 0 &&
-                      t("count.notRecommended", {
-                        count: month.counts.notRecommended,
-                      }),
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              </summary>
               <MonthPicks month={month} locale={locale} />
-            </details>
+            </PeriodPanel>
           ))}
-          <OpenHashDetails />
-        </section>
+        </PeriodExplorer>
+      ) : (
+        <p className={styles.block}>{t("empty")}</p>
       )}
-      {years.map((recap) => (
-        <YearRecap key={recap.year} recap={recap} locale={locale} />
-      ))}
+      {years.length > 0 && (
+        <PeriodExplorer
+          className={`${styles.block} ${styles.recaps}`}
+          title={t("yearsTitle")}
+          labels={wheel("yearWheel")}
+          periods={years.map(({ year }) => ({ id: year, label: year }))}
+        >
+          {years.map((recap) => (
+            <PeriodPanel
+              key={recap.year}
+              id={recap.year}
+              name={t("recap", { year: recap.year })}
+              title={t("yearsTitle")}
+              label={recap.year}
+            >
+              <YearRecap recap={recap} locale={locale} />
+            </PeriodPanel>
+          ))}
+        </PeriodExplorer>
+      )}
     </div>
   );
 }

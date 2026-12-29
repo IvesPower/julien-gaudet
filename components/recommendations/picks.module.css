@@ -58,8 +58,7 @@
   font-size: 18px;
 }
 
-.pick,
-.playlist {
+.pick {
   display: grid;
   grid-template-columns: 96px 1fr;
   align-items: start;
@@ -67,20 +66,6 @@
   padding: 14px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-}
-
-.playlist {
-  composes: clayAccent from "../ui/materials.module.css";
-  align-items: center;
-  border: 0;
-}
-
-.playlist a {
-  color: var(--color-white);
-}
-
-.playlist a:focus-visible {
-  outline-color: var(--color-white);
 }
 
 .cover {
@@ -97,12 +82,6 @@
 
 .body p {
   margin: 0;
-}
-
-.category {
-  color: var(--color-text-muted);
-  font-size: 13px;
-  font-weight: 500;
 }
 
 .title {

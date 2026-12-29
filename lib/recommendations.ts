@@ -51,7 +51,6 @@ export type ResolvedRecoMonth = {
   favorites: ResolvedRecoItem[];
   others: ResolvedRecoItem[];
   playlist?: { url: string; cover: ResolvedCover };
-  counts: { favorite: number; recommended: number; notRecommended: number };
 };
 
 export type ResolvedRecapFilm = {
@@ -173,8 +172,6 @@ function resolveItem(item: RecoItem, locale: AppLocale): ResolvedRecoItem {
 
 function resolveMonth(raw: RawMonth, locale: AppLocale): ResolvedRecoMonth {
   const items = raw.data.items.map((item) => resolveItem(item, locale));
-  const count = (verdict: RecoVerdict) =>
-    items.filter((i) => i.verdict === verdict).length;
   return {
     month: raw.month,
     favorites: items.filter((i) => i.verdict === "favorite"),
@@ -182,11 +179,6 @@ function resolveMonth(raw: RawMonth, locale: AppLocale): ResolvedRecoMonth {
     playlist: raw.data.playlist && {
       url: raw.data.playlist.url,
       cover: coverOf(raw.data.playlist.cover),
-    },
-    counts: {
-      favorite: count("favorite"),
-      recommended: count("recommended"),
-      notRecommended: count("not-recommended"),
     },
   };
 }

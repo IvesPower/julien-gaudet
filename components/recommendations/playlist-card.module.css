@@ -1,0 +1,99 @@
+/* Playlist of the month: a record sliding out of its sleeve (mockup). */
+.card {
+  composes: clayAccent from "../ui/materials.module.css";
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 20px;
+  padding: 32px;
+}
+
+.record {
+  --sleeve: 220px;
+
+  position: relative;
+  flex: none;
+  width: calc(var(--sleeve) * 1.5);
+  height: var(--sleeve);
+}
+
+.sleeve {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--sleeve);
+  height: var(--sleeve);
+  border-radius: 8px;
+}
+
+.disc {
+  position: absolute;
+  top: 3%;
+  left: 35%;
+  height: 94%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      var(--color-bg) 0 4%,
+      var(--color-surface) 4.5% 17%,
+      transparent 17.5%
+    ),
+    repeating-radial-gradient(
+      circle,
+      transparent 0 3px,
+      var(--glass-dark-bg) 3px 4px
+    ),
+    var(--color-text);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .disc {
+    transform: translateX(12px) rotate(50deg);
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+}
+
+.listen {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-base);
+}
+
+.listen:hover {
+  background: var(--color-white);
+}
+
+.listen:focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (max-width: 760px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .record {
+    --sleeve: 180px;
+  }
+}
