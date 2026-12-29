@@ -108,5 +108,6 @@ Feature: Recommendations page
 
     Examples:
       | width |
+      | 320   |
       | 390   |
       | 1440  |

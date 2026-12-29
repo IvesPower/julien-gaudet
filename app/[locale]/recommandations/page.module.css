@@ -8,7 +8,8 @@
 .title {
   margin: 0;
   font-family: var(--font-heading-stack);
-  font-size: clamp(40px, 5vw, 64px);
+  /* One long word: it has to fit the narrowest phones. */
+  font-size: clamp(min(40px, 11vw), 5vw, 64px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: var(--tracking-heading);
