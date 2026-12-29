@@ -1,0 +1,26 @@
+/* Recommendations page (mockup A "Vitrine"). */
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 4px 80px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  /* One long word: it has to fit the narrowest phones. */
+  font-size: clamp(min(40px, 11vw), 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+}
+
+.block {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-line);
+}
+
+.profiles {
+  margin-top: 72px;
+}

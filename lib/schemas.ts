@@ -93,6 +93,9 @@ export const profileSchema = z.strictObject({
     .string()
     .regex(/^[A-Za-z0-9_]+$/, "expected a Letterboxd username")
     .optional(),
+  /** Profiles linked from the recommendations, shown only when given. */
+  babelio: z.url({ hostname: /^(www\.)?babelio\.com$/ }).optional(),
+  appleMusic: z.url({ hostname: /^music\.apple\.com$/ }).optional(),
 });
 export type Profile = z.infer<typeof profileSchema>;
 
@@ -189,6 +192,112 @@ export const lastFilmSchema = z.strictObject({
   posterUrl: z.url().optional(),
 });
 export type LastFilm = z.infer<typeof lastFilmSchema>;
+
+export const recoCategorySchema = z.enum(["film", "series", "book", "game"]);
+export type RecoCategory = z.infer<typeof recoCategorySchema>;
+
+/** A cover written by `pnpm recos:add` or `pnpm recos:recap` under `public/`. */
+export const recoCoverSchema = z.strictObject({
+  file: z
+    .string()
+    .regex(
+      /^recommandations\/(\d{4}-(0[1-9]|1[0-2])|recap\/\d{4})\/[a-z0-9]+(-[a-z0-9]+)*\.webp$/,
+      "expected recommandations/<YYYY-MM or recap/YYYY>/<id>.webp",
+    ),
+  width: z.int().positive(),
+  height: z.int().positive(),
+});
+export type RecoCover = z.infer<typeof recoCoverSchema>;
+
+/** Out of 5, by half stars. */
+export const recoRatingSchema = z.number().min(0.5).max(5).multipleOf(0.5);
+
+export const recoItemSchema = z
+  .strictObject({
+    id: z.string().regex(slug, "expected a kebab-case id"),
+    category: recoCategorySchema,
+    title: localizedTextSchema,
+    year: z.int(),
+    /** Director, author or studio. */
+    creator: nonEmpty,
+    /** Where a series or a game is found, e.g. "Apple TV+". */
+    platform: nonEmpty.optional(),
+    rating: recoRatingSchema,
+    favorite: z.boolean().default(false),
+    /** Julien's one sentence. */
+    note: localizedTextSchema.optional(),
+    url: z.url(),
+    cover: recoCoverSchema,
+  })
+  .refine(({ favorite, rating }) => !favorite || rating > 2.5, {
+    message: "a favorite must be rated above 2.5",
+    path: ["favorite"],
+  });
+export type RecoItem = z.infer<typeof recoItemSchema>;
+
+/** One file of `content/recommandations/`, named by its month. */
+export const recoMonthSchema = z.strictObject({
+  playlist: z
+    .strictObject({
+      url: z.url().startsWith("https://music.apple.com/"),
+      cover: recoCoverSchema,
+    })
+    .optional(),
+  items: z.array(recoItemSchema).superRefine((items, ctx) => {
+    const seen = new Set<string>();
+    items.forEach(({ id }, index) => {
+      if (seen.has(id)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `duplicate item "${id}"`,
+          path: [index, "id"],
+        });
+      }
+      seen.add(id);
+    });
+  }),
+});
+export type RecoMonth = z.infer<typeof recoMonthSchema>;
+
+export const recoMonthFileSchema = z
+  .string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])\.json$/, "expected YYYY-MM.json");
+
+/** A film of a yearly Letterboxd list, in its rank. */
+export const recapFilmSchema = z.strictObject({
+  rank: z.int().positive(),
+  title: nonEmpty,
+  year: z.int(),
+  url: z.url(),
+  rating: recoRatingSchema.optional(),
+  cover: recoCoverSchema.optional(),
+});
+export type RecapFilm = z.infer<typeof recapFilmSchema>;
+
+/** `content/recommandations/recap/<YYYY>.json`, written by `pnpm recos:recap`. */
+export const recapSchema = z.strictObject({
+  topFilms: z.array(recapFilmSchema),
+  catchUps: z.array(recapFilmSchema),
+});
+export type Recap = z.infer<typeof recapSchema>;
+
+/** A poster of a podcast season, under `public/podcast/`. */
+const seasonCoverSchema = recoCoverSchema.extend({
+  file: z
+    .string()
+    .regex(
+      /^podcast\/saison-[1-9]\d*\/[a-z0-9]+(-[a-z0-9]+)*\.webp$/,
+      "expected podcast/saison-<n>/<title>.webp",
+    ),
+});
+
+/** `content/podcast-saisons/<n>.json`, written by `pnpm podcast:season`. */
+export const podcastSeasonSchema = z.strictObject({
+  films: z
+    .array(recapFilmSchema.extend({ cover: seasonCoverSchema.optional() }))
+    .min(1),
+});
+export type PodcastSeason = z.infer<typeof podcastSeasonSchema>;
 
 export const talkFormatSchema = z.enum([
   "talk",
@@ -313,6 +422,7 @@ export const homeSectionSchema = z.enum([
   "projects",
   "photo",
   "podcast",
+  "recommendations",
 ]);
 export type HomeSection = z.infer<typeof homeSectionSchema>;
 

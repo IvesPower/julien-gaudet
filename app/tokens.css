@@ -87,6 +87,15 @@
   --shadow-poster:
     inset 4px 4px 10px rgba(255, 255, 255, 0.16),
     inset -6px -6px 14px rgba(20, 20, 20, 0.3);
+  /* Recommendations: gleam and shadows of a card or a poster under the mouse. */
+  --poster-gleam: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  --shadow-card-hover: 0 14px 34px rgba(94, 74, 68, 0.18);
+  --shadow-poster-hover: 0 18px 40px rgba(94, 74, 68, 0.35);
   /* Experience timeline (mockup): selected rail item, logo tile shadow,
      tag chips on the dark panel. */
   --rail-item-bg-current: rgba(255, 255, 255, 0.6);

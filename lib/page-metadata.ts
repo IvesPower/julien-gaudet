@@ -14,6 +14,7 @@ export type PageNamespace =
   | "PhotoPage"
   | "TalksPage"
   | "PodcastPage"
+  | "RecommendationsPage"
   | "LegalPage";
 
 /**

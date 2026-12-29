@@ -1,0 +1,129 @@
+{
+  "playlist": {
+    "url": "https://music.apple.com/fr/playlist/november26/pl.u-ZmbllpWuVoYe5XB",
+    "cover": {
+      "file": "recommandations/2026-11/playlist.webp",
+      "width": 600,
+      "height": 600
+    }
+  },
+  "items": [
+    {
+      "id": "club-kid",
+      "category": "film",
+      "title": { "fr": "Club Kid", "en": "Club Kid" },
+      "year": 2026,
+      "creator": "Jordan Firstman",
+      "rating": 4,
+      "favorite": true,
+      "note": {
+        "fr": "C’est drôle et touchant, le genre de film qui fait du bien."
+      },
+      "url": "https://letterboxd.com/ivespower/film/club-kid/",
+      "cover": {
+        "file": "recommandations/2026-11/club-kid.webp",
+        "width": 405,
+        "height": 600
+      }
+    },
+    {
+      "id": "le-sommet-des-dieux-tome-2",
+      "category": "book",
+      "title": {
+        "fr": "Le Sommet des dieux, tome 2",
+        "en": "The Summit of the Gods, Vol. 2"
+      },
+      "year": 2010,
+      "creator": "Jirô Taniguchi et Baku Yumemakura",
+      "rating": 5,
+      "favorite": false,
+      "note": {
+        "fr": "C’est si subtil, diablement intelligent et étonnamment profond."
+      },
+      "url": "https://www.babelio.com/livres/Taniguchi-Le-Sommet-des-dieux-tome-2/7407/critiques/5476851",
+      "cover": {
+        "file": "recommandations/2026-11/le-sommet-des-dieux-tome-2.webp",
+        "width": 424,
+        "height": 600
+      }
+    },
+    {
+      "id": "wayward-pines-tome-2-rebellion",
+      "category": "book",
+      "title": {
+        "fr": "Wayward Pines, tome 2 : Rébellion",
+        "en": "Wayward (Wayward Pines, Book 2)"
+      },
+      "year": 2024,
+      "creator": "Blake Crouch",
+      "rating": 4,
+      "favorite": false,
+      "note": {
+        "fr": "C’est honnêtement bien plus intéressant que le premier volet."
+      },
+      "url": "https://www.babelio.com/livres/Crouch-Wayward-Pines-tome-2--Rebellion/786161/critiques/5529397",
+      "cover": {
+        "file": "recommandations/2026-11/wayward-pines-tome-2-rebellion.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "midsommar",
+      "category": "film",
+      "title": { "fr": "Midsommar", "en": "Midsommar" },
+      "year": 2019,
+      "creator": "Ari Aster",
+      "rating": 3.5,
+      "favorite": false,
+      "note": {
+        "fr": "C’est dérangeant comme il faut. Une belle découverte d’Halloween !"
+      },
+      "url": "https://letterboxd.com/ivespower/film/midsommar/",
+      "cover": {
+        "file": "recommandations/2026-11/midsommar.webp",
+        "width": 405,
+        "height": 600
+      }
+    },
+    {
+      "id": "hope",
+      "category": "film",
+      "title": { "fr": "Hope", "en": "Hope" },
+      "year": 2026,
+      "creator": "Na Hong-jin",
+      "rating": 2.5,
+      "favorite": false,
+      "note": {
+        "fr": "C’est comme avoir une chanson de 10 min avec 15 super refrains : au bout d’un moment, c’est un peu l’indigestion."
+      },
+      "url": "https://letterboxd.com/ivespower/film/hope-2026/",
+      "cover": {
+        "file": "recommandations/2026-11/hope.webp",
+        "width": 405,
+        "height": 600
+      }
+    },
+    {
+      "id": "absolute-batman-tome-3",
+      "category": "book",
+      "title": {
+        "fr": "Absolute Batman, tome 3",
+        "en": "Absolute Batman, Vol. 3"
+      },
+      "year": 2026,
+      "creator": "Scott Snyder et Nick Dragotta",
+      "rating": 2,
+      "favorite": false,
+      "note": {
+        "fr": "C’est clairement juste un épisode de remplissage qui sert à introduire des personnages et des intrigues qui serviront plus tard."
+      },
+      "url": "https://www.babelio.com/livres/Snyder-Absolute-Batman-tome-3/2067316/critiques/5514282",
+      "cover": {
+        "file": "recommandations/2026-11/absolute-batman-tome-3.webp",
+        "width": 388,
+        "height": 600
+      }
+    }
+  ]
+}

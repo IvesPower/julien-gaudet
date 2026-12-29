@@ -4,7 +4,7 @@ import { ExternalLink } from "@/components/ui/external-link";
 import styles from "./follow-grid.module.css";
 
 /**
- * Where to follow the show: one glass card per network. The handle is part
+ * Where to follow the show: one card per network. The handle is part
  * of the link's name, so two cards of the same network stay distinct.
  */
 export function FollowGrid({ follow }: { follow: ResolvedPodcast["follow"] }) {

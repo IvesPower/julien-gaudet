@@ -31,14 +31,19 @@ Feature: Home page
       | Parcours : ouvrir la page     | /fr/parcours    |
       | Conférences : ouvrir la page  | /fr/conferences |
       | Projets : ouvrir la page      | /fr/projets     |
-      | Photo : ouvrir la page        | /fr/photo       |
       | Pizza Ananar : ouvrir la page | /fr/podcast     |
+      | Recommandations : ouvrir la page | /fr/recommandations |
+
+  Scenario: The poster furthest from the first one comes with the arrow
+    When I open "/fr"
+    And I click the button "Affiche suivante"
+    Then the section "Par où commencer ?" has a link "Photo : ouvrir la page" to "/fr/photo"
 
   Scenario: The posters loop in both directions
     When I open "/fr"
     Then the current poster is "Parcours : ouvrir la page"
     When I click the button "Affiche précédente"
-    Then the current poster is "Pizza Ananar : ouvrir la page"
+    Then the current poster is "Recommandations : ouvrir la page"
     When I click the button "Affiche suivante" 2 more times
     Then the current poster is "Conférences : ouvrir la page"
     And the button "Affiche précédente" is enabled
@@ -55,7 +60,7 @@ Feature: Home page
     Then the current poster casts no drop shadow
 
   Scenario: Posters without JavaScript
-    Then without JavaScript "/en" lists 5 posters and no button "Next poster"
+    Then without JavaScript "/en" lists 6 posters and no button "Next poster"
 
   Scenario: The posters fit a phone
     Given the viewport is 375 pixels wide
@@ -89,7 +94,7 @@ Feature: Home page
   Scenario: The keyboard keeps its place on the arrows
     When I open "/fr"
     And I focus the button "Affiche suivante"
-    And I press "Enter" 5 times
+    And I press "Enter" 6 times
     Then the focused element is the button "Affiche suivante"
     And the current poster is "Parcours : ouvrir la page"
 

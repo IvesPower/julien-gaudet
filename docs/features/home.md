@@ -19,14 +19,14 @@ Les libellés d'interface (flèches, « Découvrir », « À venir », bloc cont
 
 Une affiche :
 
-- `section` : `experience`, `talks`, `projects`, `photo` ou `podcast`. Elle fixe le lien (`/parcours`, `/conferences`, `/projets`, `/photo`, `/podcast`) et l'icône.
+- `section` : `experience`, `talks`, `projects`, `photo`, `podcast` ou `recommendations`. Elle fixe le lien (`/parcours`, `/conferences`, `/projets`, `/photo`, `/podcast`, `/recommandations`) et l'icône.
 - `kicker`, `title`, `description`, `cta` : textes localisés.
 - `image` (facultatif), au choix :
   - une photo existante : `{ "collection": "photos", "id": "market-vendor-bulbs" }` ou `{ "collection": "conferences", "id": "devlille-2026-1" }`. Un id inconnu fait échouer le build (`home.json: posters.N.image: unknown photo`) ;
   - un fichier propre à l'accueil ou au podcast : `{ "file": "home/experience.jpg", "width": 2000, "height": 1500 }`, servi depuis `public/home/` ou `public/podcast/`.
 - `fit` : `cover` (l'image remplit l'affiche et peut être recadrée : c'est une illustration de section, décision du 30 novembre 2026) ou `contain` (logo entier, fondu sur le fond clair).
 
-L'affiche `projects` n'a pas d'image : elle affiche les noms des projets lus dans `content/projets/`.
+L'affiche `projects` n'a pas d'image : elle affiche les noms des projets lus dans `content/projets/`. L'affiche `recommendations` non plus : elle montre en éventail quatre couvertures du dernier mois (voir [`recommendations.md`](recommendations.md)).
 
 Les images d'affiche sont décoratives (`alt=""`) : le lien est nommé par le titre (« Photo : ouvrir la page »).
 

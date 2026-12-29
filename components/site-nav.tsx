@@ -9,6 +9,7 @@ const sections = [
   { href: "/projets", key: "projects" },
   { href: "/photo", key: "photo" },
   { href: "/podcast", key: "podcast" },
+  { href: "/recommandations", key: "recommendations" },
 ] as const satisfies ReadonlyArray<{ href: StaticPathname; key: string }>;
 
 /**

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
 import { z } from "zod";
-import { lastFilmSchema, type LastFilm } from "@/lib/schemas";
+import { lastFilmSchema, type LastFilm } from "./schemas.ts";
 
 // Must match images.remotePatterns in next.config.ts, or the image optimizer
 // refuses the poster.
@@ -44,12 +44,10 @@ function posterOf(descriptionHtml: string): string | undefined {
   }
 }
 
-/**
- * The first rated entry of a Letterboxd feed. Lists and unrated diary entries
- * have no `letterboxd:memberRating` and are skipped. Throws on invalid XML or
- * when the chosen entry is invalid.
- */
-export function parseLastFilm(xml: string): LastFilm | undefined {
+type FeedItem = z.infer<typeof itemSchema>;
+
+/** The entries of a feed that carry a rating: lists and unrated diary entries have none. */
+function ratedItems(xml: string): FeedItem[] {
   const { item: rawItems } = feedSchema.parse(parser.parse(xml)).rss.channel;
   const items =
     rawItems === undefined
@@ -57,8 +55,10 @@ export function parseLastFilm(xml: string): LastFilm | undefined {
       : Array.isArray(rawItems)
         ? rawItems
         : [rawItems];
-  const item = items.find((i) => asText(i["letterboxd:memberRating"]) !== "");
-  if (!item) return undefined;
+  return items.filter((i) => asText(i["letterboxd:memberRating"]) !== "");
+}
+
+function filmOf(item: FeedItem): LastFilm {
   return lastFilmSchema.parse({
     title: asText(item["letterboxd:filmTitle"]),
     year: Number(asText(item["letterboxd:filmYear"])),
@@ -67,6 +67,20 @@ export function parseLastFilm(xml: string): LastFilm | undefined {
     reviewUrl: asText(item.link),
     posterUrl: posterOf(asText(item.description)),
   });
+}
+
+/**
+ * The first rated entry of a Letterboxd feed. Throws on invalid XML or when
+ * that entry is invalid; later entries are not read.
+ */
+export function parseLastFilm(xml: string): LastFilm | undefined {
+  const [item] = ratedItems(xml);
+  return item && filmOf(item);
+}
+
+/** Every rated entry of a Letterboxd feed, in feed order. Throws on any invalid one. */
+export function parseRatedFilms(xml: string): LastFilm[] {
+  return ratedItems(xml).map(filmOf);
 }
 
 /** Above 2.5 out of 5, the film is recommended. */

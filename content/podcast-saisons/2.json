@@ -1,0 +1,180 @@
+{
+  "films": [
+    {
+      "rank": 1,
+      "title": "Independence Day",
+      "year": 1996,
+      "url": "https://boxd.it/2a1w",
+      "rating": 4,
+      "cover": {
+        "file": "podcast/saison-2/independence-day.webp",
+        "width": 438,
+        "height": 600
+      }
+    },
+    {
+      "rank": 2,
+      "title": "Quatre Garçons pleins d'avenir",
+      "year": 1997,
+      "url": "https://boxd.it/2mPy",
+      "rating": 4,
+      "cover": {
+        "file": "podcast/saison-2/quatre-garcons-pleins-d-avenir.webp",
+        "width": 437,
+        "height": 600
+      }
+    },
+    {
+      "rank": 3,
+      "title": "Toy Story",
+      "year": 1995,
+      "url": "https://boxd.it/29qA",
+      "rating": 4,
+      "cover": {
+        "file": "podcast/saison-2/toy-story.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "rank": 4,
+      "title": "Spider-Man",
+      "year": 2002,
+      "url": "https://boxd.it/2a8i",
+      "rating": 3.5
+    },
+    {
+      "rank": 5,
+      "title": "Asterix & Obelix: Mission Cleopatra",
+      "year": 2002,
+      "url": "https://boxd.it/268o",
+      "rating": 3.5
+    },
+    {
+      "rank": 6,
+      "title": "American Pie",
+      "year": 1999,
+      "url": "https://boxd.it/27qy",
+      "rating": 3.5
+    },
+    {
+      "rank": 7,
+      "title": "The Avengers",
+      "year": 2012,
+      "url": "https://boxd.it/1xFW",
+      "rating": 3
+    },
+    {
+      "rank": 8,
+      "title": "Taxi",
+      "year": 1998,
+      "url": "https://boxd.it/26UM",
+      "rating": 3
+    },
+    {
+      "rank": 9,
+      "title": "The Devil Wears Prada",
+      "year": 2006,
+      "url": "https://boxd.it/2awE",
+      "rating": 3
+    },
+    {
+      "rank": 10,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "url": "https://boxd.it/28vE",
+      "rating": 3
+    },
+    {
+      "rank": 11,
+      "title": "2 Fast 2 Furious",
+      "year": 2003,
+      "url": "https://boxd.it/2a4g",
+      "rating": 2.5
+    },
+    {
+      "rank": 12,
+      "title": "Equilibrium",
+      "year": 2002,
+      "url": "https://boxd.it/211s",
+      "rating": 2.5
+    },
+    {
+      "rank": 13,
+      "title": "The Visitors",
+      "year": 1993,
+      "url": "https://boxd.it/1TeI",
+      "rating": 2.5
+    },
+    {
+      "rank": 14,
+      "title": "Scream",
+      "year": 1996,
+      "url": "https://boxd.it/24EC",
+      "rating": 2
+    },
+    {
+      "rank": 15,
+      "title": "Next",
+      "year": 2007,
+      "url": "https://boxd.it/28bY",
+      "rating": 2
+    },
+    {
+      "rank": 16,
+      "title": "Wedding Crashers",
+      "year": 2005,
+      "url": "https://boxd.it/1Yte",
+      "rating": 2
+    },
+    {
+      "rank": 17,
+      "title": "Mission: Impossible II",
+      "year": 2000,
+      "url": "https://boxd.it/29cS",
+      "rating": 2
+    },
+    {
+      "rank": 18,
+      "title": "Scary Movie",
+      "year": 2000,
+      "url": "https://boxd.it/24CG",
+      "rating": 2
+    },
+    {
+      "rank": 19,
+      "title": "Space Jam",
+      "year": 1996,
+      "url": "https://boxd.it/26YO",
+      "rating": 2
+    },
+    {
+      "rank": 20,
+      "title": "Shaolin Soccer",
+      "year": 2001,
+      "url": "https://boxd.it/1T86",
+      "rating": 2
+    },
+    {
+      "rank": 21,
+      "title": "Street Fighter",
+      "year": 1994,
+      "url": "https://boxd.it/1ThW",
+      "rating": 1.5
+    },
+    {
+      "rank": 22,
+      "title": "Mortal Kombat",
+      "year": 1995,
+      "url": "https://boxd.it/1YZY",
+      "rating": 0.5
+    },
+    {
+      "rank": 23,
+      "title": "Resident Evil",
+      "year": 2002,
+      "url": "https://boxd.it/28z2",
+      "rating": 0.5
+    }
+  ]
+}

@@ -14,7 +14,10 @@
     "test": "vitest run",
     "test:e2e": "bddgen && playwright test",
     "photos:meta": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/photos-meta.mts",
-    "check:static": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-static.mts"
+    "check:static": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-static.mts",
+    "podcast:season": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/podcast-season.mts",
+    "recos:add": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/recos-add.mts",
+    "recos:recap": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/recos-recap.mts"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

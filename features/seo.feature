@@ -53,5 +53,7 @@ Feature: Search and sharing
       | /en/talks            |
       | /fr/podcast          |
       | /en/podcast          |
+      | /fr/recommandations |
+      | /en/recommendations |
       | /fr/mentions-legales |
       | /en/legal-notice     |

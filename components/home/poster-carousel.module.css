@@ -115,6 +115,10 @@
   color: var(--color-text);
 }
 
+.poster[data-section="recommendations"] {
+  background: var(--color-accent);
+}
+
 .cover {
   position: absolute;
   inset: 0;
@@ -137,6 +141,41 @@
   height: 48%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+/* The covers of the latest month, whole, fanned with the favorite in front. */
+.fan {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.fan img {
+  position: absolute;
+  top: 19%;
+  left: 29.5%;
+  width: 41%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--shadow-org-tile);
+  transform-origin: 50% 130%;
+}
+
+.fan img:nth-child(1) {
+  z-index: 1;
+  transform: rotate(-6deg);
+}
+
+.fan img:nth-child(2) {
+  transform: rotate(9deg);
+}
+
+.fan img:nth-child(3) {
+  transform: rotate(21deg);
+}
+
+.fan img:nth-child(4) {
+  transform: rotate(-21deg);
 }
 
 .scrim {
@@ -237,6 +276,12 @@
   transform: none;
 }
 
+/* The dark glass would turn the terracotta behind it bright red. */
+.poster[data-section="recommendations"] .chip {
+  backdrop-filter: none;
+}
+
+.poster[data-section="recommendations"] .panel,
 .poster[data-section="podcast"] .panel {
   background: var(--poster-panel-accent-bg);
 }

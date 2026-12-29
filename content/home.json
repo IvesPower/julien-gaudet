@@ -72,6 +72,17 @@
         "height": 883
       },
       "fit": "contain"
+    },
+    {
+      "section": "recommendations",
+      "kicker": { "fr": "Sur mon canapé", "en": "On my couch" },
+      "title": { "fr": "Recommandations", "en": "Recommendations" },
+      "description": {
+        "fr": "Films, livres, séries, jeux et playlists : mes coups de cœur du mois, et ce que je déconseille.",
+        "en": "Films, books, series, games and playlists: my favorites of the month, and what I would skip."
+      },
+      "cta": { "fr": "Voir les recos", "en": "See the picks" },
+      "fit": "cover"
     }
   ]
 }

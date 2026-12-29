@@ -11,6 +11,7 @@
     "photo": "Photo",
     "talks": "Conférences",
     "podcast": "Podcast",
+    "recommendations": "Recos",
     "legal": "Mentions légales",
     "monogram": "Julien Gaudet, accueil",
     "contact": "Contact",
@@ -206,11 +207,69 @@
     "editing": "Les coulisses du montage",
     "editingText": "podcleaner-clips et podcleaner-editor sont nés pour ce podcast.",
     "avatarMicAlt": "Julien en pâte à modeler, au micro de Pizza Ananar",
-    "logoAlt": "Pizza Ananar, un podcast cinéma"
+    "logoAlt": "Pizza Ananar, un podcast cinéma",
+    "seasonsTitle": "Le top de la saison",
+    "seasonName": "Saison {season}",
+    "seasonsIntro": "Tous les films de la saison, du meilleur au pire. C'est le top de Julien, pas celui de Franck.",
+    "seasonWheel": {
+      "label": "Saison",
+      "newer": "Saison suivante",
+      "older": "Saison précédente"
+    }
   },
   "LegalPage": {
     "title": "Mentions légales",
     "updated": "Dernière mise à jour : novembre 2026"
+  },
+  "RecommendationsPage": {
+    "title": "Recommandations",
+    "description": "Les films, livres, séries, jeux et playlists de Julien Gaudet, mois par mois : ses coups de cœur et ce qu'il déconseille.",
+    "profiles": "Mes profils",
+    "profilesText": "Si tu veux me suivre directement, voilà mes profils culturels : Letterboxd pour les films, Babelio pour les livres, Apple Music pour la musique of course !",
+    "networks": {
+      "letterboxd": "Films",
+      "babelio": "Livres et BD",
+      "appleMusic": "Playlists"
+    },
+    "monthsTitle": "Mes recos",
+    "monthWheel": {
+      "label": "Mois",
+      "newer": "Mois suivant",
+      "older": "Mois précédent"
+    },
+    "yearsTitle": "Mon récap",
+    "yearWheel": {
+      "label": "Année",
+      "newer": "Année suivante",
+      "older": "Année précédente"
+    },
+    "category": {
+      "film": "Film",
+      "series": "Série",
+      "book": "Livre",
+      "game": "Jeu vidéo"
+    },
+    "verdict": {
+      "favorite": "Coup de cœur",
+      "recommended": "Recommandé",
+      "notRecommended": "Déconseillé"
+    },
+    "rating": "Note : {rating, number} sur 5",
+    "coverAlt": "Couverture de {title}",
+    "playlistTag": "Playlist",
+    "playlist": "La playlist {vowel, select, true {d''{month}} other {de {month}}}",
+    "listen": "Écouter sur Apple Music",
+    "recap": "Récap {year}",
+    "topFilms": "Top films de l'année",
+    "topFilmsMore": "Les films {from} à {to}",
+    "catchUps": "Rattrapages",
+    "yearFavorites": {
+      "film": "Coups de cœur films",
+      "book": "Coups de cœur livres",
+      "series": "Coups de cœur séries",
+      "game": "Coups de cœur jeux vidéo"
+    },
+    "empty": "Les premières recommandations arrivent bientôt."
   },
   "NotFoundPage": {
     "title": "Page introuvable",

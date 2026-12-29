@@ -1,0 +1,39 @@
+/* Recap of a year: headings and plain lists around the ranked films. */
+.subheading {
+  margin: 32px 0 16px;
+  font-family: var(--font-heading-stack);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.more {
+  margin-top: 32px;
+}
+
+.more summary {
+  width: fit-content;
+  color: var(--color-accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.list {
+  margin: 0;
+  padding-left: 28px;
+  columns: 3 280px;
+  column-gap: 40px;
+}
+
+.more .list {
+  margin-top: 16px;
+}
+
+.list li {
+  padding: 4px 0;
+  break-inside: avoid;
+}
+
+.year {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}

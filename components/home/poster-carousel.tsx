@@ -45,6 +45,21 @@ function PosterCard({
       <span className={styles.chip} aria-hidden="true">
         <PosterIcon section={poster.section} />
       </span>
+      {poster.covers ? (
+        <span className={styles.fan} aria-hidden="true">
+          {poster.covers.map((cover) => (
+            <Image
+              key={cover.src}
+              src={cover.src}
+              width={cover.width}
+              height={cover.height}
+              alt=""
+              sizes="140px"
+              draggable={false}
+            />
+          ))}
+        </span>
+      ) : null}
       {poster.projectNames ? (
         <span className={styles.body} aria-hidden="true">
           {poster.projectNames.join("\n")}

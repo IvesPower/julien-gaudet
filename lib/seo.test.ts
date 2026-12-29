@@ -6,7 +6,7 @@ const site = new URL("https://julien-gaudet.fr");
 describe("sitemapEntries", () => {
   it("lists every page in both languages", () => {
     const urls = sitemapEntries(site).map((entry) => entry.url);
-    expect(urls).toHaveLength(14);
+    expect(urls).toHaveLength(16);
     expect(urls).toContain("https://julien-gaudet.fr/fr");
     expect(urls).toContain("https://julien-gaudet.fr/en/talks");
     expect(urls).toContain("https://julien-gaudet.fr/en/legal-notice");

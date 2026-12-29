@@ -1,6 +1,6 @@
 # Podcast
 
-La page `/podcast` présente Pizza Ananar. La présentation vient de `content/podcast.json`, les derniers épisodes viennent du flux RSS.
+La page `/podcast` présente Pizza Ananar. La présentation vient de `content/podcast.json`, les derniers épisodes du flux RSS, et le top des saisons de `content/podcast-saisons/`.
 
 ## Mise en page
 
@@ -8,9 +8,10 @@ D'après la maquette « Podcast » :
 
 - **Premier écran** : l'avatar de Julien au micro (`public/avatars/mic.webp`, texte alternatif dans `messages/*.json`), le sur-titre « Un podcast cinéma avec Franck et Julien », l'accroche (`tagline`) comme titre de la page, la présentation (`intro`) et les boutons d'écoute. La première plateforme de `listen` est mise en avant (bouton rouille) et sert aussi au lien « Tous les épisodes ».
 - **Derniers épisodes** : bande rosée avec le logo (`public/podcast/pizza-ananar.webp`), une ligne par épisode (date courte, durée, titre, extrait, bouton « Écouter »). Titres et extraits restent marqués en français sur la page anglaise.
-- **Nous suivre** : une carte par réseau de `follow`, puis une carte vers la page Projets.
+- **Le top de la saison** : une saison à la fois, choisie avec la même roulette que la page Recommandations (voir [`recommendations.md`](recommendations.md)). Le top 3 en podium, puis les autres films en liste, avec les notes de Julien. Une phrase précise que c'est son classement, pas celui de Franck. Chaque saison a son ancre (`#saison-2`).
+- **Nous suivre** : sur une carte rouille, une case par réseau de `follow` ; en dessous, une carte vers la page Projets.
 
-Aucun JavaScript côté navigateur : la page est entièrement rendue au build.
+Seule la roulette des saisons utilise du JavaScript ; sans lui, toutes les saisons restent sur la page.
 
 ## `content/podcast.json`
 
@@ -23,6 +24,16 @@ Validé par `podcastSchema` dans [`lib/schemas.ts`](../../lib/schemas.ts) :
 - `follow` : réseaux (`instagram`, `twitch`, `tiktok`, `letterboxd`, `linktree`), avec `handle` et `url`.
 
 Les libellés des plateformes et des réseaux viennent de `messages/*.json`.
+
+## Le top d'une saison
+
+Un fichier par saison, `content/podcast-saisons/<n>.json`, validé par `podcastSeasonSchema` et lu par [`lib/podcast-seasons.ts`](../../lib/podcast-seasons.ts). Il est écrit depuis la liste Letterboxd `pizza-ananar-saison-<n>` d'un export de données décompressé, avec les notes de `ratings.csv` :
+
+```bash
+pnpm podcast:season 3 ~/Desktop/letterboxd-export --poster 1=<image>
+```
+
+Seul le top 3 a une affiche, donnée avec `--poster <rang>=<URL ou fichier>` et enregistrée dans `public/podcast/saison-<n>/`. Sans affiche, un bloc sombre porte le titre. Relancer la commande garde les affiches déjà choisies. Une nouvelle saison ne demande aucun changement de code.
 
 ## D'où viennent les épisodes
 

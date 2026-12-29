@@ -11,6 +11,7 @@
     "photo": "Photo",
     "talks": "Talks",
     "podcast": "Podcast",
+    "recommendations": "Picks",
     "legal": "Legal notice",
     "monogram": "Julien Gaudet, home",
     "contact": "Contact",
@@ -206,11 +207,69 @@
     "editing": "Behind the edit",
     "editingText": "podcleaner-clips and podcleaner-editor were built for this podcast.",
     "avatarMicAlt": "Clay Julien at the Pizza Ananar mic",
-    "logoAlt": "Pizza Ananar, a film podcast"
+    "logoAlt": "Pizza Ananar, a film podcast",
+    "seasonsTitle": "The top of season",
+    "seasonName": "Season {season}",
+    "seasonsIntro": "Every film of the season, from best to worst. This is Julien's ranking, not Franck's.",
+    "seasonWheel": {
+      "label": "Season",
+      "newer": "Next season",
+      "older": "Previous season"
+    }
   },
   "LegalPage": {
     "title": "Legal notice",
     "updated": "Last updated: November 2026"
+  },
+  "RecommendationsPage": {
+    "title": "Recommendations",
+    "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
+    "profiles": "My profiles",
+    "profilesText": "If you want to follow me directly, here are my culture profiles: Letterboxd for films, Babelio for books, Apple Music for music, of course!",
+    "networks": {
+      "letterboxd": "Films",
+      "babelio": "Books and comics",
+      "appleMusic": "Playlists"
+    },
+    "monthsTitle": "My picks",
+    "monthWheel": {
+      "label": "Month",
+      "newer": "Next month",
+      "older": "Previous month"
+    },
+    "yearsTitle": "My recap",
+    "yearWheel": {
+      "label": "Year",
+      "newer": "Next year",
+      "older": "Previous year"
+    },
+    "category": {
+      "film": "Film",
+      "series": "Series",
+      "book": "Book",
+      "game": "Video game"
+    },
+    "verdict": {
+      "favorite": "Favorite",
+      "recommended": "Recommended",
+      "notRecommended": "Not recommended"
+    },
+    "rating": "Rating: {rating, number} out of 5",
+    "coverAlt": "Cover of {title}",
+    "playlistTag": "Playlist",
+    "playlist": "The {month} playlist",
+    "listen": "Listen on Apple Music",
+    "recap": "{year} recap",
+    "topFilms": "Top films of the year",
+    "topFilmsMore": "Films {from} to {to}",
+    "catchUps": "Catch-ups",
+    "yearFavorites": {
+      "film": "Favorite films",
+      "book": "Favorite books",
+      "series": "Favorite series",
+      "game": "Favorite video games"
+    },
+    "empty": "The first picks are coming soon."
   },
   "NotFoundPage": {
     "title": "Page not found",

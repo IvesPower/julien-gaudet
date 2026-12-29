@@ -746,6 +746,22 @@ const hero = {
   intro: { fr: "Bonjour." },
 };
 
+const pick = (id: string, fields: Record<string, unknown> = {}) => ({
+  id,
+  category: "film",
+  title: { fr: id },
+  creator: "Someone",
+  year: 2026,
+  rating: 4,
+  url: "https://example.com/film",
+  cover: {
+    file: `recommandations/2026-11/${id}.webp`,
+    width: 400,
+    height: 600,
+  },
+  ...fields,
+});
+
 describe("getHome", () => {
   it("resolves the hero and posters in the given language", async () => {
     const { contentDir, publicDir } = await homeDirs({
@@ -834,6 +850,37 @@ describe("getHome", () => {
     );
   });
 
+  it("fans the covers of the latest month on the recommendations poster", async () => {
+    const home = {
+      hero,
+      posters: [poster("recommendations"), poster("photo")],
+    };
+    const { contentDir, publicDir } = await homeDirs(home);
+    const [empty] = (await getHome("fr", contentDir, publicDir)).posters;
+    expect(empty?.covers).toEqual([]);
+
+    await mkdir(path.join(contentDir, "recommandations"));
+    await writeFile(
+      path.join(contentDir, "recommandations", "2026-11.json"),
+      JSON.stringify({
+        items: [
+          pick("a"),
+          pick("b"),
+          pick("c"),
+          pick("d"),
+          pick("e", { favorite: true }),
+        ],
+      }),
+    );
+    const [recos, photoPoster] = (await getHome("fr", contentDir, publicDir))
+      .posters;
+    expect(recos?.href).toBe("/recommandations");
+    expect(recos?.covers?.map((cover) => cover.src)).toEqual(
+      ["e", "a", "b", "c"].map((id) => `/recommandations/2026-11/${id}.webp`),
+    );
+    expect(photoPoster?.covers).toBeUndefined();
+  });
+
   it("lists the project names on the projects poster", async () => {
     const { contentDir, publicDir } = await homeDirs({
       hero,
@@ -854,6 +901,7 @@ describe("getHome", () => {
         "projects",
         "photo",
         "podcast",
+        "recommendations",
       ]);
     }
   });

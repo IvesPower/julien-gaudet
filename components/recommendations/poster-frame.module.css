@@ -1,0 +1,64 @@
+/* Every poster whole and centered in the same 2:3 frame. A faint blurred copy
+   behind it softens what its own ratio leaves empty, like a colored shadow. */
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.4;
+  filter: blur(10px);
+}
+
+/* Exactly the size of the poster: wide ones fill the width, tall ones the
+   height. */
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: box-shadow 220ms ease;
+}
+
+.wide {
+  composes: art;
+  width: 100%;
+}
+
+.tall {
+  composes: art;
+  height: 100%;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A faint gleam that crosses the poster when its card is under the mouse. */
+.art::after {
+  position: absolute;
+  inset: 0;
+  background: var(--poster-gleam);
+  content: "";
+  transform: translateX(-110%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  li:hover .art {
+    box-shadow: var(--shadow-poster-hover);
+  }
+
+  li:hover .art::after,
+  article:hover .art::after {
+    transform: translateX(110%);
+    transition: transform 900ms var(--ease-out);
+  }
+}

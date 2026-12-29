@@ -54,8 +54,26 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+.seasons {
+  padding: 96px 4px 0;
+}
+
+.seasonIntro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.others {
+  margin-top: 40px;
+}
+
 .follow {
   padding: 96px 4px;
+}
+
+.followCard {
+  composes: clayAccent from "../../../components/ui/materials.module.css";
+  padding: 32px;
 }
 
 .follow .heading {
@@ -66,5 +84,13 @@
   .band,
   .follow {
     padding-block: 64px;
+  }
+
+  .followCard {
+    padding: 24px;
+  }
+
+  .seasons {
+    padding-top: 64px;
   }
 }

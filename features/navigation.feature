@@ -5,6 +5,10 @@ Feature: Site navigation
     When I open "/fr/projets"
     Then the link "Projets" is marked as the current page
 
+  Scenario: The recommendations are a section like the others
+    When I open "/fr/recommandations"
+    Then the link "Recos" is marked as the current page
+
   Scenario: The monogram leads home
     When I open "/en/talks"
     And I click the link "Julien Gaudet, home"
@@ -17,16 +21,23 @@ Feature: Site navigation
     When I focus the button "Menu"
     And I press "Enter"
     Then the link "Conférences" is visible
+    And the link "Recos" is visible
     And the link "Mentions légales" is visible
     And the page has no accessibility violations
     When I press "Escape"
     Then the link "Conférences" is not visible
     And the focused element is the button "Menu"
 
-  Scenario: The English bar fits just above the phone breakpoint
+  Scenario Outline: The bar fits just above the phone breakpoint in <lang>
     Given the viewport is 761 pixels wide
-    When I open "/en/experience"
+    When I open "<path>"
     Then the page does not scroll horizontally
+    And the header fits on one line inside the screen
+
+    Examples:
+      | lang    | path           |
+      | English | /en/experience |
+      | French  | /fr/parcours   |
 
   Scenario: An anchor lands below the floating header
     When I open "/fr/conferences#devlille-2026"

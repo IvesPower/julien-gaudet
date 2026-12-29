@@ -1,0 +1,41 @@
+/* Tag of a kind of work: one icon and one fill per kind (mockup). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 26px;
+  margin-bottom: 10px;
+  padding: 0 10px 0 8px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.film {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.book {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-white);
+}
+
+.series {
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.game {
+  color: var(--color-text);
+}
+
+/* On the rust card of the playlist. */
+.music {
+  color: var(--color-white);
+}
