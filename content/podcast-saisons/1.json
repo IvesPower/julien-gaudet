@@ -4,19 +4,34 @@
       "rank": 1,
       "title": "Die Hard",
       "year": 1988,
-      "url": "https://boxd.it/2a7u"
+      "url": "https://boxd.it/2a7u",
+      "cover": {
+        "file": "podcast/saison-1/die-hard.webp",
+        "width": 438,
+        "height": 600
+      }
     },
     {
       "rank": 2,
       "title": "Demolition Man",
       "year": 1993,
-      "url": "https://boxd.it/1XVm"
+      "url": "https://boxd.it/1XVm",
+      "cover": {
+        "file": "podcast/saison-1/demolition-man.webp",
+        "width": 299,
+        "height": 450
+      }
     },
     {
       "rank": 3,
       "title": "Jingle All the Way",
       "year": 1996,
-      "url": "https://boxd.it/1Z58"
+      "url": "https://boxd.it/1Z58",
+      "cover": {
+        "file": "podcast/saison-1/jingle-all-the-way.webp",
+        "width": 438,
+        "height": 600
+      }
     },
     {
       "rank": 4,

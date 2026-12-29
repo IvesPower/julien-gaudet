@@ -4,19 +4,34 @@
       "rank": 1,
       "title": "Independence Day",
       "year": 1996,
-      "url": "https://boxd.it/2a1w"
+      "url": "https://boxd.it/2a1w",
+      "cover": {
+        "file": "podcast/saison-2/independence-day.webp",
+        "width": 438,
+        "height": 600
+      }
     },
     {
       "rank": 2,
       "title": "Quatre Garçons pleins d'avenir",
       "year": 1997,
-      "url": "https://boxd.it/2mPy"
+      "url": "https://boxd.it/2mPy",
+      "cover": {
+        "file": "podcast/saison-2/quatre-garcons-pleins-d-avenir.webp",
+        "width": 437,
+        "height": 600
+      }
     },
     {
       "rank": 3,
       "title": "Toy Story",
       "year": 1995,
-      "url": "https://boxd.it/29qA"
+      "url": "https://boxd.it/29qA",
+      "cover": {
+        "file": "podcast/saison-2/toy-story.webp",
+        "width": 400,
+        "height": 600
+      }
     },
     {
       "rank": 4,

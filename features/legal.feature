@@ -14,5 +14,5 @@ Feature: Legal notice
 
     Examples:
       | path                 | heading          | data                 | analytics            | covers |
-      | /fr/mentions-legales | Mentions légales | Données personnelles | Vercel Web Analytics | appartiennent à leurs ayants droit |
-      | /en/legal-notice     | Legal notice     | Personal data        | Vercel Web Analytics | belong to their rights holders |
+      | /fr/mentions-legales | Mentions légales | Données personnelles | Vercel Web Analytics | des pages Recommandations et Podcast appartiennent à leurs ayants droit |
+      | /en/legal-notice     | Legal notice     | Personal data        | Vercel Web Analytics | on the Recommendations and Podcast pages belong to their rights holders |
