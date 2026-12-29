@@ -1,8 +1,11 @@
-/* Links to Julien's profiles, under the intro (mockup). */
-.label {
-  margin: 28px 0 10px;
-  color: var(--color-accent);
+/* Links to Julien's profiles, closing the page (mockup). */
+.heading {
+  margin: 0 0 16px;
+  font-family: var(--font-heading-stack);
+  font-size: 28px;
   font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
 }
 
 .list {

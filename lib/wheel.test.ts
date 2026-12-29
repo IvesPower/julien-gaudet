@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wheelIndex, wheelKeyTarget } from "./wheel";
+import { notchReader, wheelIndex, wheelKeyTarget } from "./wheel";
 
 describe("wheelIndex", () => {
   it("reads the row nearest to the middle of the wheel", () => {
@@ -34,5 +34,51 @@ describe("wheelKeyTarget", () => {
 
   it("leaves the other keys to the page", () => {
     expect(wheelKeyTarget("Tab", 0, 3)).toBeUndefined();
+  });
+});
+
+describe("notchReader", () => {
+  const middle = { first: false, last: false };
+
+  it("turns one row per notch of a mouse wheel", () => {
+    const read = notchReader();
+    expect(read(100, 0, middle)).toEqual({ step: 1, handled: true });
+    expect(read(-100, 1000, middle)).toEqual({ step: -1, handled: true });
+  });
+
+  it("adds up the small moves of a trackpad", () => {
+    const read = notchReader();
+    expect(read(10, 0, middle)).toEqual({ step: 0, handled: true });
+    expect(read(10, 16, middle)).toEqual({ step: 0, handled: true });
+    expect(read(10, 32, middle)).toEqual({ step: 1, handled: true });
+  });
+
+  it("forgets a small move left alone", () => {
+    const read = notchReader();
+    read(20, 0, middle);
+    expect(read(20, 1000, middle).step).toBe(0);
+  });
+
+  it("holds the momentum of a swipe while the wheel turns", () => {
+    const read = notchReader();
+    read(100, 0, middle);
+    expect(read(100, 100, middle)).toEqual({ step: 0, handled: true });
+    expect(read(100, 300, { first: false, last: true })).toEqual({
+      step: 0,
+      handled: true,
+    });
+    expect(read(100, 1000, middle).step).toBe(1);
+  });
+
+  it("gives the page back its scroll at an end", () => {
+    const read = notchReader();
+    expect(read(100, 0, { first: false, last: true })).toEqual({
+      step: 0,
+      handled: false,
+    });
+    expect(read(-100, 0, { first: true, last: false })).toEqual({
+      step: 0,
+      handled: false,
+    });
   });
 });

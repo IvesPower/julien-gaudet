@@ -16,8 +16,8 @@ Feature: Recommendations page
 
     Examples:
       | path                | heading         | month         | favorite | verdict       | recommended | not recommended | listen                   | playlist                |
-      | /fr/recommandations | Recommandations | Novembre 2026 | Club Kid | Coup de cœur  | Recommandé  | Déconseillé     | Écouter sur Apple Music  | La playlist de novembre |
-      | /en/recommendations | Recommendations | November 2026 | Club Kid | Favorite      | Recommended | Not recommended | Listen on Apple Music    | The November playlist   |
+      | /fr/recommandations | Mes recos Novembre 2026 | Novembre 2026 | Club Kid | Coup de cœur  | Recommandé  | Déconseillé     | Écouter sur Apple Music  | La playlist de novembre |
+      | /en/recommendations | My picks November 2026 | November 2026 | Club Kid | Favorite      | Recommended | Not recommended | Listen on Apple Music    | The November playlist   |
 
   Scenario: Tell the kinds of works apart
     When I open "/fr/recommandations"
@@ -27,6 +27,9 @@ Feature: Recommendations page
   Scenario Outline: Find Julien's profiles
     When I open "<path>"
     Then the list "<profiles>" has a link "Letterboxd" to "https://letterboxd.com/IvesPower/"
+    And the list "<profiles>" has a link "Babelio" to "https://www.babelio.com/monprofil.php?id_user=2363700"
+    And the list "<profiles>" has a link "Apple Music" to "https://music.apple.com/profile/julien441"
+    And the list "<profiles>" closes the page
 
     Examples:
       | path                | profiles    |
@@ -56,6 +59,43 @@ Feature: Recommendations page
     And I turn the wheel "Année" down
     Then the film ranked 1 of "Récap 2025" is "The Life of Chuck"
 
+  Scenario: At the last year, the mouse wheel scrolls the page again
+    When I open "/fr/recommandations#2025"
+    Then the wheel "Année" reads "2025"
+    And turning the wheel "Année" down scrolls the page
+
+  Scenario: The films of a year come in one after another
+    When I open "/fr/recommandations"
+    And I click the button "Année précédente"
+    Then the films move in one after another
+    And the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+
+  Scenario: The films of a year only fade in when I prefer reduced motion
+    Given I prefer reduced motion
+    When I open "/fr/recommandations"
+    And I click the button "Année précédente"
+    Then the films fade in without moving
+    And the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+
+  Scenario: Quick clicks end on the year I asked for
+    When I open "/fr/recommandations"
+    And I click the button "Année précédente"
+    And I click the button "Année suivante"
+    Then the film ranked 1 of "Récap 2026" is "Digger"
+    And the wheel "Année" reads "2026"
+
+  Scenario: Cards and posters grow under the mouse
+    When I open "/fr/recommandations"
+    Then the pick "Hope" of "Novembre 2026" grows under the mouse
+    And the poster ranked 2 of "Récap 2026" grows under the mouse
+    And the poster ranked 5 of "Récap 2026" grows under the mouse
+
+  Scenario: Cards and posters stay still when I prefer reduced motion
+    Given I prefer reduced motion
+    When I open "/fr/recommandations"
+    Then the pick "Hope" of "Novembre 2026" does not grow under the mouse
+    And the poster ranked 2 of "Récap 2026" does not grow under the mouse
+
   Scenario: Turn the year with the keyboard
     When I open "/fr/recommandations"
     And I press "ArrowDown" on the wheel "Année"
@@ -72,10 +112,12 @@ Feature: Recommendations page
   Scenario: Every year without JavaScript
     Then without JavaScript "/fr/recommandations" shows the recaps "Récap 2026" and "Récap 2025"
 
-  Scenario Outline: Rank numbers stay on their posters at <width> pixels
+  Scenario Outline: A podium, then posters of one size at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/recommandations"
     Then every rank number of "Récap 2026" sits on the corner of its poster
+    And the top 3 of "Récap 2026" is a podium on one line
+    And the posters 4 to 10 of "Récap 2026" have the same size
 
     Examples:
       | width |

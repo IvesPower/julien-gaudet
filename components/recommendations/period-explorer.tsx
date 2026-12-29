@@ -9,15 +9,19 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
 import { replaceAnchor, usePanelHash } from "@/components/ui/use-anchor-panel";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
-import { wheelIndex, wheelKeyTarget } from "@/lib/wheel";
+import { notchReader, wheelIndex, wheelKeyTarget } from "@/lib/wheel";
 import styles from "./period-explorer.module.css";
 
-/** A month or a year: its anchor and its name on the wheel. */
+/** A month, a year or a season: its anchor and its name on the wheel. */
 export type Period = { id: string; label: string };
+
+type Labels = { label: string; newer: string; older: string };
 
 /** The id of the only period to show; undefined when all of them are. */
 const ShownPeriod = createContext<string | undefined>(undefined);
@@ -30,8 +34,45 @@ const useHydrated = () =>
     () => false,
   );
 
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Strong ease-out: everything here enters or leaves. */
+const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+/** The old list fades away in the direction of the turn. */
+function fadeOut(panel: Element, direction: number): Animation {
+  return panel.animate(
+    {
+      opacity: [1, 0],
+      ...(!reducedMotion() && {
+        transform: ["none", `translateY(${-14 * direction}px)`],
+      }),
+    },
+    { duration: 170, easing: EASE, fill: "forwards" },
+  );
+}
+
+/** The new list comes in, one [data-enter] element after another. */
+function comeIn(panel: Element, direction: number): void {
+  const moves = !reducedMotion() && {
+    transform: [`translateY(${22 * direction}px) scale(0.97)`, "none"],
+  };
+  panel.querySelectorAll("[data-enter]").forEach((element, index) => {
+    element.animate(
+      { opacity: [0, 1], ...moves },
+      {
+        duration: 380,
+        delay: Math.min(index, 10) * 35,
+        easing: EASE,
+        fill: "backwards",
+      },
+    );
+  });
+}
+
 /**
- * Shows one month or one year at a time, picked by turning the end of its
+ * Shows one month, year or season at a time, picked by turning the end of its
  * heading like a wheel. Before hydration, without JavaScript or with a
  * single period, every period stays on the page under its own heading.
  */
@@ -40,19 +81,27 @@ export function PeriodExplorer({
   periods,
   labels,
   className,
+  main = false,
   children,
 }: {
   title: string;
   /** Newest first. */
   periods: Period[];
-  labels: { label: string; newer: string; older: string };
+  labels: Labels;
   className?: string;
+  /** True when the heading is the main one of the page. */
+  main?: boolean;
   children: ReactNode;
 }) {
   const enhanced = useHydrated() && periods.length > 1;
   const ids = useMemo(() => periods.map(({ id }) => id), [periods]);
   const current = indexFromHash(usePanelHash(ids), ids);
+  /** The period still on screen while it fades out. */
+  const [leaving, setLeaving] = useState<number>();
+  const shown = ids[leaving ?? current];
+  const root = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const exit = useRef<{ animation: Animation; direction: number }>(undefined);
 
   // The anchored panel sits below the shared heading, or was hidden when the
   // link was followed: bring the heading into view instead.
@@ -67,35 +116,65 @@ export function PeriodExplorer({
     return () => window.removeEventListener("hashchange", reveal);
   }, [enhanced, ids]);
 
+  const shownPanel = () =>
+    root.current?.querySelector("[data-period]:not([hidden])");
+
+  // Once the old list has faded out, the new one takes its place.
+  useLayoutEffect(() => {
+    if (leaving !== undefined || !exit.current) return;
+    const { animation, direction } = exit.current;
+    exit.current = undefined;
+    animation.cancel();
+    const panel = root.current?.querySelector("[data-period]:not([hidden])");
+    if (panel) comeIn(panel, direction);
+  }, [leaving, root, exit]);
+
+  const select = (index: number, animated: boolean) => {
+    const id = ids[index];
+    if (id === undefined || index === current) return;
+    const panel = shownPanel();
+    if (animated && panel && !exit.current) {
+      const direction = index > current ? 1 : -1;
+      const animation = fadeOut(panel, direction);
+      exit.current = { animation, direction };
+      animation.addEventListener("finish", () => setLeaving(undefined));
+      // Before the anchor changes, or the new list would flash.
+      flushSync(() => setLeaving(current));
+    }
+    replaceAnchor(id);
+  };
+
+  const Heading = main ? "h1" : "h2";
   return (
-    <section className={className} aria-label={title}>
+    <section ref={root} className={className} aria-label={title}>
       {enhanced && (
         <div ref={bar} className={styles.bar}>
-          <h2 className={styles.heading}>
+          <Heading className={styles.heading}>
             {title}{" "}
             <span className={styles.visuallyHidden}>
               {periods[current]?.label}
             </span>
-          </h2>
-          <Wheel periods={periods} current={current} labels={labels} />
+          </Heading>
+          <Wheel
+            periods={periods}
+            current={current}
+            labels={labels}
+            onSelect={select}
+          />
         </div>
       )}
-      <ShownPeriod value={enhanced ? ids[current] : undefined}>
-        {children}
-      </ShownPeriod>
+      <ShownPeriod value={enhanced ? shown : undefined}>{children}</ShownPeriod>
     </section>
   );
 }
 
-const rowHeight = (wheel: HTMLElement) =>
-  wheel.firstElementChild?.getBoundingClientRect().height ?? 0;
-
-/** A month or a year, hidden while the wheel shows another one. */
+/** A month, a year or a season, hidden while the wheel shows another one. */
 export function PeriodPanel({
   id,
   name,
   title,
   label,
+  main = false,
   children,
 }: {
   id: string;
@@ -103,71 +182,157 @@ export function PeriodPanel({
   name: string;
   title: string;
   label: string;
+  /** True when its own heading is the main one of the page. */
+  main?: boolean;
   children: ReactNode;
 }) {
   const shown = useContext(ShownPeriod);
+  const Heading = main ? "h1" : "h2";
   return (
     <section
       id={id}
       aria-label={name}
+      data-period=""
       hidden={shown !== undefined && shown !== id}
     >
       {shown === undefined && (
-        <h2 className={styles.panelHeading}>
+        <Heading className={styles.panelHeading}>
           {title} <span className={styles.period}>{label}</span>
-        </h2>
+        </Heading>
       )}
       {children}
     </section>
   );
 }
 
+/** Milliseconds of a smooth turn. */
+const TURN = 480;
+
+const rowHeight = (wheel: HTMLElement) =>
+  wheel.firstElementChild instanceof HTMLElement
+    ? wheel.firstElementChild.offsetHeight
+    : 0;
+
+/** Lays the rows on a cylinder, from where the wheel is scrolled. */
+function paint(wheel: HTMLElement): void {
+  const row = rowHeight(wheel);
+  if (row === 0) return;
+  const flat = reducedMotion();
+  [...wheel.children].forEach((element, index) => {
+    if (!(element instanceof HTMLElement)) return;
+    const offset = index - wheel.scrollTop / row;
+    const distance = Math.min(Math.abs(offset), 1.5);
+    element.style.opacity = String(1 - 0.3 * Math.min(distance, 1));
+    element.style.transform = flat
+      ? ""
+      : `perspective(420px) rotateX(${-42 * offset}deg) scale(${1 - 0.1 * distance})`;
+  });
+}
+
 function Wheel({
   periods,
   current,
   labels,
+  onSelect,
 }: {
   periods: Period[];
   current: number;
-  labels: { label: string; newer: string; older: string };
+  labels: Labels;
+  onSelect: (index: number, animated: boolean) => void;
 }) {
   const wheel = useRef<HTMLDivElement>(null);
-  /** Where a smooth turn is heading, so that quick presses add up. */
-  const target = useRef(current);
+  /** The frame of the running turn; 0 when the wheel is still. */
+  const frame = useRef(0);
   const count = periods.length;
   const last = count - 1;
 
-  const turnTo = (index: number) => {
-    target.current = clampIndex(index, count);
-    // Smooth through the style sheet, which reduced motion turns off.
+  const turnTo = (to: number, animated: boolean) => {
     const element = wheel.current;
-    element?.scrollTo({ top: target.current * rowHeight(element) });
+    const index = clampIndex(to, count);
+    if (!element || index === current) return;
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    const from = element.scrollTop;
+    const top = index * rowHeight(element);
+    if (animated && !reducedMotion()) {
+      // Snapping would fight the turn.
+      element.style.scrollSnapType = "none";
+      let start: number | undefined;
+      const turn = (now: number) => {
+        start ??= now;
+        const progress = Math.min(1, (now - start) / TURN);
+        element.scrollTop = from + (top - from) * (1 - (1 - progress) ** 4);
+        paint(element);
+        if (progress < 1) {
+          frame.current = requestAnimationFrame(turn);
+        } else {
+          frame.current = 0;
+          element.style.scrollSnapType = "";
+        }
+      };
+      frame.current = requestAnimationFrame(turn);
+    } else {
+      element.style.scrollSnapType = "";
+      element.scrollTop = top;
+    }
+    onSelect(index, animated);
   };
 
   // The anchor can name another period (arrival, link): follow it at once.
-  // After a turn, the wheel already sits on the current row.
+  // During a turn, or under a finger, the wheel is already on its way.
   useLayoutEffect(() => {
     const element = wheel.current;
-    if (!element) return;
+    if (!element || frame.current !== 0) return;
     const row = rowHeight(element);
-    if (wheelIndex(element.scrollTop, row, count) === current) return;
-    target.current = current;
-    element.scrollTo({ top: current * row, behavior: "instant" });
-  }, [wheel, target, current, count]);
+    if (wheelIndex(element.scrollTop, row, count) !== current) {
+      element.scrollTop = current * row;
+    }
+    paint(element);
+  }, [wheel, frame, current, count]);
 
+  useEffect(() => () => cancelAnimationFrame(frame.current), [frame]);
+
+  // React listens to the mouse wheel passively, which cannot hold the page.
+  const turnBy = useRef<(step: number) => void>(undefined);
+  const ends = useRef({ first: true, last: false });
+  useLayoutEffect(() => {
+    turnBy.current = (step) => turnTo(current + step, true);
+    ends.current = { first: current === 0, last: current === last };
+  });
+  useEffect(() => {
+    const element = wheel.current;
+    if (!element) return undefined;
+    const read = notchReader();
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.deltaY === 0) return;
+      const lines = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? 1 : 24;
+      const { step, handled } = read(
+        event.deltaY * lines,
+        event.timeStamp,
+        ends.current,
+      );
+      if (handled) event.preventDefault();
+      if (step !== 0) turnBy.current?.(step);
+    };
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  }, [wheel, ends, turnBy]);
+
+  /** A finger scrolls the wheel itself. */
   const onScroll = () => {
     const element = wheel.current;
-    if (!element) return;
+    if (!element || frame.current !== 0) return;
+    paint(element);
     const index = wheelIndex(element.scrollTop, rowHeight(element), count);
-    const period = periods[index];
-    if (period && index !== current) replaceAnchor(period.id);
+    if (index !== current) onSelect(index, true);
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    const next = wheelKeyTarget(event.key, target.current, count);
+    const next = wheelKeyTarget(event.key, current, count);
     if (next === undefined) return;
     event.preventDefault();
-    turnTo(next);
+    // Keys can repeat fast: no motion to wait for.
+    turnTo(next, false);
   };
 
   const arrow = (step: 1 | -1, name: string, path: string) => {
@@ -179,7 +344,7 @@ function Wheel({
         className={styles.arrow}
         aria-label={name}
         aria-disabled={end}
-        onClick={() => turnTo(target.current + step)}
+        onClick={() => turnTo(current + step, true)}
       >
         <svg
           width="18"
@@ -214,9 +379,6 @@ function Wheel({
         aria-valuenow={last - current}
         aria-valuetext={periods[current]?.label}
         onScroll={onScroll}
-        onScrollEnd={() => {
-          target.current = current;
-        }}
         onKeyDown={onKeyDown}
       >
         {periods.map(({ id, label }, index) => (
@@ -225,7 +387,7 @@ function Wheel({
             className={styles.row}
             data-current={index === current ? "" : undefined}
             aria-hidden="true"
-            onClick={() => turnTo(index)}
+            onClick={() => turnTo(index, true)}
           >
             {label}
           </div>

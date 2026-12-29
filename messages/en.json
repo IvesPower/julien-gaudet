@@ -207,7 +207,15 @@
     "editing": "Behind the edit",
     "editingText": "podcleaner-clips and podcleaner-editor were built for this podcast.",
     "avatarMicAlt": "Clay Julien at the Pizza Ananar mic",
-    "logoAlt": "Pizza Ananar, a film podcast"
+    "logoAlt": "Pizza Ananar, a film podcast",
+    "seasonsTitle": "The top of season",
+    "seasonName": "Season {season}",
+    "seasonsIntro": "Every film of the season, from best to worst.",
+    "seasonWheel": {
+      "label": "Season",
+      "newer": "Next season",
+      "older": "Previous season"
+    }
   },
   "LegalPage": {
     "title": "Legal notice",
@@ -216,7 +224,6 @@
   "RecommendationsPage": {
     "title": "Recommendations",
     "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
-    "intro": "What I watch, read, listen to and play. One month at a time, with what I loved and what I would skip.",
     "profiles": "My profiles",
     "networks": {
       "letterboxd": "Films",

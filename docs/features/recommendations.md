@@ -1,6 +1,6 @@
 # Recommandations
 
-La page `/recommandations` (`/fr/recommandations`, `/en/recommendations`) montre ce que Julien regarde, lit, écoute et joue : ses profils, un mois de recommandations, puis le récap d'une année. Le mois et l'année se choisissent en faisant défiler la fin du titre, comme une roulette. Tout vient de `content/recommandations/` ; ajouter un mois ne touche pas au code.
+La page `/recommandations` (`/fr/recommandations`, `/en/recommendations`) montre ce que Julien regarde, lit, écoute et joue : un mois de recommandations, le récap d'une année, puis ses profils. Le mois et l'année se choisissent en faisant défiler la fin du titre, comme une roulette. Tout vient de `content/recommandations/` ; ajouter un mois ne touche pas au code.
 
 Le plus simple est de donner les œuvres à Claude : le skill du projet [`recommandations`](../../.claude/skills/recommandations/SKILL.md) lance les commandes ci-dessous et demande ce qui manque.
 
@@ -31,11 +31,17 @@ Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a 
 
 ## La roulette
 
-[`period-explorer.tsx`](../../components/recommendations/period-explorer.tsx) affiche un seul mois (« Mes recos Novembre 2026 ») et une seule année (« Mon récap 2026 ») à la fois. On tourne à la molette, au doigt, avec les flèches à l'écran ou au clavier (↑ plus récent, ↓ plus ancien, Début, Fin), et l'URL suit. Sans JavaScript, tous les mois et toutes les années restent sur la page. **Avec un seul mois ou une seule année, il n'y a pas de roulette**, seulement le titre.
+[`period-explorer.tsx`](../../components/recommendations/period-explorer.tsx) affiche un seul mois (« Mes recos Novembre 2026 ») et une seule année (« Mon récap 2026 ») à la fois. On tourne à la molette (un cran, une ligne ; au bout, la page défile de nouveau), au doigt, avec les flèches à l'écran ou au clavier (↑ plus récent, ↓ plus ancien, Début, Fin), et l'URL suit. Sans JavaScript, tous les mois et toutes les années restent sur la page. **Avec un seul mois ou une seule année, il n'y a pas de roulette**, seulement le titre. Le titre des mois est le titre principal de la page.
+
+L'ancienne liste s'efface, puis la nouvelle arrive élément par élément (attribut `data-enter`). Au clavier, le changement est immédiat. Avec `prefers-reduced-motion`, il ne reste qu'un fondu. La page Podcast utilise le même composant pour ses saisons.
+
+## Les affiches
+
+[`poster-frame.tsx`](../../components/recommendations/poster-frame.tsx) met chaque affiche entière dans un cadre 2:3, avec la même image floutée derrière pour combler l'écart de format. [`ranked-films.tsx`](../../components/recommendations/ranked-films.tsx) affiche un classement : le top 3 en podium (le premier au centre), les films 4 à 10 en petites affiches, puis une liste. Les cartes et les affiches grandissent un peu sous la souris, sauf avec `prefers-reduced-motion`.
 
 ## Les profils
 
-Sous l'intro, les liens viennent de `content/profile.json` : `letterboxd` (pseudo), `babelio` et `appleMusic` (adresse complète du profil). Un lien n'apparaît que s'il est renseigné.
+En bas de page, les liens viennent de `content/profile.json` : `letterboxd` (pseudo), `babelio` et `appleMusic` (adresse complète du profil). Un lien n'apparaît que s'il est renseigné.
 
 ## Commandes
 

@@ -7,8 +7,10 @@ import styles from "./profiles.module.css";
 /** Where Julien keeps his ratings and playlists; only the profiles given. */
 export function Profiles({
   profile,
+  className,
 }: {
   profile: Pick<Profile, "letterboxd" | "babelio" | "appleMusic">;
+  className?: string;
 }) {
   const t = useTranslations("RecommendationsPage");
   const links = [
@@ -29,10 +31,10 @@ export function Profiles({
   ] as const;
   if (links.every(({ url }) => !url)) return null;
   return (
-    <>
-      <p id="my-profiles" className={styles.label}>
+    <section className={className} aria-labelledby="my-profiles">
+      <h2 id="my-profiles" className={styles.heading}>
         {t("profiles")}
-      </p>
+      </h2>
       <ul className={styles.list} aria-labelledby="my-profiles">
         {links.map(
           ({ network, name, kind, url }) =>
@@ -51,6 +53,6 @@ export function Profiles({
             ),
         )}
       </ul>
-    </>
+    </section>
   );
 }

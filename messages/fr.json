@@ -207,7 +207,15 @@
     "editing": "Les coulisses du montage",
     "editingText": "podcleaner-clips et podcleaner-editor sont nés pour ce podcast.",
     "avatarMicAlt": "Julien en pâte à modeler, au micro de Pizza Ananar",
-    "logoAlt": "Pizza Ananar, un podcast cinéma"
+    "logoAlt": "Pizza Ananar, un podcast cinéma",
+    "seasonsTitle": "Le top de la saison",
+    "seasonName": "Saison {season}",
+    "seasonsIntro": "Tous les films de la saison, du meilleur au pire.",
+    "seasonWheel": {
+      "label": "Saison",
+      "newer": "Saison suivante",
+      "older": "Saison précédente"
+    }
   },
   "LegalPage": {
     "title": "Mentions légales",
@@ -216,7 +224,6 @@
   "RecommendationsPage": {
     "title": "Recommandations",
     "description": "Les films, livres, séries, jeux et playlists de Julien Gaudet, mois par mois : ses coups de cœur et ce qu'il déconseille.",
-    "intro": "Ce que je regarde, lis, écoute et joue. Un mois à la fois, avec ce que j'ai adoré et ce que je déconseille.",
     "profiles": "Mes profils",
     "networks": {
       "letterboxd": "Films",

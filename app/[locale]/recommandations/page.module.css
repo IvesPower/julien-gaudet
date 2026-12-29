@@ -15,17 +15,7 @@
   letter-spacing: var(--tracking-heading);
 }
 
-.intro {
-  max-width: 56ch;
-  margin: 10px 0 0;
-  color: var(--color-text-muted);
-}
-
 .block {
-  margin-top: 56px;
-}
-
-.recaps {
   margin-top: 72px;
   padding-top: 32px;
   border-top: 1px solid var(--color-line);

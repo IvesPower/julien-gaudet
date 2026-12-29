@@ -281,6 +281,28 @@ export const recapSchema = z.strictObject({
 });
 export type Recap = z.infer<typeof recapSchema>;
 
+/** A poster of a podcast season, under `public/podcast/`. */
+const seasonCoverSchema = recoCoverSchema.extend({
+  file: z
+    .string()
+    .regex(
+      /^podcast\/saison-[1-9]\d*\/[a-z0-9]+(-[a-z0-9]+)*\.webp$/,
+      "expected podcast/saison-<n>/<title>.webp",
+    ),
+});
+
+/** `content/podcast-saisons/<n>.json`, written by `pnpm podcast:season`. */
+export const podcastSeasonSchema = z.strictObject({
+  films: z
+    .array(
+      recapFilmSchema
+        .omit({ rating: true })
+        .extend({ cover: seasonCoverSchema.optional() }),
+    )
+    .min(1),
+});
+export type PodcastSeason = z.infer<typeof podcastSeasonSchema>;
+
 export const talkFormatSchema = z.enum([
   "talk",
   "keynote",

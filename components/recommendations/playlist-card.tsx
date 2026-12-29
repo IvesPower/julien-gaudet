@@ -20,7 +20,7 @@ export function PlaylistCard({
   const t = useTranslations("RecommendationsPage");
   const { name, vowel } = monthName(month, locale);
   return (
-    <div className={styles.card}>
+    <div className={styles.card} data-enter="">
       <div className={styles.record}>
         <span className={styles.disc} />
         <Image
@@ -35,9 +35,9 @@ export function PlaylistCard({
       </div>
       <div>
         <KindTag kind="music">{t("playlistTag")}</KindTag>
-        <h3 className={styles.title}>
+        <h2 className={styles.title}>
           {t("playlist", { month: name, vowel: String(vowel) })}
-        </h3>
+        </h2>
         <ExternalLink href={playlist.url} className={styles.listen}>
           {t("listen")}
         </ExternalLink>

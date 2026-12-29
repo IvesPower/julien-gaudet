@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ExternalLink } from "@/components/ui/external-link";
 import type { AppLocale } from "@/i18n/routing";
 import { langAttr } from "@/lib/lang-attr";
 import type { ResolvedRecoItem, RecoVerdict } from "@/lib/recommendations";
 import { KindTag } from "./kind-tag";
+import { PosterFrame } from "./poster-frame";
 import { RatingStars } from "./rating-stars";
 import styles from "./picks.module.css";
 
@@ -34,25 +34,24 @@ export function PickCard({
     <article
       className={favorite ? styles.favorite : styles.pick}
       aria-labelledby={headingId}
+      data-enter=""
     >
-      <Image
-        className={styles.cover}
-        src={item.cover.src}
-        alt={t("coverAlt", { title: item.title.text })}
-        width={item.cover.width}
-        height={item.cover.height}
-        quality={90}
-        sizes={favorite ? "(max-width: 760px) 90vw, 280px" : "96px"}
-      />
+      <div className={styles.cover}>
+        <PosterFrame
+          cover={item.cover}
+          alt={t("coverAlt", { title: item.title.text })}
+          sizes={favorite ? "(max-width: 760px) 90vw, 280px" : "96px"}
+        />
+      </div>
       <div className={styles.body}>
         <KindTag kind={item.category}>{t(`category.${item.category}`)}</KindTag>
-        <h3
+        <h2
           id={headingId}
           className={styles.title}
           lang={langAttr(item.title, locale)}
         >
           <ExternalLink href={item.url}>{item.title.text}</ExternalLink>
-        </h3>
+        </h2>
         <p className={styles.meta}>
           {[item.creator, item.platform, item.year].filter(Boolean).join(" · ")}
         </p>

@@ -1,4 +1,4 @@
-/* A heading whose month or year turns like a wheel (mockup). */
+/* A heading whose month, year or season turns like a wheel (mockup). */
 .heading {
   margin: 0;
   font-family: var(--font-heading-stack);
@@ -40,7 +40,6 @@
   height: calc(var(--row) * 2.1);
   padding: calc(var(--row) * 0.55) 0.08em;
   overflow-y: auto;
-  scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
   border-radius: var(--radius);
@@ -78,12 +77,8 @@
   white-space: nowrap;
   scroll-snap-align: center;
   scroll-snap-stop: always;
-  opacity: 0.7;
-  transition: opacity var(--duration-base);
-}
-
-.row[data-current] {
-  opacity: 1;
+  transform-origin: left center;
+  backface-visibility: hidden;
 }
 
 .arrows {

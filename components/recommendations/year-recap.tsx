@@ -1,32 +1,18 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ExternalLink } from "@/components/ui/external-link";
 import type { AppLocale } from "@/i18n/routing";
 import { langAttr } from "@/lib/lang-attr";
 import type {
-  ResolvedRecapFilm,
   ResolvedRecapYear,
   ResolvedRecoItem,
 } from "@/lib/recommendations";
+import { FilmList, Podium, PosterRow } from "./ranked-films";
 import { RatingStars } from "./rating-stars";
 import styles from "./recap.module.css";
 
-/** Films of the top shown as posters; the next ones are a folded list. */
+/** Films of the top on the podium, then as posters; the rest is folded. */
+const PODIUM = 3;
 const POSTERS = 10;
-
-function FilmList({ films }: { films: ResolvedRecapFilm[] }) {
-  return (
-    <ol className={styles.list} start={films[0]?.rank}>
-      {films.map((film) => (
-        <li key={film.rank} data-rank={film.rank}>
-          <ExternalLink href={film.url}>{film.title}</ExternalLink>{" "}
-          <span className={styles.year}>{film.year}</span>{" "}
-          {film.rating !== undefined && <RatingStars rating={film.rating} />}
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 function FavoriteList({
   items,
@@ -73,43 +59,14 @@ export function YearRecap({
       {posters.length > 0 && (
         <>
           <h3 className={styles.subheading}>{t("topFilms")}</h3>
-          <ol className={styles.posters}>
-            {posters.map((film) => (
-              <li key={film.rank} data-rank={film.rank}>
-                <div className={styles.poster}>
-                  {film.cover ? (
-                    <Image
-                      src={film.cover.src}
-                      alt=""
-                      width={film.cover.width}
-                      height={film.cover.height}
-                      quality={90}
-                      sizes="(max-width: 760px) 150px, 240px"
-                    />
-                  ) : (
-                    <span aria-hidden="true" className={styles.noPoster}>
-                      {film.title}
-                    </span>
-                  )}
-                  <span aria-hidden="true" className={styles.rank}>
-                    {film.rank}
-                  </span>
-                </div>
-                <div>
-                  <ExternalLink href={film.url} className={styles.filmTitle}>
-                    {film.title}
-                  </ExternalLink>
-                  {film.rating !== undefined && (
-                    <RatingStars rating={film.rating} />
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Podium films={posters.slice(0, PODIUM)} />
+          {posters.length > PODIUM && (
+            <PosterRow films={posters.slice(PODIUM)} />
+          )}
         </>
       )}
       {more.length > 0 && (
-        <details className={styles.more}>
+        <details className={styles.more} data-enter="">
           <summary>
             {t("topFilmsMore", {
               from: more[0]?.rank ?? 0,
@@ -120,15 +77,15 @@ export function YearRecap({
         </details>
       )}
       {catchUps && catchUps.length > 0 && (
-        <>
+        <div data-enter="">
           <h3 className={styles.subheading}>{t("catchUps")}</h3>
           <FilmList films={catchUps} />
-        </>
+        </div>
       )}
       {lists.map(
         ([category, items]) =>
           items.length > 0 && (
-            <div key={category}>
+            <div key={category} data-enter="">
               <h3 className={styles.subheading}>
                 {t(`yearFavorites.${category}`)}
               </h3>

@@ -36,12 +36,9 @@ export default async function Page({
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>{t("title")}</h1>
-      <p className={styles.intro}>{t("intro")}</p>
-      <Profiles profile={profile} />
       {months.length > 0 ? (
         <PeriodExplorer
-          className={styles.block}
+          main
           title={t("monthsTitle")}
           labels={wheel("monthWheel")}
           periods={months.map(({ month }) => ({
@@ -49,9 +46,10 @@ export default async function Page({
             label: formatMonth(month, locale),
           }))}
         >
-          {months.map((month) => (
+          {months.map((month, index) => (
             <PeriodPanel
               key={month.month}
+              main={index === 0}
               id={month.month}
               name={formatMonth(month.month, locale)}
               title={t("monthsTitle")}
@@ -62,11 +60,14 @@ export default async function Page({
           ))}
         </PeriodExplorer>
       ) : (
-        <p className={styles.block}>{t("empty")}</p>
+        <>
+          <h1 className={styles.title}>{t("title")}</h1>
+          <p>{t("empty")}</p>
+        </>
       )}
       {years.length > 0 && (
         <PeriodExplorer
-          className={`${styles.block} ${styles.recaps}`}
+          className={styles.block}
           title={t("yearsTitle")}
           labels={wheel("yearWheel")}
           periods={years.map(({ year }) => ({ id: year, label: year }))}
@@ -84,6 +85,7 @@ export default async function Page({
           ))}
         </PeriodExplorer>
       )}
+      <Profiles profile={profile} className={styles.block} />
     </div>
   );
 }

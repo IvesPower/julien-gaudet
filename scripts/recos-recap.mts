@@ -10,12 +10,15 @@ import {
   readFile,
   writeFile,
 } from "node:fs/promises";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
 import { readImage, writeCover } from "../lib/recommendations/cover.ts";
+import {
+  expandHome,
+  parsePosterFlags,
+} from "../lib/recommendations/export-options.ts";
 import {
   buildRecap,
   type ExportFilm,
@@ -47,16 +50,13 @@ const { values: flags, positionals } = parseArgs({
 const [year, folder] = positionals;
 if (!year || !/^\d{4}$/.test(year)) fail("Expected a year as YYYY.");
 if (!folder) fail("Expected the folder of the Letterboxd export.");
-const exportDir =
-  folder === "~" || folder.startsWith("~/")
-    ? join(homedir(), folder.slice(1))
-    : folder;
+const exportDir = expandHome(folder);
 
-const posters = new Map<number, string>();
-for (const value of flags.poster) {
-  const match = /^(\d+)=(.+)$/.exec(value);
-  if (!match?.[1] || !match[2]) fail(`Invalid --poster "${value}".`);
-  posters.set(Number(match[1]), match[2]);
+let posters: Map<number, string>;
+try {
+  posters = parsePosterFlags(flags.poster);
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
 }
 
 const root = new URL("../", import.meta.url);

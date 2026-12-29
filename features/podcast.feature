@@ -19,6 +19,21 @@ Feature: Pizza Ananar page
       | /fr/podcast | On parle ciné qui a mal vieilli, mais avec amour. | Derniers épisodes | Les coulisses du montage podcleaner-clips et podcleaner-editor sont nés pour ce podcast. | /fr/projets  |
       | /en/podcast | Films that aged badly, discussed with love.       | Latest episodes   | Behind the edit podcleaner-clips and podcleaner-editor were built for this podcast.      | /en/projects |
 
+  Scenario Outline: The films of a season, from best to worst
+    When I open "<path>"
+    Then the film ranked 1 of "<season 2>" is "Independence Day"
+    And the film ranked 23 of "<season 2>" is "Resident Evil"
+    And the recap "<season 1>" is not shown
+    When I click the button "<previous>"
+    Then the film ranked 1 of "<season 1>" is "Die Hard"
+    And the film ranked 17 of "<season 1>" is "Eragon"
+    And the URL hash is "#saison-1"
+
+    Examples:
+      | path        | season 2 | season 1 | previous          |
+      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente |
+      | /en/podcast | Season 2 | Season 1 | Previous season   |
+
   Scenario Outline: The podcast page at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/podcast"
