@@ -119,6 +119,7 @@ Feature: Recommendations page
     Then every rank number of "Récap 2026" sits on the corner of its poster
     And the top 3 of "Récap 2026" is a podium on one line
     And the posters 4 to 10 of "Récap 2026" have the same size
+    And every poster of "Récap 2026" is inside the screen
 
     Examples:
       | width |

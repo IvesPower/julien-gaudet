@@ -58,7 +58,7 @@ export function PosterRow({ films }: { films: ResolvedRecapFilm[] }) {
         <PosterItem
           key={film.rank}
           film={film}
-          sizes="(max-width: 760px) 130px, (max-width: 1000px) 25vw, 170px"
+          sizes="(max-width: 760px) 33vw, (max-width: 1000px) 25vw, 170px"
         />
       ))}
     </ol>

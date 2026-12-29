@@ -37,7 +37,7 @@ L'ancienne liste s'efface, puis la nouvelle arrive élément par élément (attr
 
 ## Les affiches
 
-[`poster-frame.tsx`](../../components/recommendations/poster-frame.tsx) met chaque affiche entière dans un cadre 2:3, centrée, avec la même image floutée et presque transparente derrière, comme une ombre colorée. [`ranked-films.tsx`](../../components/recommendations/ranked-films.tsx) affiche un classement : le top 3 en podium (le premier au centre), les films 4 à 10 en petites affiches, puis une liste. Les cartes et les affiches grandissent un peu sous la souris, sauf avec `prefers-reduced-motion`.
+[`poster-frame.tsx`](../../components/recommendations/poster-frame.tsx) met chaque affiche entière dans un cadre 2:3, centrée, avec la même image floutée et presque transparente derrière, comme une ombre colorée. [`ranked-films.tsx`](../../components/recommendations/ranked-films.tsx) affiche un classement : le top 3 en podium (le premier au centre), les films 4 à 10 en grille de petites affiches (trois par ligne sur téléphone), puis une liste. Les cartes et les affiches grandissent un peu sous la souris, sauf avec `prefers-reduced-motion`.
 
 ## Les profils
 

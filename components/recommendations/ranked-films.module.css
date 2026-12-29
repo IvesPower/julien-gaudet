@@ -160,11 +160,8 @@
   }
 
   .posters {
-    grid-template-columns: none;
-    grid-auto-columns: 130px;
-    grid-auto-flow: column;
-    margin: 16px -16px 0;
-    padding: 14px 16px;
-    overflow: auto hidden;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 12px;
+    margin-top: 28px;
   }
 }

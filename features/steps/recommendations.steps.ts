@@ -318,3 +318,14 @@ Then(
     await expect(region(page, name)).toContainText(words);
   },
 );
+
+Then(
+  "every poster of {string} is inside the screen",
+  async ({ page }, recap: string) => {
+    const width = page.viewportSize()?.width ?? 0;
+    for (const { frame } of await posterBoxes(page, recap)) {
+      expect(frame.left).toBeGreaterThanOrEqual(0);
+      expect(frame.right).toBeLessThanOrEqual(width);
+    }
+  },
+);
