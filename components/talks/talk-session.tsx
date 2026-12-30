@@ -27,7 +27,7 @@ function linkLabel(
 const primaryKinds = new Set<ResolvedTalkLink["kind"]>(["replay", "tickets"]);
 
 /** The presentation icon of the mockup's panel. */
-function StageIcon() {
+function TalkIcon() {
   return (
     <svg
       width="22"
@@ -47,8 +47,8 @@ function StageIcon() {
 }
 
 /**
- * One time a talk was (or will be) given: a dark stage (photos or the
- * lectern avatar, event) and a white card (date, place, speakers, links).
+ * One time a talk was (or will be) given: a rust band (event), the
+ * photos or the lectern avatar, then the detail (date, place, speakers, links).
  * The `<li>` and its anchor come from `SessionItem`.
  */
 export async function TalkSession({
@@ -79,64 +79,62 @@ export async function TalkSession({
 
   return (
     <>
-      <div className={styles.stage}>
+      <header className={styles.band}>
         <div className={styles.top}>
           <span className={styles.icon}>
-            <StageIcon />
+            <TalkIcon />
           </span>
           {session.upcoming ? (
             <span className={styles.soon}>{t("upcoming")}</span>
           ) : null}
         </div>
-        {session.photos.length > 0 ? (
-          <SessionPhotos
-            className={styles.media}
-            credits={session.photos.map((photo) =>
-              photo.credit ? (
-                <TalkPhotoCredit key={photo.id} photo={photo} />
-              ) : null,
-            )}
-            thumbs={session.photos.map((photo) => ({
-              src: photo.src,
-              width: photo.width,
-              height: photo.height,
-              blurDataURL: photo.blurDataURL,
-            }))}
+        <p className={styles.event}>
+          <span lang={langAttr(session.event, locale)}>
+            {session.event.text}
+          </span>
+          {" · "}
+          {t(`formats.${session.format}`)}
+        </p>
+        {session.title ? (
+          <h4
+            className={styles.sessionTitle}
+            lang={langAttr(session.title, locale)}
           >
-            {session.photos.map((photo) => (
-              <TalkPhoto key={photo.id} photo={photo} />
-            ))}
-          </SessionPhotos>
-        ) : (
-          <div className={styles.avatarMedia}>
-            <Image
-              src="/avatars/stage.webp"
-              width={1183}
-              height={1312}
-              alt={t("avatarStageAlt")}
-              className={styles.avatar}
-              sizes="(min-width: 761px) 400px, 60vw"
-            />
-          </div>
-        )}
-        <div className={styles.caption}>
-          <p className={styles.event}>
-            <span lang={langAttr(session.event, locale)}>
-              {session.event.text}
-            </span>
-            {" · "}
-            {t(`formats.${session.format}`)}
-          </p>
-          {session.title ? (
-            <h4
-              className={styles.sessionTitle}
-              lang={langAttr(session.title, locale)}
-            >
-              {session.title.text}
-            </h4>
-          ) : null}
+            {session.title.text}
+          </h4>
+        ) : null}
+      </header>
+      {session.photos.length > 0 ? (
+        <SessionPhotos
+          className={styles.media}
+          credits={session.photos.map((photo) =>
+            photo.credit ? (
+              <TalkPhotoCredit key={photo.id} photo={photo} />
+            ) : null,
+          )}
+          thumbs={session.photos.map((photo) => ({
+            src: photo.src,
+            width: photo.width,
+            height: photo.height,
+            blurDataURL: photo.blurDataURL,
+          }))}
+        >
+          {session.photos.map((photo) => (
+            <TalkPhoto key={photo.id} photo={photo} />
+          ))}
+        </SessionPhotos>
+      ) : (
+        <div className={styles.avatarMedia}>
+          <Image
+            src="/avatars/stage.webp"
+            width={1183}
+            height={1312}
+            alt={t("avatarStageAlt")}
+            className={styles.avatar}
+            sizes="(min-width: 761px) 400px, 60vw"
+          />
         </div>
-      </div>
+      )}
       <div className={styles.card}>
         <div className={styles.meta}>
           <p>

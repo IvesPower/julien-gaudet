@@ -30,26 +30,58 @@ Then(
   },
 );
 
-Then("the shown photo fills the dark panel", async ({ page }) => {
-  const image = shownSession(page).locator("figure:visible img");
-  // As in the mockup: the photo covers the whole dark frame, edge to edge.
-  await expect(image).toHaveCSS("object-fit", "cover");
-  // Framed a little above the middle: the bottom is under the text.
-  await expect(image).toHaveCSS("object-position", "50% 40%");
-  const gaps = await image.evaluate((img: HTMLElement) => {
-    const frame = img.closest("li[id]")?.querySelector(":scope > *");
-    if (!frame) return null;
-    const box = img.getBoundingClientRect();
-    const outer = frame.getBoundingClientRect();
-    return [
-      box.left - outer.left,
-      box.top - outer.top,
-      outer.right - box.right,
-      outer.bottom - box.bottom,
-    ].map((gap) => Math.abs(Math.round(gap)));
-  });
-  expect(gaps).toEqual([0, 0, 0, 0]);
-});
+/** Contained, below the band and above the date: nothing covers or cuts it. */
+async function expectWholePhoto(page: Page) {
+  const session = shownSession(page);
+  const image = session.locator("figure:visible img");
+  await expect(image).toHaveCSS("object-fit", "contain");
+  const photo = await image.boundingBox();
+  const entry = await page.locator("main article:visible").boundingBox();
+  const chips = await page
+    .getByRole("list", { name: "Sessions de ce talk", exact: true })
+    .boundingBox();
+  const date = await session.locator("time").first().boundingBox();
+  if (!photo || !entry || !chips || !date) throw new Error("Not laid out");
+  expect(photo.x).toBeGreaterThanOrEqual(entry.x);
+  expect(photo.x + photo.width).toBeLessThanOrEqual(entry.x + entry.width);
+  expect(photo.y).toBeGreaterThanOrEqual(chips.y + chips.height);
+  expect(photo.y + photo.height).toBeLessThanOrEqual(date.y);
+  return photo;
+}
+
+Then(
+  "the shown photo is whole, between the band and the detail",
+  async ({ page }) => {
+    await expectWholePhoto(page);
+  },
+);
+
+Then(
+  "every photo of the session is whole and at most {int} pixels tall",
+  async ({ page }, height: number) => {
+    await expect(thumbnails(page)).not.toHaveCount(0);
+    for (const thumbnail of await thumbnails(page).all()) {
+      // oxlint-disable-next-line no-await-in-loop -- one photo shows at a time.
+      await thumbnail.click();
+      // oxlint-disable-next-line no-await-in-loop -- see above.
+      await expect(thumbnail).toHaveAttribute("aria-current", "true");
+      // oxlint-disable-next-line no-await-in-loop -- see above.
+      const photo = await expectWholePhoto(page);
+      expect(photo.height).toBeLessThanOrEqual(height);
+    }
+  },
+);
+
+Then(
+  "the current entry ends above the bottom of the screen",
+  async ({ page }) => {
+    const entry = page.locator("main article:visible");
+    await expect(entry).toHaveCount(1);
+    const box = await entry.boundingBox();
+    const bottom = page.viewportSize()?.height ?? 0;
+    expect(box ? box.y + box.height : Infinity).toBeLessThan(bottom);
+  },
+);
 
 Then(
   "the button {string} is the current one",
@@ -90,29 +122,20 @@ Then("no button {string} is visible", async ({ page }, name: string) => {
 });
 
 Then(
-  "the focus ring of the {word} {string} is white",
-  async ({ page }, role: "link" | "button", name: string) => {
+  /^the focus ring of the (link|button|session chip) "([^"]+)" is (white|rust)$/,
+  async ({ page }, target: string, name: string, color: string) => {
     // A link of the shown talk (not the light rail), or a panel button.
     const control =
-      role === "link"
-        ? page
+      target === "button"
+        ? page.getByRole("button", { name, exact: true })
+        : page
             .locator("main article:visible")
             .getByRole("link", { name })
-            .first()
-        : page.getByRole("button", { name, exact: true });
+            .first();
     await control.focus();
-    await expect(control).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+    await expect(control).toHaveCSS(
+      "outline-color",
+      color === "white" ? "rgb(255, 255, 255)" : "rgb(148, 56, 12)",
+    );
   },
 );
-
-Then("the text over the photo sits on a darkened glass", async ({ page }) => {
-  // The stage blurs and darkens the photo behind its top and bottom bands.
-  const stage = shownSession(page).locator("> :visible").first();
-  const layer = await stage.evaluate((node) => {
-    const style = getComputedStyle(node, "::before");
-    return { filter: style.backdropFilter, mask: style.maskImage };
-  });
-  expect(layer.filter).toContain("blur");
-  expect(layer.filter).toContain("brightness");
-  expect(layer.mask).toContain("linear-gradient");
-});

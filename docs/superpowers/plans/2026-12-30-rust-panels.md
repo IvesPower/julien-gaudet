@@ -145,7 +145,7 @@ export type ResolvedTagFamily = {
 
 `ResolvedExperience` gains `tagFamilies: ResolvedTagFamily[]`: families in `TAG_FAMILIES` order, empty ones left out, tags in the entry's order. `tags` stays until Task 3.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - `tagsSchema` accepts `{ React: { family: "framework", icon: "react" } }` and `{ SQL: { family: "language", short: "SQL" } }`; it rejects both `icon` and `short`, neither, `short: "ABCD"`, `icon: "docker"` and `family: "cloud"`.
 - "groups tags by family, in order": an entry tagged `["Scrum", "React", "TypeScript"]` gives the families `["language", "framework", "method"]`.
@@ -155,11 +155,11 @@ export type ResolvedTagFamily = {
 
 The `timeline()` helper also writes a `tags.json` into its temporary folder.
 
-- [ ] **Step 2: Run them**
+- [x] **Step 2: Run them**
 
 Run: the unit tests. Expected: FAIL (`tagsSchema` and `tagFamilies` do not exist).
 
-- [ ] **Step 3: Implement, with this content**
+- [x] **Step 3: Implement, with this content**
 
 | Family      | Tags                                                                                                                        |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -170,7 +170,7 @@ Run: the unit tests. Expected: FAIL (`tagsSchema` and `tagFamilies` do not exist
 
 `content.md` explains how to add a tag; `CLAUDE.md` lists `content/tags.json` under `content/`.
 
-- [ ] **Step 4: Run and commit**
+- [x] **Step 4: Run and commit**
 
 Run: the unit tests. Expected: PASS.
 
@@ -210,7 +210,7 @@ It keeps today's behaviour: `formatCounter`, 44 px arrows, `aria-disabled` at bo
 - `TagFamilies({ families, locale })` and `TagIcon({ name }: { name: TagIcon })`.
 - Messages `ExperiencePage.tagFamilies`: Langages / Languages, Frameworks / Frameworks, Méthodes / Methods, Outils et domaines / Tools and fields. The key `tags` is removed.
 
-- [ ] **Step 1: Write the failing scenarios**
+- [x] **Step 1: Write the failing scenarios**
 
 ```gherkin
   Scenario Outline: The tags of an entry are sorted by family
@@ -238,12 +238,12 @@ It keeps today's behaviour: `formatCounter`, 44 px arrows, `aria-disabled` at bo
 
 The family's list is found by its accessible name (`aria-labelledby` on the family label). The rust band step is Task 1's check, on the shown article.
 
-- [ ] **Step 2: Run them**
+- [x] **Step 2: Run them**
 
 Run: `pnpm build:e2e && pnpm test:e2e --grep "Experience page"`
 Expected: the new scenarios FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 - Entry: `<header>` band with the logo, kicker, role (`max-width: 20ch`, `clamp(32px, 3.4vw, 52px)`), then organisation and place; detail with the key points (`flex: 1.6 1 360px`, 62ch at most) and the families (`flex: 1 1 240px`), which wrap when room is short. Paddings 32px 36px 28px and 28px 36px 36px.
 - Marks, 26 px, decorative (`aria-hidden`): `language` filled rust, `framework` rust outline, `method` round with a muted outline, `tool` on `--color-surface`. The family label is always written.
@@ -251,7 +251,7 @@ Expected: the new scenarios FAIL.
 - Height: entries no longer stretch (`height: 100%` goes), and the panel is aligned to the top of its column. The page keeps its `min-height`, so the footer does not jump and the rail keeps its own scroll.
 - Without JavaScript every entry is stacked with the new block.
 
-- [ ] **Step 4: Run and commit**
+- [x] **Step 4: Run and commit**
 
 Run: the same commands. Expected: PASS, including the footer gap, skip link and axe scenarios.
 
@@ -273,7 +273,7 @@ git commit -m "feat(experience): show each entry in a rust band panel with tags 
 - Consumes: `keepInView(item, container)` from `components/ui/use-anchor-panel.ts`.
 - Produces: each group is a `<details open>` whose `<summary>` holds a chevron, the label and the number of entries.
 
-- [ ] **Step 1: Write the failing scenarios**
+- [x] **Step 1: Write the failing scenarios**
 
 ```gherkin
   Scenario: Fold a group of the timeline
@@ -304,12 +304,12 @@ git commit -m "feat(experience): show each entry in a rust band panel with tags 
     Then without JavaScript the timeline group "Formation" of "/fr/parcours" folds
 ```
 
-- [ ] **Step 2: Run them**
+- [x] **Step 2: Run them**
 
 Run: `pnpm build:e2e && pnpm test:e2e --grep "Experience page"`
 Expected: the new scenarios FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 - Native `<details>`: it folds without JavaScript and needs no state. In the existing effect of `ExperienceRailLink`, a newly selected link opens its closest `<details>` before `keepInView`.
 - Summary: at least 44 px high, native marker hidden, rust chevron turned 90° when open (`--duration-base`), count in `--color-text-muted` on the right.
@@ -317,7 +317,7 @@ Expected: the new scenarios FAIL.
 - The rail has a sliding pill since `feat/smooth-animations` (`components/ui/rail-pill.tsx`, `components/ui/slide-pill.ts`): it lives inside the track that wraps the groups, and must be hidden while the current entry sits in a folded group (a folded link measures 0 px), skip the links of folded groups when dragged, and be measured again when a group folds (its `ResizeObserver` on the track already does this last part). Add a scenario: folding the current group hides the pill, unfolding it puts it back under the current entry.
 - In the spec, « Menu de gauche » and « Téléphone » name the three groups.
 
-- [ ] **Step 4: Run and commit**
+- [x] **Step 4: Run and commit**
 
 Run: the same commands. Expected: PASS.
 
@@ -342,7 +342,7 @@ git commit -m "feat(experience): fold the groups of the timeline / replier les g
 - `ExperienceStrip({ groups, locale })`: a `<nav>` of logo links, one anchor per entry, with a rule between groups.
 - Messages: `ExperiencePage.strip` "Sommaire du parcours" / "Timeline overview"; `ExperiencePage.cards` "Cartes du parcours" / "Timeline cards".
 
-- [ ] **Step 1: Write the failing scenarios**
+- [x] **Step 1: Write the failing scenarios**
 
 All at 390 × 844 unless the scenario says otherwise.
 
@@ -412,12 +412,12 @@ All at 390 × 844 unless the scenario says otherwise.
 
 Steps: "the card on screen" is the `main article` whose center is closest to the window's center, polled until it holds the text. "I swipe" scrolls the cards' container by one card width. "Without gliding" records the scroll positions from `scroll` events: exactly one change. "Not cut": the container is at least as tall as the card.
 
-- [ ] **Step 2: Run them**
+- [x] **Step 2: Run them**
 
 Run: `pnpm build:e2e && pnpm test:e2e --grep "Experience page"`
 Expected: the new scenarios FAIL (cards are stacked, no strip, no arrows).
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 - **Layout by CSS**, under `@media (scripting: enabled) and (max-width: 760px)` as on Photo, so nothing jumps at hydration. `.panel` becomes the horizontal scroller (`scroll-snap-type: x mandatory`, `overscroll-behavior-x: contain`, no scrollbar, edge to edge); sections and lists are `display: contents`; group titles are visually hidden; each card is `calc(100% - 36px)` wide at most, `scroll-snap-align: center`, 12 px gap, `1px solid var(--color-line)` and no relief. Without JavaScript the entries stay stacked.
 - **One source of truth, the anchor.** An arrow or a logo calls `select(index)`, which changes the anchor at once; an effect then scrolls the scroller to that card. When a scroll has been still for 100 ms, the card nearest to the center becomes the selection if it is not already. Waiting for stillness is what keeps the cards crossed by a glide from being selected.
@@ -428,7 +428,7 @@ Expected: the new scenarios FAIL (cards are stacked, no strip, no arrows).
 - Band on a phone: padding 20 px, logo 48 px, role 27 px, place 15 px.
 - `experience.md`: rewrite the three states, the groups and the families. The introduction of `experience.feature` says that a phone shows one card at a time.
 
-- [ ] **Step 4: Run and commit**
+- [x] **Step 4: Run and commit**
 
 Run: the same commands. Expected: PASS, with the older phone scenarios (5, 2 and 4 entries per section).
 
@@ -450,13 +450,13 @@ git commit -m "feat(experience): swipe one card at a time on a phone / balayer u
 
 - Consumes: `panel.module.css`, `PanelControls` with `tone="band"`.
 
-- [ ] **Step 1: Adapt and add scenarios**
+- [x] **Step 1: Adapt and add scenarios**
 
 In "Browse the photos of a session", the two lines about the dark panel and the darkened glass become:
 
 ```gherkin
     And the shown photo is whole, between the band and the detail
-    And the current entry has a rust band with "Concevons-nous toujours"
+    And the current entry has a rust band with "Don’t be mad, BMAD"
 ```
 
 "The keyboard focus stays visible on the dark panel" becomes:
@@ -465,8 +465,8 @@ In "Browse the photos of a session", the two lines about the dark panel and the 
   Scenario: The keyboard focus stays visible on the panel
     When I open "/fr/conferences#amsterdam-2026"
     Then the focus ring of the button "Talk suivant" is white
-    And the focus ring of the session chip "Epitech Summit Lille" is white
-    And the focus ring of the link "(Ikivia)" is rust
+    And the focus ring of the session chip "(Ikivia)" is white
+    And the focus ring of the link "Sessionize" is rust
     And the focus ring of the button "Photo 2 sur 4" is rust
 ```
 
@@ -485,12 +485,12 @@ Added:
 
 "Whole": `object-fit: contain`, and the image box lies inside the entry, below the band and above the date. "Every photo" clicks each thumbnail in turn. Photo 1 of this session is the portrait one (1920 × 2560), the other three are landscape.
 
-- [ ] **Step 2: Run them**
+- [x] **Step 2: Run them**
 
 Run: `pnpm build:e2e && pnpm test:e2e --grep "Talks page"`
 Expected: the changed and new scenarios FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 - In `TalkSession`, the caption moves before the media: band first, then photo, then white card, in the list as in the panel.
 - Enhanced grid of a talk, rows sized by their content (no `height: 100%`):
@@ -514,7 +514,7 @@ grid-template-areas:
 - List (no JavaScript, phone): each session is one block, band then whole photo then detail.
 - `talks.md`: the « Affichage » section describes the new panel; the decision of 3 December (cropped photo) is replaced by the spec of 29 December.
 
-- [ ] **Step 4: Run and commit**
+- [x] **Step 4: Run and commit**
 
 Run: the same commands. Expected: PASS.
 

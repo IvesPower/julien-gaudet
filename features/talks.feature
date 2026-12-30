@@ -86,17 +86,28 @@ Feature: Talks page
   Scenario: Browse the photos of a session
     When I open "/fr/conferences#amsterdam-2026"
     Then the session shows 1 photo and 4 thumbnails
-    And the shown photo fills the dark panel
-    And the text over the photo sits on a darkened glass
+    And the shown photo is whole, between the band and the detail
+    And the current entry has a rust band with "Don’t be mad, BMAD"
     When I click the button "Photo 2 sur 4"
     Then the button "Photo 2 sur 4" is the current one
     And the session shows 1 photo and 4 thumbnails
 
-  Scenario: The keyboard focus stays visible on the dark panel
+  Scenario: A portrait photo does not stretch the panel
     When I open "/fr/conferences#amsterdam-2026"
-    Then the focus ring of the link "(Ikivia)" is white
-    And the focus ring of the button "Talk suivant" is white
-    And the focus ring of the button "Photo 2 sur 4" is white
+    Then every photo of the session is whole and at most 480 pixels tall
+
+  Scenario: The panel stops at its content on a large screen
+    Given the viewport is 2560 by 1440 pixels
+    When I open "/fr/conferences"
+    Then the current entry ends above the bottom of the screen
+    And the current entry is at most 1150 pixels tall
+
+  Scenario: The keyboard focus stays visible on the panel
+    When I open "/fr/conferences#amsterdam-2026"
+    Then the focus ring of the button "Talk suivant" is white
+    And the focus ring of the session chip "(Ikivia)" is white
+    And the focus ring of the link "Sessionize" is rust
+    And the focus ring of the button "Photo 2 sur 4" is rust
 
   Scenario: A session without photo shows the avatar
     When I open "/fr/conferences#devoxx-france-2026"

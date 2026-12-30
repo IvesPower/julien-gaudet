@@ -5,32 +5,28 @@
   margin: 0;
 }
 
-/* In the list the box keeps the photo's ratio: nothing is cut. */
+/* In the list the box has the photo's ratio. */
 .image {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
 }
 
 .credit {
+  padding: 0 20px;
+  color: var(--color-text-muted);
   font-size: 12px;
   text-align: right;
-  opacity: 0.8;
 }
 
 .credit a {
   color: inherit;
 }
 
-/* In the panel the photo covers the whole dark frame (mockup). */
-[data-enhanced] .figure {
-  height: 100%;
-}
-
+/* In the panel every photo has the same box, shown whole in it: a portrait
+   one does not stretch the panel. */
 [data-enhanced] .image {
-  width: 100%;
-  height: 100%;
+  height: clamp(240px, 45dvh, 480px);
 }
 
 /* Shown next to the thumbnails instead. */

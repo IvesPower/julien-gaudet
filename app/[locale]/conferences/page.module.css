@@ -3,7 +3,7 @@
  * - list: no JavaScript or before hydration, desktop: sticky rail as a table
  *   of contents, every talk and session stacked;
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
- *   and one talk panel filling the screen;
+ *   and one talk panel as tall as its content;
  * - phone (≤ 760 px): no rail, every entry stacked.
  */
 .page {
@@ -66,6 +66,14 @@
   min-width: 0;
 }
 
+/* On the band, level with its icon, as on Experience. */
+.controls {
+  position: absolute;
+  top: 40px;
+  right: 36px;
+  z-index: 1;
+}
+
 .group + .group {
   margin-top: 40px;
 }
@@ -87,8 +95,9 @@
   list-style: none;
 }
 
-/* Enhanced: the page fills the screen under the header, the rail scrolls
-   inside, both groups share one cell and only the selected talk shows.
+/* Enhanced: the page fills the screen under the header, so the footer stays
+   in place and the rail scrolls inside; the panel stops at its content. Both
+   groups share one cell and only the selected talk shows.
    min-height, not height: a talk taller than the screen (short window,
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
@@ -110,18 +119,14 @@
 
 .page[data-enhanced] .panel {
   display: grid;
-  grid-template: 1fr / minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
 }
 
 .page[data-enhanced] .group {
   grid-area: 1 / 1;
   margin: 0;
   pointer-events: none;
-}
-
-.page[data-enhanced] .talks,
-.page[data-enhanced] .talk {
-  height: 100%;
 }
 
 .page[data-enhanced] .talk {

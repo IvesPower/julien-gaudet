@@ -17,10 +17,10 @@ import {
   useDesktop,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
+import { PanelControls } from "@/components/ui/panel-controls";
 import { RailPill } from "@/components/ui/rail-pill";
-import { clampIndex, formatCounter } from "@/lib/panel-nav";
+import { clampIndex } from "@/lib/panel-nav";
 import { allSlugs, selectionFromHash, type TalkAnchors } from "@/lib/talks-nav";
-import styles from "./talks-explorer.module.css";
 
 type Explorer = {
   talks: readonly TalkAnchors[];
@@ -233,37 +233,14 @@ export function TalkControls() {
   const t = useTranslations("TalksPage");
   const { talks, enhanced, talk, selectTalk } = useExplorer();
   if (!enhanced) return null;
-  const first = talk === 0;
-  const last = talk === talks.length - 1;
-  // aria-disabled rather than disabled: the focused arrow keeps the focus
-  // when it reaches the end of the list.
   return (
-    <div className={styles.controls}>
-      <span className={styles.counter}>
-        {formatCounter(talk, talks.length)}
-      </span>
-      <button
-        type="button"
-        className={styles.arrow}
-        aria-label={t("previous")}
-        aria-disabled={first}
-        onClick={() => {
-          if (!first) selectTalk(talk - 1);
-        }}
-      >
-        ←
-      </button>
-      <button
-        type="button"
-        className={styles.arrow}
-        aria-label={t("next")}
-        aria-disabled={last}
-        onClick={() => {
-          if (!last) selectTalk(talk + 1);
-        }}
-      >
-        →
-      </button>
-    </div>
+    <PanelControls
+      index={talk}
+      length={talks.length}
+      previousLabel={t("previous")}
+      nextLabel={t("next")}
+      onStep={(step) => selectTalk(talk + step)}
+      tone="band"
+    />
   );
 }

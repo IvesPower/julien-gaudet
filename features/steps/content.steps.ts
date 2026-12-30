@@ -75,7 +75,7 @@ Then(
 Then(
   "the project {string} has a rust band with {string}",
   async ({ page }, slug: string, text: string) => {
-    await expectRustBand(page.locator(`article[id="${slug}"]`), text);
+    await expectRustBand(page.locator(`article[id="${slug}"] > header`), text);
   },
 );
 

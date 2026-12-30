@@ -206,7 +206,13 @@ Then(
   "the current entry has a rust band with {string}",
   async ({ page }, text: string) => {
     await expect(shownEntry(page)).toHaveCount(1);
-    await expectRustBand(shownEntry(page), text);
+    // A talk's band is made of several cells: its title is one of them.
+    const header = shownEntry(page).locator("> header");
+    const isSingle = (await header.count()) > 0;
+    await expectRustBand(
+      isSingle ? header : shownEntry(page).locator("h3"),
+      text,
+    );
   },
 );
 

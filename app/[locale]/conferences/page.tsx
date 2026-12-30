@@ -82,7 +82,9 @@ export default async function Page({
         <TalksRail groups={groups} locale={locale} />
       </div>
       <div className={styles.panel}>
-        <TalkControls />
+        <div className={styles.controls}>
+          <TalkControls />
+        </div>
         {groups.map((group) => (
           <section
             key={group.id}

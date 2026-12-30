@@ -1,9 +1,11 @@
 /*
- * A talk (docs/features/talks.md). List mode (no JavaScript, before
- * hydration, phone): title, abstract, then each session as a dark stage
- * and a white card. Enhanced ([data-enhanced] on the page): one grid, the
- * shown session's stage and card placed around the talk title, chips and
- * abstract, on a dark and a white clay surface drawn by ::before / ::after.
+ * A talk (docs/features/talks.md), drawn with the shared block
+ * (ui/panel.module.css). List mode (no JavaScript, before hydration, phone):
+ * title, abstract, then each session as a block of its own: band, photos,
+ * detail. Enhanced ([data-enhanced] on the page): the talk is the block, one
+ * grid where the shown session's parts are placed around the talk title,
+ * chips and abstract. Each cell repeats the color of its surface, so contrast
+ * checkers can read it.
  */
 .talk {
   display: flex;
@@ -42,9 +44,7 @@
 }
 
 .session {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  composes: panel from "../ui/panel.module.css";
 }
 
 /* The display above would beat the browser's own [hidden] rule. */
@@ -52,23 +52,22 @@
   display: none;
 }
 
-.stage {
-  composes: clayDark from "../ui/materials.module.css";
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px;
+.band {
+  composes: band from "../ui/panel.module.css";
+  padding: 20px;
 }
 
 .top {
   display: flex;
   gap: 8px;
   align-items: center;
-  min-height: 48px;
+  margin-bottom: 18px;
 }
 
 .icon {
   composes: glassDark from "../ui/materials.module.css";
+  /* The dark glass would turn the rust behind it bright red. */
+  backdrop-filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,55 +88,46 @@
   font-weight: 500;
 }
 
-.media {
-  min-width: 0;
-}
-
-/* No photo: the lectern avatar, bottom right of the stage (mockup). */
-.avatarMedia {
-  position: relative;
-  min-height: 240px;
-}
-
-.avatar {
-  position: absolute;
-  right: 4%;
-  bottom: 0;
-  width: auto;
-  max-width: 60%;
-  height: 92%;
-  object-fit: contain;
-  object-position: bottom right;
-}
-
-.caption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .event {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 0.9;
+  composes: kicker from "../ui/panel.module.css";
 }
 
 .sessionTitle {
-  margin: 0;
+  margin: 4px 0 0;
   font-family: var(--font-heading-stack);
   font-size: 18px;
   font-weight: 500;
 }
 
+.media {
+  min-width: 0;
+}
+
+/* No photo: the lectern avatar stands on the detail. */
+.avatarMedia {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 260px;
+  padding: 20px 20px 0;
+  background: var(--color-surface);
+}
+
+.avatar {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
 .card {
-  composes: clayLight from "../ui/materials.module.css";
+  composes: detail from "../ui/panel.module.css";
   display: flex;
   flex-wrap: wrap;
   gap: 12px 24px;
   align-items: flex-start;
-  padding: 18px 22px;
-  background: var(--color-white);
+  padding: 18px 20px 20px;
 }
 
 .meta {
@@ -194,35 +184,22 @@
   composes: linkBase;
 }
 
-/* ---- Enhanced: one talk, one session, one panel ---- */
+/* ---- Enhanced: one talk, one session, one block ---- */
 
-/*
- * One grid per talk. The shown session's stage spans the first three rows
- * (a subgrid): the photo covers it edge to edge as in the mockup, under a
- * scrim, with the top bar, the event, the talk title, the thumbnails and
- * the chips laid over it. The white card takes the last rows.
- */
+/* The rows are as tall as their content: so is the block. */
 [data-enhanced] .talk {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-  grid-template-rows: minmax(300px, 1fr) auto auto 14px auto auto;
   grid-template-areas:
-    "photo photo"
-    "title thumbs"
+    "band band"
+    "title title"
     "chips chips"
-    ". ."
+    "photo photo"
+    "thumbs thumbs"
     "meta links"
     "abstract links";
-  height: 100%;
-  color: var(--color-text);
-}
-
-/* The white clay surface under the card cells, which repeat its colour so
-   contrast checkers can read it. */
-[data-enhanced] .talk::after {
-  content: "";
-  grid-area: 5 / 1 / 7 / 3;
+  gap: 0;
+  overflow: hidden;
   border-radius: var(--radius);
   background: var(--color-white);
   box-shadow: var(--shadow-clay-light);
@@ -235,76 +212,24 @@
   display: contents;
 }
 
-[data-enhanced] .stage {
-  position: relative;
-  grid-area: 1 / 1 / 4 / 3;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-template-columns: subgrid;
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
+/* The rust cells: the session's event, the talk title, the chips. */
+[data-enhanced] .band {
+  grid-area: band;
+  padding: 32px 36px 0;
 }
 
-/* Over the photo, behind the text and buttons: a darkening glass (blur
-   faded in at the top and the bottom by a mask), then fades to black. */
-[data-enhanced] .stage:has(.media)::before,
-[data-enhanced] .stage:has(.media)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-[data-enhanced] .stage:has(.media)::before {
-  backdrop-filter: var(--stage-glass-filter);
-  mask-image: var(--stage-glass-mask);
-}
-
-[data-enhanced] .stage:has(.media)::after {
-  background: var(--stage-scrim);
-}
-
-[data-enhanced] .stage .media,
-[data-enhanced] .avatarMedia {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-}
-
+/* As tall as the logo of Experience: the arrows are at the same place. */
 [data-enhanced] .top {
-  position: relative;
-  z-index: 2;
-  grid-row: 1;
-  grid-column: 1 / 3;
-  align-self: start;
-  padding: 18px 20px 0;
-}
-
-[data-enhanced] .caption {
-  position: relative;
-  z-index: 2;
-  grid-row: 1;
-  grid-column: 1;
-  align-self: end;
-  padding: 0 20px 6px;
-}
-
-[data-enhanced] .talk > .title,
-[data-enhanced] .talk > .chips,
-[data-enhanced] .meta,
-[data-enhanced] .abstract,
-[data-enhanced] .actions {
-  position: relative;
-  z-index: 2;
+  min-height: 60px;
+  margin-bottom: 32px;
 }
 
 [data-enhanced] .title {
   grid-area: title;
-  padding: 0 20px;
+  padding: 10px 36px 0;
+  background: var(--color-accent);
   color: var(--color-white);
-  font-size: clamp(24px, 3vw, 44px);
+  font-size: clamp(28px, 3vw, 44px);
   line-height: 1.05;
 }
 
@@ -314,12 +239,14 @@
   flex-wrap: wrap;
   gap: 6px;
   margin: 0;
-  padding: 14px 20px 18px;
+  padding: 18px 36px 28px;
+  background: var(--color-accent);
   list-style: none;
 }
 
 .chip {
   composes: glassDark grow from "../ui/materials.module.css";
+  backdrop-filter: none;
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -334,9 +261,8 @@
   color: var(--color-white);
 }
 
-/* The accent ring is too dark on the dark stage (WCAG 1.4.11). */
-.chip:focus-visible,
-.stage a:focus-visible {
+/* The rust focus ring would vanish on the band (WCAG 1.4.11). */
+.chip:focus-visible {
   outline-color: var(--color-white);
 }
 
@@ -346,61 +272,49 @@
   color: var(--color-accent);
 }
 
+/* The same box as a photo, without the space under it. */
+[data-enhanced] .avatarMedia {
+  grid-area: photo;
+  height: calc(clamp(240px, 45dvh, 480px) + 20px);
+}
+
+/* The white cells: date and place, links, abstract. */
 [data-enhanced] .meta {
   grid-area: meta;
-  padding: 18px 22px 6px;
-  border-radius: var(--radius) 0 0 0;
+  padding: 28px 36px 8px;
   background: var(--color-white);
 }
 
 [data-enhanced] .abstract {
   grid-area: abstract;
-  /* The cell is the white surface: it fills its column. */
-  max-width: none;
-  padding: 0 22px 18px;
-  border-radius: 0 0 0 var(--radius);
+  padding: 0 36px 36px;
   background: var(--color-white);
 }
 
 [data-enhanced] .actions {
   grid-area: links;
-  padding: 18px 22px;
-  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 28px 36px 36px 0;
   background: var(--color-white);
 }
 
-/* Tablet: the panel is too narrow for text and buttons side by side; the
-   buttons go above the text, in a row, so the abstract keeps its width. */
+/* Tablet: too narrow for text and buttons side by side; the buttons go above
+   the text, in a row, so the abstract keeps its width. */
 @media (max-width: 1100px) {
   [data-enhanced] .talk {
-    grid-template-rows: minmax(300px, 1fr) auto auto auto 14px auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "photo photo"
-      "title title"
-      "thumbs thumbs"
-      "chips chips"
-      ". ."
-      "links links"
-      "meta meta"
-      "abstract abstract";
-  }
-
-  /* The thumbnails go under the title, which keeps the full width. */
-  [data-enhanced] .stage {
-    grid-area: 1 / 1 / 5 / 3;
-  }
-
-  [data-enhanced] .caption {
-    grid-column: 1 / 3;
-  }
-
-  [data-enhanced] .talk::after {
-    grid-area: 6 / 1 / 9 / 3;
+      "band"
+      "title"
+      "chips"
+      "photo"
+      "thumbs"
+      "links"
+      "meta"
+      "abstract";
   }
 
   [data-enhanced] .actions {
-    padding: 18px 22px 0;
-    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 28px 36px 0;
   }
 
   [data-enhanced] .actions .links {
@@ -409,10 +323,6 @@
   }
 
   [data-enhanced] .meta {
-    border-radius: 0;
-  }
-
-  [data-enhanced] .abstract {
-    border-radius: 0 0 var(--radius) var(--radius);
+    padding-top: 20px;
   }
 }

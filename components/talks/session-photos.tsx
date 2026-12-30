@@ -49,7 +49,7 @@ export function SessionPhotos({
           </div>
         ))}
       </div>
-      {enhanced ? (
+      {enhanced && (thumbs.length > 1 || credits[shown]) ? (
         <div className={styles.aside}>
           {thumbs.length > 1 ? (
             <div className={styles.thumbs}>
