@@ -31,12 +31,7 @@ export function SessionPhotos({
 
   return (
     <div className={styles.media} data-single={piled ? "" : undefined}>
-      {/* A shortcut for the pointer: the keyboard has the arrows. */}
-      <div
-        className={styles.pile}
-        data-many={count > 1 ? "" : undefined}
-        onClick={piled && count > 1 ? () => move(1) : undefined}
-      >
+      <div className={styles.pile}>
         {prints.map((print, index) => {
           const depth = (index - shown + count) % count;
           return (
@@ -52,6 +47,19 @@ export function SessionPhotos({
             </div>
           );
         })}
+        {/* A shortcut for the pointer, over the pile: the keyboard and screen
+            readers have the arrows. */}
+        {piled && count > 1 ? (
+          <button
+            type="button"
+            className={styles.shortcut}
+            tabIndex={-1}
+            aria-hidden="true"
+            data-pile-shortcut=""
+            style={{ zIndex: count + 1 }}
+            onClick={() => move(1)}
+          />
+        ) : null}
       </div>
       {piled && count > 1 ? (
         <div className={styles.controls}>

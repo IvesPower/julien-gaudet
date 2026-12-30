@@ -54,13 +54,13 @@ Then(
 );
 
 When("I click the pile of photos", async ({ page }) => {
-  await topPrint(shownSession(page)).click();
+  await shownSession(page).locator("[data-pile-shortcut]").click();
 });
 
 When(
   "I tap the pile of the session {string}",
   async ({ page }, slug: string) => {
-    await topPrint(sessionNamed(page, slug)).click();
+    await sessionNamed(page, slug).locator("[data-pile-shortcut]").click();
   },
 );
 
