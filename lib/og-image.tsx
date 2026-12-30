@@ -10,7 +10,8 @@ import type { PageNamespace } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 
 /** Avatars of the share images, PNG copies in `assets/og/` (next/og reads no WebP). */
-export type OgAvatar = "wave" | "desk" | "stage" | "mic";
+export type OgAvatar =
+  "wave" | "desk" | "stage" | "mic" | "study" | "hoodie" | "camera" | "cinema";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
@@ -57,6 +58,17 @@ async function pageTitle(
   return t("title");
 }
 
+/** Last line of the image: what Julien does on the home page, the site elsewhere. */
+async function pageFooter(
+  params: Promise<{ locale: string }>,
+  namespace: PageNamespace,
+): Promise<string> {
+  if (namespace !== "HomePage") return getSiteUrl().host;
+  const locale = await resolveLocale(params);
+  const t = await getTranslations({ locale, namespace });
+  return t("shareTagline");
+}
+
 /**
  * Alt text of every share image. The same in both languages: at build time
  * `generateImageMetadata` receives no `locale`, so it cannot be translated.
@@ -70,8 +82,9 @@ export async function ogImage(
   avatar: OgAvatar,
 ): Promise<ImageResponse> {
   const locale = await resolveLocale(params);
-  const [title, profile, image] = await Promise.all([
+  const [title, footer, profile, image] = await Promise.all([
     pageTitle(params, namespace),
+    pageFooter(params, namespace),
     getProfile(),
     loadAvatar(avatar),
   ]);
@@ -140,7 +153,7 @@ export async function ogImage(
           }}
         >
           <span>{resolveText(profile.jobTitle, locale).text}</span>
-          <span style={{ color: OG_COLORS.accent }}>{getSiteUrl().host}</span>
+          <span style={{ color: OG_COLORS.accent }}>{footer}</span>
         </div>
       </div>
       <div

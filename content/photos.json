@@ -58,7 +58,10 @@
       "fr": "Un café occupe le rez-de-chaussée d’un immeuble de briques dont le flanc est couvert d’une fresque colorée, sous un ciel rose.",
       "en": "A café sits on the ground floor of a brick building whose side is covered by a colorful mural, under a pink sky."
     },
-    "caption": { "fr": "Fresque au crépuscule", "en": "Mural at dusk" },
+    "caption": {
+      "fr": "Souvenir de mon ancien quartier",
+      "en": "Memories of my old neighborhood"
+    },
     "place": { "fr": "Montréal, Canada", "en": "Montreal, Canada" },
     "takenAt": "2025-06-05",
     "exif": {
@@ -107,6 +110,10 @@
       "en": "A red dirt trail leads into a forest of tree ferns."
     },
     "caption": { "fr": "Le sentier", "en": "The trail" },
+    "place": {
+      "fr": "Trou de Fer, La Réunion",
+      "en": "Trou de Fer, Réunion Island"
+    },
     "takenAt": "2025-09-22",
     "exif": {
       "camera": "Panasonic Lumix GX9",
@@ -371,7 +378,7 @@
       "fr": "Vu d’en bas, un canyon étroit aux parois ondulées de grès rouge s’ouvre sur un ciel bleu.",
       "en": "Seen from below, a narrow canyon with wavy red sandstone walls opens onto a blue sky."
     },
-    "caption": { "fr": "Ouverture", "en": "Opening" },
+    "caption": { "fr": "Antelope Canyon", "en": "Antelope Canyon" },
     "place": { "fr": "Arizona, États-Unis", "en": "Arizona, USA" },
     "takenAt": "2022-07-20",
     "exif": {
@@ -617,7 +624,7 @@
       "fr": "L’enseigne verticale lumineuse « CHICAGO » et la marquise du théâtre brillent dans une rue déserte, la nuit.",
       "en": "The lit vertical “CHICAGO” sign and the theater marquee glow on an empty street at night."
     },
-    "caption": { "fr": "La marquise", "en": "The marquee" },
+    "caption": { "fr": "Chicago Theater", "en": "Chicago Theater" },
     "place": { "fr": "Chicago, États-Unis", "en": "Chicago, USA" },
     "takenAt": "2022-04-17",
     "exif": {
@@ -665,7 +672,7 @@
       "fr": "Une ruelle presque vide, bordée de maisons traditionnelles en bois, file vers la pagode de Yasaka.",
       "en": "A nearly empty lane lined with traditional wooden houses runs toward the Yasaka pagoda."
     },
-    "caption": { "fr": "Ruelle de bois", "en": "Wooden lane" },
+    "caption": { "fr": "Ruelle mythique", "en": "Legendary lane" },
     "place": { "fr": "Kyoto, Japon", "en": "Kyoto, Japan" },
     "takenAt": "2026-07-26",
     "exif": {
@@ -689,7 +696,7 @@
       "fr": "Un îlot planté de sapins se reflète dans un lac turquoise entouré de montagnes.",
       "en": "A small island of fir trees reflects in a turquoise lake ringed by mountains."
     },
-    "caption": { "fr": "Simple et calme", "en": "Easy and simple" },
+    "caption": { "fr": "La vallée des dieux", "en": "Valley of the gods" },
     "place": { "fr": "Lac Maligne, Canada", "en": "Maligne Lake, Canada" },
     "takenAt": "2021-07-26",
     "exif": {
@@ -738,6 +745,7 @@
       "en": "A forest of tree ferns under a hazy orange sky."
     },
     "caption": { "fr": "Forêt dorée", "en": "Golden forest" },
+    "place": { "fr": "La Réunion, France", "en": "Réunion Island, France" },
     "takenAt": "2025-09-15",
     "exif": {
       "camera": "Panasonic Lumix GX9",
@@ -883,7 +891,7 @@
       "fr": "La nuit, un chauffeur de taxi âgé attend sous l’enseigne lumineuse d’un restaurant Matsuya.",
       "en": "At night, an elderly taxi driver waits under the lit sign of a Matsuya restaurant."
     },
-    "caption": { "fr": "Le chauffeur", "en": "The driver" },
+    "caption": { "fr": "Le chauffeur de taxi", "en": "The taxi driver" },
     "place": { "fr": "Japon", "en": "Japan" },
     "takenAt": "2026-07-29",
     "exif": {
@@ -955,7 +963,8 @@
       "fr": "Des cocotiers se penchent sur une pelouse sèche face à l’océan ; une personne est allongée à leur pied.",
       "en": "Coconut palms lean over dry grass facing the ocean; a person lies at their feet."
     },
-    "caption": { "fr": "Sieste face à l’océan", "en": "Nap by the ocean" },
+    "caption": { "fr": "Farniente", "en": "Farniente" },
+    "place": { "fr": "La Réunion, France", "en": "Réunion Island, France" },
     "takenAt": "2025-09-15",
     "exif": {
       "camera": "Panasonic Lumix GX9",
@@ -1269,7 +1278,10 @@
       "fr": "Une cascade s’écoule en plusieurs chutes dans une entaille entre deux pentes verdoyantes.",
       "en": "A waterfall drops in several tiers through a cleft between two lush green slopes."
     },
-    "caption": { "fr": "Entre deux pentes", "en": "Between two slopes" },
+    "caption": {
+      "fr": "Au pied de la cascade Blanche",
+      "en": "At the foot of Cascade Blanche"
+    },
     "takenAt": "2025-09-26",
     "exif": {
       "camera": "Panasonic Lumix GX9",
@@ -1462,7 +1474,7 @@
       "fr": "Une puissante chute d’eau grise plonge dans un canyon de roche sombre, entre des berges moussues.",
       "en": "A powerful gray waterfall plunges into a dark rock canyon between mossy banks."
     },
-    "caption": { "fr": "Pleine puissance", "en": "Full force" },
+    "caption": { "fr": "Prometheus", "en": "Prometheus" },
     "place": { "fr": "Dettifoss, Islande", "en": "Dettifoss, Iceland" },
     "takenAt": "2023-07-29",
     "exif": {
@@ -1607,7 +1619,7 @@
       "fr": "Le sommet d’un gratte-ciel à gradins, coiffé d’une antenne rouge et blanche, émerge entre des arbres verts.",
       "en": "The top of a stepped skyscraper, crowned with a red and white antenna, rises between green trees."
     },
-    "caption": { "fr": "Tour dans les arbres", "en": "Tower in the trees" },
+    "caption": { "fr": "Shinjuku vibe", "en": "Shinjuku vibe" },
     "place": { "fr": "Tokyo, Japon", "en": "Tokyo, Japan" },
     "takenAt": "2026-07-23",
     "exif": {
@@ -1801,7 +1813,7 @@
       "fr": "La tour de Tokyo, illuminée en bleu et rouge, se dresse dans la ville nocturne à côté d’un gratte-ciel éclairé.",
       "en": "Tokyo Tower, lit in blue and red, rises from the night city beside a lit skyscraper."
     },
-    "caption": { "fr": "La tour et la nuit", "en": "Tower at night" },
+    "caption": { "fr": "Jungle urbaine", "en": "Urban jungle" },
     "place": { "fr": "Tokyo, Japon", "en": "Tokyo, Japan" },
     "takenAt": "2026-07-23",
     "exif": {
@@ -1991,7 +2003,10 @@
       "fr": "Au crépuscule, le carrefour de Shibuya sous ses écrans géants, traversé par des karts et un bus.",
       "en": "Shibuya Crossing at dusk under its giant screens, crossed by go-karts and a bus."
     },
-    "caption": { "fr": "Carrefour au crépuscule", "en": "Crossing at dusk" },
+    "caption": {
+      "fr": "Le passage piéton le plus célèbre du monde",
+      "en": "The most famous crosswalk in the world"
+    },
     "place": { "fr": "Tokyo, Japon", "en": "Tokyo, Japan" },
     "takenAt": "2026-07-22",
     "exif": {

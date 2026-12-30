@@ -24,6 +24,7 @@
   "HomePage": {
     "title": "Julien Gaudet",
     "description": "Julien Gaudet, développeur front chez AXA France. Conférences, photographie et le podcast Pizza Ananar.",
+    "shareTagline": "Sur scène, derrière l’objectif et au micro de Pizza Ananar.",
     "explore": "Découvrir",
     "scrollDown": "Descendre à la section suivante",
     "upcoming": "À venir",
@@ -34,7 +35,7 @@
     "nextPoster": "Affiche suivante",
     "posterLabel": "{title} : ouvrir la page",
     "contactHeading": "Un projet, une question ?",
-    "contactIntro": "Écris-moi, je lis et je réponds moi-même.",
+    "contactIntro": "Contacte-moi, qu’on en discute ensemble !",
     "contactElsewhere": "Ou retrouve-moi ici",
     "contactNote": "Ton message m’arrive par e-mail, rien n’est stocké sur le site.",
     "contactLegal": "Mentions légales",
@@ -77,10 +78,11 @@
   "ExperiencePage": {
     "title": "Parcours",
     "description": "Le parcours de Julien Gaudet, développeur front : expériences et formation.",
-    "intro": "Expériences et formation, de la plus récente à la plus ancienne.",
+    "intro": "Expériences, missions freelance et formation, de la plus récente à la plus ancienne.",
     "linkedin": "LinkedIn",
     "groups": {
       "work": "Expériences",
+      "freelance": "Missions freelance",
       "education": "Formation"
     },
     "kind": {
@@ -210,7 +212,7 @@
     "logoAlt": "Pizza Ananar, un podcast cinéma",
     "seasonsTitle": "Le top de la saison",
     "seasonName": "Saison {season}",
-    "seasonsIntro": "Tous les films de la saison, du meilleur au pire. C'est le top de Julien, pas celui de Franck.",
+    "seasonsIntro": "Mon classement de tous les films de la saison, du meilleur au pire.",
     "seasonWheel": {
       "label": "Saison",
       "newer": "Saison suivante",

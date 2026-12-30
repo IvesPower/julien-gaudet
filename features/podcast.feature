@@ -33,8 +33,8 @@ Feature: Pizza Ananar page
 
     Examples:
       | path        | season 2 | season 1 | previous          | whose |
-      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente | C'est le top de Julien, pas celui de Franck. |
-      | /en/podcast | Season 2 | Season 1 | Previous season   | This is Julien's ranking, not Franck's. |
+      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente | Mon classement de tous les films de la saison |
+      | /en/podcast | Season 2 | Season 1 | Previous season   | My ranking of every film of the season |
 
   Scenario Outline: The podcast page at <width> pixels
     Given the viewport is <width> pixels wide
