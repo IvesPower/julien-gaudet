@@ -14,19 +14,35 @@
     },
     "highlights": [
       {
-        "fr": "Développement front-end React sur plusieurs projets.",
-        "en": "React front-end development across several projects."
+        "fr": "Je développe le front-end React de plusieurs projets du domaine « outils de souscription » pour les entreprises.",
+        "en": "I build the React front end of several projects in the underwriting tools domain, for business customers."
       },
       {
-        "fr": "Scrum Master de l’équipe.",
-        "en": "Scrum Master for the team."
+        "fr": "Je gère la librairie de composants réactifs du domaine.",
+        "en": "I maintain the domain’s library of reactive components."
       },
       {
-        "fr": "Speaker : keynote d’ouverture DevLille 2026, Epitech Summit, AXA Summits, Devoxx (BOF).",
-        "en": "Speaker: DevLille 2026 opening keynote, Epitech Summit, AXA Summits, Devoxx (BOF)."
+        "fr": "Je suis Scrum Master de l’équipe : j’anime les rituels agiles et je participe à l’élaboration de la roadmap.",
+        "en": "I am the team’s Scrum Master: I run the agile ceremonies and help shape the roadmap."
+      },
+      {
+        "fr": "Je suis actuellement le parcours pour devenir leader technique du domaine.",
+        "en": "I am currently on the track to become the domain’s technical leader."
+      },
+      {
+        "fr": "Je suis AI Champion.",
+        "en": "I am an AI Champion."
+      },
+      {
+        "fr": "Je veille à la qualité du code : code review, TDD, BDD et SOLID. Je partage mes connaissances et j’automatise les tâches répétitives.",
+        "en": "I look after code quality: code review, TDD, BDD and SOLID. I share what I know and automate repetitive tasks."
+      },
+      {
+        "fr": "Je suis speaker : keynote d’ouverture de DevLille 2026, Epitech Summit, AXA Summits et Devoxx (BOF).",
+        "en": "I am a speaker: DevLille 2026 opening keynote, Epitech Summit, AXA Summits and Devoxx (BOF)."
       }
     ],
-    "tags": ["React", "CSS", "Scrum", "GenAI"],
+    "tags": ["React", "TypeScript", "CSS", "Scrum", "GenAI"],
     "logo": "axa-france.webp"
   },
   {
@@ -45,8 +61,8 @@
     },
     "highlights": [
       {
-        "fr": "Nouvelles fonctionnalités pour une application C# ASP.NET MVC Core de Phileo by Lesaffre.",
-        "en": "New features for a C# ASP.NET MVC Core application for Phileo by Lesaffre."
+        "fr": "J’ai développé de nouvelles fonctionnalités pour une application C# ASP.NET MVC Core de Phileo by Lesaffre.",
+        "en": "I built new features for a C# ASP.NET MVC Core application for Phileo by Lesaffre."
       }
     ],
     "tags": ["C#", "ASP.NET MVC"],
@@ -68,20 +84,20 @@
     },
     "highlights": [
       {
-        "fr": "Application front-end de gestion de la surproduction des stocks chez Décathlon.",
-        "en": "Front-end app to manage stock overproduction at Decathlon."
+        "fr": "J’ai participé au développement front-end d’une application de gestion de la surproduction des stocks chez Décathlon.",
+        "en": "I helped build the front end of an app that manages stock overproduction at Decathlon."
       },
       {
-        "fr": "Conception des fonctionnalités main dans la main avec le métier, pour les équipes en atelier.",
-        "en": "Designed features hand in hand with the business, for workshop teams."
+        "fr": "J’ai conçu les fonctionnalités avec le métier, pour les équipes en atelier.",
+        "en": "I designed the features with the business, for the workshop teams."
       },
       {
-        "fr": "Découpe front/back des modules existants, chiffrages, conception technique pensée pour un déploiement mondial.",
-        "en": "Split existing modules front/back, estimated work, technical design built for worldwide scale."
+        "fr": "J’ai découpé les modules existants entre front et back, chiffré les développements et pensé la conception technique pour un déploiement mondial.",
+        "en": "I split the existing modules into front end and back end, estimated the work and designed the architecture for a worldwide rollout."
       },
       {
-        "fr": "Qualité : code review, TDD, BDD, SOLID. Partage de connaissances et automatisation des tâches répétitives.",
-        "en": "Quality: code review, TDD, BDD, SOLID. Knowledge sharing and automating repetitive tasks."
+        "fr": "J’ai veillé à la qualité du code : code review, TDD, BDD et SOLID. J’ai partagé mes connaissances et automatisé les tâches répétitives.",
+        "en": "I looked after code quality: code review, TDD, BDD and SOLID. I shared what I know and automated repetitive tasks."
       }
     ],
     "tags": ["React", "TypeScript", "TDD", "BDD"]
@@ -102,12 +118,12 @@
     },
     "highlights": [
       {
-        "fr": "Application comptable Drouin CTB pour la saisie des déclarations annuelles.",
-        "en": "Drouin CTB accounting app for filing annual returns."
+        "fr": "J’ai développé l’application comptable de Drouin CTB, qui sert à saisir les déclarations annuelles.",
+        "en": "I built the Drouin CTB accounting app, used to file annual returns."
       },
       {
-        "fr": "Back-end en API low code Xano, front-end sur WeWeb.",
-        "en": "Low-code Xano API back end, WeWeb front end."
+        "fr": "J’ai créé le back-end en API low code avec Xano et le front-end avec WeWeb.",
+        "en": "I created the back end as a low-code API with Xano and the front end with WeWeb."
       }
     ],
     "tags": ["Xano", "WeWeb"]
@@ -115,7 +131,7 @@
   {
     "kind": "work",
     "contract": "fixed-term",
-    "start": "2022-06",
+    "start": "2019-10",
     "end": "2022-11",
     "role": {
       "fr": "Scrum Master & analyste programmeur React TypeScript & .NET Core",
@@ -123,63 +139,28 @@
     },
     "org": "Alithya",
     "place": {
-      "fr": "Montréal",
-      "en": "Montreal"
+      "fr": "Québec, puis Montréal",
+      "en": "Quebec City, then Montreal"
     },
     "highlights": [
       {
-        "fr": "Scrum Master : animation des mêlées, planification des itérations et des sprints.",
-        "en": "Scrum Master: running stand-ups, iteration and sprint planning."
+        "fr": "J’ai été Scrum Master : j’ai animé les mêlées et planifié les itérations et les sprints.",
+        "en": "I was Scrum Master: I ran the stand-ups and planned the iterations and sprints."
       },
       {
-        "fr": "Développement de sites et d’applications internes pour Revenu Québec.",
-        "en": "Built internal websites and apps for Revenu Québec."
+        "fr": "J’ai développé des sites et des applications internes pour Revenu Québec.",
+        "en": "I built internal websites and apps for Revenu Québec."
       },
       {
-        "fr": "C# .NET Core, .NET, JavaScript, TypeScript, React, API REST.",
-        "en": "C# .NET Core, .NET, JavaScript, TypeScript, React, REST APIs."
+        "fr": "J’ai travaillé avec C# .NET Core, .NET, JavaScript, TypeScript, React et des API REST.",
+        "en": "I worked with C# .NET Core, .NET, JavaScript, TypeScript, React and REST APIs."
       },
       {
-        "fr": "Méthodes : Scrum, DevOps, TDD.",
-        "en": "Methods: Scrum, DevOps, TDD."
+        "fr": "J’ai appliqué les méthodes Scrum, DevOps et TDD.",
+        "en": "I applied Scrum, DevOps and TDD."
       }
     ],
-    "tags": ["React", "TypeScript", ".NET Core", "Scrum"]
-  },
-  {
-    "kind": "work",
-    "contract": "fixed-term",
-    "start": "2019-10",
-    "end": "2022-06",
-    "role": {
-      "fr": "Scrum Master & analyste programmeur React & .NET Core",
-      "en": "Scrum Master & developer analyst, React & .NET Core"
-    },
-    "org": "Trafic3w",
-    "place": {
-      "fr": "Québec",
-      "en": "Quebec City"
-    },
-    "highlights": [
-      {
-        "fr": "Scrum Master : animation des mêlées, planification des itérations et des sprints.",
-        "en": "Scrum Master: running stand-ups, iteration and sprint planning."
-      },
-      {
-        "fr": "Développement de sites et d’applications internes pour Revenu Québec.",
-        "en": "Built internal websites and apps for Revenu Québec."
-      },
-      {
-        "fr": "C# .NET Core, .NET, JavaScript, TypeScript, React, API REST.",
-        "en": "C# .NET Core, .NET, JavaScript, TypeScript, React, REST APIs."
-      },
-      {
-        "fr": "Méthodes : Scrum, DevOps, TDD.",
-        "en": "Methods: Scrum, DevOps, TDD."
-      }
-    ],
-    "tags": ["React", ".NET Core", "Scrum", "DevOps"],
-    "monogram": "T3"
+    "tags": ["React", "TypeScript", ".NET Core", "Scrum", "DevOps"]
   },
   {
     "kind": "work",
@@ -196,20 +177,20 @@
     },
     "highlights": [
       {
-        "fr": "Sites intranet pour différents services de l’entreprise.",
-        "en": "Intranet sites for several company departments."
+        "fr": "J’ai développé des sites intranet pour différents services de l’entreprise.",
+        "en": "I built intranet sites for several company departments."
       },
       {
-        "fr": "Cahiers des charges, conception, maquettage et UML.",
-        "en": "Specifications, design, mock-ups and UML."
+        "fr": "J’ai rédigé les cahiers des charges et réalisé la conception, les maquettes et les schémas UML.",
+        "en": "I wrote the specifications and produced the design, mock-ups and UML diagrams."
       },
       {
-        "fr": "Maintenance des applications existantes.",
-        "en": "Maintenance of existing applications."
+        "fr": "J’ai assuré la maintenance des applications existantes.",
+        "en": "I maintained the existing applications."
       },
       {
-        "fr": "WLangage WebDev, C# ASP.NET MVC 4.5 – Core 2, C# WPF .NET Core, HTML5, CSS3, JS, SQL.",
-        "en": "WLangage WebDev, C# ASP.NET MVC 4.5 – Core 2, C# WPF .NET Core, HTML5, CSS3, JS, SQL."
+        "fr": "J’ai travaillé avec WLangage WebDev, C# ASP.NET MVC 4.5 – Core 2, C# WPF .NET Core, HTML5, CSS3, JS et SQL.",
+        "en": "I worked with WLangage WebDev, C# ASP.NET MVC 4.5 – Core 2, C# WPF .NET Core, HTML5, CSS3, JS and SQL."
       }
     ],
     "tags": ["C#", "ASP.NET MVC", "WPF", "SQL"],
@@ -230,20 +211,20 @@
     },
     "highlights": [
       {
-        "fr": "Conseil sur les offres d’hébergement web mutualisé.",
-        "en": "Advice on shared web hosting offers."
+        "fr": "J’ai conseillé les clients sur les offres d’hébergement web mutualisé.",
+        "en": "I advised customers on shared web hosting offers."
       },
       {
-        "fr": "Diagnostic d’infrastructure et procédures en cas de piratage, support niveaux 1 à 3.",
-        "en": "Infrastructure diagnosis and hack procedures, level 1 to 3 support."
+        "fr": "J’ai diagnostiqué l’infrastructure et appliqué les procédures en cas de piratage, au support de niveaux 1 à 3.",
+        "en": "I diagnosed infrastructure issues and applied the procedures for hacked sites, in level 1 to 3 support."
       },
       {
-        "fr": "Transferts de domaines, redirections, pointages DNS.",
-        "en": "Domain transfers, redirects, DNS records."
+        "fr": "J’ai géré les transferts de domaines, les redirections et les pointages DNS.",
+        "en": "I handled domain transfers, redirects and DNS records."
       },
       {
-        "fr": "Relais entre les clients et les équipes internes (RUN, ingénierie).",
-        "en": "Link between customers and internal teams (RUN, engineering)."
+        "fr": "J’ai fait le relais entre les clients et les équipes internes (RUN, ingénierie).",
+        "en": "I was the link between customers and the internal teams (RUN, engineering)."
       }
     ],
     "tags": [
@@ -271,20 +252,20 @@
     },
     "highlights": [
       {
-        "fr": "Système & réseau, management de projet, stratégie & communication.",
-        "en": "Systems & networks, project management, strategy & communication."
+        "fr": "J’ai étudié les systèmes et réseaux, le management de projet, la stratégie et la communication.",
+        "en": "I studied systems and networks, project management, strategy and communication."
       },
       {
-        "fr": "IoT (C, Python, Raspberry Pi), mobile (Kotlin, Java, Android), web (JEE JSF, Flask).",
-        "en": "IoT (C, Python, Raspberry Pi), mobile (Kotlin, Java, Android), web (JEE JSF, Flask)."
+        "fr": "J’ai pratiqué l’IoT (C, Python, Raspberry Pi), le mobile (Kotlin, Java, Android) et le web (JEE JSF, Flask).",
+        "en": "I worked on IoT (C, Python, Raspberry Pi), mobile (Kotlin, Java, Android) and web (JEE JSF, Flask)."
       },
       {
-        "fr": "Projet de groupe : RunForQuest, appli Android mêlant géolocalisation et réalité augmentée.",
-        "en": "Group project: RunForQuest, an Android app mixing geolocation and augmented reality."
+        "fr": "J’ai réalisé en groupe RunForQuest, une appli Android qui mêle géolocalisation et réalité augmentée.",
+        "en": "With a group, I built RunForQuest, an Android app mixing geolocation and augmented reality."
       },
       {
-        "fr": "Mémoire : « La place de l’IA dans le secteur professionnel ».",
-        "en": "Thesis: the place of AI in the workplace."
+        "fr": "J’ai écrit mon mémoire sur « La place de l’IA dans le secteur professionnel ».",
+        "en": "I wrote my thesis on the place of AI in the workplace."
       }
     ],
     "tags": ["Kotlin", "Python", "IoT"]
@@ -304,16 +285,16 @@
     },
     "highlights": [
       {
-        "fr": "Développement web (PHP, HTML, CSS, JS, SQL) et applicatif (Java, C# .NET, C++).",
-        "en": "Web (PHP, HTML, CSS, JS, SQL) and application development (Java, C# .NET, C++)."
+        "fr": "J’ai appris le développement web (PHP, HTML, CSS, JS, SQL) et applicatif (Java, C# .NET, C++).",
+        "en": "I learned web development (PHP, HTML, CSS, JS, SQL) and application development (Java, C# .NET, C++)."
       },
       {
-        "fr": "Conception et modélisation (UML, Merise, UI/UX), bases de données (Oracle, MySQL, SQL Server).",
-        "en": "Design and modelling (UML, Merise, UI/UX), databases (Oracle, MySQL, SQL Server)."
+        "fr": "J’ai étudié la conception et la modélisation (UML, Merise, UI/UX), ainsi que les bases de données (Oracle, MySQL, SQL Server).",
+        "en": "I studied design and modelling (UML, Merise, UI/UX) and databases (Oracle, MySQL, SQL Server)."
       },
       {
-        "fr": "Rapport d’étude : « La migration des technologies, de l’AGL au framework .NET ».",
-        "en": "Study report: migrating from a CASE tool to the .NET framework."
+        "fr": "J’ai écrit mon rapport d’étude sur « La migration des technologies, de l’AGL au framework .NET ».",
+        "en": "I wrote my study report on migrating from a CASE tool to the .NET framework."
       }
     ],
     "tags": ["C# .NET", "Java", "SQL"],
@@ -337,8 +318,8 @@
     },
     "highlights": [
       {
-        "fr": "Sociologie, histoire de l’art, analyse des industries culturelles, communication.",
-        "en": "Sociology, art history, cultural industries analysis, communication."
+        "fr": "J’ai étudié la sociologie, l’histoire de l’art, l’analyse des industries culturelles et la communication.",
+        "en": "I studied sociology, art history, cultural industries analysis and communication."
       }
     ],
     "tags": [],
@@ -355,8 +336,8 @@
     "org": "Lycée Albert Châtelet",
     "highlights": [
       {
-        "fr": "Bac général, série littéraire.",
-        "en": "General baccalaureate, literature track."
+        "fr": "J’ai obtenu un bac général, série littéraire.",
+        "en": "I earned a general baccalaureate, literature track."
       }
     ],
     "tags": [],

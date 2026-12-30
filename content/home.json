@@ -15,8 +15,8 @@
       "kicker": { "fr": "Aujourd’hui", "en": "Today" },
       "title": { "fr": "Parcours", "en": "Experience" },
       "description": {
-        "fr": "Software Engineer front et Scrum Master chez AXA France, après Lesaffre, BOLD et quatre ans au Québec.",
-        "en": "Front-end Software Engineer and Scrum Master at AXA France, after Lesaffre, BOLD and four years in Quebec."
+        "fr": "Mon expérience et mes formations, du lycée jusqu’à aujourd’hui.",
+        "en": "My experience and education, from high school to today."
       },
       "cta": { "fr": "Lire le parcours", "en": "Read more" },
       "image": { "file": "home/experience.jpg", "width": 2000, "height": 1500 },
@@ -27,8 +27,8 @@
       "kicker": { "fr": "Sur scène", "en": "On stage" },
       "title": { "fr": "Conférences", "en": "Talks" },
       "description": {
-        "fr": "Keynote d’ouverture de DevLille 2026, Epitech Summit, AXA Summits et Don’t be mad, BMAD à Lille.",
-        "en": "DevLille 2026 opening keynote, Epitech Summit, AXA Summits and Don’t be mad, BMAD in Lille."
+        "fr": "Toutes les conférences que j’ai animées.",
+        "en": "Every talk I have given."
       },
       "cta": { "fr": "Voir les talks", "en": "See the talks" },
       "image": { "collection": "conferences", "id": "devlille-2026-1" },
@@ -39,8 +39,8 @@
       "kicker": { "fr": "Dans le terminal", "en": "In the terminal" },
       "title": { "fr": "Projets", "en": "Projects" },
       "description": {
-        "fr": "Des outils open source nés pour monter le podcast : extraits de films, son studio, blancs et « euh » en moins.",
-        "en": "Open source tools born to edit the podcast: film clips, studio sound, fewer silences and “uh”s."
+        "fr": "Tous les outils open source que je développe pour me faciliter la vie.",
+        "en": "All the open source tools I build to make my life easier."
       },
       "cta": { "fr": "Voir les projets", "en": "See the projects" },
       "fit": "cover"
@@ -50,8 +50,8 @@
       "kicker": { "fr": "Derrière l’objectif", "en": "Behind the lens" },
       "title": { "fr": "Photo", "en": "Photo" },
       "description": {
-        "fr": "Rues, architecture et paysages, en pleine qualité et au ratio d’origine.",
-        "en": "Streets, architecture and landscapes, full quality and original ratio."
+        "fr": "Paysages et architecture, mes clichés préférés au ratio d’origine.",
+        "en": "Landscapes and architecture, my favorite shots in their original ratio."
       },
       "cta": { "fr": "Voir les photos", "en": "See the photos" },
       "image": { "collection": "photos", "id": "market-vendor-bulbs" },

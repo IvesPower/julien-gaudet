@@ -136,6 +136,17 @@ describe("getExperiences", () => {
     expect(String(error)).toMatch(/parcours\.json.*lesaffre-2016/);
   });
 
+  it("keeps freelance work apart from the other jobs", async () => {
+    const dir = await timeline([
+      entry({ org: "AXA France", start: "2024-01", contract: "permanent" }),
+      entry({ org: "Lesaffre", start: "2023-12", contract: "freelance" }),
+      entry({ org: "OVH", start: "2015-07", contract: undefined }),
+    ]);
+    const { work, freelance } = await getExperiences("fr", dir);
+    expect(work.map((e) => e.org.text)).toEqual(["AXA France", "OVH"]);
+    expect(freelance.map((e) => e.org.text)).toEqual(["Lesaffre"]);
+  });
+
   it("resolves a logo to its public URL", async () => {
     const dir = await timeline([entry({ start: "2015-07", logo: "ovh.webp" })]);
     const publicDir = await mkdtemp(path.join(tmpdir(), "public-"));
@@ -168,10 +179,12 @@ describe("getExperiences", () => {
 
   it("loads the real content", async () => {
     const fr = await getExperiences("fr");
-    expect(fr.work).toHaveLength(8);
+    expect(fr.work).toHaveLength(5);
+    expect(fr.freelance).toHaveLength(2);
     expect(fr.education).toHaveLength(4);
     expect(fr.work[0]?.org.text).toBe("AXA France");
-    expect(fr.work[2]?.org.text).toBe("BOLD");
+    expect(fr.work[1]?.org.text).toBe("BOLD");
+    expect(fr.freelance[0]?.org.text).toBe("Lesaffre · Phileo");
     const en = await getExperiences("en");
     expect(en.education[2]?.org.text).toBe("University of Lille");
   });
