@@ -1,0 +1,94 @@
+{
+  "TypeScript": {
+    "family": "language",
+    "short": "TS"
+  },
+  "CSS": {
+    "family": "language",
+    "short": "#"
+  },
+  "C#": {
+    "family": "language",
+    "short": "C#"
+  },
+  "C# .NET": {
+    "family": "language",
+    "short": "C#"
+  },
+  "Java": {
+    "family": "language",
+    "short": "Jv"
+  },
+  "Kotlin": {
+    "family": "language",
+    "short": "Kt"
+  },
+  "Python": {
+    "family": "language",
+    "short": "Py"
+  },
+  "SQL": {
+    "family": "language",
+    "icon": "database"
+  },
+  "React": {
+    "family": "framework",
+    "icon": "react"
+  },
+  "ASP.NET MVC": {
+    "family": "framework",
+    "short": ".N"
+  },
+  ".NET Core": {
+    "family": "framework",
+    "short": ".N"
+  },
+  "WPF": {
+    "family": "framework",
+    "short": "W"
+  },
+  "Scrum": {
+    "family": "method",
+    "icon": "cycle"
+  },
+  "DevOps": {
+    "family": "method",
+    "icon": "cycle"
+  },
+  "TDD": {
+    "family": "method",
+    "icon": "check"
+  },
+  "BDD": {
+    "family": "method",
+    "icon": "check"
+  },
+  "GenAI": {
+    "family": "tool",
+    "icon": "spark"
+  },
+  "Xano": {
+    "family": "tool",
+    "short": "X"
+  },
+  "WeWeb": {
+    "family": "tool",
+    "short": "We"
+  },
+  "DNS": {
+    "family": "tool",
+    "icon": "globe"
+  },
+  "Hébergement": {
+    "family": "tool",
+    "icon": "server"
+  },
+  "Support": {
+    "family": "tool",
+    "icon": "chat"
+  },
+  "IoT": {
+    "family": "tool",
+    "icon": "chip"
+  }
+}

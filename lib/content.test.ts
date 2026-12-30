@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   ContentError,
   getConferencePhotos,
@@ -37,8 +38,20 @@ const entry = (fields: Record<string, unknown>) => ({
   ...fields,
 });
 
+const tags = {
+  React: { family: "framework", icon: "react" },
+  Scrum: { family: "method", icon: "cycle" },
+  TypeScript: { family: "language", short: "TS" },
+  Hébergement: { family: "tool", icon: "server" },
+};
+
+const ascending = (a: number, b: number) => a - b;
+
 const timeline = (entries: unknown[]) =>
-  writeContent({ "parcours.json": JSON.stringify(entries) });
+  writeContent({
+    "parcours.json": JSON.stringify(entries),
+    "tags.json": JSON.stringify(tags),
+  });
 
 describe("resolveText", () => {
   it("gives a plain string the page language", () => {
@@ -187,6 +200,52 @@ describe("getExperiences", () => {
     expect(fr.freelance[0]?.org.text).toBe("Lesaffre · Phileo");
     const en = await getExperiences("en");
     expect(en.education[2]?.org.text).toBe("University of Lille");
+    const raw = z
+      .array(z.object({ tags: z.array(z.unknown()) }))
+      .parse(JSON.parse(await readFile("content/parcours.json", "utf8")));
+    const shown = [...fr.work, ...fr.freelance, ...fr.education].map(
+      (e) => e.tagFamilies.flatMap((family) => family.tags).length,
+    );
+    expect(shown.toSorted(ascending)).toEqual(
+      raw.map((e) => e.tags.length).toSorted(ascending),
+    );
+  });
+
+  it("groups tags by family, in order", async () => {
+    const dir = await timeline([
+      entry({ start: "2024-01", tags: ["Scrum", "React", "TypeScript"] }),
+    ]);
+    const { work } = await getExperiences("fr", dir);
+    expect(work[0]?.tagFamilies.map((f) => f.family)).toEqual([
+      "language",
+      "framework",
+      "method",
+    ]);
+  });
+
+  it("keeps the family of a translated tag", async () => {
+    const dir = await timeline([
+      entry({
+        start: "2024-01",
+        tags: [{ fr: "Hébergement", en: "Hosting" }],
+      }),
+    ]);
+    const { work } = await getExperiences("en", dir);
+    expect(work[0]?.tagFamilies).toEqual([
+      {
+        family: "tool",
+        tags: [
+          { label: { text: "Hosting", lang: "en" }, mark: { icon: "server" } },
+        ],
+      },
+    ]);
+  });
+
+  it("rejects a tag without a family", async () => {
+    const dir = await timeline([entry({ start: "2024-01", tags: ["Rust"] })]);
+    await expect(getExperiences("fr", dir)).rejects.toThrow(
+      /parcours\.json: 0\.tags: unknown tag "Rust".*tags\.json/,
+    );
   });
 });
 
