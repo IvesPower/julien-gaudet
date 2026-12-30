@@ -1,4 +1,4 @@
-import type { RecapFilm, Recap } from "../schemas.ts";
+import type { RecapFilm } from "../schemas.ts";
 
 /**
  * Reads the CSV files of a Letterboxd data export (Settings → Data → Export).
@@ -87,28 +87,19 @@ export function parseRatings(text: string): Map<string, number> {
   );
 }
 
-function toRecapFilm(
-  film: ExportFilm,
+/** The films of a list in their rank, with the known ratings. */
+export function rankFilms(
+  films: ExportFilm[],
   ratings: Map<string, number>,
-): RecapFilm {
-  const rating = ratings.get(film.url);
-  return {
-    rank: film.position,
-    title: film.name,
-    year: film.year,
-    url: film.url,
-    ...(rating === undefined ? {} : { rating }),
-  };
-}
-
-/** The recap of a year, without covers. */
-export function buildRecap(
-  top: ExportFilm[],
-  catchUps: ExportFilm[],
-  ratings: Map<string, number>,
-): Recap {
-  return {
-    topFilms: top.map((film) => toRecapFilm(film, ratings)),
-    catchUps: catchUps.map((film) => toRecapFilm(film, ratings)),
-  };
+): RecapFilm[] {
+  return films.map((film) => {
+    const rating = ratings.get(film.url);
+    return {
+      rank: film.position,
+      title: film.name,
+      year: film.year,
+      url: film.url,
+      ...(rating === undefined ? {} : { rating }),
+    };
+  });
 }

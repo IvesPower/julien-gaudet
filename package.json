@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:e2e": "PODCAST_FEED_FILE=features/fixtures/podcast-feed.xml LETTERBOXD_FEED_FILE=features/fixtures/letterboxd-feed.xml next build",
+    "build:e2e": "PODCAST_FEED_FILE=features/fixtures/podcast-feed.xml LETTERBOXD_FEED_FILE=features/fixtures/letterboxd-feed.xml TMDB_FIXTURE_FILE=features/fixtures/tmdb.json next build",
     "start": "next start",
     "lint": "oxlint --type-aware --deny-warnings",
     "format": "prettier --write .",
@@ -13,11 +13,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "bddgen && playwright test",
+    "lists:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/lists-sync.mts",
     "photos:meta": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/photos-meta.mts",
     "check:static": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-static.mts",
-    "podcast:season": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/podcast-season.mts",
-    "recos:add": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/recos-add.mts",
-    "recos:recap": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/recos-recap.mts"
+    "recos:add": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/recos-add.mts"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
