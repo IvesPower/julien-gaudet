@@ -28,6 +28,11 @@ export default async function Page({
   const groups = [
     { key: "work", label: t("groups.work"), entries: experiences.work },
     {
+      key: "freelance",
+      label: t("groups.freelance"),
+      entries: experiences.freelance,
+    },
+    {
       key: "education",
       label: t("groups.education"),
       entries: experiences.education,

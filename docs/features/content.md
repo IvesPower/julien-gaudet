@@ -47,7 +47,7 @@ Ajouter un objet dans `content/parcours.json`, à n'importe quelle place : l'ord
 ```
 
 - `kind` : `work` ou `education`.
-- `contract` (facultatif) : `permanent`, `fixed-term` ou `freelance`.
+- `contract` (facultatif) : `permanent`, `fixed-term` ou `freelance`. Un poste `freelance` va dans le groupe « Missions freelance ».
 - `start` et `end` : `YYYY` ou `YYYY-MM`. Sans `end`, l'entrée est en cours (« Poste actuel » pour un poste).
 - Les libellés « CDI », « Diplôme », « aujourd'hui » viennent de `messages/*.json`, pas du contenu.
 
