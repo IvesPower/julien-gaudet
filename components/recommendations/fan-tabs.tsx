@@ -68,7 +68,16 @@ function Fan({ posters }: { posters: FanPoster[] }) {
  * Before hydration or without JavaScript, the fans are links to parts that all
  * stay on the page.
  */
-export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
+export function FanTabs({
+  label,
+  tabs,
+  children,
+}: {
+  label: string;
+  tabs: FanTab[];
+  /** What closes every part. */
+  children?: ReactNode;
+}) {
   const enhanced = useHydrated();
   const anchors = useMemo(() => tabs.map(idsOf), [tabs]);
   const every = useMemo(() => anchors.flat(), [anchors]);
@@ -96,13 +105,17 @@ export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
     if (index === current) return;
     // The new part has to be on the page before it comes in.
     flushSync(() => replaceAnchor(target));
-    if (panels.current) comeIn(panels.current, 1);
+    const part = panels.current;
+    if (!part) return;
+    // The fans follow the scroll: a new part still opens at its top.
+    if (part.getBoundingClientRect().top < 0) part.scrollIntoView();
+    comeIn(part, 1);
   };
 
   return (
     <div className={tabs.length > 1 ? styles.layout : undefined}>
       {tabs.length > 1 && (
-        <nav aria-label={label}>
+        <nav aria-label={label} className={styles.nav}>
           <ul className={styles.tabs}>
             {tabs.map(({ name, periods }, index) => {
               const ids = anchors[index] ?? [];
@@ -144,6 +157,7 @@ export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
               </div>
             ),
         )}
+        {children}
       </div>
     </div>
   );

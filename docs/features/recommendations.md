@@ -31,7 +31,7 @@ Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a 
 
 ## Les onglets
 
-[`fan-tabs.tsx`](../../components/recommendations/fan-tabs.tsx) affiche une partie à la fois. Chaque onglet est un éventail des trois premières affiches de sa partie, pour le mois ou l'année choisis ; l'onglet ouvert se déploie et reprend ses couleurs. Au-dessus de 1000 px de large, les éventails sont empilés à gauche et la partie ouverte est à leur droite ; en dessous, ils restent côte à côte au-dessus d'elle. L'ancre de l'URL dit quoi ouvrir ([`lib/reco-tabs.ts`](../../lib/reco-tabs.ts)) :
+[`fan-tabs.tsx`](../../components/recommendations/fan-tabs.tsx) affiche une partie à la fois. Chaque onglet est un éventail des trois premières affiches de sa partie, pour le mois ou l'année choisis ; l'onglet ouvert se déploie et reprend ses couleurs. Au-dessus de 1000 px de large, les éventails sont empilés à gauche et la partie ouverte est à leur droite, fermée par « Mes profils ». Ils restent à l'écran pendant le défilement (sauf si la fenêtre fait moins de 590 px de haut) et rapetissent pour tenir tous les trois ; changer de partie ramène en haut de la nouvelle. En dessous de 1000 px, ils restent côte à côte au-dessus d'elle. L'ancre de l'URL dit quoi ouvrir ([`lib/reco-tabs.ts`](../../lib/reco-tabs.ts)) :
 
 - `#2026-11` : les recos d'un mois ;
 - `#2026` : le top d'une année ;

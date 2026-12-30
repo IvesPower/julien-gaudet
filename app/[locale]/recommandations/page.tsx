@@ -162,6 +162,8 @@ export default async function Page({
     },
   ].filter(({ periods }) => periods.length > 0);
 
+  const profiles = <Profiles profile={profile} className={styles.profiles} />;
+
   return (
     <div className={styles.page}>
       {/* The headings on screen belong to the tabs, one at a time. */}
@@ -169,11 +171,15 @@ export default async function Page({
         {t("title")}
       </h1>
       {tabs.length > 0 ? (
-        <FanTabs label={t("tabs.label")} tabs={tabs} />
+        <FanTabs label={t("tabs.label")} tabs={tabs}>
+          {profiles}
+        </FanTabs>
       ) : (
-        <p>{t("empty")}</p>
+        <>
+          <p>{t("empty")}</p>
+          {profiles}
+        </>
       )}
-      <Profiles profile={profile} className={styles.profiles} />
     </div>
   );
 }

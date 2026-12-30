@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { Then, When } from "./fixtures";
+import { Given, Then, When } from "./fixtures";
 
 const region = (page: Page, name: string) =>
   page.getByRole("region", { name, exact: true });
@@ -373,6 +373,44 @@ Then(
     });
     // The list starts next to the first fan, not below the last one.
     expect(content.top).toBeLessThan(tabs[1]?.top ?? 0);
+  },
+);
+
+Given(
+  "the viewport is {int} pixels wide and {int} pixels high",
+  async ({ page }, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+  },
+);
+
+When("I scroll to the list {string}", async ({ page }, name: string) => {
+  await page
+    .getByRole("list", { name, exact: true })
+    .evaluate((list) => list.scrollIntoView({ block: "end" }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+});
+
+Then("every tab is whole on the screen, below the header", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  // The header itself takes no height: measure its bar.
+  const header = await page
+    .getByRole("banner")
+    .locator("> *")
+    .first()
+    .evaluate(readBox);
+  expect(header.bottom).toBeGreaterThan(60);
+  const height = page.viewportSize()?.height ?? 0;
+  for (const box of tabs) {
+    expect(box.top).toBeGreaterThanOrEqual(header.bottom);
+    expect(box.bottom).toBeLessThanOrEqual(height);
+  }
+});
+
+Then(
+  "the section {string} is right of the tabs",
+  async ({ page }, name: string) => {
+    const { tabs, content } = await tabBoxes(page, name);
+    for (const box of tabs) expect(content.left).toBeGreaterThan(box.right);
   },
 );
 

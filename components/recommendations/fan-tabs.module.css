@@ -142,15 +142,24 @@
 
   .layout .tabs {
     grid-auto-flow: row;
-    gap: 28px;
+    gap: 20px;
   }
 
+  /* The three fans fit below the header: 276px are their names and gaps. */
   .layout .fan {
-    height: 150px;
+    height: clamp(64px, (100vh - var(--header-offset) - 276px) / 3, 150px);
   }
 
   .layout .panel:first-child {
     margin-top: 0;
+  }
+}
+
+/* The fans follow the scroll, unless the window is too low to hold them. */
+@media (min-width: 1001px) and (min-height: 590px) {
+  .layout .nav {
+    position: sticky;
+    top: var(--header-offset);
   }
 }
 

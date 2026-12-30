@@ -252,6 +252,31 @@ Feature: Recommendations page
       | 1001  |
       | 1440  |
 
+  Scenario Outline: The fans stay on screen while I scroll, <height> pixels high
+    Given the viewport is 1440 pixels wide and <height> pixels high
+    When I open "/fr/recommandations#2026"
+    And I scroll to the list "Mes profils"
+    Then every tab is whole on the screen, below the header
+    When I open the tab "Mes rattrapages"
+    Then the tab "Mes rattrapages" is open
+    And the heading "Mes rattrapages 2026" lands right below the header
+
+    Examples:
+      | height |
+      | 600    |
+      | 720    |
+      | 900    |
+
+  Scenario Outline: The profiles close the part on the right of the fans
+    When I open "/fr/recommandations<anchor>"
+    Then the section "Mes profils" is right of the tabs
+
+    Examples:
+      | anchor            |
+      |                   |
+      | #2026             |
+      | #rattrapages-2026 |
+
   Scenario Outline: The fans stay in a row above the lists at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/recommandations#2026"
