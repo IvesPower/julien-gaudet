@@ -14,7 +14,7 @@ Les polices (Inter 400/500, Inter Tight 500) sont auto-hébergées par `next/fon
 
 ## Matières
 
-[`components/ui/materials.module.css`](../../components/ui/materials.module.css) : `glass`, `glassAccent`, `glassDark`, `clayLight`, `clayDark`, `clayAccent` et `field`. Un composant les réutilise avec `composes` :
+[`components/ui/materials.module.css`](../../components/ui/materials.module.css) : `glass`, `glassAccent`, `glassDark`, `clayLight`, `clayAccent` et `field`. Un composant les réutilise avec `composes` :
 
 ```css
 .contact {
@@ -31,6 +31,15 @@ Trois pièges :
 
 Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour garder le contraste.
 
+## Bloc à bandeau rouille
+
+Parcours, Conférences et Projets présentent leur contenu dans le même bloc : un bandeau rouille au texte blanc, puis le détail sur fond blanc, aussi haut que son contenu.
+
+- [`components/ui/panel.module.css`](../../components/ui/panel.module.css) : `panel`, `band`, `kicker`, `title`, `place`, `detail` et `points`, à reprendre avec `composes`.
+- [`components/ui/panel-controls.tsx`](../../components/ui/panel-controls.tsx) : le compteur `01 / 11` et les flèches, sur le bandeau (`tone="band"`) ou sur la page (`tone="page"`).
+
+Sur le bandeau, le texte blanc reste à pleine opacité et l'anneau de focus est blanc ; ailleurs il est rouille. Un verre posé sur le bandeau (`glassDark`) retire son flou (`backdrop-filter: none`), qui rendrait la rouille rouge vif.
+
 ## Barre de défilement
 
 [`components/ui/scrollbar.module.css`](../../components/ui/scrollbar.module.css) : `scrollbar`, la barre de défilement des listes qui défilent seules (rail de la page Photo et sa bande sur téléphone, rails de Parcours et Conférences). Toujours visible pour savoir où l'on en est, fine (6 px), poignée `--color-accent` sur une piste `--color-line`. Chrome et Safari la dessinent avec `::-webkit-scrollbar`, ce qui la garde aussi à l'écran avec les barres flottantes de macOS ; les autres navigateurs (Firefox) reçoivent `scrollbar-width: thin` et `scrollbar-color`, et sur macOS elle n'y apparaît qu'au défilement. Une nouvelle liste défilante la réutilise avec `composes: scrollbar from "…/ui/scrollbar.module.css";`.
@@ -45,7 +54,7 @@ Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour g
 - **Menu mobile** (sous 760 px) : un bouton `popovertarget` et une `<nav popover>`, sans JavaScript ; Échap et un clic à l'extérieur le ferment. Si le navigateur ne connaît pas `popover`, le menu reste affiché sous l'en-tête.
 - **Cadre** ([`app/[locale]/layout.module.css`](../../app/[locale]/layout.module.css)) : `<main>` garde `--header-offset` en haut et 16 px sur les côtés ; chaque page pose son propre conteneur. `scroll-padding-top` évite qu'une ancre ne finisse sous l'en-tête.
 - **Largeur** : le contenu d'une page ne dépasse pas `--page-max` (1440 px), centré sur les grands écrans. Parcours, Conférences et Photo le posent sur leur `.page` (marge intérieure comprise) ; l'accueil, qui reste bord à bord, ramène le texte, l'avatar et le halo du premier écran dans cette bande au-dessus de 1024 px. Les autres pages ont un conteneur plus étroit.
-- **Marge avant le pied de page** : Parcours et Conférences gardent 48 px sous leur contenu, pour que le panneau sombre ne touche pas le pied de page.
+- **Marge avant le pied de page** : Parcours et Conférences gardent 48 px sous leur contenu, pour que le bloc ne touche pas le pied de page.
 - **Pied de page** ([`components/site-footer.tsx`](../../components/site-footer.tsx)) : mentions légales et « © année Julien Gaudet » (année du build).
 - **Point de rupture** : `max-width: 760px`, celui des maquettes.
 

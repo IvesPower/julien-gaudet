@@ -78,11 +78,6 @@
     -10px -10px 24px rgba(255, 255, 255, 0.9),
     inset 3px 3px 6px rgba(255, 255, 255, 0.9),
     inset -4px -4px 10px rgba(94, 74, 68, 0.08);
-  --shadow-clay-dark:
-    16px 16px 36px rgba(94, 74, 68, 0.22),
-    -10px -10px 26px rgba(255, 255, 255, 0.8),
-    inset 4px 4px 10px rgba(255, 255, 255, 0.14),
-    inset -6px -6px 14px rgba(20, 20, 20, 0.35);
   --shadow-clay-accent:
     14px 14px 30px rgba(148, 56, 12, 0.25),
     -8px -8px 22px rgba(255, 255, 255, 0.8),
@@ -115,31 +110,8 @@
   );
   --shadow-card-hover: 0 14px 34px rgba(94, 74, 68, 0.18);
   --shadow-poster-hover: 0 18px 40px rgba(94, 74, 68, 0.35);
-  /* Experience timeline (mockup): logo tile shadow, tag chips on the dark
-     panel. */
-  --thumb-border: rgba(255, 255, 255, 0.25);
-  /* Talks panel: fades to black at the top (icon, counter, arrows) and at
-     the bottom (event, title, thumbnails, chips) of the photo... */
-  --stage-scrim: linear-gradient(
-    to bottom,
-    rgba(20, 20, 20, 0.65) 0,
-    rgba(20, 20, 20, 0) 130px,
-    rgba(20, 20, 20, 0) 40%,
-    rgba(20, 20, 20, 0.55) 65%,
-    rgba(20, 20, 20, 0.92) 100%
-  );
-  /* ...and a darkening glass behind the same bands, faded in by a mask
-     (only its opacity matters). */
-  --stage-glass-filter: blur(16px) brightness(0.8) saturate(1.2);
-  --stage-glass-mask: linear-gradient(
-    to bottom,
-    rgb(20, 20, 20) 0,
-    transparent 110px,
-    transparent 45%,
-    rgb(20, 20, 20) 75%
-  );
+  /* The white tile of a logo, on the rust band. */
   --shadow-org-tile: 0 8px 24px rgba(20, 20, 20, 0.2);
-  --tag-dark-bg: rgba(255, 255, 255, 0.16);
 
   --poster-panel-accent-bg: rgba(148, 56, 12, 0.88);
   --dot-bg: rgba(94, 74, 68, 0.35);

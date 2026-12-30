@@ -139,9 +139,8 @@ export function ExperienceRailLink({
   const selected = enhanced && index === current;
   const link = useRef<HTMLAnchorElement>(null);
 
-  // Open the group of the selected entry if it is folded, and keep the
-  // entry visible inside the rail, which scrolls on its
-  // own; the page itself does not move.
+  // Open the group of the selected entry if it is folded, and keep the entry
+  // visible inside the rail, which scrolls on its own; the page does not move.
   useEffect(() => {
     const item = link.current;
     const rail = item?.closest("nav");
