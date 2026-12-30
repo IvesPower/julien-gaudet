@@ -94,26 +94,42 @@ Feature: Talks page
     When I open "/fr/conferences#nope"
     Then the current session is "ikivia-2026"
 
-  Scenario: Browse the photos of a session
+  Scenario: Browse the pile of photos of a session
     When I open "/fr/conferences#amsterdam-2026"
-    Then the session shows 1 photo and 4 thumbnails
+    Then the pile shows photo 1 of 4
     And the shown photo is whole, under the abstract
     And the current entry has a rust band with "Don’t be mad, BMAD"
-    When I click the button "Photo 2 sur 4"
-    Then the button "Photo 2 sur 4" is the current one
-    And the session shows 1 photo and 4 thumbnails
     When I click the button "Photo suivante"
-    Then the button "Photo 3 sur 4" is the current one
-    When I click the button "Photo 4 sur 4"
-    Then the button "Photo suivante" is disabled
+    Then the pile shows photo 2 of 4
+    When I click the pile of photos
+    Then the pile shows photo 3 of 4
     When I click the button "Photo précédente"
-    Then the button "Photo 3 sur 4" is the current one
-    And the thumbnails are centered under the photo
-    And the photo arrows are glass buttons close to the photo
+    And I click the button "Photo précédente"
+    And I click the button "Photo précédente"
+    Then the pile shows photo 4 of 4
+    When I click the button "Photo suivante"
+    Then the pile shows photo 1 of 4
 
-  Scenario: A portrait photo does not stretch the panel
-    When I open "/fr/conferences#amsterdam-2026"
+  Scenario Outline: The prints of <session> at <width> pixels
+    Given the viewport is <width> by 900 pixels
+    When I open "/fr/conferences#<session>"
     Then every photo of the session is whole and at most 320 pixels tall
+    And the pile stays inside the block
+    And the print on top is at least 180 pixels wide
+
+    Examples:
+      | width | session        |
+      | 1440  | amsterdam-2026 |
+      | 1440  | devlille-2026  |
+      | 768   | devlille-2026  |
+
+  Scenario: The pile on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/conferences#devlille-2026"
+    Then the pile of the session "devlille-2026" stays inside its card
+    When I tap the pile of the session "devlille-2026"
+    Then the session "devlille-2026" shows "2 / 6"
+    And the card on screen contains "DevLille 2026"
 
   Scenario: The panel stops at its content on a large screen
     Given the viewport is 2560 by 1440 pixels
@@ -125,7 +141,7 @@ Feature: Talks page
     When I open "/fr/conferences#amsterdam-2026"
     Then the focus ring of the button "Session suivante" is white
     And the focus ring of the link "Sessionize" is rust
-    And the focus ring of the button "Photo 2 sur 4" is rust
+    And the focus ring of the button "Photo suivante" is rust
 
   Scenario: A session without photo is text only
     When I open "/fr/conferences#devoxx-france-2026"

@@ -109,6 +109,8 @@
     rgba(255, 255, 255, 0) 70%
   );
   --shadow-card-hover: 0 14px 34px rgba(94, 74, 68, 0.18);
+  /* A photo print in the pile of a talk. */
+  --shadow-print: 0 8px 22px rgba(94, 74, 68, 0.28);
   --shadow-poster-hover: 0 18px 40px rgba(94, 74, 68, 0.35);
   /* The white tile of a logo, on the rust band. */
   --shadow-org-tile: 0 8px 24px rgba(20, 20, 20, 0.2);

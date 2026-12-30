@@ -1,31 +1,25 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
 /** Each session is an article with an anchor; a desktop shows one. */
 const shownSession = (page: Page) => page.locator("main article[id]:visible");
 
-const thumbnails = (page: Page) =>
-  page.getByRole("button", { name: /^Photo \d+ (sur|of) \d+$/ });
+/** The print on top of a session's pile. */
+const topPrint = (session: Locator) =>
+  session.locator('[data-depth="0"] figure');
+
+const sessionNamed = (page: Page, slug: string) =>
+  page.locator(`main article[id="${slug}"]`);
 
 Then("the current session is {string}", async ({ page }, slug: string) => {
   await expect(shownSession(page)).toHaveCount(1);
   await expect(shownSession(page)).toHaveAttribute("id", slug);
 });
 
-Then(
-  "the session shows {int} photo and {int} thumbnails",
-  async ({ page }, photos: number, thumbs: number) => {
-    await expect(shownSession(page).locator("figure:visible")).toHaveCount(
-      photos,
-    );
-    await expect(thumbnails(page)).toHaveCount(thumbs);
-  },
-);
-
 /** Contained, below the abstract: nothing covers or cuts it. */
 async function expectWholePhoto(page: Page) {
   const session = shownSession(page);
-  const image = session.locator("figure:visible img");
+  const image = topPrint(session).locator("img");
   await expect(image).toHaveCSS("object-fit", "contain");
   const photo = await image.boundingBox();
   const entry = await page.locator("main article:visible").boundingBox();
@@ -45,18 +39,79 @@ Then("the shown photo is whole, under the abstract", async ({ page }) => {
 });
 
 Then(
+  "the pile shows photo {int} of {int}",
+  async ({ page }, shown: number, total: number) => {
+    const session = shownSession(page);
+    await expect(
+      session.getByText(`${shown} / ${total}`, { exact: true }),
+    ).toBeVisible();
+    await expect(session.locator("figure")).toHaveCount(total);
+    await expect(topPrint(session)).toHaveAttribute(
+      "id",
+      new RegExp(`-${shown}$`),
+    );
+  },
+);
+
+When("I click the pile of photos", async ({ page }) => {
+  await topPrint(shownSession(page)).click();
+});
+
+When(
+  "I tap the pile of the session {string}",
+  async ({ page }, slug: string) => {
+    await topPrint(sessionNamed(page, slug)).click();
+  },
+);
+
+Then(
   "every photo of the session is whole and at most {int} pixels tall",
   async ({ page }, height: number) => {
-    await expect(thumbnails(page)).not.toHaveCount(0);
-    for (const thumbnail of await thumbnails(page).all()) {
-      // oxlint-disable-next-line no-await-in-loop -- one photo shows at a time.
-      await thumbnail.click();
-      // oxlint-disable-next-line no-await-in-loop -- see above.
-      await expect(thumbnail).toHaveAttribute("aria-current", "true");
+    const session = shownSession(page);
+    await expect(topPrint(session)).toHaveCount(1);
+    const total = await session.locator("figure").count();
+    for (let shown = 1; shown <= total; shown += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- one photo is on top at a time.
+      await expect(topPrint(session)).toHaveAttribute(
+        "id",
+        new RegExp(`-${shown}$`),
+      );
       // oxlint-disable-next-line no-await-in-loop -- see above.
       const photo = await expectWholePhoto(page);
       expect(photo.height).toBeLessThanOrEqual(height);
+      // oxlint-disable-next-line no-await-in-loop -- see above.
+      await page.getByRole("button", { name: "Photo suivante" }).click();
     }
+  },
+);
+
+/** The tilted prints that stick out, against the block's edges. */
+async function expectPileInside(session: Locator) {
+  await expect(topPrint(session)).toHaveCount(1);
+  const block = await session.boundingBox();
+  if (!block) throw new Error("Not laid out");
+  const prints = session.locator('[data-depth]:not([data-depth="4"]) figure');
+  const boxes = await prints.evaluateAll((figures) =>
+    figures.map((figure) => {
+      const { left, right } = figure.getBoundingClientRect();
+      return { left, right };
+    }),
+  );
+  expect(boxes.length).toBeGreaterThan(1);
+  for (const { left, right } of boxes) {
+    expect(left).toBeGreaterThanOrEqual(block.x);
+    expect(right).toBeLessThanOrEqual(block.x + block.width);
+  }
+}
+
+Then("the pile stays inside the block", async ({ page }) => {
+  await expectPileInside(shownSession(page));
+});
+
+Then(
+  "the pile of the session {string} stays inside its card",
+  async ({ page }, slug: string) => {
+    await expectPileInside(sessionNamed(page, slug));
   },
 );
 
@@ -71,45 +126,8 @@ Then(
   },
 );
 
-Then(
-  "the button {string} is the current one",
-  async ({ page }, name: string) => {
-    await expect(
-      page.getByRole("button", { name, exact: true }),
-    ).toHaveAttribute("aria-current", "true");
-  },
-);
-
 Then("the session shows no image", async ({ page }) => {
   await expect(shownSession(page).locator("img")).toHaveCount(0);
-  await expect(thumbnails(page)).toHaveCount(0);
-});
-
-Then(
-  "the photo arrows are glass buttons close to the photo",
-  async ({ page }) => {
-    const next = page.getByRole("button", { name: "Photo suivante" });
-    await expect(next).toHaveCSS("backdrop-filter", /blur/);
-    const arrow = await next.boundingBox();
-    const area = await shownSession(page)
-      .locator("figure:visible")
-      .boundingBox();
-    if (!arrow || !area) throw new Error("Not laid out");
-    expect(area.width).toBeLessThanOrEqual(700);
-    expect(arrow.x + arrow.width).toBeLessThanOrEqual(area.x + area.width + 3);
-  },
-);
-
-Then("the thumbnails are centered under the photo", async ({ page }) => {
-  const photo = await shownSession(page)
-    .locator("figure:visible img")
-    .boundingBox();
-  const first = await thumbnails(page).first().boundingBox();
-  const last = await thumbnails(page).last().boundingBox();
-  if (!photo || !first || !last) throw new Error("Not laid out");
-  const middle = (first.x + last.x + last.width) / 2;
-  expect(Math.abs(middle - (photo.x + photo.width / 2))).toBeLessThan(1);
-  expect(first.y).toBeGreaterThanOrEqual(photo.y + photo.height);
 });
 
 Then(
@@ -150,5 +168,13 @@ Then(
     await expect(
       railNamed(page, rail).locator("a").filter({ hasText: text }),
     ).toBeVisible({ visible: state === "shows" });
+  },
+);
+
+Then(
+  "the print on top is at least {int} pixels wide",
+  async ({ page }, width: number) => {
+    const print = await topPrint(shownSession(page)).boundingBox();
+    expect(print?.width ?? 0).toBeGreaterThanOrEqual(width);
   },
 );

@@ -20,13 +20,21 @@ export async function TalkPhotoCredit({ photo }: { photo: ResolvedPhoto }) {
 }
 
 /**
- * A talk photo with its anchor (the photo id). It is always shown
- * whole, in a box of a set height. Its credit is underneath in the list; with
- * one photo at a time, it moves under the thumbnails.
+ * A talk photo as a print, with its anchor (the photo id). It is always whole:
+ * the print takes the photo's shape, within a set height and the room left
+ * around the pile (session-photos.module.css). Its credit is on the print in
+ * the list; it moves under the pile.
  */
 export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
   return (
-    <figure id={photo.id} className={styles.figure}>
+    <figure
+      id={photo.id}
+      className={styles.figure}
+      style={{
+        // 16px: the frame on both sides.
+        width: `min(100% - var(--print-room), var(--print-height) * ${photo.width / photo.height} + 16px)`,
+      }}
+    >
       <Image
         src={photo.src}
         width={photo.width}
@@ -38,7 +46,7 @@ export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
         quality={90}
         // Not "blur": see photo-figure.tsx.
         placeholder={photo.blurDataURL}
-        sizes="(min-width: 761px) 570px, 100vw"
+        sizes="(min-width: 1101px) 480px, 300px"
       />
       {photo.credit ? (
         <figcaption className={styles.credit}>

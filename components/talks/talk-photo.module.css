@@ -1,19 +1,22 @@
+/* A print: the whole photo in a white frame, wider at the bottom. Its width
+   comes from the photo's shape (talk-photo.tsx). */
 .figure {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  box-sizing: border-box;
   margin: 0;
+  padding: 8px 8px 26px;
+  border-radius: 4px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-print);
 }
 
-/* Every photo has the same box, shown whole in it: a portrait one does not
-   stretch the block. */
 .image {
   display: block;
   width: 100%;
-  height: clamp(200px, 34dvh, 320px);
+  height: auto;
 }
 
 .credit {
+  margin-top: 8px;
   color: var(--color-text-muted);
   font-size: 12px;
   text-align: center;
@@ -23,13 +26,7 @@
   color: inherit;
 }
 
-@media (max-width: 1100px) {
-  .image {
-    height: 240px;
-  }
-}
-
-/* Shown under the thumbnails instead. */
+/* Under the pile instead. */
 [data-single] .credit {
   display: none;
 }

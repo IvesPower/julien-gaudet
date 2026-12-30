@@ -141,12 +141,6 @@ export async function TalkSession({
               <TalkPhotoCredit key={photo.id} photo={photo} />
             ) : null,
           )}
-          thumbs={session.photos.map((photo) => ({
-            src: photo.src,
-            width: photo.width,
-            height: photo.height,
-            blurDataURL: photo.blurDataURL,
-          }))}
         >
           {session.photos.map((photo) => (
             <TalkPhoto key={photo.id} photo={photo} />

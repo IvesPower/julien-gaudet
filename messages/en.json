@@ -186,7 +186,6 @@
     "cards": "Session cards",
     "previous": "Previous session",
     "next": "Next session",
-    "photo": "Photo {n} of {total}",
     "previousPhoto": "Previous photo",
     "nextPhoto": "Next photo"
   },
