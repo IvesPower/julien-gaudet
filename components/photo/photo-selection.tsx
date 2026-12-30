@@ -290,7 +290,9 @@ export function PhotoExplorer({
     startPlaying: !(arrival?.arrivedFromLink ?? false),
     // In full page, the slideshow waits for the full page's own image.
     loaded: fullPageOpen ? fullPageLoaded : loaded,
-    restartKey: `${currentId}|${pick.count}|${railScrolls}`,
+    // Opening or closing the full page restarts it too: a time line that
+    // appears mid-countdown would start from zero while the timer does not.
+    restartKey: `${currentId}|${pick.count}|${railScrolls}|${fullPageOpen}`,
     hoverRoot: root,
     holdOnHover: !fullPageOpen,
     onTick: () => advance(1, "auto"),

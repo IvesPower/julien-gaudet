@@ -864,3 +864,35 @@ Then(
       .toBe(true);
   },
 );
+
+/** The full page's time line: the only decorative box holding another. */
+const fullPageLine = (page: Page) =>
+  fullPage(page).locator('[aria-hidden="true"]:has(> div)');
+
+Then(
+  "the full page shows its time line at the bottom of the screen",
+  async ({ page }) => {
+    await expect(fullPageLine(page)).toBeVisible();
+    const box = await fullPageLine(page).boundingBox();
+    const viewport = page.viewportSize();
+    if (!box || !viewport) throw new Error("No box");
+    expect(box.x).toBe(0);
+    expect(box.width).toBe(viewport.width);
+    expect(box.height).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(box.y + box.height - viewport.height)).toBeLessThanOrEqual(
+      1,
+    );
+  },
+);
+
+When(
+  "I click the button {string} in the full page",
+  async ({ page }, name: string) => {
+    await fullPage(page).getByRole("button", { name, exact: true }).click();
+  },
+);
+
+Then("the full page has no time line", async ({ page }) => {
+  await expect(fullPage(page)).toHaveCount(1);
+  await expect(fullPageLine(page)).toHaveCount(0);
+});

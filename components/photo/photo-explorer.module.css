@@ -95,17 +95,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Time left before the next photo (slideshow). */
+/* Time left before the next photo (slideshow). The full page sets the
+   --progress-* properties. */
 .progress {
-  height: 2px;
+  height: var(--progress-height, 2px);
   overflow: hidden;
   border-radius: 1px;
-  background: var(--color-line);
+  background: var(--progress-track, var(--color-line));
 }
 
 .progressFill {
   height: 100%;
-  background: var(--color-accent);
+  background: var(--progress-fill, var(--color-accent));
   transform-origin: left;
   animation-name: progress-fill;
   animation-timing-function: linear;
