@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
+import { expectRustBand } from "./rust-band";
 import { Given, Then, When } from "./fixtures";
 
 Then(
@@ -45,7 +46,7 @@ Then(
 );
 
 Then(
-  /^the focus ring of the (GitHub link|install command) of "([^"]+)" is white$/,
+  /^the focus ring of the (GitHub link|install command) of "([^"]+)" is rust$/,
   async ({ page }, target: string, slug: string) => {
     const card = page.locator(`article[id="${slug}"]`);
     const element =
@@ -65,9 +66,16 @@ Then(
     });
     expect(ring).toEqual({
       visible: true,
-      color: "rgb(255, 255, 255)",
+      color: "rgb(148, 56, 12)",
       width: "2px",
     });
+  },
+);
+
+Then(
+  "the project {string} has a rust band with {string}",
+  async ({ page }, slug: string, text: string) => {
+    await expectRustBand(page.locator(`article[id="${slug}"] > header`), text);
   },
 );
 
@@ -197,30 +205,28 @@ Then(
   "the talk {string} lists {int} sessions",
   async ({ page }, slug: string, count: number) => {
     lastTalkSlug = slug;
-    await expect(page.locator(`article[id="${slug}"] li[id]`)).toHaveCount(
+    await expect(page.locator(`section[id="${slug}"] article[id]`)).toHaveCount(
       count,
     );
   },
 );
 
-Then("the page has exactly one block for that talk", async ({ page }) => {
+Then("the page has exactly one group for that talk", async ({ page }) => {
   expect(lastTalkSlug).not.toBe("");
-  await expect(page.locator(`article[id="${lastTalkSlug}"]`)).toHaveCount(1);
+  await expect(page.locator(`section[id="${lastTalkSlug}"]`)).toHaveCount(1);
 });
 
 Then("the session {string} is in view", async ({ page }, slug: string) => {
-  // In the talks panel the <li> has no box of its own (display: contents):
-  // measure what it renders.
-  await expect(
-    page.locator(`li[id="${slug}"] > :visible`).first(),
-  ).toBeInViewport();
+  await expect(page.locator(`article[id="${slug}"]`)).toBeInViewport();
 });
 
 Then(
   "the session {string} has a link {string} to {string}",
   async ({ page }, slug: string, name: string, href: string) => {
     await expect(
-      page.locator(`li[id="${slug}"]`).getByRole("link", { name, exact: true }),
+      page
+        .locator(`article[id="${slug}"]`)
+        .getByRole("link", { name, exact: true }),
     ).toHaveAttribute("href", href);
   },
 );
@@ -252,7 +258,7 @@ Then("no image comes from {string}", async ({ page }, prefix: string) => {
 Then(
   "the session {string} shows {string}",
   async ({ page }, slug: string, text: string) => {
-    await expect(page.locator(`li[id="${slug}"]`)).toContainText(text);
+    await expect(page.locator(`article[id="${slug}"]`)).toContainText(text);
   },
 );
 

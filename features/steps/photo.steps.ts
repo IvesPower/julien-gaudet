@@ -846,20 +846,23 @@ Then(
     if (!viewport) throw new Error("No viewport");
     const fragment = `url=%2Fphotos%2F${encodeURIComponent(id)}.jpg&w=`;
     // At least as wide as the window: the full page's size, not the page's.
+    // Listed once received: a cold CI may take long to resize the photo.
     await expect
-      .poll(() =>
-        page.evaluate(
-          ({ wanted, width }) =>
-            performance.getEntriesByType("resource").some((entry) => {
-              const at = entry.name.indexOf(wanted);
-              return (
-                at >= 0 &&
-                Number.parseInt(entry.name.slice(at + wanted.length), 10) >=
-                  width
-              );
-            }),
-          { wanted: fragment, width: viewport.width },
-        ),
+      .poll(
+        () =>
+          page.evaluate(
+            ({ wanted, width }) =>
+              performance.getEntriesByType("resource").some((entry) => {
+                const at = entry.name.indexOf(wanted);
+                return (
+                  at >= 0 &&
+                  Number.parseInt(entry.name.slice(at + wanted.length), 10) >=
+                    width
+                );
+              }),
+            { wanted: fragment, width: viewport.width },
+          ),
+        { timeout: 20_000 },
       )
       .toBe(true);
   },

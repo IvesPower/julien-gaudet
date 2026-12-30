@@ -36,13 +36,18 @@ Feature: Projects page
       | 390   |
       | 1440  |
 
+  Scenario: Both projects are the same block
+    When I open "/fr/projets"
+    Then the project "podcleaner-clips" has a rust band with "podcleaner-clips"
+    And the project "podcleaner-editor" has a rust band with "podcleaner-editor"
+
   Scenario: Copy the install command
     When I open "/fr/projets"
     Then the install command of "podcleaner-clips" is "uv tool install git+https://github.com/IvesPower/podcleaner-clips"
 
   Scenario Outline: The focus ring shows on a project card
     When I open "/fr/projets"
-    Then the focus ring of the <target> of "<slug>" is white
+    Then the focus ring of the <target> of "<slug>" is rust
 
     Examples:
       | target         | slug              |

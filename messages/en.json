@@ -96,8 +96,15 @@
       "freelance": "Freelance"
     },
     "present": "present",
-    "tags": "Technologies",
+    "tagFamilies": {
+      "language": "Languages",
+      "framework": "Frameworks",
+      "method": "Methods",
+      "tool": "Tools and fields"
+    },
     "rail": "Timeline",
+    "strip": "Timeline overview",
+    "cards": "Timeline cards",
     "previous": "Previous item",
     "next": "Next item"
   },
@@ -155,7 +162,6 @@
     "intro": "On stage, solo or as a duo. Replays, slides and photos.",
     "sessionize": "Sessionize profile",
     "upcoming": "Upcoming",
-    "past": "Past",
     "solo": "Solo",
     "with": "With {names}",
     "givenIn": "In {language}",
@@ -175,13 +181,13 @@
       "post": "LinkedIn post",
       "slides": "Slides"
     },
-    "rail": "Talk list",
-    "previous": "Previous talk",
-    "next": "Next talk",
-    "sessions": "Sessions of this talk",
-    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
-    "photo": "Photo {n} of {total}",
-    "avatarStageAlt": "Clay Julien at the lectern"
+    "rail": "List of sessions",
+    "strip": "Talks overview",
+    "cards": "Session cards",
+    "previous": "Previous session",
+    "next": "Next session",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

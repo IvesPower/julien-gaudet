@@ -1,10 +1,12 @@
 /*
- * Three states (docs/features/experience.md):
+ * The page of Experience and Talks, in three states (docs/features/experience.md):
  * - list: no JavaScript or before hydration, desktop: sticky rail as a table
- *   of contents, every entry stacked as a dark card;
+ *   of contents, every entry stacked;
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
- *   and one panel filling the screen;
- * - phone (≤ 760 px): no rail, every entry stacked.
+ *   and one panel as tall as its entry;
+ * - phone (≤ 760 px with JavaScript): one card at a time, to swipe, under a
+ *   strip of logos (phone-cards.module.css). It is laid out by
+ *   CSS from the first paint; without JavaScript every entry stays stacked.
  */
 .page {
   display: grid;
@@ -47,8 +49,8 @@
   margin: 0 0 14px;
 }
 
-.linkedin {
-  composes: glass grow from "../../../components/ui/materials.module.css";
+.external {
+  composes: glass grow from "./materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -64,6 +66,21 @@
 .panel {
   position: relative;
   min-width: 0;
+}
+
+/* On the band, level with the logo (32 px of padding, a 60 px tile). */
+.bandControls {
+  position: absolute;
+  top: 40px;
+  right: 36px;
+  z-index: 1;
+}
+
+/* A tablet picks its entries with a finger, in the rail. */
+@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
+  .bandControls {
+    display: none;
+  }
 }
 
 .group + .group {
@@ -87,8 +104,9 @@
   list-style: none;
 }
 
-/* Enhanced: the page fills the screen under the header, the rail scrolls
-   inside, both groups share one cell and only the selected entry shows.
+/* Enhanced: the page fills the screen under the header, so the footer stays
+   in place and the rail scrolls inside; the panel stops at its content,
+   centered in that height. All groups share one cell and only the selected entry shows.
    min-height, not height: an entry taller than the screen (short window,
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
@@ -110,18 +128,14 @@
 
 .page[data-enhanced] .panel {
   display: grid;
-  grid-template: 1fr / minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-self: center;
 }
 
 .page[data-enhanced] .group {
   grid-area: 1 / 1;
   margin: 0;
   pointer-events: none;
-}
-
-.page[data-enhanced] .entries,
-.page[data-enhanced] .entry {
-  height: 100%;
 }
 
 .page[data-enhanced] .entry {
@@ -159,5 +173,32 @@
 
   .entries {
     gap: 16px;
+  }
+}
+
+@media (scripting: enabled) and (max-width: 760px) {
+  .side {
+    margin-bottom: 10px;
+  }
+
+  .group,
+  .entries {
+    display: contents;
+  }
+
+  .entry {
+    flex: none;
+    width: calc(100% - 36px);
+    scroll-snap-align: center;
+  }
+
+  .groupTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

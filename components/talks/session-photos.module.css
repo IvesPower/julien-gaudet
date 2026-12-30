@@ -1,92 +1,123 @@
-.photos {
+/* The photos close the block, on its white, under the detail. */
+.media {
+  --print-height: 270px;
+  --print-room: 180px;
+  --pile-step: 26px;
+
+  padding: 0 36px 32px;
+  background: var(--color-white);
+}
+
+/* One under the other without JavaScript. */
+.pile {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
-/* In the panel: the photos layer fills the stage; the thumbnails and the
-   credit sit next to the talk title. */
-[data-enhanced] .media {
-  display: contents;
+.slot {
+  display: grid;
+  justify-items: center;
 }
 
-[data-enhanced] .photos {
-  position: absolute;
-  inset: 0;
-}
-
-[data-enhanced] .photo {
-  position: absolute;
-  inset: 0;
-}
-
-.aside {
+/* As tall as a print and its tilt, whatever the photo. */
+.media[data-single] .pile {
   position: relative;
-  z-index: 2;
-  grid-area: thumbs;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 6px;
-  padding: 0 20px;
-  color: var(--color-white);
+  isolation: isolate;
+  height: calc(var(--print-height) + 72px);
 }
 
-.thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.thumb {
-  box-sizing: border-box;
-  width: 56px;
-  height: 40px;
+.shortcut {
+  position: absolute;
+  inset: 0;
   padding: 0;
-  overflow: hidden;
-  border: 2px solid var(--thumb-border);
-  border-radius: 8px;
-  background: var(--color-text);
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
-.thumb[aria-current="true"] {
-  border-color: var(--color-white);
+.media[data-single] .slot {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  transition:
+    transform var(--duration-grow) var(--ease-out),
+    opacity var(--duration-grow) var(--ease-out);
 }
 
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.slot[data-depth="0"] {
+  transform: rotate(-1.5deg);
 }
 
-/* The accent ring is too dark on the dark stage (WCAG 1.4.11). */
-.thumb:focus-visible,
-.credit a:focus-visible {
-  outline-color: var(--color-white);
+.slot[data-depth="1"] {
+  transform: translateX(var(--pile-step)) rotate(4deg);
+}
+
+.slot[data-depth="2"] {
+  transform: translateX(calc(var(--pile-step) * -2)) rotate(-5deg);
+}
+
+.slot[data-depth="3"] {
+  transform: translateX(calc(var(--pile-step) * 3)) rotate(6deg);
+}
+
+.slot[data-depth="4"] {
+  transform: rotate(-3deg);
+  opacity: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arrow {
+  composes: glass growIcon from "../ui/materials.module.css";
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.counter {
+  min-width: 40px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .credit {
-  margin: 0;
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
   font-size: 12px;
-  opacity: 0.8;
+  text-align: center;
 }
 
 .credit a {
   color: inherit;
 }
 
-/* Tablet: under the title, from the left. */
+/* A narrow block: beside the rail of a tablet, or a phone's card. */
 @media (max-width: 1100px) {
-  .aside {
-    align-items: flex-start;
-    padding-top: 12px;
+  .media {
+    --print-height: 200px;
+    --print-room: 60px;
+    --pile-step: 8px;
   }
+}
 
-  .thumbs {
-    justify-content: flex-start;
+@media (max-width: 760px) {
+  .media {
+    padding: 0 20px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media[data-single] .slot {
+    transition: none;
   }
 }

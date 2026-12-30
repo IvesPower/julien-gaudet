@@ -9,6 +9,7 @@ import {
   recoCoverSchema,
   recoMonthFileSchema,
   recoMonthSchema,
+  tagsSchema,
   talksSchema,
 } from "./schemas";
 
@@ -38,6 +39,27 @@ const rejects =
   (schema: { safeParse: (v: unknown) => { success: boolean } }) =>
   (value: unknown) =>
     !schema.safeParse(value).success;
+
+describe("tagsSchema", () => {
+  const rejected = rejects(tagsSchema);
+
+  it("accepts an icon or a short mark", () => {
+    expect(rejected({ React: { family: "framework", icon: "react" } })).toBe(
+      false,
+    );
+    expect(rejected({ SQL: { family: "language", short: "SQL" } })).toBe(false);
+  });
+
+  it.each([
+    ["both marks", { family: "tool", icon: "globe", short: "D" }],
+    ["no mark", { family: "tool" }],
+    ["a mark of 4 characters", { family: "tool", short: "ABCD" }],
+    ["an unknown icon", { family: "tool", icon: "docker" }],
+    ["an unknown family", { family: "cloud", icon: "globe" }],
+  ])("rejects %s", (_case, tag) => {
+    expect(rejected({ Tag: tag })).toBe(true);
+  });
+});
 
 describe("experienceSchema", () => {
   const rejected = rejects(experienceSchema);
@@ -123,18 +145,8 @@ describe("projectFrontmatterSchema", () => {
     expect(rejected({ ...clips, status: "done" })).toBe(true);
   });
 
-  it('defaults theme to "ink"', () => {
-    expect(projectFrontmatterSchema.parse(clips).theme).toBe("ink");
-  });
-
-  it('accepts theme "accent"', () => {
-    expect(
-      projectFrontmatterSchema.parse({ ...clips, theme: "accent" }).theme,
-    ).toBe("accent");
-  });
-
-  it('rejects theme "violet"', () => {
-    expect(rejected({ ...clips, theme: "violet" })).toBe(true);
+  it("no longer accepts a theme", () => {
+    expect(rejected({ ...clips, theme: "accent" })).toBe(true);
   });
 
   it("rejects a non-GitHub repo", () => {

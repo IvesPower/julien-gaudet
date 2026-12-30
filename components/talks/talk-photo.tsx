@@ -20,13 +20,21 @@ export async function TalkPhotoCredit({ photo }: { photo: ResolvedPhoto }) {
 }
 
 /**
- * A talk photo with its anchor (the photo id). In the list it keeps its
- * ratio with its credit underneath; in the panel it covers the dark frame,
- * as in the mockup, and the credit moves next to the thumbnails.
+ * A talk photo as a print, with its anchor (the photo id). It is always whole:
+ * the print takes the photo's shape, within a set height and the room left
+ * around the pile (session-photos.module.css). Its credit is on the print in
+ * the list; it moves under the pile.
  */
 export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
   return (
-    <figure id={photo.id} className={styles.figure}>
+    <figure
+      id={photo.id}
+      className={styles.figure}
+      style={{
+        // 16px: the frame on both sides.
+        width: `min(100% - var(--print-room), var(--print-height) * ${photo.width / photo.height} + 16px)`,
+      }}
+    >
       <Image
         src={photo.src}
         width={photo.width}
@@ -34,13 +42,11 @@ export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
         alt={photo.alt}
         className={styles.image}
         // next/image sizes and places the preview from these.
-        // Framed a little above the middle: in the panel the bottom of the
-        // photo is under the text.
-        style={{ objectFit: "cover", objectPosition: "50% 40%" }}
+        style={{ objectFit: "contain" }}
         quality={90}
         // Not "blur": see photo-figure.tsx.
         placeholder={photo.blurDataURL}
-        sizes="(min-width: 761px) calc(100vw - 420px), 100vw"
+        sizes="(min-width: 1101px) 480px, 300px"
       />
       {photo.credit ? (
         <figcaption className={styles.credit}>

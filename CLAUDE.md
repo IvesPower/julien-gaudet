@@ -29,6 +29,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 - `app/[locale]/introuvable` + `lib/letterboxd-feed.ts` : la 404 « ticket de cinéma » avec le dernier film noté sur Letterboxd, lu au build et régénéré chaque jour (voir `docs/features/not-found.md`).
 - `content/` : MDX (un fichier par langue : `slug.fr.mdx`, `slug.en.mdx`) et JSON, validés par `lib/schemas.ts` et lus par `lib/content.ts` (voir `docs/features/content.md`). Ajouter un talk, un projet ou une photo ne doit pas toucher au code.
   - `content/parcours.json` : expériences et formation ; logos dans `public/experience/`, une ancre par entrée (voir `docs/features/experience.md`).
+  - `content/tags.json` : famille et repère (icône ou 1 à 3 caractères) de chaque tag de `parcours.json` (voir `docs/features/content.md`).
   - `content/projets/<slug>.<langue>.mdx` : un projet par slug, tous affichés sur `/projets` (pas de page par projet pour l'instant).
   - `content/conferences.json` : talks et leurs sessions, tous affichés sur `/conferences` avec une ancre par talk et par session (voir `docs/features/talks.md`).
   - `content/podcast.json` : présentation de Pizza Ananar ; les épisodes viennent du flux RSS, jamais du dépôt (voir `docs/features/podcast.md`).

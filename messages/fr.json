@@ -96,8 +96,15 @@
       "freelance": "Freelance"
     },
     "present": "aujourd’hui",
-    "tags": "Technologies",
+    "tagFamilies": {
+      "language": "Langages",
+      "framework": "Frameworks",
+      "method": "Méthodes",
+      "tool": "Outils et domaines"
+    },
     "rail": "Chronologie",
+    "strip": "Sommaire du parcours",
+    "cards": "Cartes du parcours",
     "previous": "Élément précédent",
     "next": "Élément suivant"
   },
@@ -155,7 +162,6 @@
     "intro": "Sur scène, seul ou à deux. Replays, slides et photos.",
     "sessionize": "Profil Sessionize",
     "upcoming": "À venir",
-    "past": "Passés",
     "solo": "Solo",
     "with": "Avec {names}",
     "givenIn": "En {language}",
@@ -175,13 +181,13 @@
       "post": "Post LinkedIn",
       "slides": "Slides"
     },
-    "rail": "Liste des talks",
-    "previous": "Talk précédent",
-    "next": "Talk suivant",
-    "sessions": "Sessions de ce talk",
-    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
-    "photo": "Photo {n} sur {total}",
-    "avatarStageAlt": "Julien en pâte à modeler, au pupitre"
+    "rail": "Liste des sessions",
+    "strip": "Sommaire des conférences",
+    "cards": "Cartes des sessions",
+    "previous": "Session précédente",
+    "next": "Session suivante",
+    "previousPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

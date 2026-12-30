@@ -14,7 +14,7 @@ Les polices (Inter 400/500, Inter Tight 500) sont auto-hébergées par `next/fon
 
 ## Matières
 
-[`components/ui/materials.module.css`](../../components/ui/materials.module.css) : `glass`, `glassAccent`, `glassDark`, `clayLight`, `clayDark`, `clayAccent` et `field`. Un composant les réutilise avec `composes` :
+[`components/ui/materials.module.css`](../../components/ui/materials.module.css) : `glass`, `glassAccent`, `glassDark`, `clayLight`, `clayAccent` et `field`. Un composant les réutilise avec `composes` :
 
 ```css
 .contact {
@@ -31,6 +31,15 @@ Trois pièges :
 
 Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour garder le contraste.
 
+## Bloc à bandeau rouille
+
+Parcours, Conférences et Projets présentent leur contenu dans le même bloc : un bandeau rouille au texte blanc, puis le détail sur fond blanc, aussi haut que son contenu.
+
+- [`components/ui/panel.module.css`](../../components/ui/panel.module.css) : `panel`, `band`, `kicker`, `title`, `place`, `detail` et `points`, à reprendre avec `composes`.
+- [`components/ui/panel-controls.tsx`](../../components/ui/panel-controls.tsx) : le compteur `01 / 11` et les flèches, sur le bandeau.
+
+Sur le bandeau, le texte blanc reste à pleine opacité et l'anneau de focus est blanc ; ailleurs il est rouille. Un verre posé sur le bandeau (`glassDark`) retire son flou (`backdrop-filter: none`), qui rendrait la rouille rouge vif.
+
 ## Barre de défilement
 
 [`components/ui/scrollbar.module.css`](../../components/ui/scrollbar.module.css) : `scrollbar`, la barre de défilement des listes qui défilent seules (rail de la page Photo et sa bande sur téléphone, rails de Parcours et Conférences). Toujours visible pour savoir où l'on en est, fine (6 px), poignée `--color-accent` sur une piste `--color-line`. Chrome et Safari la dessinent avec `::-webkit-scrollbar`, ce qui la garde aussi à l'écran avec les barres flottantes de macOS ; les autres navigateurs (Firefox) reçoivent `scrollbar-width: thin` et `scrollbar-color`, et sur macOS elle n'y apparaît qu'au défilement. Une nouvelle liste défilante la réutilise avec `composes: scrollbar from "…/ui/scrollbar.module.css";`.
@@ -39,13 +48,13 @@ Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour g
 
 - **En-tête** ([`components/site-header.tsx`](../../components/site-header.tsx)) : collant, de hauteur nulle, il flotte au-dessus de la page. Monogramme JG (lien vers l'accueil), sections, FR / EN, bouton Contact (`/#contact`). La section courante porte `aria-current="page"` ([`components/nav-link.tsx`](../../components/nav-link.tsx)) : elle a un fond teinté de rouille (`--nav-current-bg`), à plat, dans la barre comme dans le menu du téléphone.
 - **Pastille de l'en-tête** ([`components/nav-pill.tsx`](../../components/nav-pill.tsx), calculs dans [`lib/slide-pill.ts`](../../lib/slide-pill.ts), mouvement et glisser dans [`components/ui/slide-pill.ts`](../../components/ui/slide-pill.ts)) : dans la barre, ce fond est une pastille qui glisse vers la section choisie. Le trajet est calculé d'avance et confié au navigateur (animation de `transform` seul) : il reste fluide même quand la page qui arrive est lourde. On peut l'attraper, la déplacer ou la lancer ; la page s'ouvre quand on la relâche. Hors des sections (accueil, mentions légales), elle disparaît. Avec `prefers-reduced-motion`, elle change de place sans glisser ; sans JavaScript, c'est le lien courant qui porte le fond.
-- **Pastille des listes** ([`components/ui/rail-pill.tsx`](../../components/ui/rail-pill.tsx)) : la même, à la verticale, dans les listes de Parcours et Conférences sur ordinateur. On ne l'attrape que par l'entrée courante (ailleurs, un doigt fait défiler la liste) ; le panneau change quand on la relâche. Tenue près d'un bord, elle fait défiler la liste.
+- **Pastille des listes** ([`components/ui/rail-pill.tsx`](../../components/ui/rail-pill.tsx)) : la même, à la verticale, dans les listes de Parcours et Conférences sur ordinateur. On ne l'attrape que par l'entrée courante (ailleurs, un doigt fait défiler la liste) ; le panneau change quand on la relâche. Tenue près d'un bord, elle fait défiler la liste. Sur téléphone, dans leur bande de logos, elle devient un anneau autour du logo courant (`axis="x"`).
 - **Boutons** : `grow` (5 %) et `growIcon` (9 %, petits boutons carrés) dans `materials.module.css`, à composer avec le verre. Le bouton grossit au survol avec un léger rebond et s'enfonce au clic ; rien au survol pour un doigt, un bouton désactivé ou `prefers-reduced-motion`. Pas sur les onglets de l'en-tête (pastille), les vignettes ni les grandes cartes.
 - **Champs** : un seul contour, dessiné sur la bordure. 1 px rouille en erreur, 2 px et un halo léger (`--shadow-field-focus`) quand le champ est actif.
 - **Menu mobile** (sous 760 px) : un bouton `popovertarget` et une `<nav popover>`, sans JavaScript ; Échap et un clic à l'extérieur le ferment. Si le navigateur ne connaît pas `popover`, le menu reste affiché sous l'en-tête.
 - **Cadre** ([`app/[locale]/layout.module.css`](../../app/[locale]/layout.module.css)) : `<main>` garde `--header-offset` en haut et 16 px sur les côtés ; chaque page pose son propre conteneur. `scroll-padding-top` évite qu'une ancre ne finisse sous l'en-tête.
 - **Largeur** : le contenu d'une page ne dépasse pas `--page-max` (1440 px), centré sur les grands écrans. Parcours, Conférences et Photo le posent sur leur `.page` (marge intérieure comprise) ; l'accueil, qui reste bord à bord, ramène le texte, l'avatar et le halo du premier écran dans cette bande au-dessus de 1024 px. Les autres pages ont un conteneur plus étroit.
-- **Marge avant le pied de page** : Parcours et Conférences gardent 48 px sous leur contenu, pour que le panneau sombre ne touche pas le pied de page.
+- **Marge avant le pied de page** : Parcours et Conférences gardent 48 px sous leur contenu, pour que le bloc ne touche pas le pied de page.
 - **Pied de page** ([`components/site-footer.tsx`](../../components/site-footer.tsx)) : mentions légales et « © année Julien Gaudet » (année du build).
 - **Point de rupture** : `max-width: 760px`, celui des maquettes.
 

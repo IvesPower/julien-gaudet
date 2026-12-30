@@ -48,10 +48,18 @@
   flex-wrap: wrap;
   align-items: stretch;
   gap: 20px;
+  isolation: isolate;
 }
 
 .cards > * {
+  position: relative;
   flex: 1 1 440px;
+}
+
+/* At most two cards a row: the left one stays above the white glow that its
+   neighbour's shadow casts to the left. */
+.cards > :nth-child(odd) {
+  z-index: 1;
 }
 
 .why {

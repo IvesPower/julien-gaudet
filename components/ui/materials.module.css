@@ -76,13 +76,6 @@
   box-shadow: var(--shadow-clay-light);
 }
 
-.clayDark {
-  background: var(--color-text);
-  color: var(--color-white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-clay-dark);
-}
-
 .clayAccent {
   background: var(--color-accent);
   color: var(--color-white);

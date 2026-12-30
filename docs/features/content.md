@@ -5,6 +5,7 @@ Les photos ont leur propre chemin (script, fichiers servis) : voir [`photos.md`]
 ## Les fichiers de `content/`
 
 - `parcours.json` : expériences et formation (logos, monogrammes et ancres : voir [experience.md](experience.md)).
+- `tags.json` : la famille et le repère de chaque tag du parcours.
 - `profile.json` : liens LinkedIn, GitHub, Sessionize, `instagram` (facultatif) et `email`, l'adresse de contact affichée dans les mentions légales.
 - `mentions-legales.<langue>.mdx` : le texte des mentions légales ; la page lui passe l'adresse de `profile.json` (`props.email`), à changer à un seul endroit.
 - `projets/<slug>.<langue>.mdx` : un projet par slug.
@@ -51,6 +52,20 @@ Ajouter un objet dans `content/parcours.json`, à n'importe quelle place : l'ord
 - `start` et `end` : `YYYY` ou `YYYY-MM`. Sans `end`, l'entrée est en cours (« Poste actuel » pour un poste).
 - Les libellés « CDI », « Diplôme », « aujourd'hui » viennent de `messages/*.json`, pas du contenu.
 
+## Ajouter un tag
+
+Chaque tag de `parcours.json` est décrit une seule fois dans `content/tags.json`, sous son texte **français**. Un tag absent de ce fichier fait échouer le build (`parcours.json: N.tags: unknown tag "Rust": …`).
+
+```json
+{
+  "React": { "family": "framework", "icon": "react" },
+  "TypeScript": { "family": "language", "short": "TS" }
+}
+```
+
+- `family` : `language`, `framework`, `method` ou `tool` (outils et domaines).
+- Un repère, et un seul : `short` (1 à 3 caractères) ou `icon`, parmi `react`, `database`, `cycle`, `check`, `spark`, `globe`, `server`, `chat` et `chip`.
+
 ## Ajouter un projet
 
 Créer `content/projets/<slug>.fr.mdx` et, si possible, `<slug>.en.mdx`. Le slug devient l'ancre de la page (`/fr/projets#<slug>`).
@@ -73,7 +88,6 @@ order: 1
 ```
 
 - `status` : `in-development`, `usable` ou `archived`. `platforms` : `macos`, `windows`, `linux`.
-- `theme` : couleur de la carte, `ink` (noir, par défaut) ou `accent` (rouille).
 - `install` est facultatif : sans lui, la page dit que l'installation arrivera avec la première version.
 - `order` fixe l'ordre d'affichage (puis le slug en cas d'égalité).
 - Seuls `tagline` et le corps changent d'une langue à l'autre. Les autres champs doivent être **identiques** dans les deux fichiers.

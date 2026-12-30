@@ -35,12 +35,14 @@ function entryHashReader(slugs: readonly string[]): () => string {
   };
 }
 
-/** True once hydrated on a desktop viewport; false on the server. */
-export function useDesktop(): boolean {
-  return useSyncExternalStore(
+/** The layout once hydrated; "static" on the server and before hydration. */
+export type Layout = "static" | "phone" | "desktop";
+
+export function useLayout(): Layout {
+  return useSyncExternalStore<Layout>(
     subscribeDesktop,
-    () => window.matchMedia(DESKTOP).matches,
-    () => false,
+    () => (window.matchMedia(DESKTOP).matches ? "desktop" : "phone"),
+    () => "static",
   );
 }
 
@@ -60,13 +62,20 @@ export function replaceAnchor(slug: string): void {
  * Scrolls `container` (a rail with its own scroll area) just enough to show
  * `item`; the page itself does not move.
  */
-export function keepInView(item: HTMLElement, container: HTMLElement): void {
+export function keepInView(
+  item: HTMLElement,
+  container: HTMLElement,
+  behavior: "instant" | "smooth",
+): void {
   const box = item.getBoundingClientRect();
+  const area = container.getBoundingClientRect();
+  // Rounded away from zero: a scroll may drop the fraction of a pixel.
   const top =
-    box.top - container.getBoundingClientRect().top + container.scrollTop;
-  const bottom = top + box.height;
-  if (top < container.scrollTop) container.scrollTop = top;
-  else if (bottom > container.scrollTop + container.clientHeight) {
-    container.scrollTop = bottom - container.clientHeight;
-  }
+    box.top < area.top
+      ? Math.floor(box.top - area.top)
+      : Math.ceil(Math.max(0, box.bottom - area.bottom));
+  if (top === 0) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Glides with the pill, which a sudden scroll would seem to jolt.
+  container.scrollBy({ top, behavior: still ? "instant" : behavior });
 }

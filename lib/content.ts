@@ -28,6 +28,11 @@ import {
   type Talk,
   type TalkFormat,
   type TalkLink,
+  type TagFamily,
+  TAG_FAMILIES,
+  type TagIcon,
+  type Tags,
+  tagsSchema,
   talksSchema,
   type Text,
 } from "@/lib/schemas";
@@ -44,6 +49,14 @@ const defaultContentDir = path.join(process.cwd(), "content");
 /** A text in the page language, or in French when no translation exists. */
 export type ResolvedText = { text: string; lang: AppLocale };
 
+/** What is drawn next to a tag: an icon, or one to three characters. */
+export type TagMark = { icon: TagIcon } | { short: string };
+
+export type ResolvedTagFamily = {
+  family: TagFamily;
+  tags: { label: ResolvedText; mark: TagMark }[];
+};
+
 export type ResolvedExperience = {
   /** Page anchor, the same in every language. */
   slug: string;
@@ -55,7 +68,8 @@ export type ResolvedExperience = {
   org: ResolvedText;
   place?: ResolvedText;
   highlights: ResolvedText[];
-  tags: ResolvedText[];
+  /** The tags by family, without the empty families. */
+  tagFamilies: ResolvedTagFamily[];
   /** Public URL of the organisation logo. */
   logo?: string;
   /** Shown when there is no logo. */
@@ -155,8 +169,29 @@ export function monogramOf(orgText: string): string {
     .join("");
 }
 
+/** The French text of a tag: its key in `tags.json`. */
+const tagKey = (tag: Text) => resolveText(tag, "fr").text;
+
+function resolveTagFamilies(
+  tags: readonly Text[],
+  known: Tags,
+  locale: AppLocale,
+): ResolvedTagFamily[] {
+  return TAG_FAMILIES.map((family) => ({
+    family,
+    tags: tags.flatMap((tag) => {
+      const entry = known[tagKey(tag)];
+      if (entry?.family !== family) return [];
+      const mark =
+        "icon" in entry ? { icon: entry.icon } : { short: entry.short };
+      return [{ label: resolveText(tag, locale), mark }];
+    }),
+  })).filter((group) => group.tags.length > 0);
+}
+
 function resolveExperience(
   e: Experience,
+  tags: Tags,
   locale: AppLocale,
 ): ResolvedExperience {
   const org = resolveText(e.org, locale);
@@ -170,7 +205,7 @@ function resolveExperience(
     org,
     place: e.place && resolveText(e.place, locale),
     highlights: e.highlights.map((h) => resolveText(h, locale)),
-    tags: e.tags.map((t) => resolveText(t, locale)),
+    tagFamilies: resolveTagFamilies(e.tags, tags, locale),
     logo: e.logo && `/experience/${e.logo}`,
     monogram: e.monogram ?? monogramOf(resolveText(e.org, "fr").text),
   };
@@ -193,6 +228,12 @@ export async function getExperiences(
     experiencesSchema,
     await readJson(contentDir, file),
     file,
+  );
+  const tagsFile = "tags.json";
+  const tags = validate(
+    tagsSchema,
+    await readJson(contentDir, tagsFile),
+    tagsFile,
   );
   const seen = new Set<string>();
   await Promise.all(
@@ -217,10 +258,18 @@ export async function getExperiences(
       );
     }
     seen.add(slug);
+    const unknown = e.tags.map(tagKey).find((key) => !Object.hasOwn(tags, key));
+    if (unknown !== undefined) {
+      throw new ContentError(
+        file,
+        `${index}.tags`,
+        `unknown tag "${unknown}": describe it in content/${tagsFile}`,
+      );
+    }
   });
   const entries = raw.toSorted(newestFirst); // stable: a full tie keeps the file order
   const group = (belongs: (e: Experience) => boolean) =>
-    entries.filter(belongs).map((e) => resolveExperience(e, locale));
+    entries.filter(belongs).map((e) => resolveExperience(e, tags, locale));
   return {
     work: group((e) => e.kind === "work" && !isFreelance(e)),
     freelance: group((e) => e.kind === "work" && isFreelance(e)),
@@ -245,7 +294,6 @@ const neutralFields = [
   "license",
   "install",
   "order",
-  "theme",
 ] as const satisfies ReadonlyArray<keyof ProjectFrontmatter>;
 
 // A slug is lowercase words joined by hyphens: it becomes the page anchor and

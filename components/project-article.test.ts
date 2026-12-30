@@ -16,7 +16,6 @@ const frenchFallback: ResolvedProject = {
   repo: "https://github.com/IvesPower/tool",
   license: "MIT",
   order: 1,
-  theme: "ink",
   contentLocale: "fr",
 };
 
@@ -52,9 +51,11 @@ describe("ProjectArticle", () => {
   it("marks only the French fallback content, not the English labels", () => {
     const html = render(frenchFallback);
     expect(html).not.toMatch(/<article[^>]*\slang=/);
+    expect(html).toMatch(/<p lang="fr"[^>]*>Une accroche\.<\/p>/);
     expect(html).toMatch(
-      /<div lang="fr"[^>]*><p[^>]*>Une accroche\.<\/p><ul><li>Un point\.<\/li><\/ul><\/div>/,
+      /<div lang="fr"[^>]*><ul><li>Un point\.<\/li><\/ul><\/div>/,
     );
+    expect(html).not.toContain("data-theme");
   });
 
   it("adds no lang attribute when the content matches the page", () => {
@@ -76,12 +77,5 @@ describe("ProjectArticle", () => {
     const html = render(frenchFallback);
     expect(html).not.toContain("<code");
     expect(html).toContain(labels.installLater);
-  });
-
-  it("marks the card with its theme", () => {
-    expect(render(frenchFallback)).toMatch(/<article[^>]*data-theme="ink"/);
-    expect(render({ ...frenchFallback, theme: "accent" })).toMatch(
-      /<article[^>]*data-theme="accent"/,
-    );
   });
 });

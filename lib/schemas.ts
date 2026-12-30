@@ -63,6 +63,41 @@ export type Experience = z.infer<typeof experienceSchema>;
 
 export const experiencesSchema = z.array(experienceSchema);
 
+/** The families of tags, in display order. */
+export const TAG_FAMILIES = [
+  "language",
+  "framework",
+  "method",
+  "tool",
+] as const;
+export type TagFamily = (typeof TAG_FAMILIES)[number];
+
+/** The icons drawn in `components/experience/tag-icon.tsx`. */
+export const TAG_ICONS = [
+  "react",
+  "database",
+  "cycle",
+  "check",
+  "spark",
+  "globe",
+  "server",
+  "chat",
+  "chip",
+] as const;
+export type TagIcon = (typeof TAG_ICONS)[number];
+
+const tagFamilySchema = z.enum(TAG_FAMILIES);
+
+/** The family and the mark of each tag, by its French text. */
+export const tagsSchema = z.record(
+  nonEmpty,
+  z.union([
+    z.strictObject({ family: tagFamilySchema, icon: z.enum(TAG_ICONS) }),
+    z.strictObject({ family: tagFamilySchema, short: monogramSchema }),
+  ]),
+);
+export type Tags = z.infer<typeof tagsSchema>;
+
 export const projectFrontmatterSchema = z.strictObject({
   name: nonEmpty,
   tagline: nonEmpty,
@@ -73,8 +108,6 @@ export const projectFrontmatterSchema = z.strictObject({
   license: nonEmpty,
   install: nonEmpty.optional(),
   order: z.int(),
-  /** Card colour: ink (default) or the rust accent. */
-  theme: z.enum(["ink", "accent"]).default("ink"),
 });
 export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
 
