@@ -67,6 +67,54 @@ Then("the selected thumbnail is centred in the rail", async ({ page }) => {
     .toBeLessThanOrEqual(2);
 });
 
+/** Room left at an end of the rail: the 0.84 scale, the border, a scrollbar. */
+const END_GAP_MAX = 24;
+
+/**
+ * The gap (px) between one end of the rail and the thumbnail at that end, on
+ * the axis the rail scrolls: horizontal for the phone's strip.
+ */
+async function endGap(page: Page, end: "start" | "end") {
+  const nav = rail(page);
+  const links = nav.getByRole("link");
+  const [r, l] = await Promise.all([
+    nav.boundingBox(),
+    (end === "start" ? links.first() : links.last()).boundingBox(),
+  ]);
+  if (!r || !l) return Infinity;
+  const horizontal = r.width > r.height;
+  const [railFrom, railSize, linkFrom, linkSize] = horizontal
+    ? [r.x, r.width, l.x, l.width]
+    : [r.y, r.height, l.y, l.height];
+  return Math.round(
+    end === "start"
+      ? linkFrom - railFrom
+      : railFrom + railSize - (linkFrom + linkSize),
+  );
+}
+
+/** Polls: the rail scrolls smoothly to the thumbnail. */
+async function expectNoSpaceAt(page: Page, end: "start" | "end") {
+  await desktopLayout(page);
+  await expect
+    .poll(async () => {
+      const gap = await endGap(page, end);
+      return gap >= 0 && gap <= END_GAP_MAX ? "no empty space" : gap;
+    })
+    .toBe("no empty space");
+}
+
+Then(
+  "the first thumbnail starts at the start of the rail",
+  async ({ page }) => {
+    await expectNoSpaceAt(page, "start");
+  },
+);
+
+Then("the last thumbnail ends at the end of the rail", async ({ page }) => {
+  await expectNoSpaceAt(page, "end");
+});
+
 Then("the shown photo is contained in its frame", async ({ page }) => {
   await desktopLayout(page);
   const image = shownFigure(page).locator("img");

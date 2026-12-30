@@ -1,7 +1,8 @@
 /*
  * The thumbnail rail scrolls on its own. List layout: a table of contents.
  * Desktop layout ([data-enhanced]): the selected thumbnail sits at the
- * centre, the others are smaller and dimmed (mockup).
+ * centre, except near the ends, where the rail stops at its first or last
+ * thumbnail; the others are smaller and dimmed (mockup).
  */
 .rail {
   composes: scrollbar from "../ui/scrollbar.module.css";
@@ -32,18 +33,8 @@
 }
 
 :global([data-enhanced]) .rail {
-  container-type: size;
   cursor: grab;
   user-select: none;
-}
-
-/* Room above the first and below the last thumbnail, so both can reach the
-   centre of the rail. */
-:global([data-enhanced]) .rail::before,
-:global([data-enhanced]) .rail::after {
-  content: "";
-  flex: none;
-  height: 50cqh;
 }
 
 :global([data-enhanced]) .rail a {
@@ -143,7 +134,8 @@
     flex-direction: row;
     height: 84px;
     overflow: auto hidden;
-    container-type: size;
+    /* The strip never sizes the page's column. */
+    contain: size;
   }
 
   .rail a {
@@ -154,11 +146,5 @@
   .rail img {
     width: auto;
     height: 100%;
-  }
-
-  :global([data-enhanced]) .rail::before,
-  :global([data-enhanced]) .rail::after {
-    width: 50cqw;
-    height: auto;
   }
 }

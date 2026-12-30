@@ -86,6 +86,23 @@ Feature: Photo page
       | 390   |
       | 1440  |
 
+  Scenario Outline: The rail has no empty space at its ends at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/photo"
+    Then the first thumbnail starts at the start of the rail
+    When I press "ArrowLeft"
+    Then the last thumbnail ends at the end of the rail
+
+    Examples:
+      | width |
+      | 390   |
+      | 1440  |
+
+  Scenario: Away from the ends, the selected thumbnail is centred
+    When I open "/fr/photo"
+    And I pick the thumbnail at position 10
+    Then the selected thumbnail is centred in the rail
+
   Scenario: Picking a thumbnail scrolls the rail smoothly
     When I open "/fr/photo"
     Then the shown photo is the one at position 1 in the rail
