@@ -57,3 +57,12 @@ Feature: Search and sharing
       | /en/recommendations |
       | /fr/mentions-legales |
       | /en/legal-notice     |
+
+  Scenario Outline: The site has its own icons
+    When I open "/fr"
+    Then the "<rel>" icon answers as an image
+
+    Examples:
+      | rel              |
+      | icon             |
+      | apple-touch-icon |

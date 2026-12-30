@@ -44,6 +44,15 @@ Une image 1200 × 630 par page et par langue, prérendue au build (option B de l
 
 **Ajouter une page** : déclarer son chemin dans `i18n/routing.ts` (le sitemap suit), lui donner un `title` dans `messages/`, et copier un `opengraph-image.tsx` voisin en changeant l'espace de messages et l'avatar.
 
+## Icônes
+
+« JG » en blanc (`--color-white`) sur un carré rouille (`--color-accent`), en Inter Tight Medium (`assets/fonts/InterTight-Medium.ttf`) avec `letter-spacing: -0.06em`, comme le monogramme de l'en-tête. Next.js ajoute les balises `<link>` à partir du nom des fichiers.
+
+- [`app/favicon.ico`](../../app/favicon.ico) : trois images PNG de 16, 32 et 48 px, coins arrondis à 22 %, transparentes autour. Les lettres occupent environ 62 % de la largeur, et 90 % à 16 px pour rester lisibles (décalées d'un demi-pixel vers la gauche, pour garder un vide entre le J et le G).
+- [`app/apple-icon.png`](../../app/apple-icon.png) : icône iPhone de 180 px, carré plein et opaque (iOS arrondit lui-même les coins), lettres à 62 % de la largeur.
+
+Chaque taille est rendue à part (jamais réduite depuis la grande), par un script Playwright jetable qui n'est pas dans le dépôt.
+
 ## Mesure d'audience
 
 Vercel Web Analytics : `<Analytics />` (`@vercel/analytics/next`) dans `app/[locale]/layout.tsx`. Il n'utilise ni cookie ni donnée personnelle, et les mentions légales le disent (section « Cookies »). En local et en e2e, le script `/_vercel/insights/script.js` n'existe pas : c'est normal.
@@ -60,5 +69,5 @@ Vercel Web Analytics : `<Analytics />` (`@vercel/analytics/next`) dans `app/[loc
 
 ## Tests
 
-- Unitaires : [`lib/seo.test.ts`](../../lib/seo.test.ts) (sitemap, robots selon l'environnement), [`lib/structured-data.test.ts`](../../lib/structured-data.test.ts) (`Person`, références `@id`), [`lib/og-tokens.test.ts`](../../lib/og-tokens.test.ts).
-- Gherkin : [`features/seo.feature`](../../features/seo.feature) (description et `Person` de l'accueil, sitemap, robots fermé en local — tagué `@local-build`, ignoré contre un site déployé —, balises Open Graph, une image PNG par page, y compris `/en/talks`) et [`features/legal.feature`](../../features/legal.feature) (mention de Vercel Web Analytics).
+- Unitaires : [`lib/seo.test.ts`](../../lib/seo.test.ts) (sitemap, robots selon l'environnement), [`lib/structured-data.test.ts`](../../lib/structured-data.test.ts) (`Person`, références `@id`), [`lib/og-tokens.test.ts`](../../lib/og-tokens.test.ts), [`lib/app-icons.test.ts`](../../lib/app-icons.test.ts) (tailles des icônes).
+- Gherkin : [`features/seo.feature`](../../features/seo.feature) (description et `Person` de l'accueil, sitemap, robots fermé en local — tagué `@local-build`, ignoré contre un site déployé —, balises Open Graph, une image PNG par page, y compris `/en/talks`, les deux icônes) et [`features/legal.feature`](../../features/legal.feature) (mention de Vercel Web Analytics).
