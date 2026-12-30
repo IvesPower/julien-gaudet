@@ -78,6 +78,21 @@ Then(
   },
 );
 
+Then("the field {string} shows no error", async ({ page }, name: string) => {
+  await expect(field(page, name)).not.toHaveAttribute("aria-invalid");
+});
+
+When("I leave the field {string}", async ({ page }, name: string) => {
+  await field(page, name).press("Tab");
+});
+
+Then("the field {string} has a single ring", async ({ page }, name: string) => {
+  await expect(field(page, name)).toHaveCSS(
+    "outline-color",
+    "rgba(0, 0, 0, 0)",
+  );
+});
+
 Then("the field {string} is focused", async ({ page }, name: string) => {
   await expect(field(page, name)).toBeFocused();
 });

@@ -29,6 +29,7 @@
 }
 
 .link {
+  composes: grow from "../ui/materials.module.css";
   display: flex;
   align-items: center;
   gap: 12px;
@@ -40,7 +41,6 @@
   color: var(--color-text);
   line-height: 1.25;
   text-decoration: none;
-  transition: background-color var(--duration-base);
 }
 
 .link:focus-visible {

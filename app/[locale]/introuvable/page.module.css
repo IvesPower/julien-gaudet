@@ -66,7 +66,7 @@
 }
 
 .home {
-  composes: glassAccent from "../../../components/ui/materials.module.css";
+  composes: glassAccent grow from "../../../components/ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;

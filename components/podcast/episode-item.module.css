@@ -46,7 +46,7 @@
 }
 
 .listen {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 8px;

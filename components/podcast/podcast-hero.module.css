@@ -78,12 +78,12 @@
 
 .primary {
   composes: button;
-  composes: glassAccent from "../ui/materials.module.css";
+  composes: glassAccent grow from "../ui/materials.module.css";
 }
 
 .platform {
   composes: button;
-  composes: glass from "../ui/materials.module.css";
+  composes: glass grow from "../ui/materials.module.css";
   color: var(--color-accent);
 }
 

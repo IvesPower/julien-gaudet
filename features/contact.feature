@@ -29,6 +29,33 @@ Feature: Contact form
     And the field "Nom" is focused
     And the contact block has no accessibility violations
 
+  Scenario: Leaving a field checks it
+    When I open "/fr"
+    And I fill in "E-mail" with "ada"
+    Then the field "E-mail" shows no error
+    When I leave the field "E-mail"
+    Then the field "E-mail" shows the error "Cet e-mail n’a pas l’air valide."
+    And the field "Nom" shows no error
+    When I fill in "E-mail" with "ada@example.com"
+    And I leave the field "E-mail"
+    Then the field "E-mail" shows no error
+
+  Scenario: A field in error has a single ring
+    When I open "/fr"
+    And I click the button "Envoyer"
+    Then the field "Nom" is focused
+    And the field "Nom" has a single ring
+
+  @mail-dry-run
+  Scenario: Sending from a wrong field needs one click
+    Given the clock is under test control
+    When I open "/fr"
+    And I fill in "Nom" with "Ada Lovelace"
+    And I fill in "E-mail" with "ada@example.com"
+    And I fill in "Message" with "Court"
+    And I click the button "Envoyer"
+    Then the field "Message" is focused
+
   @mail-dry-run
   Scenario: A message sent too fast comes back
     Given the clock is under test control

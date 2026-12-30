@@ -44,6 +44,32 @@
   background: var(--glass-dark-bg-hover);
 }
 
+/* A button: it grows under the mouse and sinks when pressed. `scale` leaves
+   `transform` to the button's own placement. A finger has no hover. */
+.grow {
+  --grow: 1.05;
+  transition:
+    background-color var(--duration-base),
+    scale var(--duration-grow) var(--ease-spring);
+}
+
+/* A small square button needs more to be noticed. */
+.growIcon {
+  composes: grow;
+  --grow: 1.09;
+}
+
+@media (hover: hover) {
+  .grow:hover:not(:disabled, [aria-disabled="true"]) {
+    scale: var(--grow);
+  }
+}
+
+.grow:active:not(:disabled, [aria-disabled="true"]) {
+  scale: 0.97;
+  transition-duration: 100ms;
+}
+
 .clayLight {
   background: var(--color-surface);
   border-radius: var(--radius);
@@ -77,6 +103,7 @@
   font: inherit;
   transition:
     border-color var(--duration-fast),
+    box-shadow var(--duration-fast),
     background-color var(--duration-fast);
 }
 
@@ -87,6 +114,9 @@
 .field:focus {
   background: var(--color-white);
   border-color: var(--color-accent);
+  box-shadow: var(--shadow-field-focus);
+  /* The ring above replaces the outline, which only shows in forced colors. */
+  outline: 2px solid transparent;
 }
 
 /* Without blur, the translucent glass would lose its contrast: go opaque.

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type FocusEvent,
   type FormEvent,
   type MouseEvent,
   useActionState,
@@ -56,6 +57,62 @@ function errorId(field: ContactField): string {
   return `contact-${field}-error`;
 }
 
+/** Whether a mouse button or a finger is down, and what to do once it is up. */
+function watchPress() {
+  let down = false;
+  let waiting: (() => void)[] = [];
+  const onDown = () => {
+    down = true;
+  };
+  const onUp = () => {
+    down = false;
+    const tasks = waiting;
+    waiting = [];
+    // After the click, which comes right behind this event.
+    setTimeout(() => {
+      for (const task of tasks) task();
+    });
+  };
+  window.addEventListener("pointerdown", onDown, true);
+  window.addEventListener("pointerup", onUp, true);
+  window.addEventListener("pointercancel", onUp, true);
+  return {
+    whenUp(task: () => void) {
+      if (down) waiting.push(task);
+      else task();
+    },
+    stop() {
+      window.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("pointerup", onUp, true);
+      window.removeEventListener("pointercancel", onUp, true);
+    },
+  };
+}
+
+/** The error of a field, which unfolds and folds back with its last text. */
+function FieldError({ id, text }: { id: string; text: string | null }) {
+  const [last, setLast] = useState(text);
+  if (text !== null && text !== last) setLast(text);
+  return (
+    <div
+      className={styles.errorSlot}
+      data-open={text === null ? undefined : ""}
+      aria-live="polite"
+    >
+      <div>
+        {last === null ? null : (
+          <p id={id} className={styles.error}>
+            <span className={styles.errorIcon} aria-hidden="true">
+              !
+            </span>
+            {last}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /**
  * The contact form of the home page. Without JavaScript it posts to the
  * server action and comes back on `#contact`; with JavaScript it checks the
@@ -72,7 +129,12 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
   const [pending, startTransition] = useTransition();
   const shown = clientState ?? serverState;
   const values: ContactValues | null = "values" in shown ? shown.values : null;
-  const errors: ContactErrors = shown.status === "invalid" ? shown.errors : {};
+  // Fields checked since then, when the visitor left them.
+  const [checked, setChecked] = useState<ContactErrors>({});
+  const errors: ContactErrors = {
+    ...(shown.status === "invalid" ? shown.errors : {}),
+    ...checked,
+  };
 
   const [topic, setTopic] = useState(values?.topic || DEFAULT_TOPIC);
   const [formKey, setFormKey] = useState(0);
@@ -81,6 +143,13 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
+  const press = useRef<ReturnType<typeof watchPress>>(undefined);
+
+  useEffect(() => {
+    const watched = watchPress();
+    press.current = watched;
+    return () => watched.stop();
+  }, []);
 
   useEffect(() => {
     readyAt.current = performance.now();
@@ -113,6 +182,21 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     focusNext.current = false;
   }, [shown]);
 
+  function onBlur(event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { target } = event;
+    const { form, name } = target;
+    // Another window or tab took the focus: the visitor is still in the field.
+    if (!form || document.activeElement === target) return;
+    // Showing an error moves what is below. Wait for the end of a click, or
+    // the button being pressed would slip away from under the mouse.
+    press.current?.whenUp(() => {
+      if (!target.isConnected) return;
+      const found = validateContact(valuesFromForm(new FormData(form)));
+      const field = FIELD_ORDER.find((known) => known === name);
+      if (field) setChecked((all) => ({ ...all, [field]: found[field] }));
+    });
+  }
+
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -122,6 +206,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     );
     const submitted = valuesFromForm(form);
     focusNext.current = true;
+    setChecked({});
     const found = validateContact(submitted);
     if (Object.keys(found).length > 0) {
       setClientState({ status: "invalid", values: submitted, errors: found });
@@ -153,6 +238,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     event.preventDefault();
     focusNext.current = true;
     setClientState(IDLE);
+    setChecked({});
     setTopic(topicFromSearch(location.search, locale) ?? DEFAULT_TOPIC);
     setFormKey((key) => key + 1);
   }
@@ -199,6 +285,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
       required: true,
       defaultValue: values?.[field] ?? "",
       className: styles.field,
+      onBlur,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? errorId(field) : undefined,
     };
@@ -206,14 +293,11 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
 
   function errorText(field: ContactField) {
     const code = errors[field];
-    if (!code) return null;
     return (
-      <p id={errorId(field)} className={styles.error}>
-        <span className={styles.errorIcon} aria-hidden="true">
-          !
-        </span>
-        {t(errorKey(field, code))}
-      </p>
+      <FieldError
+        id={errorId(field)}
+        text={code ? t(errorKey(field, code)) : null}
+      />
     );
   }
 
@@ -257,7 +341,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
             </label>
           ))}
         </div>
-        {errorText("topic")}
+        {errors.topic ? errorText("topic") : null}
       </fieldset>
       <div className={styles.pair}>
         <div className={styles.group}>

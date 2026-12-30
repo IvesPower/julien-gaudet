@@ -4,7 +4,7 @@ Le formulaire de contact est dans le bloc contact de l'accueil (`/fr#contact`, `
 
 ## Le chemin d'un message
 
-1. **Formulaire** : [`components/home/contact-form.tsx`](../../components/home/contact-form.tsx). Quatre champs : sujet, nom, e-mail, message. Sans JavaScript, il envoie un `POST` à la Server Action et revient sur `#contact`. Avec JavaScript, il vérifie les champs, mesure le délai depuis l'affichage (`elapsed`) et envoie sans recharger la page.
+1. **Formulaire** : [`components/home/contact-form.tsx`](../../components/home/contact-form.tsx). Quatre champs : sujet, nom, e-mail, message. Sans JavaScript, il envoie un `POST` à la Server Action et revient sur `#contact`. Avec JavaScript, il vérifie chaque champ quand on le quitte (l'erreur apparaît ou disparaît à ce moment-là, une fois le clic en cours terminé pour ne pas déplacer le bouton visé) et tous les champs à l'envoi, mesure le délai depuis l'affichage (`elapsed`) et envoie sans recharger la page.
 2. **Server Action** : `sendContact` dans [`app/[locale]/actions.ts`](../../app/[locale]/actions.ts). Elle appelle `handleContact(form, createSender())`.
 3. **Traitement** : `handleContact` dans [`lib/contact.ts`](../../lib/contact.ts) applique l'anti-spam, valide les champs, construit l'e-mail (`buildEmail`) et l'envoie. Il renvoie un état : `sent`, `invalid` (avec les erreurs par champ), `tooFast` ou `unavailable`.
 4. **Envoi** : `createSender` dans [`lib/contact-sender.ts`](../../lib/contact-sender.ts) appelle Resend. Un échec est journalisé sans jamais écrire le nom, l'e-mail ni le message du visiteur.
