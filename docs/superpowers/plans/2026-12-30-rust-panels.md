@@ -530,27 +530,27 @@ git commit -m "feat(talks): show the whole photo under a rust band / montrer la 
 
 - Modify: `components/ui/materials.module.css`, `app/tokens.css`, `docs/features/design-system.md`, `julien-gaudet - Document de conception.md` (local, not committed)
 
-- [ ] **Step 1: Remove what no longer serves**
+- [x] **Step 1: Remove what no longer serves**
 
 Material `clayDark`; tokens `--shadow-clay-dark`, `--stage-scrim`, `--stage-glass-filter`, `--stage-glass-mask`, `--tag-dark-bg`, `--thumb-border`. Keep `clayAccent`: the contact block, Podcast and Recommandations use it.
 
 Run: `grep -rnE "clayDark|shadow-clay-dark|stage-(scrim|glass)|tag-dark-bg|thumb-border|code-bg-dark" app components`
 Expected: no output.
 
-- [ ] **Step 2: Update the charter**
+- [x] **Step 2: Update the charter**
 
 `design-system.md`: materials list, a section on the shared block (`panel.module.css`, `PanelControls`), "panneau sombre" in the footer margin line. Local design document: the line "panneau de détail sombre à droite" becomes the rust band panel.
 
-- [ ] **Step 3: Run what CI runs**
+- [x] **Step 3: Run what CI runs**
 
 Run: `pnpm lint && pnpm format:check && pnpm typecheck`, the unit tests, then `pnpm build:e2e && pnpm check:static && pnpm test:e2e`
 Expected: all green.
 
-- [ ] **Step 4: Look at it**
+- [x] **Step 4: Look at it**
 
 Parcours, Conférences and Projets, in French and English, at 390, 768, 1440 and 2560 px in Chromium; next to variant C of the mockup. Safari cannot be driven from here (read-only access, no Xcode): list what Julien must look at on an iPhone, first the swipe and the height of the cards.
 
-- [ ] **Step 5: Commit and open the pull request**
+- [x] **Step 5: Commit and open the pull request**
 
 ```bash
 git commit -m "refactor(ui): remove the dark panel material / retirer la matière du panneau sombre"
