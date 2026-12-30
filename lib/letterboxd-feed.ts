@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
 import { z } from "zod";
-import { lastFilmSchema, type LastFilm } from "./schemas.ts";
+import { lastFilmSchema, type LastFilm, recoRatingSchema } from "./schemas.ts";
 
 // Must match images.remotePatterns in next.config.ts, or the image optimizer
 // refuses the poster.
@@ -46,17 +46,15 @@ function posterOf(descriptionHtml: string): string | undefined {
 
 type FeedItem = z.infer<typeof itemSchema>;
 
-/** The entries of a feed that carry a rating: lists and unrated diary entries have none. */
-function ratedItems(xml: string): FeedItem[] {
-  const { item: rawItems } = feedSchema.parse(parser.parse(xml)).rss.channel;
-  const items =
-    rawItems === undefined
-      ? []
-      : Array.isArray(rawItems)
-        ? rawItems
-        : [rawItems];
-  return items.filter((i) => asText(i["letterboxd:memberRating"]) !== "");
+function itemsOf(xml: string): FeedItem[] {
+  const { item } = feedSchema.parse(parser.parse(xml)).rss.channel;
+  if (item === undefined) return [];
+  return Array.isArray(item) ? item : [item];
 }
+
+/** The entries of a feed that carry a rating: lists and unrated diary entries have none. */
+const ratedItems = (xml: string): FeedItem[] =>
+  itemsOf(xml).filter((i) => asText(i["letterboxd:memberRating"]) !== "");
 
 function filmOf(item: FeedItem): LastFilm {
   return lastFilmSchema.parse({
@@ -81,6 +79,72 @@ export function parseLastFilm(xml: string): LastFilm | undefined {
 /** Every rated entry of a Letterboxd feed, in feed order. Throws on any invalid one. */
 export function parseRatedFilms(xml: string): LastFilm[] {
   return ratedItems(xml).map(filmOf);
+}
+
+/** A film of a list, as the feed names it. */
+export type FeedListFilm = { slug: string; title: string; url: string };
+
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+};
+
+const decodeHtml = (text: string): string =>
+  text.replace(
+    /&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi,
+    (entity, decimal?: string, hex?: string, name?: string) => {
+      if (name) return ENTITIES[name] ?? entity;
+      const code = decimal ? Number(decimal) : Number.parseInt(hex ?? "", 16);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    },
+  );
+
+/** The lists of a profile feed, each with its first films, in list order. */
+export function parseFeedLists(
+  xml: string,
+): { slug: string; films: FeedListFilm[] }[] {
+  return itemsOf(xml).flatMap((item) => {
+    const slug = /\/list\/([\w-]+)\/?$/.exec(asText(item.link))?.[1];
+    if (!slug) return [];
+    const links = asText(item.description).matchAll(
+      /<a href="(https:\/\/letterboxd\.com\/film\/([\w-]+)\/)">([^<]+)<\/a>/g,
+    );
+    const films = [...links].map(([, url = "", film = "", title = ""]) => ({
+      slug: film,
+      title: decodeHtml(title).trim(),
+      url,
+    }));
+    return [{ slug, films }];
+  });
+}
+
+const feedRatingSchema = z.object({
+  /** As in the film link: "nosferatu-2024". */
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  year: z.int().min(1870),
+  rating: recoRatingSchema,
+  tmdbId: z.int().positive().optional(),
+});
+export type FeedRating = z.infer<typeof feedRatingSchema>;
+
+/** The latest ratings of a feed, newest first; an invalid one is left out. */
+export function parseFeedRatings(xml: string): FeedRating[] {
+  return ratedItems(xml).flatMap((item) => {
+    const id = asText(item["tmdb:movieId"]);
+    const parsed = feedRatingSchema.safeParse({
+      slug: /\/film\/([\w-]+)\//.exec(asText(item.link))?.[1],
+      title: asText(item["letterboxd:filmTitle"]),
+      year: Number(asText(item["letterboxd:filmYear"])),
+      rating: Number(asText(item["letterboxd:memberRating"])),
+      ...(id === "" ? {} : { tmdbId: Number(id) }),
+    });
+    return parsed.success ? [parsed.data] : [];
+  });
 }
 
 /** Above 2.5 out of 5, the film is recommended. */

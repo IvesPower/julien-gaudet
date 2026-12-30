@@ -229,7 +229,7 @@ export type LastFilm = z.infer<typeof lastFilmSchema>;
 export const recoCategorySchema = z.enum(["film", "series", "book", "game"]);
 export type RecoCategory = z.infer<typeof recoCategorySchema>;
 
-/** A cover written by `pnpm recos:add` or `pnpm recos:recap` under `public/`. */
+/** A cover written by `pnpm recos:add` or `pnpm lists:sync` under `public/`. */
 export const recoCoverSchema = z.strictObject({
   file: z
     .string()
@@ -296,6 +296,22 @@ export const recoMonthFileSchema = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])\.json$/, "expected YYYY-MM.json");
 
+/** A poster on image.tmdb.org, e.g. "/abc.jpg". */
+export const tmdbPosterPathSchema = z
+  .string()
+  .regex(/^\/[\w-]+\.(jpg|png|webp)$/, "expected a TMDB poster path");
+
+/** What TMDB says of a film; the English title is the Letterboxd one. */
+export const tmdbFilmSchema = z.strictObject({
+  id: z.int().positive(),
+  /** French title. */
+  title: nonEmpty,
+  poster: z
+    .strictObject({ fr: tmdbPosterPathSchema, en: tmdbPosterPathSchema })
+    .optional(),
+});
+export type TmdbFilm = z.infer<typeof tmdbFilmSchema>;
+
 /** A film of a yearly Letterboxd list, in its rank. */
 export const recapFilmSchema = z.strictObject({
   rank: z.int().positive(),
@@ -303,11 +319,13 @@ export const recapFilmSchema = z.strictObject({
   year: z.int(),
   url: z.url(),
   rating: recoRatingSchema.optional(),
+  /** Poster chosen by hand: it wins over the TMDB one. */
   cover: recoCoverSchema.optional(),
+  tmdb: tmdbFilmSchema.optional(),
 });
 export type RecapFilm = z.infer<typeof recapFilmSchema>;
 
-/** `content/recommandations/recap/<YYYY>.json`, written by `pnpm recos:recap`. */
+/** `content/recommandations/recap/<YYYY>.json`, written by `pnpm lists:sync`. */
 export const recapSchema = z.strictObject({
   topFilms: z.array(recapFilmSchema),
   catchUps: z.array(recapFilmSchema),
@@ -324,7 +342,7 @@ const seasonCoverSchema = recoCoverSchema.extend({
     ),
 });
 
-/** `content/podcast-saisons/<n>.json`, written by `pnpm podcast:season`. */
+/** `content/podcast-saisons/<n>.json`, written by `pnpm lists:sync`. */
 export const podcastSeasonSchema = z.strictObject({
   films: z
     .array(recapFilmSchema.extend({ cover: seasonCoverSchema.optional() }))
