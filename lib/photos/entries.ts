@@ -5,7 +5,7 @@ export type ScannedPhoto = {
   sourceHash: string;
   width: number;
   height: number;
-  blurDataURL: string;
+  blurDataURL: `data:image/${string}`;
   takenAt?: string;
   exif?: PhotoExif;
 };

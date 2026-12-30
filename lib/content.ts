@@ -334,7 +334,7 @@ export type ResolvedPhoto = {
   src: string;
   width: number;
   height: number;
-  blurDataURL: string;
+  blurDataURL: `data:image/${string}`;
   takenAt?: string;
   exif?: Photo["exif"];
   alt: string;
@@ -602,7 +602,7 @@ export type ResolvedPosterImage = {
   src: string;
   width: number;
   height: number;
-  blurDataURL?: string;
+  blurDataURL?: `data:image/${string}`;
 };
 
 export type ResolvedPoster = {

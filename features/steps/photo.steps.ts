@@ -920,3 +920,14 @@ Then("no time line is visible", async ({ page }) => {
       .filter({ visible: true }),
   ).toHaveCount(0);
 });
+
+Then(
+  "the photos have a preview without a blur filter",
+  async ({ request, page }) => {
+    // The served page: a photo drops its preview once it has arrived.
+    const html = await (await request.get(page.url())).text();
+    expect(html).toContain("url(&quot;data:image/webp;base64,");
+    // An SVG blur per photo froze the first display of the page.
+    expect(html).not.toContain("feGaussianBlur");
+  },
+);

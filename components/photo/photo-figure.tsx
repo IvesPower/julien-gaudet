@@ -38,9 +38,11 @@ export async function PhotoFigure({
           height={photo.height}
           alt={photo.alt}
           quality={90}
-          placeholder="blur"
-          blurDataURL={photo.blurDataURL}
-          // Also sizes the blur placeholder: it stays inside the photo.
+          // The tiny preview as it is, which the browser smooths when it
+          // stretches it. `placeholder="blur"` adds an SVG blur filter, whose
+          // first drawing froze the page and the header's pill.
+          placeholder={photo.blurDataURL}
+          // Also sizes the preview: it stays inside the photo.
           style={{ objectFit: "contain" }}
           // The page stops widening at --page-max: the photo is then 1220 px.
           sizes="(min-width: 1472px) 1220px, (min-width: 761px) calc(100vw - 252px), 100vw"

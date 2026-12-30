@@ -58,7 +58,9 @@ export async function renderPhoto(
   return { width: info.width, height: info.height };
 }
 
-export async function blurPlaceholder(file: string): Promise<string> {
+export async function blurPlaceholder(
+  file: string,
+): Promise<`data:image/${string}`> {
   const buffer = await sharp(file)
     .resize({
       width: BLUR_EDGE,

@@ -393,3 +393,13 @@ Feature: Photo page
     And the full-page photo has arrived
     Then the button "Lecture automatique" is pressed in the full page
     And no time line is visible
+
+  Scenario Outline: The preview of a photo is cheap to draw on "<path>"
+    When I open "<path>"
+    Then the photos have a preview without a blur filter
+
+    Examples:
+      | path            |
+      | /fr             |
+      | /fr/photo       |
+      | /fr/conferences |
