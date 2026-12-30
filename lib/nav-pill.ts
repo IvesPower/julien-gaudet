@@ -28,6 +28,27 @@ export function stepSpring(
   return settled ? { x: target, v: 0 } : { x, v };
 }
 
+export const SAMPLES_PER_SECOND = 120;
+
+/** Every state of a spring until it rests, `SAMPLES_PER_SECOND` apart. */
+export function springPath(
+  from: SpringState,
+  target: number,
+  damping: number,
+): SpringState[] {
+  const path = [from];
+  let state = from;
+  // At rest within a second; the limit only guards the loop.
+  while (
+    (state.x !== target || state.v !== 0) &&
+    path.length < 3 * SAMPLES_PER_SECOND
+  ) {
+    state = stepSpring(state, target, 1 / SAMPLES_PER_SECOND, damping);
+    path.push(state);
+  }
+  return path;
+}
+
 /** Width of the pill centered on `x`: blended between the nearest sections. */
 export function widthAt(
   x: number,

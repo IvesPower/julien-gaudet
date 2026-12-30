@@ -3,7 +3,9 @@ import {
   boundCenter,
   landingPoint,
   releaseVelocity,
+  SAMPLES_PER_SECOND,
   type SpringState,
+  springPath,
   stepSpring,
   widthAt,
 } from "./nav-pill";
@@ -107,5 +109,24 @@ describe("stepSpring", () => {
     const state = stepSpring({ x: 0, v: 0 }, 100, 5, 1);
     expect(state.x).toBeGreaterThan(0);
     expect(state.x).toBeLessThanOrEqual(100);
+  });
+});
+
+describe("springPath", () => {
+  it("goes from the current state to exactly the target", () => {
+    const path = springPath({ x: 0, v: 0 }, 100, 1);
+    expect(path[0]).toEqual({ x: 0, v: 0 });
+    expect(path.at(-1)).toEqual({ x: 100, v: 0 });
+    expect(path.length).toBeLessThan(SAMPLES_PER_SECOND);
+  });
+
+  it("starts at the speed of the gesture", () => {
+    const [, thrown] = springPath({ x: 0, v: 2000 }, 100, 0.8);
+    const [, still] = springPath({ x: 0, v: 0 }, 100, 0.8);
+    expect(thrown?.x).toBeGreaterThan((still?.x ?? 0) + 10);
+  });
+
+  it("does not move when it is already there", () => {
+    expect(springPath({ x: 100, v: 0 }, 100, 1)).toEqual([{ x: 100, v: 0 }]);
   });
 });

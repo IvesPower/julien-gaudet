@@ -26,6 +26,10 @@ Feature: Site navigation
     And the pill is under "Podcast"
     And the pill slid there
 
+  Scenario: A busy page does not hold the pill back
+    When I open "/fr/parcours"
+    Then choosing "Photo" slides the pill without the page's help
+
   Scenario: Drag the pill to a section
     When I open "/fr/parcours"
     And I drag the pill over "Photo" without releasing it

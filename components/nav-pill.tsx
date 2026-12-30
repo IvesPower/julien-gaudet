@@ -3,11 +3,12 @@
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 import {
+  SAMPLES_PER_SECOND,
   boundCenter,
   landingPoint,
   releaseVelocity,
   type SpringState,
-  stepSpring,
+  springPath,
   widthAt,
 } from "@/lib/nav-pill";
 import { nearestIndex } from "@/lib/photo-rail";
@@ -35,8 +36,8 @@ type Drag = {
 const onDragStart = (event: DragEvent) => event.preventDefault();
 
 /**
- * Drives the pill of the bar. It works on the DOM directly: the pill moves on
- * every frame, and React has nothing to render meanwhile.
+ * Drives the pill of the bar. It works on the DOM directly: React has nothing
+ * to render while the pill moves.
  */
 function createPill(track: HTMLElement, pill: HTMLElement) {
   const links = [...track.querySelectorAll<HTMLAnchorElement>("a")];
@@ -44,50 +45,63 @@ function createPill(track: HTMLElement, pill: HTMLElement) {
   let centers: number[] = [];
   let widths: number[] = [];
   let state: SpringState = { x: 0, v: 0 };
-  let target = 0;
-  let damping = 1;
-  let frame = 0;
-  let lastTime = 0;
+  let slide: { animation: Animation; path: SpringState[] } | undefined;
   /** The section asked for last, before its page is there; -1 for none. */
   let selected = -1;
   let drag: Drag | undefined;
   let ignoreClick = false;
   let shownPath: string | undefined;
 
-  const draw = () => {
-    const width = widthAt(state.x, centers, widths);
-    pill.style.width = `${width}px`;
-    pill.style.transform = `translateX(${state.x - width / 2}px)`;
-    const near = selected < 0 ? -1 : nearestIndex(centers, state.x);
+  /** Text of the section under the pill, or where it is heading, in rust. */
+  const markNear = (x: number) => {
+    const near = selected < 0 ? -1 : nearestIndex(centers, x);
     links.forEach((link, index) =>
       link.toggleAttribute("data-near", index === near),
     );
   };
+  /** Where the pill is on screen, even in the middle of a slide. */
+  const reached = (): SpringState => {
+    if (!slide) return state;
+    const { animation, path } = slide;
+    const seconds = Number(animation.currentTime ?? 0) / 1000;
+    const step = Math.round(seconds * SAMPLES_PER_SECOND);
+    return path[Math.min(step, path.length - 1)] ?? state;
+  };
   const stop = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
+    slide?.animation.cancel();
+    slide = undefined;
   };
   const jump = (x: number) => {
     stop();
-    target = x;
     state = { x, v: 0 };
-    draw();
+    const width = widthAt(x, centers, widths);
+    pill.style.width = `${width}px`;
+    pill.style.transform = `translateX(${x - width / 2}px)`;
+    markNear(x);
   };
-  const tick = (time: number) => {
-    state = stepSpring(state, target, (time - lastTime) / 1000, damping);
-    lastTime = time;
-    draw();
-    frame =
-      state.x === target && state.v === 0 ? 0 : requestAnimationFrame(tick);
-  };
-  const glide = (x: number, newDamping: number) => {
-    if (reducedMotion.matches) return jump(x);
-    target = x;
-    damping = newDamping;
-    if (frame === 0) {
-      lastTime = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+  /**
+   * Slides to `x`. The whole path is handed to the browser as an animation of
+   * `transform` alone, which it runs apart from the page: loading a heavy
+   * section does not hold the pill back. The width changes by scaling.
+   */
+  const glide = (x: number, damping: number) => {
+    const path = springPath(reached(), x, damping);
+    jump(x);
+    const finalWidth = widthAt(x, centers, widths);
+    if (reducedMotion.matches || path.length < 2 || finalWidth === 0) return;
+    const animation = pill.animate(
+      path.map((step) => {
+        const width = widthAt(step.x, centers, widths);
+        return {
+          transform: `translateX(${step.x - width / 2}px) scaleX(${width / finalWidth})`,
+        };
+      }),
+      { duration: ((path.length - 1) / SAMPLES_PER_SECOND) * 1000 },
+    );
+    slide = { animation, path };
+    animation.addEventListener("finish", () => {
+      if (slide?.animation === animation) slide = undefined;
+    });
   };
   const select = (index: number, newDamping = 1) => {
     const wasHidden = selected < 0;
@@ -95,8 +109,7 @@ function createPill(track: HTMLElement, pill: HTMLElement) {
     pill.toggleAttribute("data-shown", index >= 0);
     const center = centers[index];
     if (center === undefined) {
-      stop();
-      return draw();
+      return markNear(state.x);
     }
     // Coming from a page outside the sections, it appears in place.
     if (wasHidden) jump(center);
@@ -115,18 +128,23 @@ function createPill(track: HTMLElement, pill: HTMLElement) {
   const onPointerDown = (event: PointerEvent) => {
     ignoreClick = false;
     if (drag || event.button !== 0 || selected < 0) return;
+    const position = reached().x;
     const x = pointerX(event);
     const onPill =
-      Math.abs(x - state.x) <= widthAt(state.x, centers, widths) / 2;
+      Math.abs(x - position) <= widthAt(position, centers, widths) / 2;
     drag = {
       pointer: event.pointerId,
       startX: event.clientX,
-      offset: onPill ? x - state.x : 0,
+      offset: onPill ? x - position : 0,
       onPill,
       moved: false,
       history: [{ time: event.timeStamp, x }],
     };
-    if (onPill) track.toggleAttribute("data-held", true);
+    if (onPill) {
+      // Caught on its way, the pill stops under the pointer.
+      jump(position);
+      track.toggleAttribute("data-held", true);
+    }
   };
   const onPointerMove = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.pointer) return;
@@ -154,13 +172,12 @@ function createPill(track: HTMLElement, pill: HTMLElement) {
     const { moved, history, onPill } = drag;
     drag = undefined;
     track.toggleAttribute("data-held", false);
-    if (!moved) return;
-    if (event.type === "pointercancel") return select(selected);
+    if (!moved || event.type === "pointercancel") return select(selected);
     // The click that follows a drag is not a choice.
     ignoreClick = true;
     const velocity = releaseVelocity(history, event.timeStamp);
     if (onPill) state = { ...state, v: velocity };
-    const index = nearestIndex(centers, landingPoint(state.x, velocity));
+    const index = nearestIndex(centers, landingPoint(reached().x, velocity));
     const isNew = index !== selected;
     select(index, Math.abs(velocity) > THROW_SPEED ? 0.8 : 1);
     // The link itself opens the page, as if it had been clicked.

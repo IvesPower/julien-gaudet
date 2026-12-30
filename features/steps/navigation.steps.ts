@@ -107,6 +107,36 @@ When("I watch the pill", async ({ page }) => {
   });
 });
 
+Then(
+  "choosing {string} slides the pill without the page's help",
+  async ({ page }, name: string) => {
+    // Once it has faded in, which is an animation too.
+    await expect(pill(page)).toHaveCSS("opacity", "1");
+    // The browser runs an animation of `transform` alone apart from the page:
+    // the page being replaced does not stop it.
+    const animated = await barLink(page, name).evaluate((link: HTMLElement) => {
+      link.click();
+      const node = document.querySelector("[data-nav-pill]");
+      return node?.getAnimations().map((animation) => {
+        const { effect } = animation;
+        const frames =
+          effect instanceof KeyframeEffect ? effect.getKeyframes() : [];
+        const common = new Set([
+          "offset",
+          "computedOffset",
+          "easing",
+          "composite",
+        ]);
+        return [...new Set(frames.flatMap((frame) => Object.keys(frame)))]
+          .filter((key) => !common.has(key))
+          .join();
+      });
+    });
+    expect(animated).toEqual(["transform"]);
+    await page.waitForURL("**/fr/photo");
+  },
+);
+
 Then("the pill slid there", async ({ page }) => {
   const seen = Number(await pill(page).getAttribute("data-seen"));
   expect(seen).toBeGreaterThan(5);
