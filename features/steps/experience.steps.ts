@@ -279,3 +279,133 @@ Then(
     await context.close();
   },
 );
+
+/** The scroll area of the cards, on a phone. */
+const cards = (page: Page) =>
+  page.getByRole("group", { name: /^(Cartes du parcours|Timeline cards)$/ });
+
+/** Index of the card whose center is the closest to the window's center. */
+const cardOnScreen = (page: Page) =>
+  page.locator("main article").evaluateAll((articles) => {
+    const distances = articles.map((article) => {
+      const box = article.getBoundingClientRect();
+      return Math.abs(box.left + box.width / 2 - window.innerWidth / 2);
+    });
+    return distances.indexOf(Math.min(...distances));
+  });
+
+Then("the card on screen contains {string}", async ({ page }, text: string) => {
+  await expect(cards(page)).toBeVisible();
+  await expect
+    .poll(async () =>
+      page
+        .locator("main article")
+        .nth(await cardOnScreen(page))
+        .textContent(),
+    )
+    .toContain(text);
+});
+
+Then("the next card sticks out on the right", async ({ page }) => {
+  const first = await boxOf(page.locator("main article").nth(0));
+  const next = await boxOf(page.locator("main article").nth(1));
+  const width = page.viewportSize()?.width ?? 0;
+  expect(next.x).toBeGreaterThan(first.x + first.width);
+  expect(next.x).toBeLessThan(width - 16);
+});
+
+Then(
+  "the first key point of the card is visible without scrolling",
+  async ({ page }) => {
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(
+      page.locator("main article").first().getByRole("listitem").first(),
+    ).toBeInViewport({ ratio: 1 });
+  },
+);
+
+When("I swipe to the next card", async ({ page }) => {
+  await cards(page).evaluate((area) => {
+    const card = area.querySelector("article");
+    area.scrollBy({ left: card?.offsetWidth ?? 0, behavior: "smooth" });
+  });
+});
+
+Then(
+  "the logo {string} is the current one and in view",
+  async ({ page }, name: string) => {
+    const strip = page.getByRole("navigation", {
+      name: "Sommaire du parcours",
+      exact: true,
+    });
+    const logo = strip.getByRole("link", { name, exact: true });
+    await expect(logo).toHaveAttribute("aria-current", "true");
+    await expect(strip.locator("[aria-current]")).toHaveCount(1);
+    // In the strip's own scroll area: the page may have scrolled past it.
+    await expect(async () => {
+      const [area, box] = [await boxOf(strip), await boxOf(logo)];
+      expect(box.x).toBeGreaterThanOrEqual(area.x);
+      expect(box.x + box.width).toBeLessThanOrEqual(area.x + area.width);
+    }).toPass({ timeout: 5000 });
+  },
+);
+
+When("I double-click the button {string}", async ({ page }, name: string) => {
+  await page.getByRole("button", { name, exact: true }).dblclick();
+});
+
+Then(
+  "after 1 second the counter still reads {string}",
+  async ({ page }, text: string) => {
+    await page.waitForTimeout(1000);
+    await expect(
+      page.getByText(text, { exact: true }).filter({ visible: true }),
+    ).toBeVisible();
+  },
+);
+
+Then(
+  "the arrows are at most {int} pixels below the card on screen",
+  async ({ page }, gap: number) => {
+    const next = page.getByRole("button", {
+      name: "Élément suivant",
+      exact: true,
+    });
+    await expect(async () => {
+      const card = await boxOf(
+        page.locator("main article").nth(await cardOnScreen(page)),
+      );
+      const below = (await boxOf(next)).y - (card.y + card.height);
+      expect(below).toBeGreaterThanOrEqual(0);
+      expect(below).toBeLessThanOrEqual(gap);
+    }).toPass({ timeout: 5000 });
+  },
+);
+
+Then("the card on screen is not cut", async ({ page }) => {
+  await expect(async () => {
+    const card = await boxOf(
+      page.locator("main article").nth(await cardOnScreen(page)),
+    );
+    const area = await boxOf(cards(page));
+    expect(area.y).toBeLessThanOrEqual(card.y);
+    expect(area.y + area.height).toBeGreaterThanOrEqual(card.y + card.height);
+  }).toPass({ timeout: 5000 });
+});
+
+When("I watch the cards scroll", async ({ page }) => {
+  await cards(page).evaluate((area) => {
+    area.dataset["moves"] = "0";
+    let last = area.scrollLeft;
+    area.addEventListener("scroll", () => {
+      if (area.scrollLeft === last) return;
+      last = area.scrollLeft;
+      area.dataset["moves"] = String(Number(area.dataset["moves"]) + 1);
+    });
+  });
+});
+
+Then("the cards moved without gliding", async ({ page }) => {
+  await page.waitForTimeout(500);
+  await expect(cards(page)).toHaveAttribute("data-moves", "1");
+});

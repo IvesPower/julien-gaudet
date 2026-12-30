@@ -72,3 +72,11 @@
     flex-basis: 100%;
   }
 }
+
+/* A card among its neighbours: a line instead of the relief. */
+@media (scripting: enabled) and (max-width: 760px) {
+  .entry {
+    border: 1px solid var(--color-line);
+    box-shadow: none;
+  }
+}

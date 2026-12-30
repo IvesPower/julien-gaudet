@@ -1,11 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { ExperienceEntry } from "@/components/experience/experience-entry";
 import {
+  ExperienceCards,
   ExperienceControls,
   ExperienceExplorer,
   ExperienceItem,
 } from "@/components/experience/experience-explorer";
 import { ExperienceRail } from "@/components/experience/experience-rail";
+import { ExperienceStrip } from "@/components/experience/experience-strip";
 import { getExperiences, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -65,8 +67,11 @@ export default async function Page({
         </p>
         <ExperienceRail groups={groups} locale={locale} />
       </div>
-      <div className={styles.panel}>
-        <ExperienceControls />
+      <ExperienceStrip groups={groups} locale={locale} />
+      <ExperienceCards className={styles.panel}>
+        <div className={styles.bandControls}>
+          <ExperienceControls tone="band" />
+        </div>
         {groups.map(({ key, label, entries }) => (
           <section
             key={key}
@@ -89,6 +94,9 @@ export default async function Page({
             </ol>
           </section>
         ))}
+      </ExperienceCards>
+      <div className={styles.pageControls}>
+        <ExperienceControls tone="page" />
       </div>
     </ExperienceExplorer>
   );

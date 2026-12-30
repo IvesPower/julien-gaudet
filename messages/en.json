@@ -103,6 +103,8 @@
       "tool": "Tools and fields"
     },
     "rail": "Timeline",
+    "strip": "Timeline overview",
+    "cards": "Timeline cards",
     "previous": "Previous item",
     "next": "Next item"
   },

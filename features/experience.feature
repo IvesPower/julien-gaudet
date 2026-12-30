@@ -1,7 +1,8 @@
 Feature: Experience page
   The timeline lists jobs, freelance work and education from the content files, newest first.
-  On a phone, or without JavaScript, every entry is on the page; on a desktop
-  with JavaScript, a rail picks the entry shown in a single panel.
+  Without JavaScript every entry is on the page. With it, a desktop has a rail
+  that picks the entry shown in a single panel, and a phone shows one card at a
+  time, to swipe, under a strip of logos.
 
   Scenario Outline: Read the experience timeline on a phone
     Given the viewport is 375 pixels wide
@@ -177,3 +178,75 @@ Feature: Experience page
 
   Scenario: The groups fold without JavaScript
     Then without JavaScript the timeline group "Formation" of "/fr/parcours" folds
+
+  Scenario: One card at a time on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    Then the card on screen contains "AXA France"
+    And the next card sticks out on the right
+    And the first key point of the card is visible without scrolling
+    And the counter reads "01 / 11"
+    And the page does not scroll horizontally
+    And the page has no accessibility violations
+
+  Scenario: Swipe, tap a logo, use the arrows
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I swipe to the next card
+    Then the card on screen contains "BOLD"
+    And the URL hash is "#bold-2022"
+    And the counter reads "02 / 11"
+    When I pick "Efficom" in the rail "Sommaire du parcours"
+    Then the card on screen contains "Efficom"
+    And the counter reads "08 / 11"
+    When I click the button "Élément suivant"
+    Then the card on screen contains "CESI"
+    And the logo "CESI" is the current one and in view
+
+  Scenario: Two quick taps move two cards
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I double-click the button "Élément suivant"
+    Then the card on screen contains "Alithya"
+    And after 1 second the counter still reads "03 / 11"
+
+  Scenario: An anchor opens its card on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/en/experience#ovh-2015"
+    Then the card on screen contains "OVH"
+    And the counter reads "05 / 11"
+
+  Scenario: The first card stays without a swipe
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I click the button "Élément suivant"
+    And I click the button "Élément précédent"
+    Then the card on screen contains "AXA France"
+    And after 1 second the counter still reads "01 / 11"
+
+  Scenario: The page is as tall as the shown card
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours#lycee-albert-chatelet-2009"
+    Then the arrows are at most 40 pixels below the card on screen
+    When I pick "AXA France" in the rail "Sommaire du parcours"
+    Then the arrows are at most 40 pixels below the card on screen
+    When the viewport becomes 320 pixels wide
+    Then the card on screen is not cut
+
+  Scenario: The entry stays the same when the layout changes
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I pick "OVH" in the rail "Sommaire du parcours"
+    And the viewport becomes 1440 pixels wide
+    Then the current entry contains "OVH"
+    When the viewport becomes 390 pixels wide
+    Then the card on screen contains "OVH"
+
+  Scenario: With reduced motion the cards do not glide
+    Given I prefer reduced motion
+    And the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I watch the cards scroll
+    And I click the button "Élément suivant"
+    Then the card on screen contains "BOLD"
+    And the cards moved without gliding

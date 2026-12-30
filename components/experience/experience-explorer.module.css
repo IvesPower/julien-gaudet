@@ -1,7 +1,0 @@
-/* On the band, level with the logo (32 px of padding, a 60 px tile). */
-.controls {
-  position: absolute;
-  top: 40px;
-  right: 36px;
-  z-index: 1;
-}

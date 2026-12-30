@@ -7,6 +7,8 @@ import {
   useContext,
   useCallback,
   useEffect,
+  useEffectEvent,
+  useLayoutEffect,
   useMemo,
   useRef,
 } from "react";
@@ -14,16 +16,18 @@ import { useTranslations } from "next-intl";
 import {
   keepInView,
   replaceAnchor,
-  useDesktop,
+  type Layout,
+  useLayout,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
 import { PanelControls } from "@/components/ui/panel-controls";
 import { RailPill } from "@/components/ui/rail-pill";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
-import styles from "./experience-explorer.module.css";
+import { type CardScroller, createCardScroller } from "./card-scroller";
 
 type Explorer = {
   slugs: readonly string[];
+  layout: Layout;
   /** True once hydrated on a desktop viewport. */
   enhanced: boolean;
   current: number;
@@ -40,8 +44,8 @@ function useExplorer(): Explorer {
 
 /**
  * Turns the server-rendered timeline into the mockup's rail + single panel
- * on desktop. Before hydration, without JavaScript or on a phone, every
- * entry stays visible.
+ * on desktop, or into cards to swipe on a phone. Before hydration and without
+ * JavaScript, every entry stays visible. The URL's anchor is the selection.
  */
 export function ExperienceExplorer({
   slugs,
@@ -53,18 +57,19 @@ export function ExperienceExplorer({
   className?: string;
   children: ReactNode;
 }) {
-  const enhanced = useDesktop();
+  const layout = useLayout();
+  const enhanced = layout === "desktop";
   const hash = usePanelHash(slugs);
   const current = indexFromHash(hash, slugs);
   const root = useRef<HTMLDivElement>(null);
 
   // The browser jumped to the anchored entry of the full list; once that
-  // entry is the panel, bring the panel back to the top of the page.
+  // entry is the panel or the card, bring it back to the top of the page.
   useEffect(() => {
-    if (enhanced && window.location.hash !== "") {
+    if (layout !== "static" && window.location.hash !== "") {
       root.current?.scrollIntoView({ block: "start" });
     }
-  }, [enhanced]);
+  }, [layout]);
 
   const select = useCallback(
     (index: number) => {
@@ -75,8 +80,8 @@ export function ExperienceExplorer({
     [slugs],
   );
   const value = useMemo(
-    () => ({ slugs, enhanced, current, select }),
-    [slugs, enhanced, current, select],
+    () => ({ slugs, layout, enhanced, current, select }),
+    [slugs, layout, enhanced, current, select],
   );
 
   return (
@@ -164,21 +169,106 @@ export function ExperienceRailLink({
   );
 }
 
-/** Counter and arrows of the panel; only in the enhanced layout. */
-export function ExperienceControls() {
-  const t = useTranslations("ExperiencePage");
-  const { slugs, enhanced, current, select } = useExplorer();
-  if (!enhanced) return null;
+/** A logo of the strip: an anchor, which brings its card on a phone. */
+export function ExperienceStripLink({
+  slug,
+  className,
+  children,
+}: {
+  slug: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { slugs, layout, current, select } = useExplorer();
+  const index = slugs.indexOf(slug);
+  const selected = layout === "phone" && index === current;
+  const link = useRef<HTMLAnchorElement>(null);
+
+  // Center the current logo in the strip; the page itself does not move.
+  useEffect(() => {
+    const item = link.current;
+    const strip = item?.closest("nav");
+    if (!selected || !item || !strip) return;
+    const box = item.getBoundingClientRect();
+    const area = strip.getBoundingClientRect();
+    const center = box.left + box.width / 2 - (area.left + area.width / 2);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    strip.scrollBy({ left: center, behavior: still ? "instant" : "smooth" });
+  }, [selected]);
+
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (layout !== "phone") return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    select(index);
+  };
   return (
-    <div className={styles.controls}>
-      <PanelControls
-        index={current}
-        length={slugs.length}
-        previousLabel={t("previous")}
-        nextLabel={t("next")}
-        onStep={(step) => select(current + step)}
-        tone="band"
-      />
+    <a
+      href={`#${slug}`}
+      className={className}
+      ref={link}
+      aria-current={selected ? "true" : undefined}
+      onClick={onClick}
+    >
+      {children}
+    </a>
+  );
+}
+
+/** The entries: the panel of a desktop, or the cards a phone swipes. */
+export function ExperienceCards({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const t = useTranslations("ExperiencePage");
+  const { layout, current, select } = useExplorer();
+  const phone = layout === "phone";
+  const area = useRef<HTMLDivElement>(null);
+  const scroller = useRef<CardScroller>(undefined);
+  const onPick = useEffectEvent(select);
+
+  // Layout effects: the card is in place before the first paint.
+  useLayoutEffect(() => {
+    if (!phone || !area.current) return undefined;
+    const created = createCardScroller(area.current, (index) => onPick(index));
+    scroller.current = created;
+    return () => {
+      created.destroy();
+      scroller.current = undefined;
+    };
+  }, [phone]);
+  useLayoutEffect(() => {
+    if (phone) scroller.current?.show(current);
+  }, [phone, current]);
+
+  // Focusable on a phone, so a keyboard can scroll the cards.
+  return (
+    <div
+      ref={area}
+      className={className}
+      {...(phone && { role: "group", tabIndex: 0, "aria-label": t("cards") })}
+    >
+      {children}
     </div>
+  );
+}
+
+/** Counter and arrows: on the band of a desktop, under a phone's cards. */
+export function ExperienceControls({ tone }: { tone: "band" | "page" }) {
+  const t = useTranslations("ExperiencePage");
+  const { slugs, layout, current, select } = useExplorer();
+  if (layout !== (tone === "band" ? "desktop" : "phone")) return null;
+  return (
+    <PanelControls
+      index={current}
+      length={slugs.length}
+      previousLabel={t("previous")}
+      nextLabel={t("next")}
+      onStep={(step) => select(current + step)}
+      tone={tone}
+    />
   );
 }

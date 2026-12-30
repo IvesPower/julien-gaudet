@@ -35,13 +35,20 @@ function entryHashReader(slugs: readonly string[]): () => string {
   };
 }
 
+/** The layout once hydrated; "static" on the server and before hydration. */
+export type Layout = "static" | "phone" | "desktop";
+
+export function useLayout(): Layout {
+  return useSyncExternalStore<Layout>(
+    subscribeDesktop,
+    () => (window.matchMedia(DESKTOP).matches ? "desktop" : "phone"),
+    () => "static",
+  );
+}
+
 /** True once hydrated on a desktop viewport; false on the server. */
 export function useDesktop(): boolean {
-  return useSyncExternalStore(
-    subscribeDesktop,
-    () => window.matchMedia(DESKTOP).matches,
-    () => false,
-  );
+  return useLayout() === "desktop";
 }
 
 /** The last URL anchor that named one of `slugs` ("" on the server). */
