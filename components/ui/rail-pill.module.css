@@ -20,6 +20,11 @@
   pointer-events: none;
 }
 
+/* On a layer of its own: moving it does not repaint the rail. */
+.track[data-pill-ready] .pill {
+  will-change: transform;
+}
+
 .pill[data-shown] {
   opacity: 1;
   transition: opacity var(--duration-base);

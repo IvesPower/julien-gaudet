@@ -219,25 +219,6 @@ Then(
   },
 );
 
-let notedButton = { x: 0, y: 0 };
-
-async function placeOfButton(page: Page, name: string) {
-  // Its center: a button grows under the mouse.
-  const box = await boxOf(page.getByRole("button", { name, exact: true }));
-  return {
-    x: Math.round(box.x + box.width / 2),
-    y: Math.round(box.y + box.height / 2),
-  };
-}
-
-When("I note where the button {string} is", async ({ page }, name: string) => {
-  notedButton = await placeOfButton(page, name);
-});
-
-Then("the button {string} has not moved", async ({ page }, name: string) => {
-  expect(await placeOfButton(page, name)).toEqual(notedButton);
-});
-
 const timelineGroup = (page: Page, name: string) =>
   timeline(page)
     .locator("details")
@@ -361,17 +342,40 @@ Then(
   },
 );
 
-When("I double-click the button {string}", async ({ page }, name: string) => {
-  await page.getByRole("button", { name, exact: true }).dblclick();
-});
+Then(
+  "after 1 second the URL hash is still {string}",
+  async ({ page }, hash: string) => {
+    await page.waitForTimeout(1000);
+    expect(new URL(page.url()).hash).toBe(hash);
+  },
+);
 
 Then(
-  "after 1 second the counter still reads {string}",
-  async ({ page }, text: string) => {
-    await page.waitForTimeout(1000);
+  "the page shows no counter and no button {string}",
+  async ({ page }, name: string) => {
+    // Once hydrated: the pill is there, so the arrows would be too.
+    await expect(railPill(page)).toHaveCSS("opacity", "1");
+    await expect(page.getByRole("button", { name, exact: true })).toHaveCount(
+      0,
+    );
     await expect(
-      page.getByText(text, { exact: true }).filter({ visible: true }),
-    ).toBeVisible();
+      page.getByText(/^\d\d \/ \d\d$/).filter({ visible: true }),
+    ).toHaveCount(0);
+  },
+);
+
+Then(
+  "the current entry is centered in the height of the page",
+  async ({ page }) => {
+    const shown = page.locator("main article:visible");
+    await expect(shown).toHaveCount(1);
+    const entry = await boxOf(shown);
+    // The column of the title and the menu, which takes the whole height.
+    const side = await boxOf(page.locator("main h1").locator(".."));
+    expect(entry.height).toBeLessThan(side.height);
+    const above = entry.y - side.y;
+    const below = side.y + side.height - entry.y - entry.height;
+    expect(Math.abs(above - below)).toBeLessThan(2);
   },
 );
 
@@ -404,21 +408,6 @@ Then(
     const logo = await boxOf(strip.getByRole("link").first());
     expect(label.y + label.height).toBeLessThanOrEqual(logo.y);
     expect(Math.abs(label.x - logo.x)).toBeLessThan(1);
-  },
-);
-
-Then(
-  "the arrows are between the strip {string} and the cards",
-  async ({ page }, name: string) => {
-    const strip = await boxOf(stripOf(page, name));
-    const next = await boxOf(
-      page.getByRole("button", {
-        name: /^(Élément suivant|Session suivante)$/,
-      }),
-    );
-    const area = await boxOf(cards(page));
-    expect(next.y).toBeGreaterThanOrEqual(strip.y + strip.height);
-    expect(next.y + next.height).toBeLessThanOrEqual(area.y);
   },
 );
 
@@ -475,3 +464,32 @@ Then("the cards moved without gliding", async ({ page }) => {
   await page.waitForTimeout(500);
   await expect(cards(page)).toHaveAttribute("data-moves", "1");
 });
+
+Then(
+  "the slide to {string}, a taller entry, starts from {string}",
+  async ({ page }, target: string, origin: string) => {
+    await expect(railPill(page)).toHaveCSS("opacity", "1");
+    const from = await boxOf(railLink(page, origin));
+    const to = await boxOf(railLink(page, target));
+    expect(to.height).toBeGreaterThan(from.height + 5);
+    // Read in the same task as the click, on the first frame of the slide.
+    const first = await railLink(page, target).evaluate((link) => {
+      if (!(link instanceof HTMLElement)) throw new Error("Not a link");
+      const pill = link
+        .closest("[data-rail-track]")
+        ?.querySelector("[data-rail-pill]");
+      link.click();
+      const slide = pill
+        ?.getAnimations()
+        .find((animation) => !(animation instanceof CSSTransition));
+      if (!pill || !slide) throw new Error("The pill does not slide");
+      slide.pause();
+      slide.currentTime = 0;
+      const { top, height } = pill.getBoundingClientRect();
+      slide.play();
+      return { top, height };
+    });
+    expect(Math.abs(first.top - from.y)).toBeLessThan(1);
+    expect(Math.abs(first.height - from.height)).toBeLessThan(1);
+  },
+);

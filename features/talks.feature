@@ -153,33 +153,29 @@ Feature: Talks page
     When I open "/fr/conferences"
     Then the card on screen contains "(Ikivia)"
     And the next card sticks out on the right
-    And the counter reads "01 / 08"
     And the strip "Sommaire des conférences" names "Don’t be mad, BMAD, Concevons-nous toujours des applications pour les Humains ?, Popover & Anchor position API — The chosen one of modal window solution" above its logos
-    And the arrows are between the strip "Sommaire des conférences" and the cards
     And the page does not scroll horizontally
     And the page has no accessibility violations
     When I swipe to the next card
     Then the card on screen contains "Amsterdam"
-    And the counter reads "02 / 08"
-    When I click the button "Session suivante"
+    And the URL hash is "#amsterdam-2026"
+    When I pick "DevLille" in the rail "Sommaire des conférences"
     Then the card on screen contains "DevLille 2026"
     When I drag the rail's pill over "Devoxx" without releasing it
     And I release the pill
     Then the card on screen contains "Devoxx France 2026"
-    And the counter reads "04 / 08"
+    And the URL hash is "#devoxx-france-2026"
 
   Scenario: A session anchor opens its card on a phone
     Given the viewport is 390 by 844 pixels
     When I open "/fr/conferences#epitech-summit-lille-2026"
     Then the card on screen contains "Epitech Summit Lille"
     And the card on screen is not cut
-    And the counter reads "05 / 08"
 
   Scenario: From desktop to phone without reloading
     When I open "/fr/conferences"
     And the viewport becomes 375 pixels wide
     Then the card on screen contains "Don’t be mad, BMAD"
-    And the counter reads "01 / 08"
 
   Scenario Outline: The talks page at <width> pixels
     Given the viewport is <width> pixels wide

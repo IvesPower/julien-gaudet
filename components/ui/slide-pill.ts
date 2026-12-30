@@ -26,6 +26,7 @@ type Drag = {
   /** False when the press was outside the pill, which then runs to it. */
   onPill: boolean;
   moved: boolean;
+  /** In window coordinates: nothing to measure on each move. */
   history: { time: number; x: number }[];
 };
 
@@ -51,9 +52,9 @@ export type SlidePill = ReturnType<typeof createSlidePill>;
 
 /**
  * Drives the pill under the current link of a list (the header's bar, the
- * rails and the phone's strips of Experience and Talks): it slides to the link chosen, and can be
- * dragged or thrown to another. It works on the DOM directly: React has
- * nothing to render while the pill moves.
+ * rails and the phone's strips of Experience and Talks): it slides to the link
+ * chosen, and can be dragged or thrown to another. It works on the DOM
+ * directly: React has nothing to render while the pill moves.
  */
 export function createSlidePill(
   track: HTMLElement,
@@ -77,13 +78,19 @@ export function createSlidePill(
   let drag: Drag | undefined;
   let ignoreClick = false;
   let shownKey: string | number | undefined;
+  /** The size set on the pill: a drag only scales it, without a new layout. */
+  let pillSize = 0;
+  let nearLink: HTMLAnchorElement | undefined;
+  /** The pointer moved since the last frame. */
+  let isPending = false;
 
   /** Marks the link under the pill, or where it is heading. */
   const markNear = (x: number) => {
-    const near = selected < 0 ? -1 : nearestIndex(centers, x);
-    links.forEach((link, index) =>
-      link.toggleAttribute("data-near", index === near),
-    );
+    const near = selected < 0 ? undefined : links[nearestIndex(centers, x)];
+    if (near === nearLink) return;
+    nearLink?.toggleAttribute("data-near", false);
+    near?.toggleAttribute("data-near", true);
+    nearLink = near;
   };
   /** Where the pill is on screen, even in the middle of a slide. */
   const reached = (): SpringState => {
@@ -104,9 +111,16 @@ export function createSlidePill(
   const jump = (x: number) => {
     stop();
     state = { x, v: 0 };
+    pillSize = widthAt(x, centers, sizes);
+    pill.style[vertical ? "height" : "width"] = `${pillSize}px`;
+    pill.style.transform = place(x - pillSize / 2);
+    markNear(x);
+  };
+  /** Moves the held pill: `transform` alone, so the page is not laid out. */
+  const hold = (x: number) => {
+    state = { x, v: 0 };
     const size = widthAt(x, centers, sizes);
-    pill.style[vertical ? "height" : "width"] = `${size}px`;
-    pill.style.transform = place(x - size / 2);
+    pill.style.transform = place(x - size / 2, pillSize ? size / pillSize : 1);
     markNear(x);
   };
   /**
@@ -183,7 +197,7 @@ export function createSlidePill(
       offset: onPill ? x - position : 0,
       onPill,
       moved: false,
-      history: [{ time: event.timeStamp, x }],
+      history: [{ time: event.timeStamp, x: start }],
     };
     if (onPill) {
       // Caught on its way, the pill stops under the pointer.
@@ -198,26 +212,33 @@ export function createSlidePill(
       centers[0] ?? 0,
       centers.at(-1) ?? 0,
     );
-    if (held.onPill) jump(center);
+    if (held.onPill) hold(center);
     else glide(center, 1);
   };
   /** Scrolls the list while the pill is held near one of its edges. */
-  const scrollAtEdge = () => {
-    if (!drag?.moved || !scroller) return;
+  const scrollAtEdge = (held: Drag) => {
+    if (!scroller) return;
     const box = scroller.getBoundingClientRect();
     const [start, end] = vertical
       ? [box.top, box.bottom]
       : [box.left, box.right];
-    const before = Math.max(0, start + SCROLL_EDGE - drag.last);
-    const after = Math.max(0, drag.last - end + SCROLL_EDGE);
+    const before = Math.max(0, start + SCROLL_EDGE - held.last);
+    const after = Math.max(0, held.last - end + SCROLL_EDGE);
     const pull = Math.min(1, Math.max(before, after) / SCROLL_EDGE);
     if (pull > 0) {
       const side = vertical ? "scrollTop" : "scrollLeft";
       const scrolled = scroller[side];
       scroller[side] += (after > before ? 1 : -1) * pull * SCROLL_SPEED;
-      if (scroller[side] !== scrolled) follow(drag);
+      if (scroller[side] !== scrolled) isPending = true;
     }
-    requestAnimationFrame(scrollAtEdge);
+  };
+  /** Once per frame during a drag, however many moves the mouse reports. */
+  const onFrame = () => {
+    if (!drag?.moved) return;
+    scrollAtEdge(drag);
+    if (isPending) follow(drag);
+    isPending = false;
+    requestAnimationFrame(onFrame);
   };
   const onPointerMove = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.pointer) return;
@@ -227,17 +248,20 @@ export function createSlidePill(
       drag.moved = true;
       track.setPointerCapture(event.pointerId);
       track.toggleAttribute("data-held", true);
-      if (scroller) requestAnimationFrame(scrollAtEdge);
+      requestAnimationFrame(onFrame);
     }
     drag.history = [
       ...drag.history.slice(1 - HISTORY),
-      { time: event.timeStamp, x: toTrack(drag.last) },
+      { time: event.timeStamp, x: drag.last },
     ];
-    follow(drag);
+    isPending = true;
   };
   const onPointerEnd = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.pointer) return;
     const { moved, history, onPill } = drag;
+    // The last move may still wait for its frame.
+    if (moved && isPending) follow(drag);
+    isPending = false;
     drag = undefined;
     track.toggleAttribute("data-held", false);
     if (!moved || event.type === "pointercancel") return select(selected);
@@ -268,6 +292,8 @@ export function createSlidePill(
     // Leaves at once, without waiting for what the link does.
     if (index >= 0 && index !== selected) select(index);
   };
+  // Every place is that of its first edge, which scaling must not move.
+  pill.style.transformOrigin = "0 0";
   const observer = new ResizeObserver(measure);
   observer.observe(track);
   track.addEventListener("pointerdown", onPointerDown);
@@ -303,7 +329,7 @@ export function createSlidePill(
       track.removeEventListener("dragstart", onDragStart);
       track.toggleAttribute("data-pill-ready", false);
       pill.toggleAttribute("data-shown", false);
-      for (const link of allLinks) link.toggleAttribute("data-near", false);
+      nearLink?.toggleAttribute("data-near", false);
     },
   };
 }

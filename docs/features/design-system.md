@@ -36,7 +36,7 @@ Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour g
 Parcours, Conférences et Projets présentent leur contenu dans le même bloc : un bandeau rouille au texte blanc, puis le détail sur fond blanc, aussi haut que son contenu.
 
 - [`components/ui/panel.module.css`](../../components/ui/panel.module.css) : `panel`, `band`, `kicker`, `title`, `place`, `detail` et `points`, à reprendre avec `composes`.
-- [`components/ui/panel-controls.tsx`](../../components/ui/panel-controls.tsx) : le compteur `01 / 11` et les flèches, sur le bandeau (`tone="band"`) ou sur la page (`tone="page"`).
+- [`components/ui/panel-controls.tsx`](../../components/ui/panel-controls.tsx) : le compteur `01 / 11` et les flèches, sur le bandeau.
 
 Sur le bandeau, le texte blanc reste à pleine opacité et l'anneau de focus est blanc ; ailleurs il est rouille. Un verre posé sur le bandeau (`glassDark`) retire son flou (`backdrop-filter: none`), qui rendrait la rouille rouge vif.
 

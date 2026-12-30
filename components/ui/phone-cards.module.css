@@ -1,10 +1,9 @@
 /*
- * A phone with JavaScript, on Experience and Talks: a strip of logos, the
- * counter and arrows, then one card at a time, to swipe. Laid out by CSS from
+ * A phone with JavaScript, on Experience and Talks: a strip of logos,
+ * then one card at a time, to swipe. Laid out by CSS from
  * the first paint; hidden or plain blocks everywhere else.
  */
-.strip,
-.controls {
+.strip {
   display: none;
 }
 
@@ -69,19 +68,11 @@
   .strip {
     position: relative;
     display: flex;
-    margin-inline: -16px;
+    margin: 0 -16px 8px;
     padding: 6px 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-  }
-
-  /* Its height is there before the arrows are. */
-  .controls {
-    display: flex;
-    justify-content: center;
-    min-height: 44px;
-    margin-block: 8px;
   }
 
   /* From edge to edge; the script sets the height to the shown card's. */

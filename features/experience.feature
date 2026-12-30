@@ -53,6 +53,10 @@ Feature: Experience page
     And I click the button "Élément suivant"
     Then the rail's pill is under "BOLD"
 
+  Scenario: The pill starts its slide from where it is
+    When I open "/fr/parcours"
+    Then the slide to "Alithya", a taller entry, starts from "AXA France"
+
   Scenario: Hold the pill at the edge of the timeline to scroll it
     Given the viewport is 1280 pixels wide
     When I open "/fr/parcours"
@@ -127,12 +131,28 @@ Feature: Experience page
     Then the current entry is at most 600 pixels tall
     And the current entry has a rust band with "Lesaffre · Phileo"
 
-  Scenario: The arrows stay in place from one entry to the next
-    When I open "/fr/parcours"
-    And I note where the button "Élément suivant" is
-    And I click the button "Élément suivant"
-    Then the current entry contains "BOLD"
-    And the button "Élément suivant" has not moved
+  Scenario Outline: A block shorter than the page is centered on <path>
+    Given the viewport is 1440 by 1200 pixels
+    When I open "<path>"
+    Then the current entry is centered in the height of the page
+
+    Examples:
+      | path                                |
+      | /fr/parcours                        |
+      | /fr/parcours#ovh-2015               |
+      | /fr/conferences#devoxx-france-2026  |
+
+  Scenario Outline: No arrows nor counter on <device>
+    Given the viewport is <size> pixels
+    When I open "<path>"
+    Then the page shows no counter and no button "<next>"
+
+    Examples:
+      | device               | size         | path            | next             |
+      | a phone, Experience  | 390 by 844   | /fr/parcours    | Élément suivant  |
+      | a phone, Talks       | 390 by 844   | /fr/conferences | Session suivante |
+      | a tablet, Experience | 768 by 1024  | /fr/parcours    | Élément suivant  |
+      | a tablet, Talks      | 1024 by 768  | /fr/conferences | Session suivante |
 
   Scenario: Fold a group of the timeline
     When I open "/fr/parcours"
@@ -185,39 +205,33 @@ Feature: Experience page
     Then the card on screen contains "AXA France"
     And the next card sticks out on the right
     And the first key point of the card is visible without scrolling
-    And the counter reads "01 / 11"
     And the page does not scroll horizontally
     And the page has no accessibility violations
 
-  Scenario: Swipe, tap a logo, use the arrows
+  Scenario: Swipe, tap a logo
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
     And I swipe to the next card
     Then the card on screen contains "BOLD"
     And the URL hash is "#bold-2022"
-    And the counter reads "02 / 11"
     When I pick "Efficom" in the rail "Sommaire du parcours"
     Then the card on screen contains "Efficom"
-    And the counter reads "08 / 11"
-    When I click the button "Élément suivant"
-    Then the card on screen contains "CESI"
-    And the logo "CESI" is the current one and in view
+    And the logo "Efficom" is the current one and in view
 
   Scenario: Find your way above the cards
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
     Then the strip "Sommaire du parcours" names "Expériences, Missions freelance, Formation" above its logos
-    And the arrows are between the strip "Sommaire du parcours" and the cards
 
   Scenario: Drag the ring of the strip to a logo
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
     Then the rail's pill is under "AXA France"
     When I drag the rail's pill over "OVH" without releasing it
-    Then the counter reads "01 / 11"
+    Then the card on screen contains "AXA France"
     When I release the pill
     Then the card on screen contains "OVH"
-    And the counter reads "05 / 11"
+    And the URL hash is "#ovh-2015"
     And the rail's pill is under "OVH"
 
   Scenario: Hold the ring at the edge of the strip to scroll it
@@ -226,28 +240,28 @@ Feature: Experience page
     And I hold the rail's pill at the right edge of the strip "Sommaire du parcours"
     Then the strip "Sommaire du parcours" scrolls to its end
     When I release the pill
-    Then the counter reads "11 / 11"
+    Then the URL hash is "#lycee-albert-chatelet-2009"
 
-  Scenario: Two quick taps move two cards
+  Scenario: Two quick taps bring the last card tapped
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
-    And I double-click the button "Élément suivant"
+    And I pick "BOLD" in the rail "Sommaire du parcours"
+    And I pick "Alithya" in the rail "Sommaire du parcours"
     Then the card on screen contains "Alithya"
-    And after 1 second the counter still reads "03 / 11"
+    And after 1 second the URL hash is still "#alithya-2019"
 
   Scenario: An anchor opens its card on a phone
     Given the viewport is 390 by 844 pixels
     When I open "/en/experience#ovh-2015"
     Then the card on screen contains "OVH"
-    And the counter reads "05 / 11"
 
   Scenario: The first card stays without a swipe
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
-    And I click the button "Élément suivant"
-    And I click the button "Élément précédent"
+    And I pick "BOLD" in the rail "Sommaire du parcours"
+    And I pick "AXA France" in the rail "Sommaire du parcours"
     Then the card on screen contains "AXA France"
-    And after 1 second the counter still reads "01 / 11"
+    And after 1 second the URL hash is still "#axa-france-2024"
 
   Scenario: The page is as tall as the shown card
     Given the viewport is 390 by 844 pixels
@@ -272,6 +286,6 @@ Feature: Experience page
     And the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
     And I watch the cards scroll
-    And I click the button "Élément suivant"
+    And I pick "BOLD" in the rail "Sommaire du parcours"
     Then the card on screen contains "BOLD"
     And the cards moved without gliding

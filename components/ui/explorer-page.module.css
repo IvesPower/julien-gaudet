@@ -5,7 +5,7 @@
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
  *   and one panel as tall as its entry;
  * - phone (≤ 760 px with JavaScript): one card at a time, to swipe, under a
- *   strip of logos and the arrows (phone-cards.module.css). It is laid out by
+ *   strip of logos (phone-cards.module.css). It is laid out by
  *   CSS from the first paint; without JavaScript every entry stays stacked.
  */
 .page {
@@ -76,8 +76,11 @@
   z-index: 1;
 }
 
-.pageControls {
-  composes: controls from "./phone-cards.module.css";
+/* A tablet picks its entries with a finger, in the rail. */
+@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
+  .bandControls {
+    display: none;
+  }
 }
 
 .group + .group {
@@ -102,8 +105,8 @@
 }
 
 /* Enhanced: the page fills the screen under the header, so the footer stays
-   in place and the rail scrolls inside; the panel stops at its content. All
-   groups share one cell and only the selected entry shows.
+   in place and the rail scrolls inside; the panel stops at its content,
+   centered in that height. All groups share one cell and only the selected entry shows.
    min-height, not height: an entry taller than the screen (short window,
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
@@ -126,7 +129,7 @@
 .page[data-enhanced] .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-self: start;
+  align-self: center;
 }
 
 .page[data-enhanced] .group {

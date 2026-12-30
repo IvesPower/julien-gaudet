@@ -62,12 +62,20 @@ export function replaceAnchor(slug: string): void {
  * Scrolls `container` (a rail with its own scroll area) just enough to show
  * `item`; the page itself does not move.
  */
-export function keepInView(item: HTMLElement, container: HTMLElement): void {
+export function keepInView(
+  item: HTMLElement,
+  container: HTMLElement,
+  behavior: "instant" | "smooth",
+): void {
   const box = item.getBoundingClientRect();
   const area = container.getBoundingClientRect();
-  if (box.top < area.top) container.scrollTop -= area.top - box.top;
-  // Rounded up: scrollTop may drop the fraction of a pixel.
-  else if (box.bottom > area.bottom) {
-    container.scrollTop += Math.ceil(box.bottom - area.bottom);
-  }
+  // Rounded away from zero: a scroll may drop the fraction of a pixel.
+  const top =
+    box.top < area.top
+      ? Math.floor(box.top - area.top)
+      : Math.ceil(Math.max(0, box.bottom - area.bottom));
+  if (top === 0) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Glides with the pill, which a sudden scroll would seem to jolt.
+  container.scrollBy({ top, behavior: still ? "instant" : behavior });
 }

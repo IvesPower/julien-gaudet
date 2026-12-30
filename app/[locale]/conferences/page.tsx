@@ -82,12 +82,9 @@ export default async function Page({
         <TalksRail talks={talks} locale={locale} />
       </div>
       <TalksStrip talks={talks} locale={locale} />
-      <div className={styles.pageControls}>
-        <ExplorerControls tone="page" />
-      </div>
       <ExplorerCards className={styles.panel}>
         <div className={styles.bandControls}>
-          <ExplorerControls tone="band" />
+          <ExplorerControls />
         </div>
         {talks.map((talk) => (
           <section

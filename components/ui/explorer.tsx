@@ -150,17 +150,22 @@ export function ExplorerRailLink({
   const index = slugs.indexOf(slug);
   const selected = enhanced && index === current;
   const link = useRef<HTMLAnchorElement>(null);
+  const isPlaced = useRef(false);
 
   // Open the group of the selected entry if it is folded, and keep the entry
   // visible inside the rail, which scrolls on its own; the page does not move.
   useEffect(() => {
     const item = link.current;
     const rail = item?.closest("nav");
-    if (!selected || !item || !rail) return;
+    if (!enhanced || !item || !rail) return;
+    const isArrival = !isPlaced.current;
+    isPlaced.current = true;
+    if (!selected) return;
     const group = item.closest("details");
     if (group) group.open = true;
-    keepInView(item, rail);
-  }, [selected]);
+    // The entry of the URL is there from the start; the next ones glide.
+    keepInView(item, rail, isArrival ? "instant" : "smooth");
+  }, [enhanced, selected]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!enhanced || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -234,10 +239,10 @@ export function ExplorerCards({
   );
 }
 
-/** Counter and arrows: on the band of a desktop, above a phone's cards. */
-export function ExplorerControls({ tone }: { tone: "band" | "page" }) {
+/** Counter and arrows on the band of a computer; the page hides them on a tablet. */
+export function ExplorerControls() {
   const { labels, slugs, layout, current, select } = useExplorer();
-  if (layout !== (tone === "band" ? "desktop" : "phone")) return null;
+  if (layout !== "desktop") return null;
   return (
     <PanelControls
       index={current}
@@ -245,7 +250,6 @@ export function ExplorerControls({ tone }: { tone: "band" | "page" }) {
       previousLabel={labels.previous}
       nextLabel={labels.next}
       onStep={(step) => select(current + step)}
-      tone={tone}
     />
   );
 }
