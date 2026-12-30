@@ -39,6 +39,8 @@ Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<e
 - For a film out of the feed, the rating and his review are in `reviews.csv` of his Letterboxd export, when he has a recent one.
 - Ask only for what is missing, in one message.
 
+The first command of a month writes `publishedOn` with today's date: the home page announces the month for a week from that day. If the pull request will be merged later, set it to that day in the month file.
+
 Once the month is written, show Julien the list (title, rating, verdict, favorite, sentence) and wait for his OK.
 
 ## The ranked lists (tops, catch-ups, podcast seasons)

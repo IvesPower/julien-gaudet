@@ -8,6 +8,8 @@ import type {
 } from "@/lib/content";
 import { langAttr } from "@/lib/lang-attr";
 import styles from "./home-hero.module.css";
+import { Banners } from "./banner";
+import { NewPicksBanner } from "./new-picks-banner";
 import { UpcomingBanner } from "./upcoming-banner";
 
 const shortcuts = [
@@ -20,9 +22,12 @@ const shortcuts = [
 export async function HomeHero({
   hero,
   next,
+  newMonth,
 }: {
   hero: ResolvedHome["hero"];
   next?: { talk: ResolvedTalk; session: ResolvedTalkSession };
+  /** The month of picks that just came out ("2026-11"). */
+  newMonth?: string;
 }) {
   const locale = await getLocale();
   const [t, nav, layout] = await Promise.all([
@@ -42,12 +47,19 @@ export async function HomeHero({
         preload
         className={styles.avatar}
       />
-      {next ? (
-        <UpcomingBanner
-          talk={next.talk}
-          session={next.session}
-          locale={locale}
-        />
+      {next || newMonth ? (
+        <Banners>
+          {next ? (
+            <UpcomingBanner
+              talk={next.talk}
+              session={next.session}
+              locale={locale}
+            />
+          ) : null}
+          {newMonth ? (
+            <NewPicksBanner month={newMonth} locale={locale} />
+          ) : null}
+        </Banners>
       ) : null}
       <div className={styles.text}>
         <p className={styles.name}>{layout("siteName")}</p>

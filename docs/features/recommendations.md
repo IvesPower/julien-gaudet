@@ -25,13 +25,15 @@ Une œuvre (`items`) :
 
 `playlist` (facultatif) : lien Apple Music et pochette.
 
+`publishedOn` (facultatif, `AAAA-MM-JJ`) : jour de sortie du mois. L'accueil l'annonce pendant sept jours à partir de ce jour (voir [`home.md`](home.md)). `pnpm recos:add` écrit la date du jour en créant le fichier ; la corriger à la main si le mois sort plus tard. La date ne cache pas le mois : il est sur la page dès sa mise en ligne.
+
 **Le verdict est calculé** : coup de cœur si `favorite`, recommandé au-dessus de 2,5, déconseillé à 2,5 ou moins. Un mois sans coup de cœur est valable.
 
 Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres, et la playlist en vinyle sur toute la largeur. Un tag (icône et couleur) distingue films, livres, séries et jeux. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur.
 
 ## Les onglets
 
-[`fan-tabs.tsx`](../../components/recommendations/fan-tabs.tsx) affiche une partie à la fois. Chaque onglet est un éventail des trois premières affiches de sa partie, pour le mois ou l'année choisis ; l'onglet ouvert se déploie et reprend ses couleurs. Au-dessus de 1000 px de large, les éventails sont empilés à gauche et la partie ouverte est à leur droite, fermée par « Mes profils ». Ils restent à l'écran pendant le défilement (sauf si la fenêtre fait moins de 590 px de haut) et rapetissent pour tenir tous les trois ; changer de partie ramène en haut de la nouvelle. En dessous de 1000 px, ils restent côte à côte au-dessus d'elle. L'ancre de l'URL dit quoi ouvrir ([`lib/reco-tabs.ts`](../../lib/reco-tabs.ts)) :
+[`fan-tabs.tsx`](../../components/recommendations/fan-tabs.tsx) affiche une partie à la fois. Chaque onglet est un éventail des trois premières affiches de sa partie, pour le mois ou l'année choisis ; l'onglet ouvert se déploie et reprend ses couleurs. Au-dessus de 1000 px de large, les éventails sont empilés à gauche et la partie ouverte est à leur droite, fermée par « Mes profils ». Ils restent à l'écran, centrés dans la hauteur de la fenêtre, pendant le défilement (sauf si la fenêtre fait moins de 590 px de haut) et rapetissent pour tenir tous les trois ; changer de partie ramène en haut de la nouvelle. En dessous de 1000 px, ils restent côte à côte au-dessus d'elle. L'ancre de l'URL dit quoi ouvrir ([`lib/reco-tabs.ts`](../../lib/reco-tabs.ts)) :
 
 - `#2026-11` : les recos d'un mois ;
 - `#2026` : le top d'une année ;

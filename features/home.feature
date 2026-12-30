@@ -16,6 +16,14 @@ Feature: Home page
       | /fr  | Créatif, obstiné, curieux.   | Développeur front chez AXA France. | Parcours   | /fr/parcours   | Conférences | /fr/conferences | /fr/podcast | Julien en pâte à modeler, en train de coder sur son Mac à son bureau |
       | /en  | Creative, stubborn, curious. | Front-end developer at AXA France. | Experience | /en/experience | Talks       | /en/talks       | /en/podcast | Clay Julien coding on his Mac at his desk                          |
 
+  Scenario Outline: New picks are announced for a week
+    When I open "<path>"
+    Then the new picks are announced only the week they come out, with a link to "<href>"
+
+    Examples:
+      | path | href                |
+      | /fr  | /fr/recommandations |
+      | /en  | /en/recommendations |
 
   Scenario: The arrow leads to the posters
     When I open "/fr"

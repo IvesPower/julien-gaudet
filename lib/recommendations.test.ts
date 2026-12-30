@@ -5,7 +5,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ContentError } from "./content";
 import type { ListFilm, LiveLists } from "./live-lists";
-import { getLatestCovers, getRecommendations } from "./recommendations";
+import {
+  getLatestCovers,
+  getNewMonth,
+  getRecommendations,
+} from "./recommendations";
 
 type Item = Record<string, unknown> & {
   cover: { file: string; width: number; height: number };
@@ -244,6 +248,45 @@ describe("getRecommendations", () => {
       .flatMap((y) => [y.topFilms ?? [], y.catchUps ?? []].flat())
       .filter((film) => !film.cover);
     expect(bare).toEqual([]);
+  });
+});
+
+/** Month files (month → publication day) in a fresh folder. */
+const publish = async (days: Record<string, string | undefined>) => {
+  const { contentDir } = await setup({});
+  await Promise.all(
+    Object.entries(days).map(([month, publishedOn]) =>
+      write(
+        path.join(contentDir, "recommandations", `${month}.json`),
+        JSON.stringify({ publishedOn, items: [item("a", month)] }),
+      ),
+    ),
+  );
+  return contentDir;
+};
+
+describe("getNewMonth", () => {
+  it.each([
+    ["2026-12-31", undefined],
+    ["2027-01-01", "2026-12"],
+    ["2027-01-07", "2026-12"],
+    ["2027-01-08", undefined],
+  ])("announces a month for a week: on %s, %s", async (today, month) => {
+    const dir = await publish({ "2026-12": "2027-01-01" });
+    expect(await getNewMonth(today, dir)).toBe(month);
+  });
+
+  it("announces the newest of two months", async () => {
+    const dir = await publish({
+      "2026-11": "2027-01-02",
+      "2026-12": "2027-01-01",
+    });
+    expect(await getNewMonth("2027-01-03", dir)).toBe("2026-12");
+  });
+
+  it("announces nothing without a publication day", async () => {
+    const dir = await publish({ "2026-12": undefined });
+    expect(await getNewMonth("2027-01-01", dir)).toBeUndefined();
   });
 });
 

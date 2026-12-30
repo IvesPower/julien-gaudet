@@ -243,6 +243,22 @@ export async function getRecommendations(
   return { months, years };
 }
 
+/** Days the home page announces a month, the first one included. */
+const NEW_DAYS = 7;
+
+/** The newest month that came out in the last week ("2026-11"), if any. */
+export async function getNewMonth(
+  today: string,
+  contentDir: string = defaultContentDir(),
+): Promise<string | undefined> {
+  const months = await readMonths(contentDir);
+  return months.find(({ data: { publishedOn } }) => {
+    if (!publishedOn) return false;
+    const age = (Date.parse(today) - Date.parse(publishedOn)) / 86_400_000;
+    return age >= 0 && age < NEW_DAYS;
+  })?.month;
+}
+
 /**
  * Covers of the latest month, favorites first, at most `limit`.
  */

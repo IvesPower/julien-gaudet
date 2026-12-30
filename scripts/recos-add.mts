@@ -26,6 +26,7 @@ import {
   recoCategorySchema,
   recoMonthSchema,
 } from "../lib/schemas.ts";
+import { todayInParis } from "../lib/talks.ts";
 
 const usage = `Usage:
   pnpm recos:add <YYYY-MM> film <title|letterboxd-review-url> --creator <director> [--cover <image-url>]
@@ -81,7 +82,8 @@ async function saveCover(url: string, name: string) {
 }
 
 async function readMonth(): Promise<RecoMonth> {
-  if (!existsSync(monthFile)) return { items: [] };
+  // A new month comes out today, unless its file is changed by hand.
+  if (!existsSync(monthFile)) return { publishedOn: todayInParis(), items: [] };
   return recoMonthSchema.parse(JSON.parse(await readFile(monthFile, "utf8")));
 }
 

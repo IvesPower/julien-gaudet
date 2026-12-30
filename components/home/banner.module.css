@@ -1,21 +1,30 @@
 /* Under the floating header, on the first screen only (desktop). */
-.banner {
-  composes: glass grow from "../ui/materials.module.css";
+.banners {
   position: absolute;
   top: 84px;
   left: 50%;
   z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+}
+
+.banner {
+  composes: glass grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 12px;
   box-sizing: border-box;
-  max-width: calc(100% - 32px);
+  max-width: 100%;
   min-height: 38px;
   padding: 0 6px;
   color: var(--color-text);
   font-size: 13px;
   text-decoration: none;
-  transform: translateX(-50%);
 }
 
 .banner:hover {
@@ -67,7 +76,7 @@
 }
 
 @media (max-width: 760px) {
-  .banner {
+  .banners {
     display: none;
   }
 }

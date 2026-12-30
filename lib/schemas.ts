@@ -270,6 +270,8 @@ export type RecoItem = z.infer<typeof recoItemSchema>;
 
 /** One file of `content/recommandations/`, named by its month. */
 export const recoMonthSchema = z.strictObject({
+  /** The day the month comes out: the home page announces it for a week. */
+  publishedOn: z.iso.date().optional(),
   playlist: z
     .strictObject({
       url: z.url().startsWith("https://music.apple.com/"),

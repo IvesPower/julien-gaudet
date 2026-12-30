@@ -1,3 +1,4 @@
+import { readdir, readFile } from "node:fs/promises";
 import { expect } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
@@ -212,6 +213,32 @@ When(
       // Let each scroll settle before the next press.
       // oxlint-disable-next-line no-await-in-loop -- see above.
       await page.waitForTimeout(400);
+    }
+  },
+);
+
+Then(
+  "the new picks are announced only the week they come out, with a link to {string}",
+  async ({ page }, href: string) => {
+    const folder = "content/recommandations";
+    const files = (await readdir(folder)).filter((f) => f.endsWith(".json"));
+    const latest = files.toSorted().at(-1) ?? "";
+    const { publishedOn }: { publishedOn: string } = JSON.parse(
+      await readFile(`${folder}/${latest}`, "utf8"),
+    );
+    const today = new Date().toLocaleDateString("en-CA", {
+      timeZone: "Europe/Paris",
+    });
+    const age = (Date.parse(today) - Date.parse(publishedOn)) / 86_400_000;
+    const banner = page.getByRole("link", { name: /^(Nouveau|New) / });
+    if (age >= 0 && age < 7) {
+      await expect(banner).toBeVisible();
+      await expect(banner).toHaveAttribute(
+        "href",
+        `${href}#${latest.replace(".json", "")}`,
+      );
+    } else {
+      await expect(banner).toHaveCount(0);
     }
   },
 );
