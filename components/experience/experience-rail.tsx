@@ -8,8 +8,8 @@ import styles from "./experience-rail.module.css";
 import { OrgMark } from "@/components/ui/org-mark";
 
 /**
- * The timeline rail: one anchor link per entry, grouped like the page.
- * Without JavaScript it is a table of contents.
+ * The timeline rail: one anchor link per entry, in foldable groups.
+ * Without JavaScript it is a table of contents, which folds too.
  */
 export async function ExperienceRail({
   groups,
@@ -21,11 +21,27 @@ export async function ExperienceRail({
   const t = await getTranslations("ExperiencePage");
   return (
     <nav className={styles.rail} aria-label={t("rail")}>
-      <span className={styles.line} aria-hidden="true" />
       <ExperienceRailPill>
         {groups.map(({ label, entries }) => (
-          <div key={label}>
-            <p className={styles.group}>{label}</p>
+          <details key={label} open>
+            <summary className={styles.group}>
+              <svg
+                className={styles.chevron}
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+              {label}
+              <span className={styles.count}>{entries.length}</span>
+            </summary>
             <ol className={styles.list}>
               {entries.map((entry) => (
                 <li key={entry.slug}>
@@ -57,7 +73,7 @@ export async function ExperienceRail({
                 </li>
               ))}
             </ol>
-          </div>
+          </details>
         ))}
       </ExperienceRailPill>
     </nav>

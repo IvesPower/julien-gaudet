@@ -62,11 +62,10 @@ export function replaceAnchor(slug: string): void {
  */
 export function keepInView(item: HTMLElement, container: HTMLElement): void {
   const box = item.getBoundingClientRect();
-  const top =
-    box.top - container.getBoundingClientRect().top + container.scrollTop;
-  const bottom = top + box.height;
-  if (top < container.scrollTop) container.scrollTop = top;
-  else if (bottom > container.scrollTop + container.clientHeight) {
-    container.scrollTop = bottom - container.clientHeight;
+  const area = container.getBoundingClientRect();
+  if (box.top < area.top) container.scrollTop -= area.top - box.top;
+  // Rounded up: scrollTop may drop the fraction of a pixel.
+  else if (box.bottom > area.bottom) {
+    container.scrollTop += Math.ceil(box.bottom - area.bottom);
   }
 }

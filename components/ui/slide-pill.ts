@@ -61,14 +61,18 @@ export function createSlidePill(
   { axis, scroller }: SlidePillOptions,
 ) {
   const vertical = axis === "y";
-  const links = [...track.querySelectorAll<HTMLAnchorElement>("a")];
+  const allLinks = [...track.querySelectorAll<HTMLAnchorElement>("a")];
+  /** The links on screen: those of a folded group are left out. */
+  let links = allLinks;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let centers: number[] = [];
   /** Size of each link along the axis. */
   let sizes: number[] = [];
   let state: SpringState = { x: 0, v: 0 };
   let slide: { animation: Animation; path: SpringState[] } | undefined;
-  /** The section asked for last, before its page is there; -1 for none. */
+  /** The link asked for last, before its page is there. */
+  let chosen: HTMLAnchorElement | undefined;
+  /** Its place in `links`; -1 for none, or in a folded group. */
   let selected = -1;
   let drag: Drag | undefined;
   let ignoreClick = false;
@@ -130,6 +134,7 @@ export function createSlidePill(
   const select = (index: number, newDamping = 1) => {
     const wasHidden = selected < 0;
     selected = index;
+    chosen = links[index];
     pill.toggleAttribute("data-shown", index >= 0);
     const center = centers[index];
     if (center === undefined) {
@@ -140,6 +145,9 @@ export function createSlidePill(
     else glide(center, newDamping);
   };
   const measure = () => {
+    links = allLinks.filter((link) => !link.closest("details:not([open])"));
+    selected = chosen ? links.indexOf(chosen) : -1;
+    pill.toggleAttribute("data-shown", selected >= 0);
     sizes = links.map((link) =>
       vertical ? link.offsetHeight : link.offsetWidth,
     );
@@ -148,7 +156,8 @@ export function createSlidePill(
         (vertical ? link.offsetTop : link.offsetLeft) + (sizes[index] ?? 0) / 2,
     );
     const center = centers[selected];
-    if (center !== undefined) jump(center);
+    if (center === undefined) stop();
+    else jump(center);
   };
 
   const pointerAt = (event: PointerEvent) =>
@@ -271,10 +280,13 @@ export function createSlidePill(
     sync(key: string | number) {
       if (key === shownKey) return;
       shownKey = key;
-      const index = links.findIndex((link) =>
+      const current = allLinks.find((link) =>
         link.hasAttribute("aria-current"),
       );
+      const index = current ? links.indexOf(current) : -1;
       if (index !== selected) select(index);
+      // In a folded group, it is placed when the group opens.
+      chosen = current;
     },
     destroy() {
       stop();
@@ -287,7 +299,7 @@ export function createSlidePill(
       track.removeEventListener("dragstart", onDragStart);
       track.toggleAttribute("data-pill-ready", false);
       pill.toggleAttribute("data-shown", false);
-      for (const link of links) link.toggleAttribute("data-near", false);
+      for (const link of allLinks) link.toggleAttribute("data-near", false);
     },
   };
 }

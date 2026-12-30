@@ -134,12 +134,16 @@ export function ExperienceRailLink({
   const selected = enhanced && index === current;
   const link = useRef<HTMLAnchorElement>(null);
 
-  // Keep the selected entry visible inside the rail, which scrolls on its
+  // Open the group of the selected entry if it is folded, and keep the
+  // entry visible inside the rail, which scrolls on its
   // own; the page itself does not move.
   useEffect(() => {
     const item = link.current;
     const rail = item?.closest("nav");
-    if (selected && item && rail) keepInView(item, rail);
+    if (!selected || !item || !rail) return;
+    const group = item.closest("details");
+    if (group) group.open = true;
+    keepInView(item, rail);
   }, [selected]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {

@@ -228,3 +228,54 @@ When("I note where the button {string} is", async ({ page }, name: string) => {
 Then("the button {string} has not moved", async ({ page }, name: string) => {
   expect(await placeOfButton(page, name)).toEqual(notedButton);
 });
+
+const timelineGroup = (page: Page, name: string) =>
+  timeline(page)
+    .locator("details")
+    .filter({ has: page.locator("summary", { hasText: name }) });
+
+Then(
+  "the timeline group {string} is open and counts {int} entries",
+  async ({ page }, name: string, count: number) => {
+    const group = timelineGroup(page, name);
+    await expect(group.locator("a:visible")).toHaveCount(count);
+    await expect(group.locator("summary")).toContainText(String(count));
+  },
+);
+
+When("I click the timeline group {string}", async ({ page }, name: string) => {
+  await expect(page.locator("[data-enhanced]")).toHaveCount(1);
+  await timelineGroup(page, name).locator("summary").click();
+});
+
+Then(
+  "the timeline group {string} is folded",
+  async ({ page }, name: string) => {
+    await expect(timelineGroup(page, name)).toHaveCount(1);
+    await expect(timelineGroup(page, name).locator("a:visible")).toHaveCount(0);
+  },
+);
+
+Then("the rail's pill is hidden", async ({ page }) => {
+  await expect(railPill(page)).toHaveCSS("opacity", "0");
+});
+
+When("the URL hash becomes {string}", async ({ page }, hash: string) => {
+  await page.evaluate((value) => {
+    window.location.hash = value;
+  }, hash);
+});
+
+Then(
+  "without JavaScript the timeline group {string} of {string} folds",
+  async ({ browser }, name: string, path: string) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(path);
+    const group = timelineGroup(page, name);
+    await expect(group.locator("a").first()).toBeVisible();
+    await group.locator("summary").click();
+    await expect(group.locator("a").first()).toBeHidden();
+    await context.close();
+  },
+);

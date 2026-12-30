@@ -132,3 +132,48 @@ Feature: Experience page
     And I click the button "Élément suivant"
     Then the current entry contains "BOLD"
     And the button "Élément suivant" has not moved
+
+  Scenario: Fold a group of the timeline
+    When I open "/fr/parcours"
+    Then the timeline group "Expériences" is open and counts 5 entries
+    And the timeline group "Missions freelance" is open and counts 2 entries
+    And the timeline group "Formation" is open and counts 4 entries
+    When I click the timeline group "Expériences"
+    Then the timeline group "Expériences" is folded
+    And the current entry contains "AXA France"
+
+  Scenario: The pill hides with its folded group
+    When I open "/fr/parcours"
+    Then the rail's pill is under "AXA France"
+    When I click the timeline group "Expériences"
+    Then the rail's pill is hidden
+    When I click the timeline group "Expériences"
+    Then the rail's pill is under "AXA France"
+
+  Scenario: The pill skips the entries of a folded group
+    When I open "/fr/parcours#ovh-2015"
+    And I click the timeline group "Missions freelance"
+    And I drag the rail's pill over "Efficom" without releasing it
+    And I release the pill
+    Then the current entry contains "Efficom"
+    And the timeline group "Missions freelance" is folded
+    And the rail's pill is under "Efficom"
+
+  Scenario: An arrow opens the folded group it reaches
+    When I open "/fr/parcours#ovh-2015"
+    And I click the timeline group "Missions freelance"
+    And I click the button "Élément suivant"
+    Then the current entry contains "Lesaffre · Phileo"
+    And the timeline group "Missions freelance" is open and counts 2 entries
+    And the selected timeline entry is in view
+    And the rail's pill is under "Lesaffre · Phileo"
+
+  Scenario: A shared link opens the folded group it names
+    When I open "/fr/parcours"
+    And I click the timeline group "Formation"
+    And the URL hash becomes "#cesi-2016"
+    Then the timeline group "Formation" is open and counts 4 entries
+    And the selected timeline entry is in view
+
+  Scenario: The groups fold without JavaScript
+    Then without JavaScript the timeline group "Formation" of "/fr/parcours" folds
