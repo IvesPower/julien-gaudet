@@ -237,6 +237,16 @@ Then(
         "href",
         `${href}#${latest.replace(".json", "")}`,
       );
+      // Between the header bar, which ends at 68px, and the first words.
+      const box = await banner.boundingBox();
+      const name = await page
+        .getByRole("main")
+        .getByText("Julien Gaudet", { exact: true })
+        .first()
+        .boundingBox();
+      if (!box || !name) throw new Error("The first screen is not laid out.");
+      expect(box.y).toBeGreaterThanOrEqual(68);
+      expect(box.y + box.height).toBeLessThanOrEqual(name.y - 8);
     } else {
       await expect(banner).toHaveCount(0);
     }

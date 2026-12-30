@@ -19,7 +19,7 @@ export async function NewPicksBanner({
       tag={t("newPicks.tag")}
     >
       {t("newPicks.text")}{" "}
-      <span className={styles.meta}>· {formatMonth(month, locale)}</span>
+      <span className={styles.month}>· {formatMonth(month, locale)}</span>
     </Banner>
   );
 }

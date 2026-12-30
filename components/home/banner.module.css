@@ -1,4 +1,4 @@
-/* Under the floating header, on the first screen only (desktop). */
+/* Under the floating header, on the first screen only. */
 .banners {
   position: absolute;
   top: 84px;
@@ -44,6 +44,12 @@
   font-weight: 500;
 }
 
+/* A month and its year stay together. */
+.month {
+  composes: meta;
+  white-space: nowrap;
+}
+
 .meta {
   color: var(--color-text-muted);
 }
@@ -75,8 +81,23 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Above the centred text, which starts below them. */
+@media (max-width: 1024px) {
   .banners {
-    display: none;
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto 24px;
+    transform: none;
+  }
+}
+
+/* A finger needs a taller target, and the words can take several lines. */
+@media (max-width: 760px) {
+  .banner {
+    gap: 8px;
+    min-height: 44px;
+    padding: 7px 6px;
+    line-height: 1.35;
   }
 }

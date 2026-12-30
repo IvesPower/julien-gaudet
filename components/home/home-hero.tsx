@@ -36,7 +36,11 @@ export async function HomeHero({
     getTranslations("Layout"),
   ]);
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section
+      className={styles.hero}
+      aria-labelledby="hero-title"
+      data-banners={[next, newMonth].filter(Boolean).length}
+    >
       <span className={styles.glow} aria-hidden="true" />
       <Image
         src="/avatars/desk.webp"
