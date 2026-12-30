@@ -251,7 +251,8 @@
   align-items: center;
   box-sizing: border-box;
   min-height: 36px;
-  padding: 0 12px;
+  /* Room above and below a long name, on several lines on a tablet. */
+  padding: 7px 12px;
   color: var(--color-white);
   font-size: 13px;
   text-decoration: none;
