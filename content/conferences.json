@@ -36,7 +36,7 @@
       },
       {
         "slug": "front-end-and-beers-2026",
-        "monogram": "FB",
+        "logo": "front-end-and-beers.webp",
         "event": "Front-end & Beers",
         "format": "meetup",
         "date": "2026-01-13T18:30",
@@ -57,7 +57,7 @@
       },
       {
         "slug": "epitech-summit-lille-2026",
-        "monogram": "EP",
+        "logo": "epitech.webp",
         "event": "Epitech Summit Lille",
         "format": "talk",
         "date": "2026-02-04T16:30",
@@ -83,7 +83,7 @@
       },
       {
         "slug": "devoxx-france-2026",
-        "monogram": "DX",
+        "logo": "devoxx-france.webp",
         "event": "Devoxx France 2026",
         "format": "bof",
         "date": "2026-04-23T20:00",
@@ -105,7 +105,7 @@
       },
       {
         "slug": "devlille-2026",
-        "monogram": "DL",
+        "logo": "devlille.webp",
         "event": "DevLille 2026",
         "format": "keynote",
         "date": "2026-06-12",
@@ -187,7 +187,7 @@
       },
       {
         "slug": "ikivia-2026",
-        "monogram": "IK",
+        "logo": "ikivia.webp",
         "event": "L’IA rejoint l’équipe – Intégrer, tester, développer (Ikivia)",
         "format": "talk",
         "date": "2026-11-26T19:00",

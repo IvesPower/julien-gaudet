@@ -16,8 +16,12 @@ export type StripGroup = {
   }>;
 };
 
-/** As wide as its logos (52 px, 10 px apart), or a bit more over one or two. */
-const labelWidth = (logos: number) => Math.max(150, logos * 62 - 10);
+/**
+ * As wide as its logos (52 px, 10 px apart), or more when the name needs it to
+ * fit on two lines: half its characters, plus a word pushed to the next line.
+ */
+const labelWidth = (logos: number, name: string) =>
+  Math.max(150, logos * 62 - 10, Math.ceil((name.length / 2 + 8) * 6.5));
 
 /** The logos above the cards of a phone: one anchor per entry, by group. */
 export function PhoneStrip({
@@ -35,7 +39,7 @@ export function PhoneStrip({
             <p
               className={styles.label}
               lang={group.lang}
-              style={{ maxWidth: labelWidth(group.items.length) }}
+              style={{ maxWidth: labelWidth(group.items.length, group.label) }}
             >
               {group.label}
             </p>

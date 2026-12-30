@@ -128,6 +128,35 @@ Then("the current poster casts no drop shadow", async ({ page }) => {
   expect(layers.filter((layer) => !layer.includes("inset"))).toEqual([]);
 });
 
+Then(
+  "the links {string} and {string} of the contact panel are on one line",
+  async ({ page }, first: string, second: string) => {
+    const link = (name: string) =>
+      page.locator("#contact").getByRole("link", { name });
+    const [a, b] = [
+      await link(first).boundingBox(),
+      await link(second).boundingBox(),
+    ];
+    if (!a || !b) throw new Error("missing contact links");
+    expect(b.y).toBe(a.y);
+    expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+  },
+);
+
+Then(
+  "the contact links are at most {int} pixels below the text",
+  async ({ page }, gap: number) => {
+    const panel = page.locator("#contact");
+    const intro = await panel.locator("h2 + p").boundingBox();
+    const label = await panel
+      .locator("p:has(+ ul)")
+      .filter({ visible: true })
+      .boundingBox();
+    if (!intro || !label) throw new Error("missing contact text or links");
+    expect(label.y - (intro.y + intro.height)).toBeLessThanOrEqual(gap);
+  },
+);
+
 Then("the contact illustration is {word}", async ({ page }, state: string) => {
   const image = page.locator("#contact img");
   await (state === "visible"

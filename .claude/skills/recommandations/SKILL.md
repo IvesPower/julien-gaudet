@@ -28,6 +28,8 @@ Then run one command per work, from the repository root:
 | Game | same as a series with `game`, `--creator "<studio>"`, `--platform "<PC, Switch…>"` |
 | Playlist | `pnpm recos:add <YYYY-MM> playlist <apple-music-url> --cover <artwork-url>` |
 
+Always pass `--note-en` with `--note`: translate his sentence and show him the translation, or the English page falls back to French.
+
 Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work corrects it: the favorite, the sentence, the English title and the platform are kept unless given again (`--no-favorite` clears the favorite). `--cover` and `--poster` also take the path of a local file, for an image whose margins had to be trimmed.
 
 - The film rating, year, poster and review link come from Julien's Letterboxd feed; the director does not: ask or look it up and say where it comes from.

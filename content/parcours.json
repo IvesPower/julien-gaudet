@@ -14,24 +14,24 @@
     },
     "highlights": [
       {
-        "fr": "Je développe le front-end React de plusieurs projets du domaine « outils de souscription » pour les entreprises.",
+        "fr": "Je développe le front-end React de plusieurs projets du domaine outils de souscription pour les entreprises.",
         "en": "I build the React front end of several projects in the underwriting tools domain, for business customers."
       },
       {
-        "fr": "Je gère la librairie de composants réactifs du domaine.",
-        "en": "I maintain the domain’s library of reactive components."
+        "fr": "Je gère la librairie de composants React du domaine.",
+        "en": "I maintain the domain’s library of React components."
       },
       {
         "fr": "Je suis Scrum Master de l’équipe : j’anime les rituels agiles et je participe à l’élaboration de la roadmap.",
         "en": "I am the team’s Scrum Master: I run the agile ceremonies and help shape the roadmap."
       },
       {
-        "fr": "Je suis actuellement le parcours pour devenir leader technique du domaine.",
+        "fr": "Je suis actuellement dans le parcours pour devenir leader technique du domaine.",
         "en": "I am currently on the track to become the domain’s technical leader."
       },
       {
-        "fr": "Je suis AI Champion.",
-        "en": "I am an AI Champion."
+        "fr": "Je suis AI Champion d’AXA France : ce rôle me donne des droits étendus sur les outils de GenAI, pour expérimenter davantage et continuer d’innover au sein du groupe sur ces nouvelles technologies.",
+        "en": "I am an AI Champion at AXA France: the role gives me extended rights on GenAI tools, so I can experiment more and keep innovating with these new technologies within the group."
       },
       {
         "fr": "Je veille à la qualité du code : code review, TDD, BDD et SOLID. Je partage mes connaissances et j’automatise les tâches répétitives.",
@@ -42,7 +42,19 @@
         "en": "I am a speaker: DevLille 2026 opening keynote, Epitech Summit, AXA Summits and Devoxx (BOF)."
       }
     ],
-    "tags": ["React", "TypeScript", "CSS", "Scrum", "GenAI"],
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "C#",
+      "React",
+      "AngularJS",
+      "Scrum",
+      "TDD",
+      "BDD",
+      "GenAI"
+    ],
     "logo": "axa-france.webp"
   },
   {
@@ -100,7 +112,8 @@
         "en": "I looked after code quality: code review, TDD, BDD and SOLID. I shared what I know and automated repetitive tasks."
       }
     ],
-    "tags": ["React", "TypeScript", "TDD", "BDD"]
+    "tags": ["TypeScript", "JavaScript", "HTML", "C#", "React", "TDD", "BDD"],
+    "logo": "decathlon.webp"
   },
   {
     "kind": "work",
@@ -126,7 +139,8 @@
         "en": "I created the back end as a low-code API with Xano and the front end with WeWeb."
       }
     ],
-    "tags": ["Xano", "WeWeb"]
+    "tags": ["Xano", "WeWeb"],
+    "logo": "neo-carbone.webp"
   },
   {
     "kind": "work",
@@ -160,7 +174,17 @@
         "en": "I applied Scrum, DevOps and TDD."
       }
     ],
-    "tags": ["React", "TypeScript", ".NET Core", "Scrum", "DevOps"]
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "C#",
+      "React",
+      ".NET Core",
+      "Scrum",
+      "DevOps"
+    ],
+    "logo": "revenu-quebec.webp"
   },
   {
     "kind": "work",
@@ -268,7 +292,8 @@
         "en": "I wrote my thesis on the place of AI in the workplace."
       }
     ],
-    "tags": ["Kotlin", "Python", "IoT"]
+    "tags": ["Kotlin", "Python", "IoT"],
+    "logo": "efficom.webp"
   },
   {
     "kind": "education",
@@ -341,6 +366,6 @@
       }
     ],
     "tags": [],
-    "monogram": "AC"
+    "logo": "lycee-albert-chatelet.webp"
   }
 ]

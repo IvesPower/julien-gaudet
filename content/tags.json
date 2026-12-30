@@ -3,6 +3,8 @@
     "family": "language",
     "short": "TS"
   },
+  "JavaScript": { "family": "language", "short": "JS" },
+  "HTML": { "family": "language", "short": "<>" },
   "CSS": {
     "family": "language",
     "short": "#"
@@ -35,6 +37,7 @@
     "family": "framework",
     "icon": "react"
   },
+  "AngularJS": { "family": "framework", "short": "A" },
   "ASP.NET MVC": {
     "family": "framework",
     "short": ".N"

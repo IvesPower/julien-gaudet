@@ -8,7 +8,9 @@
 }
 
 .group {
+  display: flex;
   flex: none;
+  flex-direction: column;
 }
 
 /* The rule between two groups. */
@@ -18,26 +20,26 @@
   border-left: 1px solid var(--color-line-hover);
 }
 
-/* Stays in sight while its logos scroll. A name longer than them is cut
+/* Stays in sight while its logos scroll. A long name takes two lines
    (max-width from phone-strip.tsx). */
 .label {
   position: sticky;
   left: 0;
+  align-self: flex-start;
   width: max-content;
-  overflow: hidden;
   margin: 0 0 6px;
   color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
+/* On one line across the groups, whatever the length of their names. */
 .logos {
   display: flex;
   gap: 10px;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
 }

@@ -89,6 +89,12 @@ Feature: Home page
     Then the section "A project, a question?" has a link "LinkedIn" to "https://www.linkedin.com/in/juliengaudet/"
     And the section "A project, a question?" has no link "Instagram"
 
+  Scenario: The contact links share a line on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr"
+    Then the links "LinkedIn" and "Sessionize" of the contact panel are on one line
+    And the contact links are at most 40 pixels below the text
+
   Scenario Outline: The home page at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr"

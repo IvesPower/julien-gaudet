@@ -121,7 +121,9 @@ Feature: Experience page
 
     Examples:
       | path                    | family             | tags                  |
-      | /fr/parcours            | Langages           | TypeScript, CSS       |
+      | /fr/parcours            | Langages           | TypeScript, JavaScript, HTML, CSS, C# |
+      | /fr/parcours            | Frameworks         | React, AngularJS |
+      | /fr/parcours            | Méthodes           | Scrum, TDD, BDD |
       | /fr/parcours            | Outils et domaines | GenAI                 |
       | /en/experience#ovh-2015 | Tools and fields   | DNS, Hosting, Support |
 
