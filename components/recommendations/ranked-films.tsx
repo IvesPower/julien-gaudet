@@ -1,5 +1,6 @@
+import { useTranslations } from "next-intl";
 import { ExternalLink } from "@/components/ui/external-link";
-import type { ResolvedRecapFilm } from "@/lib/recommendations";
+import type { ResolvedRecapFilm } from "@/lib/ranked-film";
 import { PosterFrame } from "./poster-frame";
 import { RatingStars } from "./rating-stars";
 import styles from "./ranked-films.module.css";
@@ -36,7 +37,7 @@ function PosterItem({
 }
 
 /** The top 3, side by side, the first one in the middle and larger. */
-export function Podium({ films }: { films: ResolvedRecapFilm[] }) {
+function Podium({ films }: { films: ResolvedRecapFilm[] }) {
   return (
     <ol className={styles.podium}>
       {films.map((film) => (
@@ -51,7 +52,7 @@ export function Podium({ films }: { films: ResolvedRecapFilm[] }) {
 }
 
 /** The next films, as smaller posters. */
-export function PosterRow({ films }: { films: ResolvedRecapFilm[] }) {
+function PosterRow({ films }: { films: ResolvedRecapFilm[] }) {
   return (
     <ol className={styles.posters} start={films[0]?.rank}>
       {films.map((film) => (
@@ -65,17 +66,39 @@ export function PosterRow({ films }: { films: ResolvedRecapFilm[] }) {
   );
 }
 
-/** The other films, as text. */
-export function FilmList({ films }: { films: ResolvedRecapFilm[] }) {
+/** Films on the podium, then shown as posters; the rest is folded. */
+const PODIUM = 3;
+const POSTERS = 10;
+
+/** A ranked list, a poster for each film: the first 10, then the rest folded. */
+export function RankedFilms({
+  films,
+  podium = false,
+}: {
+  films: ResolvedRecapFilm[];
+  /** True to put the top 3 on a podium. */
+  podium?: boolean;
+}) {
+  const t = useTranslations("RecommendationsPage");
+  const onPodium = podium ? films.slice(0, PODIUM) : [];
+  const shown = films.slice(onPodium.length, POSTERS);
+  const more = films.slice(POSTERS);
   return (
-    <ol className={styles.list} start={films[0]?.rank}>
-      {films.map((film) => (
-        <li key={film.rank} data-rank={film.rank}>
-          <ExternalLink href={film.url}>{film.title}</ExternalLink>{" "}
-          <span className={styles.year}>{film.year}</span>{" "}
-          {film.rating !== undefined && <RatingStars rating={film.rating} />}
-        </li>
-      ))}
-    </ol>
+    <>
+      {onPodium.length > 0 && <Podium films={onPodium} />}
+      {shown.length > 0 && <PosterRow films={shown} />}
+      {more.length > 0 && (
+        <details className={styles.more} data-enter="">
+          <summary>
+            {t("moreFilms", {
+              count: more.length,
+              from: POSTERS + 1,
+              to: films.length,
+            })}
+          </summary>
+          <PosterRow films={more} />
+        </details>
+      )}
+    </>
   );
 }

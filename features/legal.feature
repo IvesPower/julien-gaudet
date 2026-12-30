@@ -9,6 +9,8 @@ Feature: Legal notice
     And the page contains "Resend"
     And the page contains "<covers>"
     And the page contains "<analytics>"
+    And the page contains "This product uses the TMDB API but is not endorsed or certified by TMDB."
+    And the page has a link "TMDB" to "https://www.themoviedb.org"
     And the page has a link to "mailto:julien.gaudet.iv@gmail.com"
     And the page has no accessibility violations
 

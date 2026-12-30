@@ -126,8 +126,11 @@ Then(
   },
 );
 
-Then("the session shows no image", async ({ page }) => {
-  await expect(shownSession(page).locator("img")).toHaveCount(0);
+Then("the session shows no photo", async ({ page }) => {
+  // The logo of the event, in the band, is hidden from screen readers.
+  await expect(
+    shownSession(page).locator("img:not([aria-hidden='true'] img)"),
+  ).toHaveCount(0);
 });
 
 Then(

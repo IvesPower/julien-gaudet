@@ -145,4 +145,14 @@
     flex-basis: auto;
     padding: 20px;
   }
+
+  /* As tall as its content: nothing beside it to line up with. */
+  .panel {
+    gap: 28px;
+    min-height: 0;
+  }
+
+  .networks {
+    flex-flow: row wrap;
+  }
 }

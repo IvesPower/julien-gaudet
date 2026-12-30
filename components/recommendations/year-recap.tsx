@@ -6,13 +6,9 @@ import type {
   ResolvedRecapYear,
   ResolvedRecoItem,
 } from "@/lib/recommendations";
-import { FilmList, Podium, PosterRow } from "./ranked-films";
+import { RankedFilms } from "./ranked-films";
 import { RatingStars } from "./rating-stars";
 import styles from "./recap.module.css";
-
-/** Films of the top on the podium, then as posters; the rest is folded. */
-const PODIUM = 3;
-const POSTERS = 10;
 
 function FavoriteList({
   items,
@@ -36,8 +32,8 @@ function FavoriteList({
   );
 }
 
-/** The recap of a year: ranked films, catch-ups, then favorites by category. */
-export function YearRecap({
+/** The top of a year: ranked films, then its favorites by category. */
+export function YearTop({
   recap,
   locale,
 }: {
@@ -45,9 +41,7 @@ export function YearRecap({
   locale: AppLocale;
 }) {
   const t = useTranslations("RecommendationsPage");
-  const { topFilms, catchUps, filmFavorites, favorites } = recap;
-  const posters = topFilms?.slice(0, POSTERS) ?? [];
-  const more = topFilms?.slice(POSTERS) ?? [];
+  const { topFilms, filmFavorites, favorites } = recap;
   const lists = [
     ["film", topFilms ? [] : filmFavorites],
     ["book", favorites.book],
@@ -56,31 +50,11 @@ export function YearRecap({
   ] as const;
   return (
     <>
-      {posters.length > 0 && (
+      {topFilms && (
         <>
           <h3 className={styles.subheading}>{t("topFilms")}</h3>
-          <Podium films={posters.slice(0, PODIUM)} />
-          {posters.length > PODIUM && (
-            <PosterRow films={posters.slice(PODIUM)} />
-          )}
+          <RankedFilms films={topFilms} podium />
         </>
-      )}
-      {more.length > 0 && (
-        <details className={styles.more} data-enter="">
-          <summary>
-            {t("topFilmsMore", {
-              from: more[0]?.rank ?? 0,
-              to: more.at(-1)?.rank ?? 0,
-            })}
-          </summary>
-          <FilmList films={more} />
-        </details>
-      )}
-      {catchUps && catchUps.length > 0 && (
-        <div data-enter="">
-          <h3 className={styles.subheading}>{t("catchUps")}</h3>
-          <FilmList films={catchUps} />
-        </div>
       )}
       {lists.map(
         ([category, items]) =>

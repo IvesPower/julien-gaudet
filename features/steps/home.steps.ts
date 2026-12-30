@@ -1,3 +1,4 @@
+import { readdir, readFile } from "node:fs/promises";
 import { expect } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
@@ -128,6 +129,35 @@ Then("the current poster casts no drop shadow", async ({ page }) => {
   expect(layers.filter((layer) => !layer.includes("inset"))).toEqual([]);
 });
 
+Then(
+  "the links {string} and {string} of the contact panel are on one line",
+  async ({ page }, first: string, second: string) => {
+    const link = (name: string) =>
+      page.locator("#contact").getByRole("link", { name });
+    const [a, b] = [
+      await link(first).boundingBox(),
+      await link(second).boundingBox(),
+    ];
+    if (!a || !b) throw new Error("missing contact links");
+    expect(b.y).toBe(a.y);
+    expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+  },
+);
+
+Then(
+  "the contact links are at most {int} pixels below the text",
+  async ({ page }, gap: number) => {
+    const panel = page.locator("#contact");
+    const intro = await panel.locator("h2 + p").boundingBox();
+    const label = await panel
+      .locator("p:has(+ ul)")
+      .filter({ visible: true })
+      .boundingBox();
+    if (!intro || !label) throw new Error("missing contact text or links");
+    expect(label.y - (intro.y + intro.height)).toBeLessThanOrEqual(gap);
+  },
+);
+
 Then("the contact illustration is {word}", async ({ page }, state: string) => {
   const image = page.locator("#contact img");
   await (state === "visible"
@@ -183,6 +213,42 @@ When(
       // Let each scroll settle before the next press.
       // oxlint-disable-next-line no-await-in-loop -- see above.
       await page.waitForTimeout(400);
+    }
+  },
+);
+
+Then(
+  "the new picks are announced only the week they come out, with a link to {string}",
+  async ({ page }, href: string) => {
+    const folder = "content/recommandations";
+    const files = (await readdir(folder)).filter((f) => f.endsWith(".json"));
+    const latest = files.toSorted().at(-1) ?? "";
+    const { publishedOn }: { publishedOn: string } = JSON.parse(
+      await readFile(`${folder}/${latest}`, "utf8"),
+    );
+    const today = new Date().toLocaleDateString("en-CA", {
+      timeZone: "Europe/Paris",
+    });
+    const age = (Date.parse(today) - Date.parse(publishedOn)) / 86_400_000;
+    const banner = page.getByRole("link", { name: /^(Nouveau|New) / });
+    if (age >= 0 && age < 7) {
+      await expect(banner).toBeVisible();
+      await expect(banner).toHaveAttribute(
+        "href",
+        `${href}#${latest.replace(".json", "")}`,
+      );
+      // Between the header bar, which ends at 68px, and the first words.
+      const box = await banner.boundingBox();
+      const name = await page
+        .getByRole("main")
+        .getByText("Julien Gaudet", { exact: true })
+        .first()
+        .boundingBox();
+      if (!box || !name) throw new Error("The first screen is not laid out.");
+      expect(box.y).toBeGreaterThanOrEqual(68);
+      expect(box.y + box.height).toBeLessThanOrEqual(name.y - 8);
+    } else {
+      await expect(banner).toHaveCount(0);
     }
   },
 );

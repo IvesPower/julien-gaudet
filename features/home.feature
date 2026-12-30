@@ -16,6 +16,19 @@ Feature: Home page
       | /fr  | Créatif, obstiné, curieux.   | Développeur front chez AXA France. | Parcours   | /fr/parcours   | Conférences | /fr/conferences | /fr/podcast | Julien en pâte à modeler, en train de coder sur son Mac à son bureau |
       | /en  | Creative, stubborn, curious. | Front-end developer at AXA France. | Experience | /en/experience | Talks       | /en/talks       | /en/podcast | Clay Julien coding on his Mac at his desk                          |
 
+  Scenario Outline: New picks are announced for a week on <path> at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "<path>"
+    Then the new picks are announced only the week they come out, with a link to "<href>"
+
+    Examples:
+      | path | width | href                |
+      | /fr  | 320   | /fr/recommandations |
+      | /fr  | 390   | /fr/recommandations |
+      | /fr  | 1024  | /fr/recommandations |
+      | /fr  | 1440  | /fr/recommandations |
+      | /en  | 390   | /en/recommendations |
+      | /en  | 1440  | /en/recommendations |
 
   Scenario: The arrow leads to the posters
     When I open "/fr"
@@ -88,6 +101,12 @@ Feature: Home page
     When I open "/en"
     Then the section "A project, a question?" has a link "LinkedIn" to "https://www.linkedin.com/in/juliengaudet/"
     And the section "A project, a question?" has no link "Instagram"
+
+  Scenario: The contact links share a line on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr"
+    Then the links "LinkedIn" and "Sessionize" of the contact panel are on one line
+    And the contact links are at most 40 pixels below the text
 
   Scenario Outline: The home page at <width> pixels
     Given the viewport is <width> pixels wide

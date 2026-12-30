@@ -28,6 +28,10 @@
     "explore": "Explore",
     "scrollDown": "Scroll to the next section",
     "upcoming": "Upcoming",
+    "newPicks": {
+      "tag": "New",
+      "text": "My monthly picks"
+    },
     "avatarDeskAlt": "Clay Julien coding on his Mac at his desk",
     "startHeading": "Where to start?",
     "startIntro": "Click a poster to learn more, or drag to browse.",
@@ -227,7 +231,7 @@
   },
   "LegalPage": {
     "title": "Legal notice",
-    "updated": "Last updated: November 2026"
+    "updated": "Last updated: December 2026"
   },
   "RecommendationsPage": {
     "title": "Recommendations",
@@ -239,13 +243,20 @@
       "babelio": "Books and comics",
       "appleMusic": "Playlists"
     },
+    "tabs": {
+      "label": "My lists",
+      "months": "My monthly picks",
+      "tops": "My tops",
+      "catchUps": "My catch-ups"
+    },
     "monthsTitle": "My picks",
     "monthWheel": {
       "label": "Month",
       "newer": "Next month",
       "older": "Previous month"
     },
-    "yearsTitle": "My recap",
+    "topsTitle": "My top",
+    "catchUpsTitle": "My catch-ups",
     "yearWheel": {
       "label": "Year",
       "newer": "Next year",
@@ -267,10 +278,10 @@
     "playlistTag": "Playlist",
     "playlist": "The {month} playlist",
     "listen": "Listen on Apple Music",
-    "recap": "{year} recap",
+    "top": "{year} top",
     "topFilms": "Top films of the year",
-    "topFilmsMore": "Films {from} to {to}",
-    "catchUps": "Catch-ups",
+    "moreFilms": "{count, plural, one {Film {to}} other {Films {from} to {to}}}",
+    "catchUps": "{year} catch-ups",
     "yearFavorites": {
       "film": "Favorite films",
       "book": "Favorite books",

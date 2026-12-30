@@ -32,3 +32,10 @@
 .body p:has(+ h2) {
   margin-bottom: 28px;
 }
+
+/* The TMDB logo, required next to its notice. */
+.body img {
+  display: block;
+  height: 16px;
+  margin: 12px 0;
+}

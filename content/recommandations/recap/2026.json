@@ -10,6 +10,14 @@
         "file": "recommandations/recap/2026/digger.webp",
         "width": 405,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1248832,
+        "title": "Digger",
+        "poster": {
+          "fr": "/zjF6xIjcJbxQUwjOreTYW6pwRuF.jpg",
+          "en": "/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg"
+        }
       }
     },
     {
@@ -22,6 +30,14 @@
         "file": "recommandations/recap/2026/the-odyssey.webp",
         "width": 406,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1368337,
+        "title": "L'Odyssée",
+        "poster": {
+          "fr": "/e0WY2Y5ED4KvAY1QXdroyMDHVwu.jpg",
+          "en": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        }
       }
     },
     {
@@ -34,6 +50,14 @@
         "file": "recommandations/recap/2026/i-swear.webp",
         "width": 400,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1317149,
+        "title": "Plus fort que moi",
+        "poster": {
+          "fr": "/tHu3sZLLDuNOFo9UjFGl1ejnUJM.jpg",
+          "en": "/vUwyhNWBKkSwK8ELvEeBRwV724h.jpg"
+        }
       }
     },
     {
@@ -46,6 +70,14 @@
         "file": "recommandations/recap/2026/in-waves.webp",
         "width": 441,
         "height": 600
+      },
+      "tmdb": {
+        "id": 947502,
+        "title": "In Waves",
+        "poster": {
+          "fr": "/3Tv7InnAULXTS76B7apoZ5oYJXD.jpg",
+          "en": "/MdVv2ZgNk6f9g6oU4o2wpZvROV.jpg"
+        }
       }
     },
     {
@@ -58,6 +90,14 @@
         "file": "recommandations/recap/2026/28-years-later-the-bone-temple.webp",
         "width": 400,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1272837,
+        "title": "28 Ans plus tard : Le Temple des morts",
+        "poster": {
+          "fr": "/1SQVgXrkBVbwUWugj3ZZ6T26So2.jpg",
+          "en": "/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg"
+        }
       }
     },
     {
@@ -70,6 +110,14 @@
         "file": "recommandations/recap/2026/marty-supreme.webp",
         "width": 382,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1317288,
+        "title": "Marty Supreme",
+        "poster": {
+          "fr": "/hjrvtc7UCrnsypfnLJuxx9ODKCi.jpg",
+          "en": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        }
       }
     },
     {
@@ -82,6 +130,14 @@
         "file": "recommandations/recap/2026/just-an-illusion.webp",
         "width": 440,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1404684,
+        "title": "Juste une illusion",
+        "poster": {
+          "fr": "/dx2TBCvWuTNsCMkVGMpoymlih2x.jpg",
+          "en": "/zkQdcvpjZwUzIfHWJkbPi6wrwY3.jpg"
+        }
       }
     },
     {
@@ -94,6 +150,14 @@
         "file": "recommandations/recap/2026/the-american-dream.webp",
         "width": 443,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1365378,
+        "title": "Le rêve américain",
+        "poster": {
+          "fr": "/bURZdEMPoaxOCPstwfZ2gYfhqGx.jpg",
+          "en": "/hQagR2IJiVN2FBFWmuz7XOQdVOF.jpg"
+        }
       }
     },
     {
@@ -106,6 +170,14 @@
         "file": "recommandations/recap/2026/the-drama.webp",
         "width": 384,
         "height": 600
+      },
+      "tmdb": {
+        "id": 1325734,
+        "title": "The Drama",
+        "poster": {
+          "fr": "/37r0FZuv9OAQgMApDoJ8gvd5LWs.jpg",
+          "en": "/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg"
+        }
       }
     },
     {
@@ -118,6 +190,14 @@
         "file": "recommandations/recap/2026/project-hail-mary.webp",
         "width": 405,
         "height": 600
+      },
+      "tmdb": {
+        "id": 687163,
+        "title": "Projet Dernière Chance",
+        "poster": {
+          "fr": "/wzyy8ZrsuHfAt4iz4iH3rT0tdoT.jpg",
+          "en": "/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg"
+        }
       }
     },
     {
@@ -125,378 +205,807 @@
       "title": "The Rays and Shadows",
       "year": 2026,
       "url": "https://boxd.it/OiWm",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1318335,
+        "title": "Les rayons et les ombres",
+        "poster": {
+          "fr": "/TPo1gsNCswrgyxrqdGN44OmPuH.jpg",
+          "en": "/cSWYnBFJroVGtf6QeDLAeqhojiS.jpg"
+        }
+      }
     },
     {
       "rank": 12,
       "title": "Obsession",
       "year": 2025,
       "url": "https://boxd.it/PNqo",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1339713,
+        "title": "Obsession",
+        "poster": {
+          "fr": "/mDCR1frpUvGfIKksuM440VLb7X9.jpg",
+          "en": "/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        }
+      }
     },
     {
       "rank": 13,
       "title": "Ray Gunn",
       "year": 2026,
       "url": "https://boxd.it/zs0M",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 940009,
+        "title": "Ray Gunn",
+        "poster": {
+          "fr": "/6nk2JzxSHj8AsecBcL9wfQHObsX.jpg",
+          "en": "/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg"
+        }
+      }
     },
     {
       "rank": 14,
       "title": "Toy Story 5",
       "year": 2026,
       "url": "https://boxd.it/F06E",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1084244,
+        "title": "Toy Story 5",
+        "poster": {
+          "fr": "/zuqFWxKEwSCBuEihtRWbC9tri7R.jpg",
+          "en": "/sfQtVlIHljToOwYjhe21KPGzZWK.jpg"
+        }
+      }
     },
     {
       "rank": 15,
       "title": "Send Help",
       "year": 2026,
       "url": "https://boxd.it/JuhA",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1198994,
+        "title": "Send Help",
+        "poster": {
+          "fr": "/bMAn4qERdEfxotddEHWfMmkfjRv.jpg",
+          "en": "/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg"
+        }
+      }
     },
     {
       "rank": 16,
       "title": "Hamnet",
       "year": 2025,
       "url": "https://boxd.it/woVy",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 858024,
+        "title": "Hamnet",
+        "poster": {
+          "fr": "/slwXcH3iTRUe9ywOa4teTSzAGeB.jpg",
+          "en": "/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        }
+      }
     },
     {
       "rank": 17,
       "title": "Rental Family",
       "year": 2025,
       "url": "https://boxd.it/JQOw",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1208348,
+        "title": "Rental Family",
+        "poster": {
+          "fr": "/7y4MMgdikoGMvQX8oEJNKMASUWr.jpg",
+          "en": "/A5lswNlytTUrnMWsuD0NFfhZlf3.jpg"
+        }
+      }
     },
     {
       "rank": 18,
       "title": "Club Kid",
       "year": 2026,
       "url": "https://boxd.it/Z6lK",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1585239,
+        "title": "Club Kid",
+        "poster": {
+          "fr": "/lfznSwfaXWLxW5TR09IoNV9OwhM.jpg",
+          "en": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg"
+        }
+      }
     },
     {
       "rank": 19,
       "title": "De Gaulle: Résistance",
       "year": 2026,
       "url": "https://boxd.it/I688",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 1165366,
+        "title": "La Bataille de Gaulle : L’Âge de fer",
+        "poster": {
+          "fr": "/nwgEAaNjsnzTa1QFDE8kDS5VsDr.jpg",
+          "en": "/ylXQDz9eAQuC785UQaz5wum2GSe.jpg"
+        }
+      }
     },
     {
       "rank": 20,
       "title": "Good Luck, Have Fun, Don't Die",
       "year": 2025,
       "url": "https://boxd.it/Glua",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1119449,
+        "title": "Good Luck, Have Fun, Don't Die",
+        "poster": {
+          "fr": "/9mP2PVMau6tSQTLHqKI2A5L0VPB.jpg",
+          "en": "/rWcfOdY7TU6lTdazWj0ebDZnAfO.jpg"
+        }
+      }
     },
     {
       "rank": 21,
       "title": "No Other Choice",
       "year": 2025,
       "url": "https://boxd.it/nKiA",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 639988,
+        "title": "Aucun autre choix",
+        "poster": {
+          "fr": "/qLaTBpiG8morQgU7kHLcrCKDZkA.jpg",
+          "en": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg"
+        }
+      }
     },
     {
       "rank": 22,
       "title": "Spider-Man: Brand New Day",
       "year": 2026,
       "url": "https://boxd.it/ACJE",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 969681,
+        "title": "Spider-Man : Brand New Day",
+        "poster": {
+          "fr": "/6OEtkkzoyusZDm2uMJojlWZSLR9.jpg",
+          "en": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+        }
+      }
     },
     {
       "rank": 23,
       "title": "Resident Evil",
       "year": 2026,
       "url": "https://boxd.it/SEXE",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1423191,
+        "title": "Resident Evil",
+        "poster": {
+          "fr": "/pICoWjcKSet6sA3yzxOkP8ChwYI.jpg",
+          "en": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg"
+        }
+      }
     },
     {
       "rank": 24,
       "title": "Another Day",
       "year": 2026,
       "url": "https://boxd.it/W4Lq",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1507877,
+        "title": "Garance",
+        "poster": {
+          "fr": "/lPbCVN8Zlb95Bdney1hqGfgEbDV.jpg",
+          "en": "/xU8iyvhGQQIU9geuFxPbyNquhdX.jpg"
+        }
+      }
     },
     {
       "rank": 25,
       "title": "Violette",
       "year": 2026,
       "url": "https://boxd.it/SD5m",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1421967,
+        "title": "Changer l'Eau des Fleurs",
+        "poster": {
+          "fr": "/nXCS8xCMx4VRIZV1LAqHqWDdu7E.jpg",
+          "en": "/nZA3tHRA40ZeV33g7JuqaqW04Vm.jpg"
+        }
+      }
     },
     {
       "rank": 26,
       "title": "Clayface",
       "year": 2026,
       "url": "https://boxd.it/RTVm",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1400940,
+        "title": "Clayface",
+        "poster": {
+          "fr": "/87MCmGEJHWg8cc1Ha0rUeEybBWG.jpg",
+          "en": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
+        }
+      }
     },
     {
       "rank": 27,
       "title": "Guru",
       "year": 2025,
       "url": "https://boxd.it/M2jE",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1259983,
+        "title": "Gourou",
+        "poster": {
+          "fr": "/ufdcPu8CdcsC0c73pATNjYXEmMR.jpg",
+          "en": "/oy9SBxmzL6pG5Lckh9o2Wa1IWBr.jpg"
+        }
+      }
     },
     {
       "rank": 28,
       "title": "A Place for Her",
       "year": 2025,
       "url": "https://boxd.it/OjEe",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1318417,
+        "title": "La Maison des Femmes",
+        "poster": {
+          "fr": "/3blpQb6lMwX3VW4enxNpkX9po1c.jpg",
+          "en": "/1CUXmCLU9DkZHH8w4w43ZvOdVTd.jpg"
+        }
+      }
     },
     {
       "rank": 29,
       "title": "Primetime",
       "year": 2026,
       "url": "https://boxd.it/QX5s",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1375441,
+        "title": "Primetime",
+        "poster": {
+          "fr": "/8W69bkus937B2OzJapRmw2uY42s.jpg",
+          "en": "/lmrulvLbmaejTix1YaMxo1oGhH1.jpg"
+        }
+      }
     },
     {
       "rank": 30,
       "title": "Is This Thing On?",
       "year": 2025,
       "url": "https://boxd.it/H73Q",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1140498,
+        "title": "Is This Thing On?",
+        "poster": {
+          "fr": "/7BTJB1HZXzOmBR20D3Vh0TFnu3R.jpg",
+          "en": "/YD6QzcokTMe3EViM0hLbNCxf4y.jpg"
+        }
+      }
     },
     {
       "rank": 31,
       "title": "Evil Dead Burn",
       "year": 2026,
       "url": "https://boxd.it/K1R2",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1212763,
+        "title": "Evil Dead Burn",
+        "poster": {
+          "fr": "/2gusfeWILgIfRWQTA9nbXAEyQ0S.jpg",
+          "en": "/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg"
+        }
+      }
     },
     {
       "rank": 32,
       "title": "Stranger Things 5: The Finale",
       "year": 2025,
       "url": "https://boxd.it/YqXW",
-      "rating": 3.5
+      "rating": 3.5,
+      "cover": {
+        "file": "recommandations/recap/2026/stranger-things-5-the-finale.webp",
+        "width": 400,
+        "height": 600
+      }
     },
     {
       "rank": 33,
       "title": "One Night Only",
       "year": 2026,
       "url": "https://boxd.it/T2gO",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1433367,
+        "title": "Juste pour une Nuit",
+        "poster": {
+          "fr": "/9ix7kr4DTKSmnBmvugvkRQJb1KO.jpg",
+          "en": "/f1v8IcYcQggeq1N0unoMJMrzTd9.jpg"
+        }
+      }
     },
     {
       "rank": 34,
       "title": "Wildwood",
       "year": 2026,
       "url": "https://boxd.it/tLD2",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 791523,
+        "title": "Wildwood : La prophétie de la forêt",
+        "poster": {
+          "fr": "/ygksy1vwcudJLscSD0tk6cLJiIQ.jpg",
+          "en": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg"
+        }
+      }
     },
     {
       "rank": 35,
       "title": "The Super Mario Galaxy Movie",
       "year": 2026,
       "url": "https://boxd.it/KzPa",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1226863,
+        "title": "Super Mario Galaxy, le film",
+        "poster": {
+          "fr": "/aSQktALDmbunDbwkuZbZFMEWVFr.jpg",
+          "en": "/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg"
+        }
+      }
     },
     {
       "rank": 36,
       "title": "They Will Kill You",
       "year": 2026,
       "url": "https://boxd.it/Nk5i",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1292695,
+        "title": "They Will Kill You",
+        "poster": {
+          "fr": "/gyc0CMzFS91ZtXyhPcw7mE60v6Y.jpg",
+          "en": "/6oI4oQKTWMVUlr8Ivqydp28Ruu6.jpg"
+        }
+      }
     },
     {
       "rank": 37,
       "title": "De Gaulle: Liberté",
       "year": 2026,
       "url": "https://boxd.it/I68i",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1165369,
+        "title": "La Bataille de Gaulle : J'écris ton nom",
+        "poster": {
+          "fr": "/9qc5CzjnxGpjpuwVlIziVr7ODcL.jpg",
+          "en": "/297x0HIqSCp19pN9wlduK9PONRv.jpg"
+        }
+      }
     },
     {
       "rank": 38,
       "title": "Backrooms",
       "year": 2026,
       "url": "https://boxd.it/EY6W",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1083381,
+        "title": "Backrooms",
+        "poster": {
+          "fr": "/thQQ3BBBhGDtWm3UTtabhyDJd8U.jpg",
+          "en": "/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        }
+      }
     },
     {
       "rank": 39,
       "title": "The Whisper Man",
       "year": 2026,
       "url": "https://boxd.it/wv6M",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 860508,
+        "title": "The Whisper Man",
+        "poster": {
+          "fr": "/pSsX2LnGzyfHR9RioDEiLrPy5wa.jpg",
+          "en": "/6UqflU8Qqkz7Dq4swJPqs0ZJjY4.jpg"
+        }
+      }
     },
     {
       "rank": 40,
       "title": "Hope",
       "year": 2026,
       "url": "https://boxd.it/E3vU",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1058424,
+        "title": "Hope",
+        "poster": {
+          "fr": "/tGdFDoA9qyt0t6Qr9MFnOl8Z2Jz.jpg",
+          "en": "/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg"
+        }
+      }
     },
     {
       "rank": 41,
       "title": "Whalefall",
       "year": 2026,
       "url": "https://boxd.it/LPec",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1255833,
+        "title": "Englouti",
+        "poster": {
+          "fr": "/oHTsnadFChkOPfp86qneV4ZpcEM.jpg",
+          "en": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg"
+        }
+      }
     },
     {
       "rank": 42,
       "title": "The End of Oak Street",
       "year": 2026,
       "url": "https://boxd.it/FF9a",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1101383,
+        "title": "La Fin d'Oak Street",
+        "poster": {
+          "fr": "/sLFjeadRka39hPaLhia8OjGANlc.jpg",
+          "en": "/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg"
+        }
+      }
     },
     {
       "rank": 43,
       "title": "The Invite",
       "year": 2026,
       "url": "https://boxd.it/zRNY",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 950028,
+        "title": "L'Invitation",
+        "poster": {
+          "fr": "/uihwBgT2XEThMGykwZGghMsTgVm.jpg",
+          "en": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg"
+        }
+      }
     },
     {
       "rank": 44,
       "title": "Street Fighter",
       "year": 2026,
       "url": "https://boxd.it/HEgI",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1153576,
+        "title": "Street Fighter",
+        "poster": {
+          "fr": "/k53HHxQ4rQG0dME6nsofii3QNS7.jpg",
+          "en": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg"
+        }
+      }
     },
     {
       "rank": 45,
       "title": "Call My Agent! The Movie",
       "year": 2026,
       "url": "https://boxd.it/QBgo",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1365884,
+        "title": "Dix pour cent, le film",
+        "poster": {
+          "fr": "/lJUmTDi1ssxcxkHrzVBlwhaB0v8.jpg",
+          "en": "/bzzybUph7A2nrzKvXsGWXZlNquP.jpg"
+        }
+      }
     },
     {
       "rank": 46,
       "title": "The Social Reckoning",
       "year": 2026,
       "url": "https://boxd.it/MRPQ",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1281331,
+        "title": "The Social Reckoning",
+        "poster": {
+          "fr": "/tT7zUMxr0guYP3GnKsFjINjLkiE.jpg",
+          "en": "/vWbEuI3LuFOGYZIxESLAmwFwtvr.jpg"
+        }
+      }
     },
     {
       "rank": 47,
       "title": "Disclosure Day",
       "year": 2026,
       "url": "https://boxd.it/MDJY",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1275779,
+        "title": "Disclosure Day",
+        "poster": {
+          "fr": "/8GRMeKaDFnuzXBzqGiDMzCFDnwQ.jpg",
+          "en": "/AnJ8IQJI23hNpYXVNaythu061Ru.jpg"
+        }
+      }
     },
     {
       "rank": 48,
       "title": "Wild Horse Nine",
       "year": 2026,
       "url": "https://boxd.it/xG0M",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 891621,
+        "title": "Wild Horse Nine",
+        "poster": {
+          "fr": "/hnBtud9vLr9arsUW8nxrzIz2uA4.jpg",
+          "en": "/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg"
+        }
+      }
     },
     {
       "rank": 49,
       "title": "Avengers: Doomsday",
       "year": 2026,
       "url": "https://boxd.it/BVqy",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1003596,
+        "title": "Avengers : Doomsday",
+        "poster": {
+          "fr": "/xKkL4f32x48xDD9Js7OAeHaAp4S.jpg",
+          "en": "/hMotqODyfCeyKCgZSrjAskZ10zt.jpg"
+        }
+      }
     },
     {
       "rank": 50,
       "title": "The Last House",
       "year": 2026,
       "url": "https://boxd.it/MZEw",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1284041,
+        "title": "Le Dernier Refuge",
+        "poster": {
+          "fr": "/loDdQQZm3mPG9FFQpD2bdC0I2wy.jpg",
+          "en": "/4EP1qTvFc4qoVNLKeXJn452XoqD.jpg"
+        }
+      }
     },
     {
       "rank": 51,
       "title": "The Wizard of the Kremlin",
       "year": 2025,
       "url": "https://boxd.it/NhhA",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1291659,
+        "title": "Le Mage du Kremlin",
+        "poster": {
+          "fr": "/efxlwMqMiZzDF2DABswC5VWptRC.jpg",
+          "en": "/85EYON4oXVYTPdMuW5q5ELQLU88.jpg"
+        }
+      }
     },
     {
       "rank": 52,
       "title": "Michael",
       "year": 2026,
       "url": "https://boxd.it/zi5M",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 936075,
+        "title": "Michael",
+        "poster": {
+          "fr": "/2sDgNilJGVFpl1x4DMzYHjk0L0f.jpg",
+          "en": "/dueFqKLvjftnELZaGYwY7xinfaI.jpg"
+        }
+      }
     },
     {
       "rank": 53,
       "title": "Heart of the Beast",
       "year": 2026,
       "url": "https://boxd.it/M95u",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1263337,
+        "title": "Heart of the Beast",
+        "poster": {
+          "fr": "/4t1ASmI2IQEAoO8hirEGQ6nMEib.jpg",
+          "en": "/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg"
+        }
+      }
     },
     {
       "rank": 54,
       "title": "Scary Movie",
       "year": 2026,
       "url": "https://boxd.it/MxEo",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1273221,
+        "title": "Scary Movie",
+        "poster": {
+          "fr": "/gIComZ1TfZdWmuD4L4mJ8sEv0km.jpg",
+          "en": "/znHT8peERZRWG1ME3r0Db0EV8k8.jpg"
+        }
+      }
     },
     {
       "rank": 55,
       "title": "The Mandalorian and Grogu",
       "year": 2026,
       "url": "https://boxd.it/KCpk",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1228710,
+        "title": "The Mandalorian and Grogu",
+        "poster": {
+          "fr": "/dSGk2j6cBKHKdofvsILHaRQscum.jpg",
+          "en": "/uwMKWjcNID0D9jjplsjkQS2OrB4.jpg"
+        }
+      }
     },
     {
       "rank": 56,
       "title": "Colony",
       "year": 2026,
       "url": "https://boxd.it/QXtO",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1375646,
+        "title": "Colony",
+        "poster": {
+          "fr": "/xtZ10oWsZxmaOUNrTa4dmdBYMCa.jpg",
+          "en": "/enz3WLx5QU1FUyhXZld04QWIc6N.jpg"
+        }
+      }
     },
     {
       "rank": 57,
       "title": "Paper Tiger",
       "year": 2026,
       "url": "https://boxd.it/RaaU",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1381273,
+        "title": "Paper Tiger",
+        "poster": {
+          "fr": "/iceyq180BysRLlB8s1rf8r5wqin.jpg",
+          "en": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg"
+        }
+      }
     },
     {
       "rank": 58,
       "title": "The Devil Wears Prada 2",
       "year": 2026,
       "url": "https://boxd.it/Oags",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1314481,
+        "title": "Le Diable s'habille en Prada 2",
+        "poster": {
+          "fr": "/pD5fSVgDW2L5993eAlDd2GFXwIp.jpg",
+          "en": "/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg"
+        }
+      }
     },
     {
       "rank": 59,
       "title": "The Dog Stars",
       "year": 2026,
       "url": "https://boxd.it/RfZI",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1384216,
+        "title": "The Dog Stars",
+        "poster": {
+          "fr": "/w7c49Qgp3TAUC4hlo0mtgRpLOGG.jpg",
+          "en": "/5O616X9vmRzQdB68PHzBewPittd.jpg"
+        }
+      }
     },
     {
       "rank": 60,
       "title": "Forsaken",
       "year": 2026,
       "url": "https://boxd.it/11lqO",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1645368,
+        "title": "L'abandon",
+        "poster": {
+          "fr": "/kfUKP5IgzgLQyQD1MDt99yq9Af0.jpg",
+          "en": "/kfUKP5IgzgLQyQD1MDt99yq9Af0.jpg"
+        }
+      }
     },
     {
       "rank": 61,
       "title": "Apex",
       "year": 2026,
       "url": "https://boxd.it/OjMW",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1318447,
+        "title": "Apex",
+        "poster": {
+          "fr": "/55lEECwWtRWltEa6u3TbiljaoOd.jpg",
+          "en": "/eTp7gSPkSF3Aw79mNx1NkBP1PZT.jpg"
+        }
+      }
     },
     {
       "rank": 62,
       "title": "The Bride!",
       "year": 2026,
       "url": "https://boxd.it/HSw6",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1159831,
+        "title": "The Bride!",
+        "poster": {
+          "fr": "/6TQDTJtHxkz1Ln7oJsw60hPWEw4.jpg",
+          "en": "/lV8YHwGkYZsm6EfIqnhaSz2avKt.jpg"
+        }
+      }
     },
     {
       "rank": 63,
       "title": "Scream 7",
       "year": 2026,
       "url": "https://boxd.it/HRvQ",
-      "rating": 1.5
+      "rating": 1.5,
+      "tmdb": {
+        "id": 1159559,
+        "title": "Scream 7",
+        "poster": {
+          "fr": "/j6Y7vqULt8tRlXVFXHK5aj3nCo4.jpg",
+          "en": "/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg"
+        }
+      }
     },
     {
       "rank": 64,
       "title": "Return to Silent Hill",
       "year": 2026,
       "url": "https://boxd.it/po3C",
-      "rating": 1
+      "rating": 1,
+      "tmdb": {
+        "id": 680493,
+        "title": "Retour à Silent Hill",
+        "poster": {
+          "fr": "/A0eYqBMVdcM6RLpDpLZuKMLpdKS.jpg",
+          "en": "/4xf7KoifUAjMbhSRcjuZv4Eu0FQ.jpg"
+        }
+      }
     }
   ],
   "catchUps": [
@@ -505,126 +1014,270 @@
       "title": "Grave of the Fireflies",
       "year": 1988,
       "url": "https://boxd.it/1RUM",
-      "rating": 4.5
+      "rating": 4.5,
+      "tmdb": {
+        "id": 12477,
+        "title": "Le Tombeau des Lucioles",
+        "poster": {
+          "fr": "/o9yJxxHEkeJQRIbBex4q7zy3LzZ.jpg",
+          "en": "/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg"
+        }
+      }
     },
     {
       "rank": 2,
       "title": "Risky Business",
       "year": 1983,
       "url": "https://boxd.it/1YUE",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 9346,
+        "title": "Risky Business",
+        "poster": {
+          "fr": "/8nszWNPYWcoa4GCn8cvBRzZ5xCz.jpg",
+          "en": "/82KOHShH9raGhkcAN3TztVjqjj3.jpg"
+        }
+      }
     },
     {
       "rank": 3,
       "title": "Nosferatu",
       "year": 2024,
       "url": "https://boxd.it/f5eG",
-      "rating": 4
+      "rating": 4,
+      "tmdb": {
+        "id": 426063,
+        "title": "Nosferatu",
+        "poster": {
+          "fr": "/A8UIMJTwSaflmWmUlfPOFdenSBT.jpg",
+          "en": "/d0B8xDdqBZlzlPEzES8lu5LlNQn.jpg"
+        }
+      }
     },
     {
       "rank": 4,
       "title": "Four Weddings and a Funeral",
       "year": 1994,
       "url": "https://boxd.it/29KA",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 712,
+        "title": "Quatre Mariages et un enterrement",
+        "poster": {
+          "fr": "/gTZzgwQtfW8io29C2kXA2fAUhPO.jpg",
+          "en": "/qa72G2VS0bpxms6yo0tI9vsHm2e.jpg"
+        }
+      }
     },
     {
       "rank": 5,
       "title": "GoodFellas",
       "year": 1990,
       "url": "https://boxd.it/29FA",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 769,
+        "title": "Les Affranchis",
+        "poster": {
+          "fr": "/v4c6WMVqUlSJHMyjHNj72iTFGhm.jpg",
+          "en": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg"
+        }
+      }
     },
     {
       "rank": 6,
       "title": "Midsommar",
       "year": 2019,
       "url": "https://boxd.it/jhxe",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 530385,
+        "title": "Midsommar",
+        "poster": {
+          "fr": "/17pvY55Zr60niVovNvgt72mwvES.jpg",
+          "en": "/7LEI8ulZzO5gy9Ww2NVCrKmHeDZ.jpg"
+        }
+      }
     },
     {
       "rank": 7,
       "title": "The Marching Band",
       "year": 2024,
       "url": "https://boxd.it/BPIQ",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1000866,
+        "title": "En fanfare",
+        "poster": {
+          "fr": "/knB9YhFbWjAjHwD3a3W9fhfoOuW.jpg",
+          "en": "/6lATJ42bWGAIQ0cG2dzSZD8bNcL.jpg"
+        }
+      }
     },
     {
       "rank": 8,
       "title": "Insomnia",
       "year": 2002,
       "url": "https://boxd.it/2aB0",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 320,
+        "title": "Insomnia",
+        "poster": {
+          "fr": "/eJ49J6QXrTJryC61p43NTAULms.jpg",
+          "en": "/riVXh3EimGO0y5dgQxEWPRy5Itg.jpg"
+        }
+      }
     },
     {
       "rank": 9,
       "title": "Gangs of New York",
       "year": 2002,
       "url": "https://boxd.it/25FG",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 3131,
+        "title": "Gangs of New York",
+        "poster": {
+          "fr": "/UYbOQyJkfHWejmIq0k10hPb7w8.jpg",
+          "en": "/lemqKtcCuAano5aqrzxYiKC8kkn.jpg"
+        }
+      }
     },
     {
       "rank": 10,
       "title": "Night Call",
       "year": 2024,
       "url": "https://boxd.it/BQBw",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1001274,
+        "title": "La Nuit se traîne",
+        "poster": {
+          "fr": "/jzZJXEa8KX5hsjCCpRaWc69e9gz.jpg",
+          "en": "/gqaVHrYd7stU2NoGpQnLhDrH4jw.jpg"
+        }
+      }
     },
     {
       "rank": 11,
       "title": "C'est la vie!",
       "year": 2017,
       "url": "https://boxd.it/fk34",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 432068,
+        "title": "Le Sens de la fête",
+        "poster": {
+          "fr": "/6XVnhuZIZHWytsiu0GBK9nfzX9F.jpg",
+          "en": "/e9hIxAKPdXo9Fgwca6vT4USOXK6.jpg"
+        }
+      }
     },
     {
       "rank": 12,
       "title": "Ghost in the Shell",
       "year": 1995,
       "url": "https://boxd.it/1YYc",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 9323,
+        "title": "Ghost in the Shell",
+        "poster": {
+          "fr": "/692vdwjxZpk3ibwDqOGxZLRYgvy.jpg",
+          "en": "/9gC88zYUBARRSThcG93MvW14sqx.jpg"
+        }
+      }
     },
     {
       "rank": 13,
       "title": "Holy Cow",
       "year": 2024,
       "url": "https://boxd.it/EPbI",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1079310,
+        "title": "Vingt Dieux",
+        "poster": {
+          "fr": "/zdoLIMMgcbqBtgPIWe7Ep8KcsiH.jpg",
+          "en": "/A3C3TbcB5hIm4aPPU3eZJrMxBYc.jpg"
+        }
+      }
     },
     {
       "rank": 14,
       "title": "My Neighbor Totoro",
       "year": 1988,
       "url": "https://boxd.it/20eA",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 8392,
+        "title": "Mon voisin Totoro",
+        "poster": {
+          "fr": "/eEpy8IiR8N0S6mgkdAjDCMlMYQO.jpg",
+          "en": "/rtGDOeG9LzoerkDGZF9dnVeLppL.jpg"
+        }
+      }
     },
     {
       "rank": 15,
       "title": "Snowpiercer",
       "year": 2013,
       "url": "https://boxd.it/3Icg",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 110415,
+        "title": "Snowpiercer : Le Transperceneige",
+        "poster": {
+          "fr": "/37l8IHqdHCL3EWjT2UEHb4BoxGZ.jpg",
+          "en": "/kw6YQudA0TMcNmGUGy5XIw7zbnV.jpg"
+        }
+      }
     },
     {
       "rank": 16,
       "title": "Mean Girls",
       "year": 2004,
       "url": "https://boxd.it/1VNg",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 10625,
+        "title": "Lolita malgré moi",
+        "poster": {
+          "fr": "/1Ju45uncn6jUUoDxwr4flUNgdYG.jpg",
+          "en": "/2ZkuQXvVhh45uSvkBej4S7Ix1NJ.jpg"
+        }
+      }
     },
     {
       "rank": 17,
       "title": "Save the Last Dance",
       "year": 2001,
       "url": "https://boxd.it/1XK4",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 9816,
+        "title": "Save the Last Dance",
+        "poster": {
+          "fr": "/hADPe5ZlV0CjSv4AwNEvsvZ3y6M.jpg",
+          "en": "/sV8GIxT3BjHIiwgKUNwk1S8VSLa.jpg"
+        }
+      }
     },
     {
       "rank": 18,
       "title": "The Lobster",
       "year": 2015,
       "url": "https://boxd.it/7tnw",
-      "rating": 1.5
+      "rating": 1.5,
+      "tmdb": {
+        "id": 254320,
+        "title": "The Lobster",
+        "poster": {
+          "fr": "/nSE3MHSJktdxUjWPUKaKREkPAzm.jpg",
+          "en": "/7Y9ILV1unpW9mLpGcqyGQU72LUy.jpg"
+        }
+      }
     }
   ]
 }

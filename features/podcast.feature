@@ -22,19 +22,21 @@ Feature: Pizza Ananar page
   Scenario Outline: The films of a season, from best to worst
     When I open "<path>"
     Then the film ranked 1 of "<season 2>" is "Independence Day"
-    And the film ranked 23 of "<season 2>" is "Resident Evil"
+    And the film ranked 5 of "<season 2>" is "<asterix>"
+    And every film of "<season 2>" has a poster
     And every film of "<season 2>" has a rating
     And the section "<season 2>" says "<whose>"
     And the recap "<season 1>" is not shown
     When I click the button "<previous>"
-    Then the film ranked 1 of "<season 1>" is "Die Hard"
-    And the film ranked 17 of "<season 1>" is "Eragon"
+    Then the film ranked 1 of "<season 1>" is "<die hard>"
     And the URL hash is "#saison-1"
+    When I unfold "<rest>" with the keyboard
+    Then the film ranked 17 of "<season 1>" is "Eragon"
 
     Examples:
-      | path        | season 2 | season 1 | previous          | whose |
-      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente | Mon classement de tous les films de la saison |
-      | /en/podcast | Season 2 | Season 1 | Previous season   | My ranking of every film of the season |
+      | path        | season 2 | season 1 | previous          | asterix | die hard | rest | whose |
+      | /fr/podcast | Saison 2 | Saison 1 | Saison précédente | Astérix & Obélix : Mission Cléopâtre | Piège de cristal | Les films 11 à 17 | Mon classement de tous les films de la saison |
+      | /en/podcast | Season 2 | Season 1 | Previous season   | Asterix & Obelix: Mission Cleopatra | Die Hard | Films 11 to 17 | My ranking of every film of the season |
 
   Scenario Outline: The podcast page at <width> pixels
     Given the viewport is <width> pixels wide

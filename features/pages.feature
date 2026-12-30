@@ -21,8 +21,8 @@ Feature: Skeleton pages
       | /en/talks            | Talks                                             | en   |
       | /fr/podcast          | On parle ciné qui a mal vieilli, mais avec amour. | fr   |
       | /en/podcast          | Films that aged badly, discussed with love.       | en   |
-      | /fr/recommandations | Mes recos Novembre 2026 | fr |
-      | /en/recommendations | My picks November 2026 | en |
+      | /fr/recommandations | Recommandations         | fr |
+      | /en/recommendations | Recommendations        | en |
       | /fr/mentions-legales | Mentions légales                                  | fr   |
       | /en/legal-notice     | Legal notice                                      | en   |
 

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { Then, When } from "./fixtures";
+import { Given, Then, When } from "./fixtures";
 
 const region = (page: Page, name: string) =>
   page.getByRole("region", { name, exact: true });
@@ -38,7 +38,12 @@ Then(
 );
 
 When("I unfold {string} with the keyboard", async ({ page }, name: string) => {
-  await page.locator("summary").filter({ hasText: name }).focus();
+  const summary = page
+    .locator("summary")
+    .filter({ hasText: name, visible: true });
+  // Every year is on the page until it hydrates.
+  await expect(summary).toHaveCount(1);
+  await summary.focus();
   await page.keyboard.press("Enter");
 });
 
@@ -131,9 +136,9 @@ Then(
   },
 );
 
-/** Boxes of the posters (whole frame) and of their rank numbers. */
+/** Boxes of the unfolded posters (whole frame) and of their rank numbers. */
 const posterBoxes = async (page: Page, recap: string) => {
-  const items = region(page, recap).locator("[data-rank]:has([data-poster])");
+  const items = region(page, recap).locator("[data-rank]:not(details *)");
   await expect(items).toHaveCount(10);
   return items.evaluateAll((elements) =>
     elements.map((item) => {
@@ -260,6 +265,10 @@ Then("the films fade in without moving", async ({ page }) => {
   expect((await runningAnimations(page)).some((a) => a.moves)).toBe(false);
 });
 
+Then("the films have come in", async ({ page }) => {
+  await expect.poll(async () => (await runningAnimations(page)).length).toBe(0);
+});
+
 /** Width gained by `target` once the mouse has been on it for a while. */
 const growth = async (page: Page, target: Locator) => {
   await target.scrollIntoViewIfNeeded();
@@ -327,5 +336,188 @@ Then(
       expect(frame.left).toBeGreaterThanOrEqual(0);
       expect(frame.right).toBeLessThanOrEqual(width);
     }
+  },
+);
+
+const tab = (page: Page, name: string) =>
+  page
+    .getByRole("navigation", { name: /^(Mes listes|My lists)$/ })
+    .getByRole("link", { name });
+
+const readBox = (element: Element) => {
+  const { left, right, top, bottom } = element.getBoundingClientRect();
+  return { left, right, top, bottom };
+};
+
+/** The boxes of the tabs, in order, and the one of the list they open. */
+async function tabBoxes(page: Page, list: string) {
+  // Once the page has hydrated, only the open part is left.
+  const nav = page.getByRole("navigation", { name: /^(Mes listes|My lists)$/ });
+  await expect(nav.locator('a[aria-current="true"]')).toBeVisible();
+  const tabs = await nav
+    .getByRole("link")
+    .all()
+    .then((links) => Promise.all(links.map((link) => link.evaluate(readBox))));
+  expect(tabs).toHaveLength(3);
+  return { tabs, content: await region(page, list).evaluate(readBox) };
+}
+
+Then(
+  "the tabs stand one above the other, left of {string}",
+  async ({ page }, list: string) => {
+    const { tabs, content } = await tabBoxes(page, list);
+    tabs.forEach((box, index) => {
+      expect(box.right).toBeLessThan(content.left);
+      const above = tabs[index - 1];
+      if (above) expect(box.top).toBeGreaterThanOrEqual(above.bottom);
+    });
+    // The list starts next to the first fan, not below the last one.
+    expect(content.top).toBeLessThan(tabs[1]?.top ?? 0);
+  },
+);
+
+Given(
+  "the viewport is {int} pixels wide and {int} pixels high",
+  async ({ page }, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+  },
+);
+
+When("I scroll to the list {string}", async ({ page }, name: string) => {
+  await page
+    .getByRole("list", { name, exact: true })
+    .evaluate((list) => list.scrollIntoView({ block: "end" }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+});
+
+Then("every tab is whole on the screen, below the header", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  // The header itself takes no height: measure its bar.
+  const header = await page
+    .getByRole("banner")
+    .locator("> *")
+    .first()
+    .evaluate(readBox);
+  expect(header.bottom).toBeGreaterThan(60);
+  const height = page.viewportSize()?.height ?? 0;
+  for (const box of tabs) {
+    expect(box.top).toBeGreaterThanOrEqual(header.bottom);
+    expect(box.bottom).toBeLessThanOrEqual(height);
+  }
+});
+
+When("I scroll to the end of the page", async ({ page }) => {
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+});
+
+Then("the tabs are centred in the height of the window", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  const above = tabs[0]?.top ?? Number.NaN;
+  const below = (page.viewportSize()?.height ?? 0) - (tabs[2]?.bottom ?? 0);
+  expect(Math.abs(above - below)).toBeLessThanOrEqual(2);
+});
+
+Then("the tabs stop above the footer", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  const footer = await page.getByRole("contentinfo").evaluate(readBox);
+  expect(tabs[2]?.bottom).toBeLessThanOrEqual(footer.top - 4);
+});
+
+Then(
+  "the section {string} is right of the tabs",
+  async ({ page }, name: string) => {
+    const { tabs, content } = await tabBoxes(page, name);
+    for (const box of tabs) expect(content.left).toBeGreaterThan(box.right);
+  },
+);
+
+Then(
+  "the tabs stand side by side, above {string}",
+  async ({ page }, list: string) => {
+    const { tabs, content } = await tabBoxes(page, list);
+    tabs.forEach((box, index) => {
+      expect(box.bottom).toBeLessThan(content.top);
+      const before = tabs[index - 1];
+      if (before) expect(box.left).toBeGreaterThanOrEqual(before.right);
+    });
+  },
+);
+
+When("I open the tab {string}", async ({ page }, name: string) => {
+  await tab(page, name).click();
+});
+
+When(
+  "I press {string} on the tab {string}",
+  async ({ page }, key: string, name: string) => {
+    await tab(page, name).press(key);
+  },
+);
+
+When("the address changes to {string}", async ({ page }, hash: string) => {
+  // Once the page has hydrated: only then a tab is marked as open.
+  await expect(
+    page.locator('nav a[aria-current="true"][href^="#"]'),
+  ).toBeVisible();
+  await page.evaluate((value) => {
+    window.location.hash = value;
+  }, hash);
+});
+
+Then("the tab {string} is open", async ({ page }, name: string) => {
+  const open = page.locator('nav a[aria-current="true"][href^="#"]');
+  await expect(open).toHaveCount(1);
+  await expect(open).toContainText(name);
+});
+
+Then("the tab {string} has the focus", async ({ page }, name: string) => {
+  await expect(tab(page, name)).toBeFocused();
+});
+
+Then("the fan of {string} opens at once", async ({ page }, name: string) => {
+  const durations = await tab(page, name)
+    .locator("[aria-hidden] > span")
+    .evaluateAll((posters) =>
+      posters.map((card) => getComputedStyle(card).transitionDuration),
+    );
+  expect(durations).toEqual(["0s", "0s", "0s"]);
+});
+
+Then("every film of {string} has a poster", async ({ page }, list: string) => {
+  const films = region(page, list).locator("[data-rank]");
+  await expect(films.first()).toBeVisible();
+  await expect(
+    films.filter({ has: page.locator("[data-poster]") }),
+  ).toHaveCount(await films.count());
+});
+
+Then(
+  "every poster of the list {string} has the same width",
+  async ({ page }, list: string) => {
+    const widths = await region(page, list)
+      .locator("[data-rank]")
+      .evaluateAll((films) =>
+        films.map((item) => Math.round(item.getBoundingClientRect().width)),
+      );
+    expect(widths.length).toBeGreaterThan(10);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  },
+);
+
+Then("the heading {string} is visible", async ({ page }, name: string) => {
+  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+});
+
+Then(
+  "without JavaScript {string} has the tab {string} to {string}",
+  async ({ browser, baseURL }, path: string, name: string, href: string) => {
+    const context = await browser.newContext({
+      baseURL,
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    await page.goto(path);
+    await expect(tab(page, name)).toHaveAttribute("href", href);
+    await context.close();
   },
 );

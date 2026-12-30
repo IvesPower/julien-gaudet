@@ -614,6 +614,17 @@ describe("recommendations", () => {
     );
   });
 
+  it.each(["2026-13-01", "28/12/2026"])(
+    "refuses the publication day %s",
+    (publishedOn) => {
+      const result = recoMonthSchema.safeParse({
+        ...month([film]),
+        publishedOn,
+      });
+      expect(result.success).toBe(false);
+    },
+  );
+
   it("refuses two items with the same id", () => {
     const dune = { ...film, id: "dune", favorite: false };
     const result = recoMonthSchema.safeParse(month([dune, dune]));

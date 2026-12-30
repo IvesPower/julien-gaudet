@@ -1,4 +1,5 @@
 {
+  "publishedOn": "2026-12-29",
   "playlist": {
     "url": "https://music.apple.com/fr/playlist/november26/pl.u-ZmbllpWuVoYe5XB",
     "cover": {
@@ -11,13 +12,17 @@
     {
       "id": "club-kid",
       "category": "film",
-      "title": { "fr": "Club Kid", "en": "Club Kid" },
+      "title": {
+        "fr": "Club Kid",
+        "en": "Club Kid"
+      },
       "year": 2026,
       "creator": "Jordan Firstman",
       "rating": 4,
       "favorite": true,
       "note": {
-        "fr": "C’est drôle et touchant, le genre de film qui fait du bien."
+        "fr": "C’est drôle et touchant, le genre de film qui fait du bien.",
+        "en": "It’s funny and touching, the kind of film that does you good."
       },
       "url": "https://letterboxd.com/ivespower/film/club-kid/",
       "cover": {
@@ -38,7 +43,8 @@
       "rating": 5,
       "favorite": false,
       "note": {
-        "fr": "C’est si subtil, diablement intelligent et étonnamment profond."
+        "fr": "C’est si subtil, diablement intelligent et étonnamment profond.",
+        "en": "It’s so subtle, fiendishly clever and surprisingly deep."
       },
       "url": "https://www.babelio.com/livres/Taniguchi-Le-Sommet-des-dieux-tome-2/7407/critiques/5476851",
       "cover": {
@@ -59,7 +65,8 @@
       "rating": 4,
       "favorite": false,
       "note": {
-        "fr": "C’est honnêtement bien plus intéressant que le premier volet."
+        "fr": "C’est honnêtement bien plus intéressant que le premier volet.",
+        "en": "It’s honestly far more interesting than the first book."
       },
       "url": "https://www.babelio.com/livres/Crouch-Wayward-Pines-tome-2--Rebellion/786161/critiques/5529397",
       "cover": {
@@ -71,13 +78,17 @@
     {
       "id": "midsommar",
       "category": "film",
-      "title": { "fr": "Midsommar", "en": "Midsommar" },
+      "title": {
+        "fr": "Midsommar",
+        "en": "Midsommar"
+      },
       "year": 2019,
       "creator": "Ari Aster",
       "rating": 3.5,
       "favorite": false,
       "note": {
-        "fr": "C’est dérangeant comme il faut. Une belle découverte d’Halloween !"
+        "fr": "C’est dérangeant comme il faut. Une belle découverte d’Halloween !",
+        "en": "It’s disturbing in just the right way. A great Halloween find!"
       },
       "url": "https://letterboxd.com/ivespower/film/midsommar/",
       "cover": {
@@ -89,13 +100,17 @@
     {
       "id": "hope",
       "category": "film",
-      "title": { "fr": "Hope", "en": "Hope" },
+      "title": {
+        "fr": "Hope",
+        "en": "Hope"
+      },
       "year": 2026,
       "creator": "Na Hong-jin",
       "rating": 2.5,
       "favorite": false,
       "note": {
-        "fr": "C’est comme avoir une chanson de 10 min avec 15 super refrains : au bout d’un moment, c’est un peu l’indigestion."
+        "fr": "C’est comme avoir une chanson de 10 min avec 15 super refrains : au bout d’un moment, c’est un peu l’indigestion.",
+        "en": "It’s like a 10-minute song with 15 great choruses: after a while, it’s a bit too much to digest."
       },
       "url": "https://letterboxd.com/ivespower/film/hope-2026/",
       "cover": {
@@ -116,7 +131,8 @@
       "rating": 2,
       "favorite": false,
       "note": {
-        "fr": "C’est clairement juste un épisode de remplissage qui sert à introduire des personnages et des intrigues qui serviront plus tard."
+        "fr": "C’est clairement juste un épisode de remplissage qui sert à introduire des personnages et des intrigues qui serviront plus tard.",
+        "en": "It’s clearly just a filler volume, there to introduce characters and plots that will matter later."
       },
       "url": "https://www.babelio.com/livres/Snyder-Absolute-Batman-tome-3/2067316/critiques/5514282",
       "cover": {

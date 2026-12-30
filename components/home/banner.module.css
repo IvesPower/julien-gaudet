@@ -1,21 +1,30 @@
-/* Under the floating header, on the first screen only (desktop). */
-.banner {
-  composes: glass grow from "../ui/materials.module.css";
+/* Under the floating header, on the first screen only. */
+.banners {
   position: absolute;
   top: 84px;
   left: 50%;
   z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+}
+
+.banner {
+  composes: glass grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 12px;
   box-sizing: border-box;
-  max-width: calc(100% - 32px);
+  max-width: 100%;
   min-height: 38px;
   padding: 0 6px;
   color: var(--color-text);
   font-size: 13px;
   text-decoration: none;
-  transform: translateX(-50%);
 }
 
 .banner:hover {
@@ -33,6 +42,12 @@
   color: var(--color-white);
   font-size: 12px;
   font-weight: 500;
+}
+
+/* A month and its year stay together. */
+.month {
+  composes: meta;
+  white-space: nowrap;
 }
 
 .meta {
@@ -66,8 +81,23 @@
   }
 }
 
+/* Above the centred text, which starts below them. */
+@media (max-width: 1024px) {
+  .banners {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 auto 24px;
+    transform: none;
+  }
+}
+
+/* A finger needs a taller target, and the words can take several lines. */
 @media (max-width: 760px) {
   .banner {
-    display: none;
+    gap: 8px;
+    min-height: 44px;
+    padding: 7px 6px;
+    line-height: 1.35;
   }
 }

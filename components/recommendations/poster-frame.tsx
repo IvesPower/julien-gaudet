@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ResolvedCover } from "@/lib/recommendations";
+import type { ResolvedCover } from "@/lib/ranked-film";
 import styles from "./poster-frame.module.css";
 
 /** A poster or a cover, whole, in the 2:3 frame shared by all of them. */

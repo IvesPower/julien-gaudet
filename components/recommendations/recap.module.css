@@ -6,26 +6,11 @@
   font-weight: 500;
 }
 
-.more {
-  margin-top: 32px;
-}
-
-.more summary {
-  width: fit-content;
-  color: var(--color-accent);
-  font-weight: 500;
-  cursor: pointer;
-}
-
 .list {
   margin: 0;
   padding-left: 28px;
   columns: 3 280px;
   column-gap: 40px;
-}
-
-.more .list {
-  margin-top: 16px;
 }
 
 .list li {

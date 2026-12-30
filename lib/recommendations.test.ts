@@ -1,9 +1,15 @@
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ContentError } from "./content";
-import { getLatestCovers, getRecommendations } from "./recommendations";
+import type { ListFilm, LiveLists } from "./live-lists";
+import {
+  getLatestCovers,
+  getNewMonth,
+  getRecommendations,
+} from "./recommendations";
 
 type Item = Record<string, unknown> & {
   cover: { file: string; width: number; height: number };
@@ -36,25 +42,18 @@ async function write(file: string, body: string): Promise<void> {
 
 /**
  * Writes month files (name → items) and recaps (year → recap) in a fresh
- * folder, with every cover they cite under public/ unless `missing` names it.
+ * folder.
  */
 async function setup(
   months: Record<string, Item[]>,
   recaps: Record<string, unknown> = {},
-  missing: string[] = [],
-): Promise<{ contentDir: string; publicDir: string }> {
+): Promise<{ contentDir: string }> {
   const root = await mkdtemp(path.join(tmpdir(), "recos-"));
   const contentDir = path.join(root, "content");
-  const publicDir = path.join(root, "public");
   const folder = path.join(contentDir, "recommandations");
   const files = new Map<string, string>();
   for (const [name, items] of Object.entries(months)) {
     files.set(path.join(folder, name), JSON.stringify({ items }));
-    for (const { cover } of items) {
-      if (!missing.includes(cover.file)) {
-        files.set(path.join(publicDir, cover.file), "");
-      }
-    }
   }
   for (const [year, recap] of Object.entries(recaps)) {
     files.set(
@@ -64,13 +63,14 @@ async function setup(
   }
   await mkdir(contentDir, { recursive: true });
   await Promise.all([...files].map(([file, body]) => write(file, body)));
-  return { contentDir, publicDir };
+  return { contentDir };
 }
 
 const load = async (
-  dirs: { contentDir: string; publicDir: string },
+  dirs: { contentDir: string },
   locale: "fr" | "en" = "fr",
-) => getRecommendations(locale, dirs.contentDir, dirs.publicDir);
+  live?: LiveLists,
+) => getRecommendations(locale, live, dirs.contentDir);
 
 describe("getRecommendations", () => {
   it("lists the months newest first", async () => {
@@ -130,15 +130,6 @@ describe("getRecommendations", () => {
     await expect(load(dirs)).rejects.toThrow("recommandations/decembre.json");
   });
 
-  it("refuses a missing cover", async () => {
-    const dirs = await setup({ "2026-12.json": [item("x", "2026-12")] }, {}, [
-      "recommandations/2026-12/x.webp",
-    ]);
-    await expect(load(dirs)).rejects.toThrow(
-      "missing file public/recommandations/2026-12/x.webp",
-    );
-  });
-
   it("builds the yearly recaps, newest first", async () => {
     const topFilms = [
       { rank: 1, title: "Digger", year: 2025, url: "https://boxd.it/a" },
@@ -162,7 +153,7 @@ describe("getRecommendations", () => {
     expect(y2026?.favorites.book.map((i) => i.id)).toEqual(["k"]);
     expect(y2026?.favorites.series).toEqual([]);
     expect(y2025?.topFilms?.[0]?.title).toBe("Digger");
-    expect(y2025?.catchUps).toEqual([]);
+    expect(y2025?.catchUps).toBeUndefined();
   });
 
   it("shows a recap year that has no month", async () => {
@@ -192,13 +183,110 @@ describe("getRecommendations", () => {
 
   it("is empty without any file", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "recos-"));
-    expect(
-      await getRecommendations("fr", root, path.join(root, "public")),
-    ).toEqual({ months: [], years: [] });
+    expect(await getRecommendations("fr", undefined, root)).toEqual({
+      months: [],
+      years: [],
+    });
   });
 
-  it("reads the real content", async () => {
-    await expect(getRecommendations("fr")).resolves.toBeDefined();
+  it("merges the live lists, in the page language", async () => {
+    const digger = {
+      rank: 1,
+      title: "Digger",
+      year: 2026,
+      url: "https://boxd.it/a",
+      tmdb: { id: 1, title: "Le Creuseur" },
+    };
+    const dirs = await setup(
+      {},
+      { "2026": { topFilms: [digger], catchUps: [] } },
+    );
+    const added: ListFilm = {
+      rank: 1,
+      title: "New",
+      url: "https://letterboxd.com/n/",
+    };
+    const live: LiveLists = {
+      slugs: ["mon-top-2026", "mes-rattrapages-2027", "watchlist"],
+      merge: (slug, stored) =>
+        Promise.resolve(
+          live.slugs.includes(slug) ? [added].concat(stored) : stored,
+        ),
+    };
+    const { years } = await load(dirs, "fr", live);
+    expect(years.map((y) => y.year)).toEqual(["2027", "2026"]);
+    expect(years[0]?.topFilms).toBeUndefined();
+    expect(years[0]?.catchUps?.map((f) => f.title)).toEqual(["New"]);
+    expect(years[1]?.topFilms?.map((f) => f.title)).toEqual([
+      "New",
+      "Le Creuseur",
+    ]);
+  });
+
+  // The page is regenerated in a function without public/: checked here.
+  it("cites only covers that exist", async () => {
+    const { months, years } = await getRecommendations("fr");
+    const covers = [
+      ...months.flatMap((m) => [
+        ...[...m.favorites, ...m.others].map((i) => i.cover),
+        m.playlist?.cover,
+      ]),
+      ...years.flatMap((y) =>
+        [...(y.topFilms ?? []), ...(y.catchUps ?? [])].map((f) => f.cover),
+      ),
+    ];
+    const missing = covers
+      .flatMap((cover) => (cover?.src.startsWith("/") ? [cover.src] : []))
+      .filter((src) => !existsSync(path.join(process.cwd(), "public", src)));
+    expect(months.length).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it("has a poster for every film of the lists", async () => {
+    const { years } = await getRecommendations("fr");
+    const bare = years
+      .flatMap((y) => [y.topFilms ?? [], y.catchUps ?? []].flat())
+      .filter((film) => !film.cover);
+    expect(bare).toEqual([]);
+  });
+});
+
+/** Month files (month → publication day) in a fresh folder. */
+const publish = async (days: Record<string, string | undefined>) => {
+  const { contentDir } = await setup({});
+  await Promise.all(
+    Object.entries(days).map(([month, publishedOn]) =>
+      write(
+        path.join(contentDir, "recommandations", `${month}.json`),
+        JSON.stringify({ publishedOn, items: [item("a", month)] }),
+      ),
+    ),
+  );
+  return contentDir;
+};
+
+describe("getNewMonth", () => {
+  it.each([
+    ["2026-12-31", undefined],
+    ["2027-01-01", "2026-12"],
+    ["2027-01-07", "2026-12"],
+    ["2027-01-08", undefined],
+  ])("announces a month for a week: on %s, %s", async (today, month) => {
+    const dir = await publish({ "2026-12": "2027-01-01" });
+    expect(await getNewMonth(today, dir)).toBe(month);
+  });
+
+  it("announces the newest of two months", async () => {
+    const dir = await publish({
+      "2026-11": "2027-01-02",
+      "2026-12": "2027-01-01",
+    });
+    expect(await getNewMonth("2027-01-03", dir)).toBe("2026-12");
+  });
+
+  it("announces nothing without a publication day", async () => {
+    const dir = await publish({ "2026-12": undefined });
+    expect(await getNewMonth("2027-01-01", dir)).toBeUndefined();
   });
 });
 

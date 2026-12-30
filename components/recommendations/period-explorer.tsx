@@ -10,12 +10,13 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
 import { replaceAnchor, usePanelHash } from "@/components/ui/use-anchor-panel";
+import { useHydrated } from "@/components/ui/use-hydrated";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
 import { notchReader, wheelIndex, wheelKeyTarget } from "@/lib/wheel";
+import { comeIn, EASE, reducedMotion } from "./panel-motion";
 import styles from "./period-explorer.module.css";
 
 /** A month, a year or a season: its anchor and its name on the wheel. */
@@ -25,20 +26,6 @@ type Labels = { label: string; newer: string; older: string };
 
 /** The id of the only period to show; undefined when all of them are. */
 const ShownPeriod = createContext<string | undefined>(undefined);
-
-const never = () => () => {};
-const useHydrated = () =>
-  useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  );
-
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Strong ease-out: everything here enters or leaves. */
-const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 /** The old list fades away in the direction of the turn. */
 function fadeOut(panel: Element, direction: number): Animation {
@@ -53,24 +40,6 @@ function fadeOut(panel: Element, direction: number): Animation {
   );
 }
 
-/** The new list comes in, one [data-enter] element after another. */
-function comeIn(panel: Element, direction: number): void {
-  const moves = !reducedMotion() && {
-    transform: [`translateY(${22 * direction}px) scale(0.97)`, "none"],
-  };
-  panel.querySelectorAll("[data-enter]").forEach((element, index) => {
-    element.animate(
-      { opacity: [0, 1], ...moves },
-      {
-        duration: 380,
-        delay: Math.min(index, 10) * 35,
-        easing: EASE,
-        fill: "backwards",
-      },
-    );
-  });
-}
-
 /**
  * Shows one month, year or season at a time, picked by turning the end of its
  * heading like a wheel. Before hydration, without JavaScript or with a
@@ -81,7 +50,6 @@ export function PeriodExplorer({
   periods,
   labels,
   className,
-  main = false,
   children,
 }: {
   title: string;
@@ -89,8 +57,6 @@ export function PeriodExplorer({
   periods: Period[];
   labels: Labels;
   className?: string;
-  /** True when the heading is the main one of the page. */
-  main?: boolean;
   children: ReactNode;
 }) {
   const enhanced = useHydrated() && periods.length > 1;
@@ -112,8 +78,10 @@ export function PeriodExplorer({
       }
     };
     reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
+    // The tab that holds this explorer may open on the same change.
+    const onHash = () => requestAnimationFrame(reveal);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, [enhanced, ids]);
 
   const shownPanel = () =>
@@ -144,17 +112,16 @@ export function PeriodExplorer({
     replaceAnchor(id);
   };
 
-  const Heading = main ? "h1" : "h2";
   return (
     <section ref={root} className={className} aria-label={title}>
       {enhanced && (
         <div ref={bar} className={styles.bar}>
-          <Heading className={styles.heading}>
+          <h2 className={styles.heading}>
             {title}{" "}
             <span className={styles.visuallyHidden}>
               {periods[current]?.label}
             </span>
-          </Heading>
+          </h2>
           <Wheel
             periods={periods}
             current={current}
@@ -174,7 +141,6 @@ export function PeriodPanel({
   name,
   title,
   label,
-  main = false,
   children,
 }: {
   id: string;
@@ -182,12 +148,9 @@ export function PeriodPanel({
   name: string;
   title: string;
   label: string;
-  /** True when its own heading is the main one of the page. */
-  main?: boolean;
   children: ReactNode;
 }) {
   const shown = useContext(ShownPeriod);
-  const Heading = main ? "h1" : "h2";
   return (
     <section
       id={id}
@@ -196,9 +159,9 @@ export function PeriodPanel({
       hidden={shown !== undefined && shown !== id}
     >
       {shown === undefined && (
-        <Heading className={styles.panelHeading}>
+        <h2 className={styles.panelHeading}>
           {title} <span className={styles.period}>{label}</span>
-        </Heading>
+        </h2>
       )}
       {children}
     </section>

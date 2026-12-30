@@ -15,10 +15,13 @@
   letter-spacing: var(--tracking-heading);
 }
 
-.block {
-  margin-top: 72px;
-  padding-top: 32px;
-  border-top: 1px solid var(--color-line);
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .profiles {

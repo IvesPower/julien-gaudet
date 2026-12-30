@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  buildRecap,
   parseCsv,
   parseListExport,
   parseRatings,
+  rankFilms,
 } from "./letterboxd-export";
 
 const fixture = (name: string) =>
@@ -54,18 +54,19 @@ describe("parseRatings", () => {
   });
 });
 
-describe("buildRecap", () => {
+describe("rankFilms", () => {
   it("ranks the films and adds the known ratings", () => {
-    const top = parseListExport(fixture("list.csv"));
-    const recap = buildRecap(top, [], parseRatings(fixture("ratings.csv")));
-    expect(recap.topFilms[0]).toEqual({
+    const films = rankFilms(
+      parseListExport(fixture("list.csv")),
+      parseRatings(fixture("ratings.csv")),
+    );
+    expect(films[0]).toEqual({
       rank: 1,
       title: "Digger",
       year: 2026,
       url: "https://boxd.it/LwDC",
       rating: 4.5,
     });
-    expect(recap.topFilms[2]).not.toHaveProperty("rating");
-    expect(recap.catchUps).toEqual([]);
+    expect(films[2]).not.toHaveProperty("rating");
   });
 });

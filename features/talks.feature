@@ -146,7 +146,7 @@ Feature: Talks page
   Scenario: A session without photo is text only
     When I open "/fr/conferences#devoxx-france-2026"
     Then the current session is "devoxx-france-2026"
-    And the session shows no image
+    And the session shows no photo
 
   Scenario: One session at a time on a phone
     Given the viewport is 390 by 844 pixels
@@ -154,6 +154,7 @@ Feature: Talks page
     Then the card on screen contains "(Ikivia)"
     And the next card sticks out on the right
     And the strip "Sommaire des conférences" names "Don’t be mad, BMAD, Concevons-nous toujours des applications pour les Humains ?, Popover & Anchor position API — The chosen one of modal window solution" above its logos
+    And the names of the strip "Sommaire des conférences" are whole, on two lines at most
     And the page does not scroll horizontally
     And the page has no accessibility violations
     When I swipe to the next card

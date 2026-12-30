@@ -1,6 +1,6 @@
 /* Links to Julien's profiles, on a colored card closing the page. */
 .block {
-  composes: clayAccent from "../ui/materials.module.css";
+  composes: clayLight from "../ui/materials.module.css";
   padding: 32px;
 }
 
@@ -41,10 +41,6 @@
   color: var(--color-text);
   line-height: 1.25;
   text-decoration: none;
-}
-
-.link:focus-visible {
-  outline-color: var(--color-white);
 }
 
 .link:hover {

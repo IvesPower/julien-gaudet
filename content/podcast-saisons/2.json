@@ -10,6 +10,14 @@
         "file": "podcast/saison-2/independence-day.webp",
         "width": 438,
         "height": 600
+      },
+      "tmdb": {
+        "id": 602,
+        "title": "Independence Day",
+        "poster": {
+          "fr": "/bkCauryW2TOWaEkGqyJMuJ0pRUV.jpg",
+          "en": "/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg"
+        }
       }
     },
     {
@@ -22,6 +30,14 @@
         "file": "podcast/saison-2/quatre-garcons-pleins-d-avenir.webp",
         "width": 437,
         "height": 600
+      },
+      "tmdb": {
+        "id": 73057,
+        "title": "Quatre Garçons pleins d'avenir",
+        "poster": {
+          "fr": "/lv4eso7TJnIz5Oo9TVNwR60xBon.jpg",
+          "en": "/lv4eso7TJnIz5Oo9TVNwR60xBon.jpg"
+        }
       }
     },
     {
@@ -34,6 +50,14 @@
         "file": "podcast/saison-2/toy-story.webp",
         "width": 400,
         "height": 600
+      },
+      "tmdb": {
+        "id": 862,
+        "title": "Toy Story",
+        "poster": {
+          "fr": "/4cWLRhub0yY9VJpdw0nqoTPYyiN.jpg",
+          "en": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"
+        }
       }
     },
     {
@@ -41,140 +65,300 @@
       "title": "Spider-Man",
       "year": 2002,
       "url": "https://boxd.it/2a8i",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 557,
+        "title": "Spider-Man",
+        "poster": {
+          "fr": "/pNz1NREgddPdlzytlR8mW4B26fW.jpg",
+          "en": "/or6XJBVpcEbIkma0V9zshnbEtx4.jpg"
+        }
+      }
     },
     {
       "rank": 5,
       "title": "Asterix & Obelix: Mission Cleopatra",
       "year": 2002,
       "url": "https://boxd.it/268o",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 2899,
+        "title": "Astérix & Obélix : Mission Cléopâtre",
+        "poster": {
+          "fr": "/2lC9lzozlzVxCsSgPjRz5AWcz00.jpg",
+          "en": "/i4k9LPyy2j5d6m5bzDaZj0E7eR7.jpg"
+        }
+      }
     },
     {
       "rank": 6,
       "title": "American Pie",
       "year": 1999,
       "url": "https://boxd.it/27qy",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 2105,
+        "title": "American Pie",
+        "poster": {
+          "fr": "/OP7JhCmGQuDnm1TpPf2DtqCt7W.jpg",
+          "en": "/5P68by2Thn8wHAziyWGEw2O7hco.jpg"
+        }
+      }
     },
     {
       "rank": 7,
       "title": "The Avengers",
       "year": 2012,
       "url": "https://boxd.it/1xFW",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 24428,
+        "title": "Avengers",
+        "poster": {
+          "fr": "/ylsAO88v2tF0iXRFojPa0UaAJf1.jpg",
+          "en": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"
+        }
+      }
     },
     {
       "rank": 8,
       "title": "Taxi",
       "year": 1998,
       "url": "https://boxd.it/26UM",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 2330,
+        "title": "Taxi",
+        "poster": {
+          "fr": "/5d16tJ2DLImAwCY2w0LYZjgWZA1.jpg",
+          "en": "/egBxj3ude84theXc3cLbBHrWOkQ.jpg"
+        }
+      }
     },
     {
       "rank": 9,
       "title": "The Devil Wears Prada",
       "year": 2006,
       "url": "https://boxd.it/2awE",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 350,
+        "title": "Le Diable s'habille en Prada",
+        "poster": {
+          "fr": "/vTIBjWMWx1p5Wv2J3IRhEW13lrj.jpg",
+          "en": "/8912AsVuS7Sj915apArUFbv6F9L.jpg"
+        }
+      }
     },
     {
       "rank": 10,
       "title": "Meet the Parents",
       "year": 2000,
       "url": "https://boxd.it/28vE",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 1597,
+        "title": "Mon beau-père et moi",
+        "poster": {
+          "fr": "/cEd840xfKawjUGjcnJj41KS3yBM.jpg",
+          "en": "/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg"
+        }
+      }
     },
     {
       "rank": 11,
       "title": "2 Fast 2 Furious",
       "year": 2003,
       "url": "https://boxd.it/2a4g",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 584,
+        "title": "2 Fast 2 Furious",
+        "poster": {
+          "fr": "/riIa9UIxyhhOBIXI8vhpWmcesGB.jpg",
+          "en": "/6nDZExrDKIXvSAghsFKVFRVJuSf.jpg"
+        }
+      }
     },
     {
       "rank": 12,
       "title": "Equilibrium",
       "year": 2002,
       "url": "https://boxd.it/211s",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 7299,
+        "title": "Equilibrium",
+        "poster": {
+          "fr": "/lGPfzFFnOirJgJriYmn2XZaZ4f1.jpg",
+          "en": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg"
+        }
+      }
     },
     {
       "rank": 13,
       "title": "The Visitors",
       "year": 1993,
       "url": "https://boxd.it/1TeI",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 11687,
+        "title": "Les Visiteurs",
+        "poster": {
+          "fr": "/24Z4Mkj2AVP9x72ydMLWUUEGWkU.jpg",
+          "en": "/hPCq0buG5PaXgKjzT2ktjrjlpbj.jpg"
+        }
+      }
     },
     {
       "rank": 14,
       "title": "Scream",
       "year": 1996,
       "url": "https://boxd.it/24EC",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 4232,
+        "title": "Scream",
+        "poster": {
+          "fr": "/9LfX3IBeByGdFkmkmNztKBr4nYv.jpg",
+          "en": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg"
+        }
+      }
     },
     {
       "rank": 15,
       "title": "Next",
       "year": 2007,
       "url": "https://boxd.it/28bY",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 1738,
+        "title": "Next",
+        "poster": {
+          "fr": "/bPje41fTVGqXGDlZ1ldQNY3BWRW.jpg",
+          "en": "/wtBOCJBCP0MWNjmBwjMAzbwgtTK.jpg"
+        }
+      }
     },
     {
       "rank": 16,
       "title": "Wedding Crashers",
       "year": 2005,
       "url": "https://boxd.it/1Yte",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 9522,
+        "title": "Serial noceurs",
+        "poster": {
+          "fr": "/zbiv6c4RD1ji7HNarRK4RekZIqI.jpg",
+          "en": "/lFM3lk2zVzC1YFnKm0r6LbFPyRu.jpg"
+        }
+      }
     },
     {
       "rank": 17,
       "title": "Mission: Impossible II",
       "year": 2000,
       "url": "https://boxd.it/29cS",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 955,
+        "title": "Mission : Impossible 2",
+        "poster": {
+          "fr": "/7W4oGOJvU2CxUgYa6uph57HtcQG.jpg",
+          "en": "/hfnrual76gPeNFduhD4xzHWpfTw.jpg"
+        }
+      }
     },
     {
       "rank": 18,
       "title": "Scary Movie",
       "year": 2000,
       "url": "https://boxd.it/24CG",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 4247,
+        "title": "Scary Movie",
+        "poster": {
+          "fr": "/2Glue9aj5VDv6q4x9v8PwilmUfY.jpg",
+          "en": "/fVQFPRuw3yWXojYDJvA5EoFjUOY.jpg"
+        }
+      }
     },
     {
       "rank": 19,
       "title": "Space Jam",
       "year": 1996,
       "url": "https://boxd.it/26YO",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 2300,
+        "title": "Space Jam",
+        "poster": {
+          "fr": "/dYKlmJ9WhIPk33Hnxv7FlvgbBo9.jpg",
+          "en": "/4RN5El3Pj2W4gpwgiAGLVfSJv2g.jpg"
+        }
+      }
     },
     {
       "rank": 20,
       "title": "Shaolin Soccer",
       "year": 2001,
       "url": "https://boxd.it/1T86",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 11770,
+        "title": "Shaolin Soccer",
+        "poster": {
+          "fr": "/7NHbIs7DHxYJxDKeLeuhIcqLpVJ.jpg",
+          "en": "/kVpq68NxChzynK7otaymRSaWR8p.jpg"
+        }
+      }
     },
     {
       "rank": 21,
       "title": "Street Fighter",
       "year": 1994,
       "url": "https://boxd.it/1ThW",
-      "rating": 1.5
+      "rating": 1.5,
+      "tmdb": {
+        "id": 11667,
+        "title": "Street Fighter : L'Ultime combat",
+        "poster": {
+          "fr": "/1Tke4esd803VK2JGBR3Z4RoUoOa.jpg",
+          "en": "/6yh95dD2Y6uWAlPfWCZZygBM1ec.jpg"
+        }
+      }
     },
     {
       "rank": 22,
       "title": "Mortal Kombat",
       "year": 1995,
       "url": "https://boxd.it/1YZY",
-      "rating": 0.5
+      "rating": 0.5,
+      "tmdb": {
+        "id": 9312,
+        "title": "Mortal Kombat",
+        "poster": {
+          "fr": "/4Wr3FCCeiknJtrb4dgErFS2wnbd.jpg",
+          "en": "/9YhpvhhvLrtL1wlwEfpVL16GI9d.jpg"
+        }
+      }
     },
     {
       "rank": 23,
       "title": "Resident Evil",
       "year": 2002,
       "url": "https://boxd.it/28z2",
-      "rating": 0.5
+      "rating": 0.5,
+      "tmdb": {
+        "id": 1576,
+        "title": "Resident Evil",
+        "poster": {
+          "fr": "/viHUDYVnIBHlKppj66pqFuTadhn.jpg",
+          "en": "/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg"
+        }
+      }
     }
   ]
 }

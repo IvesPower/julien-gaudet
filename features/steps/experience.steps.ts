@@ -411,6 +411,29 @@ Then(
   },
 );
 
+Then(
+  "the names of the strip {string} are whole, on two lines at most",
+  async ({ page }, name: string) => {
+    const names = await stripOf(page, name)
+      .locator("p")
+      .evaluateAll((labels) =>
+        labels.map((label) => ({
+          cut:
+            label.scrollWidth > label.clientWidth ||
+            label.scrollHeight > label.clientHeight,
+          lines: Math.round(
+            label.clientHeight / parseFloat(getComputedStyle(label).lineHeight),
+          ),
+        })),
+      );
+    expect(names.length).toBeGreaterThan(0);
+    for (const { cut, lines } of names) {
+      expect(cut).toBe(false);
+      expect(lines).toBeLessThanOrEqual(2);
+    }
+  },
+);
+
 When(
   "I hold the rail's pill at the right edge of the strip {string}",
   async ({ page }, name: string) => {

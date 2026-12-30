@@ -10,6 +10,14 @@
         "file": "podcast/saison-1/die-hard.webp",
         "width": 438,
         "height": 600
+      },
+      "tmdb": {
+        "id": 562,
+        "title": "Piège de cristal",
+        "poster": {
+          "fr": "/1nOVVjbf8ucbeLmIlK5D2kCQQST.jpg",
+          "en": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg"
+        }
       }
     },
     {
@@ -22,6 +30,14 @@
         "file": "podcast/saison-1/demolition-man.webp",
         "width": 299,
         "height": 450
+      },
+      "tmdb": {
+        "id": 9739,
+        "title": "Demolition Man",
+        "poster": {
+          "fr": "/r01JaOjD8imIKPYHw97dsLmrc7A.jpg",
+          "en": "/dq6AmlVFo92PRuoLCcIyFdoRuxf.jpg"
+        }
       }
     },
     {
@@ -34,6 +50,14 @@
         "file": "podcast/saison-1/jingle-all-the-way.webp",
         "width": 438,
         "height": 600
+      },
+      "tmdb": {
+        "id": 9279,
+        "title": "La Course au jouet",
+        "poster": {
+          "fr": "/shdQf5DoeRJsejdpCABZviXJzFa.jpg",
+          "en": "/vhdLrQ3P2JxlxsTREUsr2nbtnjS.jpg"
+        }
       }
     },
     {
@@ -41,98 +65,210 @@
       "title": "Transformers",
       "year": 2007,
       "url": "https://boxd.it/280c",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1858,
+        "title": "Transformers",
+        "poster": {
+          "fr": "/riwrxn8gSdvHqARVxSlwMaEJxT3.jpg",
+          "en": "/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg"
+        }
+      }
     },
     {
       "rank": 5,
       "title": "Now You See Me",
       "year": 2013,
       "url": "https://boxd.it/2Bsu",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 75656,
+        "title": "Insaisissables",
+        "poster": {
+          "fr": "/q8JJ7vKuV7IFE6TIbViuPokqIpr.jpg",
+          "en": "/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg"
+        }
+      }
     },
     {
       "rank": 6,
       "title": "Small Soldiers",
       "year": 1998,
       "url": "https://boxd.it/1TzQ",
-      "rating": 3.5
+      "rating": 3.5,
+      "tmdb": {
+        "id": 11551,
+        "title": "Small Soldiers",
+        "poster": {
+          "fr": "/13RoPwNFPtF1bopmOeUjFaCK8G6.jpg",
+          "en": "/2nuUjSzHsoYlRvTPmLo7m7gCQry.jpg"
+        }
+      }
     },
     {
       "rank": 7,
       "title": "Wild Wild West",
       "year": 1999,
       "url": "https://boxd.it/205y",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 8487,
+        "title": "Wild Wild West",
+        "poster": {
+          "fr": "/1OhncZC6cC23SwU63IIi25Dp1fR.jpg",
+          "en": "/mCdo7nykEVCa25bjnkwgyX35fjm.jpg"
+        }
+      }
     },
     {
       "rank": 8,
       "title": "Taken",
       "year": 2008,
       "url": "https://boxd.it/1ZXa",
-      "rating": 3
+      "rating": 3,
+      "tmdb": {
+        "id": 8681,
+        "title": "Taken",
+        "poster": {
+          "fr": "/4h9b8E2C9FdIVKbQRDMwZzpSIjL.jpg",
+          "en": "/ognkaUSNgJe1a2pjB4UNdzEo5jT.jpg"
+        }
+      }
     },
     {
       "rank": 9,
       "title": "Fast & Furious",
       "year": 2009,
       "url": "https://boxd.it/1Pnm",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 13804,
+        "title": "Fast & Furious 4",
+        "poster": {
+          "fr": "/jrO6A2BJCpOv8jhSyyePdD4Vuy2.jpg",
+          "en": "/lUtVoRukW7WNtUySwd8hWlByBds.jpg"
+        }
+      }
     },
     {
       "rank": 10,
       "title": "Superman Returns",
       "year": 2006,
       "url": "https://boxd.it/28J2",
-      "rating": 2.5
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1452,
+        "title": "Superman Returns",
+        "poster": {
+          "fr": "/otFYVAx2LnsbZDQuqDFfewGwdin.jpg",
+          "en": "/385XwTQZDpRX2d3kxtnpiLrjBXw.jpg"
+        }
+      }
     },
     {
       "rank": 11,
       "title": "Jurassic World",
       "year": 2015,
       "url": "https://boxd.it/4n0g",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 135397,
+        "title": "Jurassic World",
+        "poster": {
+          "fr": "/gUY5B8OaRqPnLUwjNxITUTrPbIN.jpg",
+          "en": "/bkXjL03yWPmiuFqxWEp4zSYVZBY.jpg"
+        }
+      }
     },
     {
       "rank": 12,
       "title": "Final Destination",
       "year": 2000,
       "url": "https://boxd.it/1YrC",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 9532,
+        "title": "Destination finale",
+        "poster": {
+          "fr": "/zZCD9aZ1lvQt3OCn77fHbh45two.jpg",
+          "en": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg"
+        }
+      }
     },
     {
       "rank": 13,
       "title": "I Know What You Did Last Summer",
       "year": 1997,
       "url": "https://boxd.it/2588",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 3597,
+        "title": "Souviens-toi… l'été dernier",
+        "poster": {
+          "fr": "/c9dTFs4X8LkaF8pAxnYrneGoH0K.jpg",
+          "en": "/dQyaJx0SptDqvQcAewAr8FAtLB2.jpg"
+        }
+      }
     },
     {
       "rank": 14,
       "title": "The Running Man",
       "year": 1987,
       "url": "https://boxd.it/29q6",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 865,
+        "title": "The Running Man",
+        "poster": {
+          "fr": "/h7UsDE1FBHdUDbucn2UoAjUprEu.jpg",
+          "en": "/GTAUOhO4BN0peJVvxGEQydJvUO.jpg"
+        }
+      }
     },
     {
       "rank": 15,
       "title": "Fantastic Four",
       "year": 2005,
       "url": "https://boxd.it/1XVw",
-      "rating": 2
+      "rating": 2,
+      "tmdb": {
+        "id": 9738,
+        "title": "Les 4 Fantastiques",
+        "poster": {
+          "fr": "/msISNqhfehAE3xBlIdwK5tBjiev.jpg",
+          "en": "/4YMcYEFS8sFuW3soP1HVmgR3cSm.jpg"
+        }
+      }
     },
     {
       "rank": 16,
       "title": "Batman Forever",
       "year": 1995,
       "url": "https://boxd.it/2ara",
-      "rating": 1.5
+      "rating": 1.5,
+      "tmdb": {
+        "id": 414,
+        "title": "Batman Forever",
+        "poster": {
+          "fr": "/bDkEP97ql6BMt4BFdo41Mq0sAxF.jpg",
+          "en": "/i0fJS8M5UKoETjjJ0zwUiKaR8tr.jpg"
+        }
+      }
     },
     {
       "rank": 17,
       "title": "Eragon",
       "year": 2006,
       "url": "https://boxd.it/26Fs",
-      "rating": 0.5
+      "rating": 0.5,
+      "tmdb": {
+        "id": 2486,
+        "title": "Eragon",
+        "poster": {
+          "fr": "/dHzHRTyuEpJbzGRtFoRY7vOnZj8.jpg",
+          "en": "/mNu6QLUnKqPIjRA3pgEb5dkJye6.jpg"
+        }
+      }
     }
   ]
 }

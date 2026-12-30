@@ -45,8 +45,8 @@ Deux entrées avec la même organisation et la même année de début font écho
 
 ## Logo ou monogramme
 
-- `logo` (facultatif) : un nom de fichier en minuscules (`axa-france.webp`) servi depuis `public/experience/`. Un fichier absent fait échouer le build (`parcours.json: N.logo: missing file …`). Prendre une image carrée d'au moins 76 px pour qu'elle reste nette dans les tuiles ; elle n'est jamais recadrée.
-- Sans logo, la tuile montre les initiales des deux premiers mots de l'organisation (`Néo Carbone` → `NC`). `monogram` (1 à 3 caractères) les remplace : `AC` pour Lycée Albert Châtelet.
+- `logo` (facultatif) : un nom de fichier en minuscules (`axa-france.webp`) servi depuis `public/experience/`. Un fichier absent fait échouer le build (`parcours.json: N.logo: missing file …`). Prendre une image carrée d'au moins 76 px pour qu'elle reste nette dans les tuiles ; elle n'est jamais recadrée. Pour une mission chez un client, c'est le logo du client : Decathlon pour BOLD, Revenu Québec pour Alithya.
+- Sans logo, la tuile montre les initiales des deux premiers mots de l'organisation (`Néo Carbone` donnerait `NC`). `monogram` (1 à 3 caractères) les remplace.
 
 Logo et monogramme sont décoratifs : le nom de l'organisation est toujours écrit à côté.
 

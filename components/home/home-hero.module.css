@@ -108,15 +108,34 @@
 
 /* Text on top, centred; the avatar centred at the bottom. */
 @media (max-width: 1024px) {
+  /* The banners push the text down; --news is the room they take from the
+     avatar. */
+  .hero {
+    --news: 0px;
+    box-sizing: border-box;
+    height: max(100vh, 620px + var(--news));
+    padding-top: 128px;
+  }
+
+  .hero[data-banners="1"] {
+    --news: 28px;
+    padding-top: 84px;
+  }
+
+  .hero[data-banners="2"] {
+    --news: 84px;
+    padding-top: 84px;
+  }
+
   .text {
-    top: 128px;
+    position: relative;
     bottom: auto;
-    left: 50%;
+    left: auto;
     align-items: center;
+    margin: 0 auto;
     width: calc(100% - 40px);
     max-width: 620px;
     text-align: center;
-    transform: translateX(-50%);
   }
 
   .shortcuts {
@@ -138,11 +157,24 @@
   /* A gap above the posters, and room for the text block above it. */
   .avatar {
     bottom: 32px;
-    width: min(94vw, 720px, max(240px, calc((100vh - 500px) * 1.51)));
+    width: min(
+      94vw,
+      720px,
+      max(240px, calc((100vh - 500px - var(--news)) * 1.51))
+    );
   }
 }
 
 @media (max-width: 760px) {
+  /* Taller banners, whose words can take two lines. */
+  .hero[data-banners="1"] {
+    --news: 52px;
+  }
+
+  .hero[data-banners="2"] {
+    --news: 136px;
+  }
+
   .heading {
     font-size: 38px;
   }

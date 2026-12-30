@@ -30,9 +30,11 @@ L'affiche `projects` n'a pas d'image : elle affiche les noms des projets lus dan
 
 Les images d'affiche sont décoratives (`alt=""`) : le lien est nommé par le titre (« Photo : ouvrir la page »).
 
-## Bandeau « À venir »
+## Bandeaux « À venir » et « Nouveau »
 
-Sous la navigation, sur le premier écran et à partir de 760 px : la prochaine session de `content/conferences.json` (la plus proche parmi celles à venir), avec un lien vers son ancre sur `/conferences`. Sans session à venir, pas de bandeau. La page est régénérée chaque jour (`revalidate = 86400`), comme `/conferences`, pour que le bandeau suive le calendrier. Il défile avec le premier écran ; là où le navigateur sait lier une animation au défilement, il s'efface aussi sur les premiers 40 % de la hauteur d'écran.
+Sous la navigation, sur le premier écran, téléphone compris (les bandeaux y descendent le texte et rapetissent l'avatar) : la prochaine session de `content/conferences.json` (la plus proche parmi celles à venir), avec un lien vers son ancre sur `/conferences`. Sans session à venir, pas de bandeau. La page est régénérée chaque jour (`revalidate = 86400`), comme `/conferences`, pour que le bandeau suive le calendrier. Il défile avec le premier écran ; là où le navigateur sait lier une animation au défilement, il s'efface aussi sur les premiers 40 % de la hauteur d'écran.
+
+Sous lui, ou à sa place sans session à venir, le bandeau « Nouveau » annonce les recos d'un mois pendant sept jours à partir de `publishedOn` (`content/recommandations/<AAAA-MM>.json`), avec un lien vers ce mois. Il a le même dessin et suit les mêmes règles ([`banner.tsx`](../../components/home/banner.tsx)). Comme la page est régénérée une fois par jour, il peut apparaître ou disparaître avec jusqu'à un jour de retard.
 
 ## Carrousel
 
