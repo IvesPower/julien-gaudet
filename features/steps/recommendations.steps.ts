@@ -406,6 +406,23 @@ Then("every tab is whole on the screen, below the header", async ({ page }) => {
   }
 });
 
+When("I scroll to the end of the page", async ({ page }) => {
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+});
+
+Then("the tabs are centred in the height of the window", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  const above = tabs[0]?.top ?? Number.NaN;
+  const below = (page.viewportSize()?.height ?? 0) - (tabs[2]?.bottom ?? 0);
+  expect(Math.abs(above - below)).toBeLessThanOrEqual(2);
+});
+
+Then("the tabs stop above the footer", async ({ page }) => {
+  const { tabs } = await tabBoxes(page, "Mes profils");
+  const footer = await page.getByRole("contentinfo").evaluate(readBox);
+  expect(tabs[2]?.bottom).toBeLessThanOrEqual(footer.top - 4);
+});
+
 Then(
   "the section {string} is right of the tabs",
   async ({ page }, name: string) => {

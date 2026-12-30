@@ -255,8 +255,10 @@ Feature: Recommendations page
   Scenario Outline: The fans stay on screen while I scroll, <height> pixels high
     Given the viewport is 1440 pixels wide and <height> pixels high
     When I open "/fr/recommandations#2026"
-    And I scroll to the list "Mes profils"
-    Then every tab is whole on the screen, below the header
+    Then the tabs are centred in the height of the window
+    When I scroll to the list "Mes profils"
+    Then the tabs are centred in the height of the window
+    And every tab is whole on the screen, below the header
     When I open the tab "Mes rattrapages"
     Then the tab "Mes rattrapages" is open
     And the heading "Mes rattrapages 2026" lands right below the header
@@ -265,6 +267,18 @@ Feature: Recommendations page
       | height |
       | 600    |
       | 720    |
+      | 900    |
+
+  Scenario Outline: The fans stay whole at the end of the page, <height> pixels high
+    Given the viewport is 1440 pixels wide and <height> pixels high
+    When I open "/fr/recommandations#2026"
+    And I scroll to the end of the page
+    Then every tab is whole on the screen, below the header
+    And the tabs stop above the footer
+
+    Examples:
+      | height |
+      | 700    |
       | 900    |
 
   Scenario Outline: The profiles close the part on the right of the fans

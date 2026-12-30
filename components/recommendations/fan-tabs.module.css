@@ -134,6 +134,9 @@
 /* On a wide screen, the fans stand in a column, the open part on their right. */
 @media (min-width: 1001px) {
   .layout {
+    /* Above and below the fans; the header bar ends at 68px. */
+    --fans-margin: 104px;
+
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     align-items: start;
@@ -145,9 +148,9 @@
     gap: 20px;
   }
 
-  /* The three fans fit below the header: 276px are their names and gaps. */
+  /* The three fans fit in the window: 260px are their names and gaps. */
   .layout .fan {
-    height: clamp(64px, (100vh - var(--header-offset) - 276px) / 3, 150px);
+    height: clamp(64px, (100vh - 2 * var(--fans-margin) - 260px) / 3, 150px);
   }
 
   .layout .panel:first-child {
@@ -159,7 +162,18 @@
 @media (min-width: 1001px) and (min-height: 590px) {
   .layout .nav {
     position: sticky;
-    top: var(--header-offset);
+    top: var(--fans-margin);
+    display: grid;
+    align-content: center;
+    height: calc(100vh - 2 * var(--fans-margin));
+    /* Up to the header, and down over the end of the page: the fans stay in
+       the middle of the window from its top to its footer. */
+    margin: calc(var(--fans-margin) - var(--header-offset) - 20px) 0 -100px;
+    pointer-events: none;
+  }
+
+  .layout .tab {
+    pointer-events: auto;
   }
 }
 

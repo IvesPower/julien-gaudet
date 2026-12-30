@@ -12,7 +12,7 @@ Julien modifie ses listes Letterboxd presque chaque jour. Le site doit suivre sa
 
 ### Les onglets de Recommandations
 
-- Trois onglets, « Mes recos du mois », « Mes tops », « Mes rattrapages », un seul contenu à la fois. Sur PC, les éventails sont empilés à gauche, toujours visibles pendant le défilement, et le contenu est à droite, « Mes profils » compris ; sur mobile, ils restent côte à côte en haut de la page.
+- Trois onglets, « Mes recos du mois », « Mes tops », « Mes rattrapages », un seul contenu à la fois. Sur PC, les éventails sont empilés à gauche, centrés dans la hauteur de la fenêtre et toujours visibles pendant le défilement, et le contenu est à droite, « Mes profils » compris ; sur mobile, ils restent côte à côte en haut de la page.
 - Chaque onglet est un **éventail de trois affiches** de sa liste, avec son nom dessous. L'onglet choisi s'ouvre, reprend ses couleurs et son nom passe en rouille ; les autres sont resserrés et plus pâles. L'éventail change avec le contenu.
 - **La maquette ne valide que ces onglets.** Tout le reste garde le design actuel : cartes du mois, playlist, roulette, podium, petites affiches, étoiles et profils en bas de page.
 - La roulette des mois est dans le premier onglet, celle des années dans les deux autres. L'année choisie est gardée entre Tops et Rattrapages _(proposé)_.
