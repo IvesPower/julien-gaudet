@@ -63,7 +63,8 @@ function Fan({ posters }: { posters: FanPoster[] }) {
 
 /**
  * The parts of Recommendations, one at a time, each opened by a fan of its
- * first three posters. The URL anchor holds the choice, as for the wheels.
+ * first three posters: in a column on the left of a wide screen, in a row above
+ * the part otherwise. The URL anchor holds the choice, as for the wheels.
  * Before hydration or without JavaScript, the fans are links to parts that all
  * stay on the page.
  */
@@ -99,7 +100,7 @@ export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
   };
 
   return (
-    <>
+    <div className={tabs.length > 1 ? styles.layout : undefined}>
       {tabs.length > 1 && (
         <nav aria-label={label}>
           <ul className={styles.tabs}>
@@ -132,7 +133,7 @@ export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
           </ul>
         </nav>
       )}
-      <div ref={panels}>
+      <div ref={panels} className={styles.panels}>
         {tabs.map(
           ({ name, content }, index) =>
             // Out of the page rather than hidden: a wheel has to be on screen
@@ -144,6 +145,6 @@ export function FanTabs({ label, tabs }: { label: string; tabs: FanTab[] }) {
             ),
         )}
       </div>
-    </>
+    </div>
   );
 }

@@ -344,6 +344,50 @@ const tab = (page: Page, name: string) =>
     .getByRole("navigation", { name: /^(Mes listes|My lists)$/ })
     .getByRole("link", { name });
 
+const readBox = (element: Element) => {
+  const { left, right, top, bottom } = element.getBoundingClientRect();
+  return { left, right, top, bottom };
+};
+
+/** The boxes of the tabs, in order, and the one of the list they open. */
+async function tabBoxes(page: Page, list: string) {
+  // Once the page has hydrated, only the open part is left.
+  const nav = page.getByRole("navigation", { name: /^(Mes listes|My lists)$/ });
+  await expect(nav.locator('a[aria-current="true"]')).toBeVisible();
+  const tabs = await nav
+    .getByRole("link")
+    .all()
+    .then((links) => Promise.all(links.map((link) => link.evaluate(readBox))));
+  expect(tabs).toHaveLength(3);
+  return { tabs, content: await region(page, list).evaluate(readBox) };
+}
+
+Then(
+  "the tabs stand one above the other, left of {string}",
+  async ({ page }, list: string) => {
+    const { tabs, content } = await tabBoxes(page, list);
+    tabs.forEach((box, index) => {
+      expect(box.right).toBeLessThan(content.left);
+      const above = tabs[index - 1];
+      if (above) expect(box.top).toBeGreaterThanOrEqual(above.bottom);
+    });
+    // The list starts next to the first fan, not below the last one.
+    expect(content.top).toBeLessThan(tabs[1]?.top ?? 0);
+  },
+);
+
+Then(
+  "the tabs stand side by side, above {string}",
+  async ({ page }, list: string) => {
+    const { tabs, content } = await tabBoxes(page, list);
+    tabs.forEach((box, index) => {
+      expect(box.bottom).toBeLessThan(content.top);
+      const before = tabs[index - 1];
+      if (before) expect(box.left).toBeGreaterThanOrEqual(before.right);
+    });
+  },
+);
+
 When("I open the tab {string}", async ({ page }, name: string) => {
   await tab(page, name).click();
 });

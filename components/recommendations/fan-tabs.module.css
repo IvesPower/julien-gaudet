@@ -131,6 +131,36 @@
   }
 }
 
+/* On a wide screen, the fans stand in a column, the open part on their right. */
+@media (min-width: 1001px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 56px;
+  }
+
+  .layout .tabs {
+    grid-auto-flow: row;
+    gap: 28px;
+  }
+
+  .layout .fan {
+    height: 150px;
+  }
+
+  .layout .panel:first-child {
+    margin-top: 0;
+  }
+}
+
+/* The column leaves less room for the small posters. */
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .layout .panels {
+    --poster-columns: 4;
+  }
+}
+
 @media (max-width: 600px) {
   .tabs {
     gap: 8px;

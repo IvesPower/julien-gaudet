@@ -241,6 +241,27 @@ Feature: Recommendations page
     Then the films fade in without moving
     And the fan of "Mes tops" opens at once
 
+  Scenario Outline: The fans stand on the left of a wide screen
+    Given the viewport is <width> pixels wide
+    When I open "/fr/recommandations#2026"
+    Then the tabs stand one above the other, left of "Top 2026"
+    And every poster of "Top 2026" is inside the screen
+
+    Examples:
+      | width |
+      | 1001  |
+      | 1440  |
+
+  Scenario Outline: The fans stay in a row above the lists at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/recommandations#2026"
+    Then the tabs stand side by side, above "Top 2026"
+
+    Examples:
+      | width |
+      | 375   |
+      | 1000  |
+
   Scenario Outline: Share a direct link to a year at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/recommandations#2025"
