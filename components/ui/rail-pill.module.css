@@ -1,0 +1,53 @@
+/* The links of a rail and the pill behind the current one. */
+.track {
+  position: relative;
+  user-select: none;
+}
+
+.pill {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill[data-shown] {
+  opacity: 1;
+  transition: opacity var(--duration-base);
+}
+
+/* The tint is on a layer of its own: the pill's transform changes on every
+   frame, this one only when it is held. */
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--nav-current-bg);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base);
+}
+
+.track[data-held] .pill::before {
+  background: var(--nav-current-bg-held);
+  transform: scale(1.02, 1.05);
+}
+
+/* The pill is held by the link above it. A finger there moves the pill;
+   anywhere else it scrolls the rail. */
+.track[data-pill-ready] a[aria-current="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.track[data-held],
+.track[data-held] a[aria-current="true"] {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track[data-held] .pill::before {
+    transform: none;
+  }
+}

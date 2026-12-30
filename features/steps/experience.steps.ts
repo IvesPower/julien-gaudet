@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
 const timeline = (page: Page) =>
@@ -105,3 +105,68 @@ When(
     await page.waitForTimeout(300);
   },
 );
+
+const railPill = (page: Page) => page.locator("[data-rail-pill]");
+const railLink = (page: Page, text: string) =>
+  page.locator("[data-rail-track] a").filter({ hasText: text }).first();
+
+async function boxOf(element: Locator) {
+  const box = await element.boundingBox();
+  if (!box) throw new Error("The element is not laid out");
+  return box;
+}
+
+Then("the rail's pill is under {string}", async ({ page }, text: string) => {
+  await expect(railPill(page)).toHaveCSS("opacity", "1");
+  await expect
+    .poll(async () => {
+      const [a, b] = await Promise.all([
+        boxOf(railPill(page)),
+        boxOf(railLink(page, text)),
+      ]);
+      return Math.max(
+        Math.abs(a.y - b.y),
+        Math.abs(a.height - b.height),
+        Math.abs(a.width - b.width),
+      );
+    })
+    .toBeLessThan(1);
+});
+
+When(
+  "I drag the rail's pill over {string} without releasing it",
+  async ({ page }, text: string) => {
+    await expect(railPill(page)).toHaveCSS("opacity", "1");
+    const from = await boxOf(railPill(page));
+    const to = await boxOf(railLink(page, text));
+    const x = from.x + from.width / 2;
+    await page.mouse.move(x, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x, to.y + to.height / 2, { steps: 10 });
+  },
+);
+
+When(
+  "I hold the rail's pill at the bottom of the timeline",
+  async ({ page }) => {
+    await expect(railPill(page)).toHaveCSS("opacity", "1");
+    const from = await boxOf(railPill(page));
+    const rail = await boxOf(timeline(page));
+    const x = from.x + from.width / 2;
+    await page.mouse.move(x, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x, rail.y + rail.height - 4, { steps: 10 });
+  },
+);
+
+Then("the timeline scrolls to its end", async ({ page }) => {
+  const left = () =>
+    timeline(page).evaluate(
+      (rail) => rail.scrollHeight - rail.clientHeight - rail.scrollTop,
+    );
+  expect(
+    await timeline(page).evaluate((r) => r.scrollHeight - r.clientHeight),
+  ).toBeGreaterThan(20);
+  await expect.poll(left).toBeLessThan(2);
+  await page.mouse.up();
+});

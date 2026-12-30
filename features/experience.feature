@@ -37,6 +37,27 @@ Feature: Experience page
     Then the current entry contains "Alithya"
     And the URL hash is "#alithya-2019"
 
+  Scenario: Drag the pill of the timeline to an entry
+    When I open "/fr/parcours"
+    Then the rail's pill is under "AXA France"
+    When I drag the rail's pill over "BOLD" without releasing it
+    Then the current entry contains "AXA France"
+    When I release the pill
+    Then the current entry contains "BOLD"
+    And the URL hash is "#bold-2022"
+    And the rail's pill is under "BOLD"
+
+  Scenario: The pill of the timeline follows the arrows
+    When I open "/fr/parcours"
+    And I click the button "Élément suivant"
+    Then the rail's pill is under "BOLD"
+
+  Scenario: Hold the pill at the edge of the timeline to scroll it
+    Given the viewport is 1280 pixels wide
+    When I open "/fr/parcours"
+    And I hold the rail's pill at the bottom of the timeline
+    Then the timeline scrolls to its end
+
   Scenario: An anchor opens its entry
     When I open "/en/experience#efficom-2017"
     Then the current entry contains "Efficom"

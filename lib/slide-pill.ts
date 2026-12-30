@@ -1,4 +1,4 @@
-/** The motion of the header's pill: positions in pixels, speeds in px/s. */
+/** The motion of a sliding pill: positions in pixels, speeds in px/s. */
 
 export type SpringState = { x: number; v: number };
 

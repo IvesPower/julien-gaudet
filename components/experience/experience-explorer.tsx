@@ -17,6 +17,7 @@ import {
   useDesktop,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
+import { RailPill } from "@/components/ui/rail-pill";
 import { clampIndex, formatCounter, indexFromHash } from "@/lib/panel-nav";
 import styles from "./experience-explorer.module.css";
 
@@ -109,6 +110,12 @@ export function ExperienceItem({
       {children}
     </li>
   );
+}
+
+/** The rail's links and the pill under the selected one. */
+export function ExperienceRailPill({ children }: { children: ReactNode }) {
+  const { enhanced, current } = useExplorer();
+  return <RailPill current={enhanced ? current : null}>{children}</RailPill>;
 }
 
 /** A rail link: an anchor, which selects its entry on desktop. */

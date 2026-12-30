@@ -29,6 +29,18 @@
   --duration-base: 200ms;
   --duration-slow: 520ms;
   --ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* A button growing under the mouse: a spring that goes just past its size. */
+  --duration-grow: 380ms;
+  --ease-spring: linear(
+    0,
+    0.22 12%,
+    0.62 26%,
+    0.9 40%,
+    1.02 54%,
+    1.035 64%,
+    1.01 80%,
+    1
+  );
 
   --glass-bg: rgba(255, 255, 255, 0.32);
   --glass-bg-hover: rgba(255, 255, 255, 0.5);
@@ -79,6 +91,9 @@
   --shadow-field:
     inset 3px 3px 6px rgba(94, 74, 68, 0.08),
     inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  /* The active field: one ring drawn on its border, in a light halo. */
+  --shadow-field-focus:
+    inset 0 0 0 1px var(--color-accent), 0 0 0 4px rgba(148, 56, 12, 0.14);
 
   /* Home posters (mockup): ink scrim under the title, the clay relief of a
      poster (no drop shadow), the rust panel of the podcast poster, dots. */
@@ -100,10 +115,8 @@
   );
   --shadow-card-hover: 0 14px 34px rgba(94, 74, 68, 0.18);
   --shadow-poster-hover: 0 18px 40px rgba(94, 74, 68, 0.35);
-  /* Experience timeline (mockup): selected rail item, logo tile shadow,
-     tag chips on the dark panel. */
-  --rail-item-bg-current: rgba(255, 255, 255, 0.6);
-  --rail-item-border-current: rgba(255, 255, 255, 0.9);
+  /* Experience timeline (mockup): logo tile shadow, tag chips on the dark
+     panel. */
   --thumb-border: rgba(255, 255, 255, 0.25);
   /* Talks panel: fades to black at the top (icon, counter, arrows) and at
      the bottom (event, title, thumbnails, chips) of the photo... */
@@ -125,8 +138,6 @@
     transparent 45%,
     rgb(20, 20, 20) 75%
   );
-  --shadow-rail-current:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(94, 74, 68, 0.1);
   --shadow-org-tile: 0 8px 24px rgba(20, 20, 20, 0.2);
   --tag-dark-bg: rgba(255, 255, 255, 0.16);
 

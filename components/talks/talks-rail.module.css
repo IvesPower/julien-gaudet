@@ -47,15 +47,12 @@
   transition: background-color var(--duration-base);
 }
 
-.item:hover {
+.item:hover:not([aria-current="true"]) {
   background: var(--nav-link-bg-hover);
-  color: inherit;
 }
 
-.item[aria-current="true"] {
-  background: var(--rail-item-bg-current);
-  border-color: var(--rail-item-border-current);
-  box-shadow: var(--shadow-rail-current);
+.item:hover {
+  color: inherit;
 }
 
 .item[aria-current="true"] > span:first-child,
@@ -89,6 +86,12 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--color-text);
+  transition: color var(--duration-base);
+}
+
+/* The entry under the pill, or where it is heading. */
+.item[data-near] .title {
+  color: var(--color-accent);
 }
 
 .org {
