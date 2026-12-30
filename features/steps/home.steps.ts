@@ -59,7 +59,63 @@ When(
     await page.mouse.down();
     await page.mouse.move(x - distance / 2, y, { steps: 5 });
     await page.mouse.move(x - distance, y, { steps: 5 });
+    // A pause: the stack is put down, not thrown.
+    await page.waitForTimeout(150);
     await page.mouse.up();
+  },
+);
+
+When(
+  "I hold the posters {int} pixels to the left",
+  async ({ page }, distance: number) => {
+    const stage = page.locator("[data-carousel-stage]");
+    await stage.scrollIntoViewIfNeeded();
+    const box = await stage.boundingBox();
+    if (!box) throw new Error("no carousel stage");
+    const y = box.y + box.height / 2;
+    const x = box.x + box.width / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - distance, y, { steps: 10 });
+  },
+);
+
+Then("the posters leave no empty side", async ({ page }) => {
+  // While held: as many posters on each side of the centre, give or take the
+  // one going across.
+  const sides = await page
+    .locator("[data-carousel-stage]")
+    .evaluate((stage) => {
+      const { left, width } = stage.getBoundingClientRect();
+      const middle = left + width / 2;
+      const seen = [...stage.querySelectorAll("[data-slot]")]
+        .filter((slot) => Number(getComputedStyle(slot).opacity) > 0.05)
+        .map((slot) => slot.getBoundingClientRect())
+        .map((box) => box.left + box.width / 2 - middle);
+      return [
+        seen.filter((x) => x < 0).length,
+        seen.filter((x) => x > 0).length,
+      ];
+    });
+  expect(Math.min(...sides)).toBeGreaterThanOrEqual(2);
+});
+
+Then("the dots are between two posters", async ({ page }) => {
+  const widths = await page
+    .locator("[data-carousel-dots] > *")
+    .evaluateAll((dots) =>
+      dots.map((dot) => dot.getBoundingClientRect().width),
+    );
+  expect(widths.filter((width) => width > 8.5 && width < 25.5)).toHaveLength(2);
+});
+
+Then(
+  "the button {string} grows under the mouse",
+  async ({ page }, name: string) => {
+    const button = page.getByRole("button", { name, exact: true });
+    await expect(button).toHaveCSS("scale", "none");
+    await button.hover();
+    await expect(button).toHaveCSS("scale", "1.09");
   },
 );
 

@@ -40,8 +40,9 @@ Décision du 30 novembre 2026 (Julien) : le carrousel suit la maquette, infini e
 
 - **Sans JavaScript** : une liste `<ol>` de liens dans une rangée horizontale à `scroll-snap`. Glisser au doigt, au trackpad, Maj + molette et Tab fonctionnent ; toutes les affiches montrent leur panneau.
 - **Avec JavaScript** : `PosterStack` (composant client) remplace la liste par la pile de la maquette. L'affiche du centre est en taille pleine avec son panneau (description, appel à l'action) ; ses voisines rétrécissent (échelles 1 ; 0,8 ; 0,66), se touchent, passent derrière et s'assombrissent, avec leur titre. Au plus deux voisines de chaque côté sont visibles ; les autres sont `inert`. La pile boucle dans les deux sens : chaque affiche est rendue deux fois sur un anneau de 2 × N emplacements, pour que celle qui change de côté passe cachée. Flèches, points (décoratifs) et glisser à la souris ou au doigt ; un glisser ne suit pas le lien de l'affiche.
+- **Mouvement** : la pile suit le pointeur en continu, sans laisser de vide. Sa position est un nombre d'affiches, fractionnaire en chemin ; [`lib/poster-stack.ts`](../../lib/poster-stack.ts) en déduit la place, la taille et l'ombre de chaque affiche, ainsi que la part de chaque point (`--share`), dont le trait rouille coule d'un point à l'autre. Relâchée, la pile rejoint l'affiche la plus proche ; lancée, elle peut en passer plusieurs. On peut la rattraper en route.
 - Les affiches n'ont pas d'ombre portée, seulement le relief « pâte à modeler » intérieur (`--shadow-poster`).
-- Avec `prefers-reduced-motion`, les affiches changent de place sans transition.
+- Avec `prefers-reduced-motion`, les flèches et le relâchement changent d'affiche sans mouvement.
 - Sur un écran étroit, la hauteur des affiches est plafonnée pour que leurs voisines restent visibles.
 
 ## Bloc contact

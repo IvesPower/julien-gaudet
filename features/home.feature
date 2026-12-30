@@ -55,6 +55,16 @@ Feature: Home page
     Then the current poster is "Conférences : ouvrir la page"
     And the URL path is "/fr"
 
+  Scenario: The posters follow the pointer
+    When I open "/fr"
+    And I hold the posters 120 pixels to the left
+    Then the posters leave no empty side
+    And the dots are between two posters
+
+  Scenario: Buttons grow under the mouse
+    When I open "/fr"
+    Then the button "Affiche suivante" grows under the mouse
+
   Scenario: The centre poster has no drop shadow
     When I open "/fr"
     Then the current poster casts no drop shadow
