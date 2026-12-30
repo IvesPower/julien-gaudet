@@ -82,9 +82,11 @@ Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'
 
 La page a trois états, comme le Parcours (voir [`experience.md`](experience.md)) :
 
-- **Sans JavaScript, ou avant l'hydratation, sur ordinateur** : le menu de gauche est une table des matières collante, chaque talk est affiché avec toutes ses sessions. Chaque session est un bloc : bandeau rouille (événement), photos entières ou avatar au pupitre, puis détail sur fond blanc (date, lieu, intervenants, liens).
-- **Avec JavaScript, sur ordinateur** (`[data-enhanced]`) : le menu choisit un talk, affiché seul dans un bloc aussi haut que son contenu. De haut en bas : le bandeau rouille (compteur `01 / 03`, flèches, événement, titre du talk, pastilles pour choisir la session), la photo sur fond rosé, ses vignettes et son crédit, puis le détail blanc (date, lieu, résumé, liens). La photo est montrée **entière**, dans un cadre de même hauteur pour toutes (240 à 480 px selon l'écran) : une photo en portrait n'allonge pas le bloc. Sous 1 100 px, les boutons de liens passent au-dessus du texte.
-- **Téléphone (≤ 760 px)** : pas de menu, pas de pastilles ni de vignettes ; tout est empilé, un bloc par session.
+- **Sans JavaScript, ou avant l'hydratation** : chaque talk est affiché avec toutes ses sessions ; sur ordinateur, le menu de gauche est une table des matières collante. Chaque session est un bloc : bandeau rouille (événement), détail sur fond blanc (date, lieu, intervenants, liens), puis photos entières.
+- **Avec JavaScript, sur ordinateur** (`[data-enhanced]`) : le menu choisit un talk, affiché seul dans un bloc aussi haut que son contenu. De haut en bas : le bandeau rouille (compteur `01 / 03`, flèches, événement, titre du talk, puis « Sessions » et ses pastilles), le détail blanc (date, lieu, résumé, liens), et les photos.
+- **Avec JavaScript, sur téléphone (≤ 760 px)** : comme sur Parcours, une bande de logos à attraper, le compteur et les flèches, puis une carte par talk, à balayer. La carte est le même bloc que sur ordinateur, avec ses pastilles pour changer de session (voir [« Cartes du téléphone »](experience.md#cartes-du-téléphone)).
+
+Avec JavaScript (`[data-single]`), un talk montre une session et une photo à la fois. Des flèches et des vignettes centrées changent de photo. Chaque photo est **entière**, dans un cadre de même hauteur pour toutes (200 à 320 px sur ordinateur, 240 px sous 1 100 px) : une photo en portrait n'allonge pas le bloc. Une session sans photo n'a que son texte. Sous 1 100 px, les boutons de liens passent sous le résumé.
 
 La photo entière remplace la photo recadrée du 3 décembre 2026 (voir le [design du 29 décembre](../superpowers/specs/2026-12-29-rust-panels-design.md)). Le bloc est partagé avec Parcours et Projets : [`panel.module.css`](../../components/ui/panel.module.css) et [`panel-controls.tsx`](../../components/ui/panel-controls.tsx).
 

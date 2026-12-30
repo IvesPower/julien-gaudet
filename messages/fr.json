@@ -183,12 +183,16 @@
       "slides": "Slides"
     },
     "rail": "Liste des talks",
+    "strip": "Sommaire des talks",
+    "cards": "Cartes des talks",
     "previous": "Talk précédent",
     "next": "Talk suivant",
     "sessions": "Sessions de ce talk",
+    "sessionsLabel": "{count, plural, one {Session} other {Sessions}}",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
     "photo": "Photo {n} sur {total}",
-    "avatarStageAlt": "Julien en pâte à modeler, au pupitre"
+    "previousPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

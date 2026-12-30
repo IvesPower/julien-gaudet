@@ -21,8 +21,8 @@ export async function TalkPhotoCredit({ photo }: { photo: ResolvedPhoto }) {
 
 /**
  * A talk photo with its anchor (the photo id). It is always shown
- * whole: with its credit underneath in the list; in the panel, in a box of a
- * set height, and the credit moves next to the thumbnails.
+ * whole, in a box of a set height. Its credit is underneath in the list; with
+ * one photo at a time, it moves under the thumbnails.
  */
 export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
   return (
@@ -38,7 +38,7 @@ export function TalkPhoto({ photo }: { photo: ResolvedPhoto }) {
         quality={90}
         // Not "blur": see photo-figure.tsx.
         placeholder={photo.blurDataURL}
-        sizes="(min-width: 1472px) 1020px, (min-width: 761px) calc(100vw - 420px), 100vw"
+        sizes="(min-width: 761px) 570px, 100vw"
       />
       {photo.credit ? (
         <figcaption className={styles.credit}>

@@ -1,40 +1,63 @@
-/* The photos sit between the band and the detail of the block. */
+/* The photos close the block, under the detail. */
+.media {
+  padding: 20px;
+  background: var(--color-surface);
+}
+
+[data-single] .media {
+  grid-area: photos;
+}
+
 .photos {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: var(--color-surface);
+  max-width: 700px;
+  margin-inline: auto;
 }
 
-/* The credit of the last photo does not touch the detail. */
-.photos:has(figcaption) {
-  padding-bottom: 8px;
+/* On both sides of the photo; over its edges on a phone. */
+.arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
 }
 
-/* In the panel, cells of the talk grid: a photo, then its thumbnails. */
-[data-enhanced] .media {
-  display: contents;
+.previous {
+  composes: arrow;
+  composes: glass growIcon from "../ui/materials.module.css";
+  left: 0;
 }
 
-[data-enhanced] .photos {
-  grid-area: photo;
-  padding: 20px 36px;
+.next {
+  composes: arrow;
+  composes: glass growIcon from "../ui/materials.module.css";
+  right: 0;
+}
+
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
 }
 
 .aside {
-  grid-area: thumbs;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 0 36px 20px;
-  background: var(--color-surface);
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .thumbs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
 }
 
@@ -62,11 +85,25 @@
 }
 
 .credit {
-  margin: 0 0 0 auto;
+  margin: 0;
   color: var(--color-text-muted);
   font-size: 12px;
 }
 
 .credit a {
   color: inherit;
+}
+
+/* Over the photo, which may be dark: a plain button stays readable. */
+@media (max-width: 1100px) {
+  .photos > .previous,
+  .photos > .next {
+    background: var(--color-bg);
+  }
+}
+
+@media (max-width: 760px) {
+  .media {
+    padding: 16px;
+  }
 }

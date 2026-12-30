@@ -4,6 +4,15 @@
   user-select: none;
 }
 
+.y {
+  composes: track;
+}
+
+.x {
+  composes: track;
+  display: flex;
+}
+
 .pill {
   position: absolute;
   inset: 0 0 auto;
@@ -34,6 +43,23 @@
   transform: scale(1.02, 1.05);
 }
 
+/* In a strip, a ring over the logos, which are opaque. */
+.x .pill {
+  inset: auto auto 0 0;
+  z-index: 1;
+  height: 52px;
+}
+
+.x .pill::before {
+  border: 2px solid var(--color-accent);
+  background: none;
+}
+
+.x[data-held] .pill::before {
+  background: var(--nav-current-bg-held);
+  transform: scale(1.1);
+}
+
 /* The pill is held by the link above it. A finger there moves the pill;
    anywhere else it scrolls the rail. */
 .track[data-pill-ready] a[aria-current="true"] {
@@ -47,7 +73,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track[data-held] .pill::before {
+  .track[data-held] .pill::before,
+  .x[data-held] .pill::before {
     transform: none;
   }
 }

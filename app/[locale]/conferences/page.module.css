@@ -4,7 +4,9 @@
  *   of contents, every talk and session stacked;
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
  *   and one talk panel as tall as its content;
- * - phone (≤ 760 px): no rail, every entry stacked.
+ * - phone (≤ 760 px with JavaScript): one talk at a time, to swipe, under a
+ *   strip of logos and the arrows (ui/phone-cards.module.css); without
+ *   JavaScript every entry stays stacked.
  */
 .page {
   display: grid;
@@ -67,11 +69,15 @@
 }
 
 /* On the band, level with its icon, as on Experience. */
-.controls {
+.bandControls {
   position: absolute;
   top: 40px;
   right: 36px;
   z-index: 1;
+}
+
+.pageControls {
+  composes: controls from "../../../components/ui/phone-cards.module.css";
 }
 
 .group + .group {
@@ -164,5 +170,32 @@
 
   .talks {
     gap: 16px;
+  }
+}
+
+@media (scripting: enabled) and (max-width: 760px) {
+  .side {
+    margin-bottom: 10px;
+  }
+
+  .group,
+  .talks {
+    display: contents;
+  }
+
+  .talk {
+    flex: none;
+    width: calc(100% - 36px);
+    scroll-snap-align: center;
+  }
+
+  .groupTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

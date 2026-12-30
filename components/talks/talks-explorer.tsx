@@ -14,16 +14,19 @@ import { useTranslations } from "next-intl";
 import {
   keepInView,
   replaceAnchor,
-  useDesktop,
+  type Layout,
+  useLayout,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
 import { PanelControls } from "@/components/ui/panel-controls";
+import { PhoneCards, PhoneStripLink } from "@/components/ui/phone-cards";
 import { RailPill } from "@/components/ui/rail-pill";
 import { clampIndex } from "@/lib/panel-nav";
 import { allSlugs, selectionFromHash, type TalkAnchors } from "@/lib/talks-nav";
 
 type Explorer = {
   talks: readonly TalkAnchors[];
+  layout: Layout;
   /** True once hydrated on a desktop viewport. */
   enhanced: boolean;
   talk: number;
@@ -40,9 +43,15 @@ function useExplorer(): Explorer {
   return explorer;
 }
 
-/** True in the rail + single panel layout (desktop, hydrated). */
-export function useTalksEnhanced(): boolean {
-  return useExplorer().enhanced;
+/** True once hydrated: a talk then shows one session, and one photo. */
+export function useSingleSession(): boolean {
+  return useExplorer().layout !== "static";
+}
+
+/** The session a talk shows: the one chosen, else its featured one. */
+function useShownSession(talkIndex: number): number {
+  const { talks, talk, session } = useExplorer();
+  return talkIndex === talk ? session : (talks[talkIndex]?.featured ?? 0);
 }
 
 /** A plain click: a modified one keeps the browser's own behaviour. */
@@ -51,8 +60,8 @@ const plainClick = (event: MouseEvent) =>
 
 /**
  * Turns the server-rendered talks into the mockup's rail + single panel on
- * desktop. Before hydration, without JavaScript or on a phone, every talk
- * and every session stays visible.
+ * desktop, or into cards to swipe on a phone. Before hydration and without
+ * JavaScript, every talk and every session stays visible.
  */
 export function TalksExplorer({
   talks,
@@ -64,19 +73,20 @@ export function TalksExplorer({
   className?: string;
   children: ReactNode;
 }) {
-  const enhanced = useDesktop();
+  const layout = useLayout();
+  const enhanced = layout === "desktop";
   const slugs = useMemo(() => allSlugs(talks), [talks]);
   const hash = usePanelHash(slugs);
   const { talk, session } = selectionFromHash(hash, talks);
   const root = useRef<HTMLDivElement>(null);
 
   // The browser jumped to the anchored session of the full list; once that
-  // session is the panel, bring the panel back to the top of the page.
+  // session is the panel or the card, bring it back to the top of the page.
   useEffect(() => {
-    if (enhanced && window.location.hash !== "") {
+    if (layout !== "static" && window.location.hash !== "") {
       root.current?.scrollIntoView({ block: "start" });
     }
-  }, [enhanced]);
+  }, [layout]);
 
   const selectTalk = useCallback(
     (index: number) => {
@@ -93,8 +103,16 @@ export function TalksExplorer({
     [talks],
   );
   const value = useMemo(
-    () => ({ talks, enhanced, talk, session, selectTalk, selectSession }),
-    [talks, enhanced, talk, session, selectTalk, selectSession],
+    () => ({
+      talks,
+      layout,
+      enhanced,
+      talk,
+      session,
+      selectTalk,
+      selectSession,
+    }),
+    [talks, layout, enhanced, talk, session, selectTalk, selectSession],
   );
 
   return (
@@ -103,6 +121,7 @@ export function TalksExplorer({
         ref={root}
         className={className}
         data-enhanced={enhanced ? "" : undefined}
+        data-single={layout === "static" ? undefined : ""}
       >
         {children}
       </div>
@@ -184,13 +203,14 @@ export function SessionItem({
   className?: string;
   children: ReactNode;
 }) {
-  const { talks, enhanced, talk, session } = useExplorer();
-  const shown = talkIndex === talk && sessionIndex === session;
+  const { talks } = useExplorer();
+  const single = useSingleSession();
+  const shown = useShownSession(talkIndex) === sessionIndex;
   return (
     <li
       id={talks[talkIndex]?.sessions[sessionIndex]}
       className={className}
-      hidden={enhanced && !shown}
+      hidden={single && !shown}
     >
       {children}
     </li>
@@ -209,10 +229,11 @@ export function SessionChip({
   className?: string;
   children: ReactNode;
 }) {
-  const { talks, enhanced, talk, session, selectSession } = useExplorer();
-  const current = talkIndex === talk && sessionIndex === session;
+  const { talks, selectSession } = useExplorer();
+  const single = useSingleSession();
+  const current = useShownSession(talkIndex) === sessionIndex;
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!enhanced || !plainClick(event)) return;
+    if (!single || !plainClick(event)) return;
     event.preventDefault();
     selectSession(talkIndex, sessionIndex);
   };
@@ -228,11 +249,66 @@ export function SessionChip({
   );
 }
 
-/** Counter and arrows of the panel; only in the enhanced layout. */
-export function TalkControls() {
+/** The logos of a phone's strip and the ring around the current one. */
+export function TalkStripPill({ children }: { children: ReactNode }) {
+  const { layout, talk } = useExplorer();
+  return (
+    <RailPill axis="x" current={layout === "phone" ? talk : null}>
+      {children}
+    </RailPill>
+  );
+}
+
+/** A logo of the strip: the talk anchor, which brings its card on a phone. */
+export function TalkStripLink({
+  slug,
+  children,
+}: {
+  slug: string;
+  children: ReactNode;
+}) {
+  const { talks, layout, talk, selectTalk } = useExplorer();
+  const index = talks.findIndex((anchors) => anchors.slug === slug);
+  return (
+    <PhoneStripLink
+      slug={slug}
+      phone={layout === "phone"}
+      selected={index === talk}
+      onSelect={() => selectTalk(index)}
+    >
+      {children}
+    </PhoneStripLink>
+  );
+}
+
+/** The talks: the panel of a desktop, or the cards a phone swipes. */
+export function TalkCards({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   const t = useTranslations("TalksPage");
-  const { talks, enhanced, talk, selectTalk } = useExplorer();
-  if (!enhanced) return null;
+  const { layout, talk, selectTalk } = useExplorer();
+  return (
+    <PhoneCards
+      phone={layout === "phone"}
+      current={talk}
+      label={t("cards")}
+      onPick={selectTalk}
+      className={className}
+    >
+      {children}
+    </PhoneCards>
+  );
+}
+
+/** Counter and arrows: on the band of a desktop, above a phone's cards. */
+export function TalkControls({ tone }: { tone: "band" | "page" }) {
+  const t = useTranslations("TalksPage");
+  const { talks, layout, talk, selectTalk } = useExplorer();
+  if (layout !== (tone === "band" ? "desktop" : "phone")) return null;
   return (
     <PanelControls
       index={talk}
@@ -240,7 +316,7 @@ export function TalkControls() {
       previousLabel={t("previous")}
       nextLabel={t("next")}
       onStep={(step) => selectTalk(talk + step)}
-      tone="band"
+      tone={tone}
     />
   );
 }

@@ -8,7 +8,7 @@ import { SessionChip, SessionItem } from "./talks-explorer";
 import styles from "./talk-article.module.css";
 
 /**
- * A talk: its title, the chips to pick a session (enhanced layout only), its
+ * A talk: its title, the chips to pick a session (with JavaScript only), its
  * abstract, then each session it was given in.
  */
 export async function TalkArticle({
@@ -27,6 +27,9 @@ export async function TalkArticle({
       <h3 className={styles.title} lang={langAttr(talk.title, locale)}>
         {talk.title.text}
       </h3>
+      <p className={styles.chipsLabel}>
+        {t("sessionsLabel", { count: talk.sessions.length })}
+      </p>
       <ul className={styles.chips} aria-label={t("sessions")}>
         {talk.sessions.map((session, sessionIndex) => (
           <li key={session.slug}>

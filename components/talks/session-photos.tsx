@@ -3,7 +3,7 @@
 import { Children, type ReactNode, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useTalksEnhanced } from "./talks-explorer";
+import { useSingleSession } from "./talks-explorer";
 import styles from "./session-photos.module.css";
 
 type Thumb = {
@@ -14,42 +14,68 @@ type Thumb = {
 };
 
 /**
- * The photos of a session. In the enhanced layout, one photo at a time and,
- * with two photos or more, a row of thumbnails to pick it; otherwise every
+ * The photos of a session. With JavaScript, one photo at a time and, with two
+ * photos or more, arrows and a row of thumbnails to pick it; otherwise every
  * photo, stacked.
  */
 export function SessionPhotos({
   thumbs,
   credits,
-  className,
   children,
 }: {
   thumbs: Thumb[];
   /** The credit of each photo (or null), shown with the thumbnails. */
   credits: ReactNode[];
-  className?: string;
   /** One server-rendered figure per photo, in `thumbs` order. */
   children: ReactNode;
 }) {
   const t = useTranslations("TalksPage");
-  const enhanced = useTalksEnhanced();
+  const single = useSingleSession();
   const [shown, setShown] = useState(0);
   const photos = Children.toArray(children);
+  const isFirst = shown === 0;
+  const isLast = shown === thumbs.length - 1;
 
   return (
-    <div className={`${styles.media} ${className ?? ""}`}>
+    <div className={styles.media}>
       <div className={styles.photos}>
         {photos.map((photo, index) => (
           <div
             key={thumbs[index]?.src ?? index}
-            className={styles.photo}
-            hidden={enhanced && index !== shown}
+            hidden={single && index !== shown}
           >
             {photo}
           </div>
         ))}
+        {/* aria-disabled keeps the focus on the arrow that reaches an end. */}
+        {single && thumbs.length > 1 ? (
+          <>
+            <button
+              type="button"
+              className={styles.previous}
+              aria-label={t("previousPhoto")}
+              aria-disabled={isFirst}
+              onClick={() => {
+                if (!isFirst) setShown(shown - 1);
+              }}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className={styles.next}
+              aria-label={t("nextPhoto")}
+              aria-disabled={isLast}
+              onClick={() => {
+                if (!isLast) setShown(shown + 1);
+              }}
+            >
+              →
+            </button>
+          </>
+        ) : null}
       </div>
-      {enhanced && (thumbs.length > 1 || credits[shown]) ? (
+      {single && (thumbs.length > 1 || credits[shown]) ? (
         <div className={styles.aside}>
           {thumbs.length > 1 ? (
             <div className={styles.thumbs}>

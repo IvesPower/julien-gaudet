@@ -1,8 +1,8 @@
 /*
  * A talk (docs/features/talks.md), drawn with the shared block
- * (ui/panel.module.css). List mode (no JavaScript, before hydration, phone):
- * title, abstract, then each session as a block of its own: band, photos,
- * detail. Enhanced ([data-enhanced] on the page): the talk is the block, one
+ * (ui/panel.module.css). List mode (no JavaScript, before hydration):
+ * title, abstract, then each session as a block of its own: band, detail,
+ * photos. Single ([data-single] on the page): the talk is the block, one
  * grid where the shown session's parts are placed around the talk title,
  * chips and abstract. Each cell repeats the color of its surface, so contrast
  * checkers can read it.
@@ -22,8 +22,9 @@
   letter-spacing: var(--tracking-heading);
 }
 
-/* Session chips exist only in the enhanced layout. */
-.chips {
+/* Session chips exist only in the single layout. */
+.chips,
+.chipsLabel {
   display: none;
 }
 
@@ -99,28 +100,6 @@
   font-weight: 500;
 }
 
-.media {
-  min-width: 0;
-}
-
-/* No photo: the lectern avatar stands on the detail. */
-.avatarMedia {
-  display: flex;
-  justify-content: center;
-  box-sizing: border-box;
-  height: 260px;
-  padding: 20px 20px 0;
-  background: var(--color-surface);
-}
-
-.avatar {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom;
-}
-
 .card {
   composes: detail from "../ui/panel.module.css";
   display: flex;
@@ -184,20 +163,20 @@
   composes: linkBase;
 }
 
-/* ---- Enhanced: one talk, one session, one block ---- */
+/* ---- Single: one talk, one session, one block ---- */
 
 /* The rows are as tall as their content: so is the block. */
-[data-enhanced] .talk {
+[data-single] .talk {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
   grid-template-areas:
     "band band"
     "title title"
+    "label label"
     "chips chips"
-    "photo photo"
-    "thumbs thumbs"
     "meta links"
-    "abstract links";
+    "abstract links"
+    "photos photos";
   gap: 0;
   overflow: hidden;
   border-radius: var(--radius);
@@ -206,25 +185,25 @@
 }
 
 /* The session's parts become cells of the talk grid. */
-[data-enhanced] .sessions,
-[data-enhanced] .session:not([hidden]),
-[data-enhanced] .card {
+[data-single] .sessions,
+[data-single] .session:not([hidden]),
+[data-single] .card {
   display: contents;
 }
 
 /* The rust cells: the session's event, the talk title, the chips. */
-[data-enhanced] .band {
+[data-single] .band {
   grid-area: band;
   padding: 32px 36px 0;
 }
 
 /* As tall as the logo of Experience: the arrows are at the same place. */
-[data-enhanced] .top {
+[data-single] .top {
   min-height: 60px;
   margin-bottom: 32px;
 }
 
-[data-enhanced] .title {
+[data-single] .title {
   grid-area: title;
   padding: 10px 36px 0;
   background: var(--color-accent);
@@ -233,13 +212,24 @@
   line-height: 1.05;
 }
 
-[data-enhanced] .chips {
+[data-single] .chipsLabel {
+  grid-area: label;
+  display: block;
+  margin: 0;
+  padding: 24px 36px 0;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+[data-single] .chips {
   grid-area: chips;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin: 0;
-  padding: 18px 36px 28px;
+  padding: 8px 36px 28px;
   background: var(--color-accent);
   list-style: none;
 }
@@ -273,57 +263,90 @@
   color: var(--color-accent);
 }
 
-/* The same box as a photo, without the space under it. */
-[data-enhanced] .avatarMedia {
-  grid-area: photo;
-  height: calc(clamp(240px, 45dvh, 480px) + 20px);
-}
-
 /* The white cells: date and place, links, abstract. */
-[data-enhanced] .meta {
+[data-single] .meta {
   grid-area: meta;
   padding: 28px 36px 8px;
   background: var(--color-white);
 }
 
-[data-enhanced] .abstract {
+[data-single] .abstract {
   grid-area: abstract;
   padding: 0 36px 36px;
   background: var(--color-white);
 }
 
-[data-enhanced] .actions {
+[data-single] .actions {
   grid-area: links;
   padding: 28px 36px 36px 0;
   background: var(--color-white);
 }
 
-/* Tablet: too narrow for text and buttons side by side; the buttons go above
-   the text, in a row, so the abstract keeps its width. */
+/* Tablet and phone: too narrow for text and buttons side by side; the
+   buttons go under the text, in a row, so the abstract keeps its width. */
 @media (max-width: 1100px) {
-  [data-enhanced] .talk {
+  [data-single] .talk {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "band"
       "title"
+      "label"
       "chips"
-      "photo"
-      "thumbs"
-      "links"
       "meta"
-      "abstract";
+      "abstract"
+      "links"
+      "photos";
   }
 
-  [data-enhanced] .actions {
-    padding: 28px 36px 0;
+  [data-single] .abstract {
+    padding-bottom: 20px;
   }
 
-  [data-enhanced] .actions .links {
+  [data-single] .actions {
+    padding: 0 36px 36px;
+  }
+
+  [data-single] .actions .links {
     flex-direction: row;
     flex-wrap: wrap;
   }
+}
 
-  [data-enhanced] .meta {
-    padding-top: 20px;
+/* A card among its neighbours: a line instead of the relief. */
+@media (max-width: 760px) {
+  [data-single] .talk {
+    border: 1px solid var(--color-line);
+    box-shadow: none;
+  }
+
+  [data-single] .band {
+    padding: 20px 20px 0;
+  }
+
+  [data-single] .top {
+    min-height: 48px;
+    margin-bottom: 18px;
+  }
+
+  [data-single] .title {
+    padding: 8px 20px 0;
+    font-size: 27px;
+  }
+
+  [data-single] .chipsLabel {
+    padding: 18px 20px 0;
+  }
+
+  [data-single] .chips {
+    padding: 8px 20px 20px;
+  }
+
+  [data-single] .meta {
+    padding: 20px 20px 8px;
+  }
+
+  [data-single] .abstract,
+  [data-single] .actions {
+    padding: 0 20px 20px;
   }
 }

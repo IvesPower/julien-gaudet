@@ -46,11 +46,6 @@ export function useLayout(): Layout {
   );
 }
 
-/** True once hydrated on a desktop viewport; false on the server. */
-export function useDesktop(): boolean {
-  return useLayout() === "desktop";
-}
-
 /** The last URL anchor that named one of `slugs` ("" on the server). */
 export function usePanelHash(slugs: readonly string[]): string {
   const read = useMemo(() => entryHashReader(slugs), [slugs]);

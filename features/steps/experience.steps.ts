@@ -107,9 +107,10 @@ When(
   },
 );
 
-const railPill = (page: Page) => page.locator("[data-rail-pill]");
+const railPill = (page: Page) =>
+  page.locator("[data-rail-track]:visible > [data-rail-pill]");
 const railLink = (page: Page, text: string) =>
-  page.locator("[data-rail-track] a").filter({ hasText: text }).first();
+  page.locator("[data-rail-track]:visible a").filter({ hasText: text }).first();
 
 async function boxOf(element: Locator) {
   const box = await element.boundingBox();
@@ -126,6 +127,7 @@ Then("the rail's pill is under {string}", async ({ page }, text: string) => {
         boxOf(railLink(page, text)),
       ]);
       return Math.max(
+        Math.abs(a.x - b.x),
         Math.abs(a.y - b.y),
         Math.abs(a.height - b.height),
         Math.abs(a.width - b.width),
@@ -140,10 +142,11 @@ When(
     await expect(railPill(page)).toHaveCSS("opacity", "1");
     const from = await boxOf(railPill(page));
     const to = await boxOf(railLink(page, text));
-    const x = from.x + from.width / 2;
-    await page.mouse.move(x, from.y + from.height / 2);
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await page.mouse.down();
-    await page.mouse.move(x, to.y + to.height / 2, { steps: 10 });
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+      steps: 10,
+    });
   },
 );
 
@@ -288,7 +291,9 @@ Then(
 
 /** The scroll area of the cards, on a phone. */
 const cards = (page: Page) =>
-  page.getByRole("group", { name: /^(Cartes du parcours|Timeline cards)$/ });
+  page.getByRole("group", {
+    name: /^(Cartes du parcours|Timeline cards|Cartes des talks|Talk cards)$/,
+  });
 
 /** Index of the card whose center is the closest to the window's center. */
 const cardOnScreen = (page: Page) =>
@@ -371,20 +376,71 @@ Then(
 );
 
 Then(
-  "the arrows are at most {int} pixels below the card on screen",
+  "the footer is at most {int} pixels below the card on screen",
   async ({ page }, gap: number) => {
-    const next = page.getByRole("button", {
-      name: "Élément suivant",
-      exact: true,
-    });
     await expect(async () => {
       const card = await boxOf(
         page.locator("main article").nth(await cardOnScreen(page)),
       );
-      const below = (await boxOf(next)).y - (card.y + card.height);
+      const footer = await boxOf(page.locator("footer"));
+      const below = footer.y - (card.y + card.height);
       expect(below).toBeGreaterThanOrEqual(0);
       expect(below).toBeLessThanOrEqual(gap);
     }).toPass({ timeout: 5000 });
+  },
+);
+
+const stripOf = (page: Page, name: string) =>
+  page.getByRole("navigation", { name, exact: true });
+
+Then(
+  "the strip {string} names {string} above its logos",
+  async ({ page }, name: string, labels: string) => {
+    const strip = stripOf(page, name);
+    await expect(strip.locator("p")).toHaveText(labels.split(", "));
+    const label = await boxOf(strip.locator("p").first());
+    const logo = await boxOf(strip.getByRole("link").first());
+    expect(label.y + label.height).toBeLessThanOrEqual(logo.y);
+    expect(Math.abs(label.x - logo.x)).toBeLessThan(1);
+  },
+);
+
+Then(
+  "the arrows are between the strip {string} and the cards",
+  async ({ page }, name: string) => {
+    const strip = await boxOf(stripOf(page, name));
+    const next = await boxOf(
+      page.getByRole("button", { name: /^(Élément|Talk) suivant$/ }),
+    );
+    const area = await boxOf(cards(page));
+    expect(next.y).toBeGreaterThanOrEqual(strip.y + strip.height);
+    expect(next.y + next.height).toBeLessThanOrEqual(area.y);
+  },
+);
+
+When(
+  "I hold the rail's pill at the right edge of the strip {string}",
+  async ({ page }, name: string) => {
+    await expect(railPill(page)).toHaveCSS("opacity", "1");
+    const from = await boxOf(railPill(page));
+    const strip = await boxOf(stripOf(page, name));
+    const y = from.y + from.height / 2;
+    await page.mouse.move(from.x + from.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(strip.x + strip.width - 4, y, { steps: 10 });
+  },
+);
+
+Then(
+  "the strip {string} scrolls to its end",
+  async ({ page }, name: string) => {
+    await expect
+      .poll(() =>
+        stripOf(page, name).evaluate(
+          (area) => area.scrollWidth - area.clientWidth - area.scrollLeft,
+        ),
+      )
+      .toBeLessThan(2);
   },
 );
 

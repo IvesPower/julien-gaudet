@@ -183,12 +183,16 @@
       "slides": "Slides"
     },
     "rail": "Talk list",
+    "strip": "Talks overview",
+    "cards": "Talk cards",
     "previous": "Previous talk",
     "next": "Next talk",
     "sessions": "Sessions of this talk",
+    "sessionsLabel": "{count, plural, one {Session} other {Sessions}}",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
     "photo": "Photo {n} of {total}",
-    "avatarStageAlt": "Clay Julien at the lectern"
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "PodcastPage": {
     "title": "Pizza Ananar",

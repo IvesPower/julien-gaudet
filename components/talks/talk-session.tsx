@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedTalkLink, ResolvedTalkSession } from "@/lib/content";
@@ -47,8 +46,8 @@ function TalkIcon() {
 }
 
 /**
- * One time a talk was (or will be) given: a rust band (event), the
- * photos or the lectern avatar, then the detail (date, place, speakers, links).
+ * One time a talk was (or will be) given: a rust band (event),
+ * the detail (date, place, speakers, links), then the photos if there are any.
  * The `<li>` and its anchor come from `SessionItem`.
  */
 export async function TalkSession({
@@ -104,37 +103,6 @@ export async function TalkSession({
           </h4>
         ) : null}
       </header>
-      {session.photos.length > 0 ? (
-        <SessionPhotos
-          className={styles.media}
-          credits={session.photos.map((photo) =>
-            photo.credit ? (
-              <TalkPhotoCredit key={photo.id} photo={photo} />
-            ) : null,
-          )}
-          thumbs={session.photos.map((photo) => ({
-            src: photo.src,
-            width: photo.width,
-            height: photo.height,
-            blurDataURL: photo.blurDataURL,
-          }))}
-        >
-          {session.photos.map((photo) => (
-            <TalkPhoto key={photo.id} photo={photo} />
-          ))}
-        </SessionPhotos>
-      ) : (
-        <div className={styles.avatarMedia}>
-          <Image
-            src="/avatars/stage.webp"
-            width={1183}
-            height={1312}
-            alt={t("avatarStageAlt")}
-            className={styles.avatar}
-            sizes="(min-width: 761px) 400px, 60vw"
-          />
-        </div>
-      )}
       <div className={styles.card}>
         <div className={styles.meta}>
           <p>
@@ -177,6 +145,25 @@ export async function TalkSession({
           ) : null}
         </div>
       </div>
+      {session.photos.length > 0 ? (
+        <SessionPhotos
+          credits={session.photos.map((photo) =>
+            photo.credit ? (
+              <TalkPhotoCredit key={photo.id} photo={photo} />
+            ) : null,
+          )}
+          thumbs={session.photos.map((photo) => ({
+            src: photo.src,
+            width: photo.width,
+            height: photo.height,
+            blurDataURL: photo.blurDataURL,
+          }))}
+        >
+          {session.photos.map((photo) => (
+            <TalkPhoto key={photo.id} photo={photo} />
+          ))}
+        </SessionPhotos>
+      ) : null}
     </>
   );
 }

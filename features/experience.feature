@@ -203,6 +203,31 @@ Feature: Experience page
     Then the card on screen contains "CESI"
     And the logo "CESI" is the current one and in view
 
+  Scenario: Find your way above the cards
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    Then the strip "Sommaire du parcours" names "Expériences, Missions freelance, Formation" above its logos
+    And the arrows are between the strip "Sommaire du parcours" and the cards
+
+  Scenario: Drag the ring of the strip to a logo
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    Then the rail's pill is under "AXA France"
+    When I drag the rail's pill over "OVH" without releasing it
+    Then the counter reads "01 / 11"
+    When I release the pill
+    Then the card on screen contains "OVH"
+    And the counter reads "05 / 11"
+    And the rail's pill is under "OVH"
+
+  Scenario: Hold the ring at the edge of the strip to scroll it
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/parcours"
+    And I hold the rail's pill at the right edge of the strip "Sommaire du parcours"
+    Then the strip "Sommaire du parcours" scrolls to its end
+    When I release the pill
+    Then the counter reads "11 / 11"
+
   Scenario: Two quick taps move two cards
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours"
@@ -227,9 +252,9 @@ Feature: Experience page
   Scenario: The page is as tall as the shown card
     Given the viewport is 390 by 844 pixels
     When I open "/fr/parcours#lycee-albert-chatelet-2009"
-    Then the arrows are at most 40 pixels below the card on screen
+    Then the footer is at most 80 pixels below the card on screen
     When I pick "AXA France" in the rail "Sommaire du parcours"
-    Then the arrows are at most 40 pixels below the card on screen
+    Then the footer is at most 80 pixels below the card on screen
     When the viewport becomes 320 pixels wide
     Then the card on screen is not cut
 

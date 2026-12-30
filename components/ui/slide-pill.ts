@@ -51,7 +51,7 @@ export type SlidePill = ReturnType<typeof createSlidePill>;
 
 /**
  * Drives the pill under the current link of a list (the header's bar, the
- * rails of Experience and Talks): it slides to the link chosen, and can be
+ * rails and the phone's strips of Experience and Talks): it slides to the link chosen, and can be
  * dragged or thrown to another. It works on the DOM directly: React has
  * nothing to render while the pill moves.
  */
@@ -205,13 +205,17 @@ export function createSlidePill(
   const scrollAtEdge = () => {
     if (!drag?.moved || !scroller) return;
     const box = scroller.getBoundingClientRect();
-    const before = Math.max(0, box.top + SCROLL_EDGE - drag.last);
-    const after = Math.max(0, drag.last - box.bottom + SCROLL_EDGE);
+    const [start, end] = vertical
+      ? [box.top, box.bottom]
+      : [box.left, box.right];
+    const before = Math.max(0, start + SCROLL_EDGE - drag.last);
+    const after = Math.max(0, drag.last - end + SCROLL_EDGE);
     const pull = Math.min(1, Math.max(before, after) / SCROLL_EDGE);
     if (pull > 0) {
-      const top = scroller.scrollTop;
-      scroller.scrollTop += (after > before ? 1 : -1) * pull * SCROLL_SPEED;
-      if (scroller.scrollTop !== top) follow(drag);
+      const side = vertical ? "scrollTop" : "scrollLeft";
+      const scrolled = scroller[side];
+      scroller[side] += (after > before ? 1 : -1) * pull * SCROLL_SPEED;
+      if (scroller[side] !== scrolled) follow(drag);
     }
     requestAnimationFrame(scrollAtEdge);
   };

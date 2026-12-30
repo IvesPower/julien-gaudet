@@ -7,8 +7,6 @@ import {
   useContext,
   useCallback,
   useEffect,
-  useEffectEvent,
-  useLayoutEffect,
   useMemo,
   useRef,
 } from "react";
@@ -21,9 +19,9 @@ import {
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
 import { PanelControls } from "@/components/ui/panel-controls";
+import { PhoneCards, PhoneStripLink } from "@/components/ui/phone-cards";
 import { RailPill } from "@/components/ui/rail-pill";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
-import { type CardScroller, createCardScroller } from "./card-scroller";
 
 type Explorer = {
   slugs: readonly string[];
@@ -168,49 +166,35 @@ export function ExperienceRailLink({
   );
 }
 
+/** The logos of a phone's strip and the ring around the current one. */
+export function ExperienceStripPill({ children }: { children: ReactNode }) {
+  const { layout, current } = useExplorer();
+  return (
+    <RailPill axis="x" current={layout === "phone" ? current : null}>
+      {children}
+    </RailPill>
+  );
+}
+
 /** A logo of the strip: an anchor, which brings its card on a phone. */
 export function ExperienceStripLink({
   slug,
-  className,
   children,
 }: {
   slug: string;
-  className?: string;
   children: ReactNode;
 }) {
   const { slugs, layout, current, select } = useExplorer();
   const index = slugs.indexOf(slug);
-  const selected = layout === "phone" && index === current;
-  const link = useRef<HTMLAnchorElement>(null);
-
-  // Center the current logo in the strip; the page itself does not move.
-  useEffect(() => {
-    const item = link.current;
-    const strip = item?.closest("nav");
-    if (!selected || !item || !strip) return;
-    const box = item.getBoundingClientRect();
-    const area = strip.getBoundingClientRect();
-    const center = box.left + box.width / 2 - (area.left + area.width / 2);
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    strip.scrollBy({ left: center, behavior: still ? "instant" : "smooth" });
-  }, [selected]);
-
-  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (layout !== "phone") return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    select(index);
-  };
   return (
-    <a
-      href={`#${slug}`}
-      className={className}
-      ref={link}
-      aria-current={selected ? "true" : undefined}
-      onClick={onClick}
+    <PhoneStripLink
+      slug={slug}
+      phone={layout === "phone"}
+      selected={index === current}
+      onSelect={() => select(index)}
     >
       {children}
-    </a>
+    </PhoneStripLink>
   );
 }
 
@@ -224,38 +208,20 @@ export function ExperienceCards({
 }) {
   const t = useTranslations("ExperiencePage");
   const { layout, current, select } = useExplorer();
-  const phone = layout === "phone";
-  const area = useRef<HTMLDivElement>(null);
-  const scroller = useRef<CardScroller>(undefined);
-  const onPick = useEffectEvent(select);
-
-  // Layout effects: the card is in place before the first paint.
-  useLayoutEffect(() => {
-    if (!phone || !area.current) return undefined;
-    const created = createCardScroller(area.current, (index) => onPick(index));
-    scroller.current = created;
-    return () => {
-      created.destroy();
-      scroller.current = undefined;
-    };
-  }, [phone]);
-  useLayoutEffect(() => {
-    if (phone) scroller.current?.show(current);
-  }, [phone, current]);
-
-  // Focusable on a phone, so a keyboard can scroll the cards.
   return (
-    <div
-      ref={area}
+    <PhoneCards
+      phone={layout === "phone"}
+      current={current}
+      label={t("cards")}
+      onPick={select}
       className={className}
-      {...(phone && { role: "group", tabIndex: 0, "aria-label": t("cards") })}
     >
       {children}
-    </div>
+    </PhoneCards>
   );
 }
 
-/** Counter and arrows: on the band of a desktop, under a phone's cards. */
+/** Counter and arrows: on the band of a desktop, above a phone's cards. */
 export function ExperienceControls({ tone }: { tone: "band" | "page" }) {
   const t = useTranslations("ExperiencePage");
   const { slugs, layout, current, select } = useExplorer();

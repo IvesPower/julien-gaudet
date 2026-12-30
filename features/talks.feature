@@ -1,8 +1,9 @@
 Feature: Talks page
   Every talk is one block listing each time it was given, with an anchor
-  per talk and per session. On a phone, or without JavaScript, every talk
-  and session is on the page; on a desktop with JavaScript, a rail picks the
-  talk shown in a single panel, and chips pick its session.
+  per talk and per session. Without JavaScript, every talk and session is on
+  the page. With it, a rail picks the talk shown in a single panel on a
+  desktop, a phone shows one talk at a time, to swipe, and chips pick its
+  session.
 
   Scenario Outline: Browse the talks
     When I open "<path>"
@@ -86,15 +87,23 @@ Feature: Talks page
   Scenario: Browse the photos of a session
     When I open "/fr/conferences#amsterdam-2026"
     Then the session shows 1 photo and 4 thumbnails
-    And the shown photo is whole, between the band and the detail
+    And the shown photo is whole, under the abstract
     And the current entry has a rust band with "Don’t be mad, BMAD"
     When I click the button "Photo 2 sur 4"
     Then the button "Photo 2 sur 4" is the current one
     And the session shows 1 photo and 4 thumbnails
+    When I click the button "Photo suivante"
+    Then the button "Photo 3 sur 4" is the current one
+    When I click the button "Photo 4 sur 4"
+    Then the button "Photo suivante" is disabled
+    When I click the button "Photo précédente"
+    Then the button "Photo 3 sur 4" is the current one
+    And the thumbnails are centered under the photo
+    And the photo arrows are glass buttons close to the photo
 
   Scenario: A portrait photo does not stretch the panel
     When I open "/fr/conferences#amsterdam-2026"
-    Then every photo of the session is whole and at most 480 pixels tall
+    Then every photo of the session is whole and at most 320 pixels tall
 
   Scenario: The panel stops at its content on a large screen
     Given the viewport is 2560 by 1440 pixels
@@ -109,16 +118,55 @@ Feature: Talks page
     And the focus ring of the link "Sessionize" is rust
     And the focus ring of the button "Photo 2 sur 4" is rust
 
-  Scenario: A session without photo shows the avatar
+  Scenario: A session without photo is text only
     When I open "/fr/conferences#devoxx-france-2026"
-    Then the session shows the image "Julien en pâte à modeler, au pupitre" and no thumbnail
+    Then the current session is "devoxx-france-2026"
+    And the session shows no image
+
+  Scenario Outline: The chips have a title
+    When I open "/fr/conferences#<talk>"
+    Then the current entry shows "<label>" above its chips
+
+    Examples:
+      | talk                        | label    |
+      | dont-be-mad-bmad            | Sessions |
+      | popover-anchor-position-api | Session  |
+
+  Scenario: One talk at a time on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/conferences"
+    Then the card on screen contains "Don’t be mad, BMAD"
+    And the next card sticks out on the right
+    And the counter reads "01 / 03"
+    And the strip "Sommaire des talks" names "Passés" above its logos
+    And the arrows are between the strip "Sommaire des talks" and the cards
+    And the page does not scroll horizontally
+    And the page has no accessibility violations
+    When I swipe to the next card
+    Then the card on screen contains "Concevons-nous toujours"
+    And the counter reads "02 / 03"
+    When I click the button "Talk suivant"
+    Then the card on screen contains "Popover & Anchor position API"
+    When I drag the rail's pill over "BMAD" without releasing it
+    And I release the pill
+    Then the card on screen contains "Don’t be mad, BMAD"
+    And the counter reads "01 / 03"
+
+  Scenario: Pick a session on a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/conferences#devlille-2026"
+    Then the card on screen contains "Concevons-nous toujours"
+    When I pick the session "Epitech Summit Lille" of the card on screen
+    Then the URL hash is "#epitech-summit-lille-2026"
+    And the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 1 session
+    And the card on screen is not cut
+    And the counter reads "02 / 03"
 
   Scenario: From desktop to phone without reloading
     When I open "/fr/conferences"
     And the viewport becomes 375 pixels wide
-    Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 5 sessions
-    And the list "Sessions de ce talk" is not visible
-    And no button "Photo 2 sur 4" is visible
+    Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 1 session
+    And the card on screen contains "Don’t be mad, BMAD"
 
   Scenario Outline: The talks page at <width> pixels
     Given the viewport is <width> pixels wide

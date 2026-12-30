@@ -1,11 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { TalkArticle } from "@/components/talks/talk-article";
 import {
+  TalkCards,
   TalkControls,
   TalkItem,
   TalksExplorer,
 } from "@/components/talks/talks-explorer";
 import { TalksRail } from "@/components/talks/talks-rail";
+import { TalksStrip } from "@/components/talks/talks-strip";
 import { getPathname } from "@/i18n/navigation";
 import { getProfile, getTalks } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
@@ -81,9 +83,13 @@ export default async function Page({
         ) : null}
         <TalksRail groups={groups} locale={locale} />
       </div>
-      <div className={styles.panel}>
-        <div className={styles.controls}>
-          <TalkControls />
+      <TalksStrip groups={groups} locale={locale} />
+      <div className={styles.pageControls}>
+        <TalkControls tone="page" />
+      </div>
+      <TalkCards className={styles.panel}>
+        <div className={styles.bandControls}>
+          <TalkControls tone="band" />
         </div>
         {groups.map((group) => (
           <section
@@ -103,7 +109,7 @@ export default async function Page({
             </ol>
           </section>
         ))}
-      </div>
+      </TalkCards>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

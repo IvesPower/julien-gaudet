@@ -5,7 +5,7 @@
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
  *   and one panel as tall as its entry;
  * - phone (≤ 760 px with JavaScript): one card at a time, to swipe, under a
- *   strip of logos. It is laid out by CSS from the first paint; without
+ *   strip of logos and the arrows (ui/phone-cards.module.css). It is laid out by CSS from the first paint; without
  *   JavaScript every entry stays stacked.
  */
 .page {
@@ -77,7 +77,7 @@
 }
 
 .pageControls {
-  display: none;
+  composes: controls from "../../../components/ui/phone-cards.module.css";
 }
 
 .group + .group {
@@ -178,24 +178,6 @@
     margin-bottom: 10px;
   }
 
-  /* From edge to edge; the script sets the height to the shown card's. */
-  .panel {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    height: var(--card-height, auto);
-    margin-inline: -16px;
-    padding: 4px 16px;
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .panel:focus-visible {
-    outline-offset: -2px;
-  }
-
   .group,
   .entries {
     display: contents;
@@ -215,13 +197,5 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-
-  /* Its height is there before the arrows are. */
-  .pageControls {
-    display: flex;
-    justify-content: center;
-    min-height: 44px;
-    margin-top: 14px;
   }
 }

@@ -6,11 +6,11 @@ La page `/fr/parcours` (`/en/experience`) montre trois groupes tirés de `conten
 
 Tout le parcours est dans le HTML prérendu ; le JavaScript ne fait qu'ajouter la navigation. Chaque entrée est le même bloc partout : un bandeau rouille (logo, type de poste et dates, intitulé, organisation et lieu), puis le détail sur fond blanc (points clés, tags par famille). Ce bloc, partagé avec Projets et Conférences, est dans [`panel.module.css`](../../components/ui/panel.module.css).
 
-| État                  | Ce qu'on voit                                                                                                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sans JavaScript       | Toutes les entrées empilées sous les titres « Expériences », « Missions freelance » et « Formation ». Sur ordinateur, le menu de gauche sert de sommaire (liens d'ancre, collant au défilement). |
-| Ordinateur (> 760 px) | Le menu choisit l'entrée affichée dans un seul bloc, aussi haut que son contenu, avec un compteur `01 / 11` et des flèches (bornées, sans boucle).                                               |
-| Téléphone (≤ 760 px)  | Une carte à la fois, à balayer, dont la voisine dépasse. Au-dessus, une bande de logos sert de sommaire, avec un filet entre les groupes. Dessous, le compteur et les flèches.                   |
+| État                  | Ce qu'on voit                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sans JavaScript       | Toutes les entrées empilées sous les titres « Expériences », « Missions freelance » et « Formation ». Sur ordinateur, le menu de gauche sert de sommaire (liens d'ancre, collant au défilement).              |
+| Ordinateur (> 760 px) | Le menu choisit l'entrée affichée dans un seul bloc, aussi haut que son contenu, avec un compteur `01 / 11` et des flèches (bornées, sans boucle).                                                            |
+| Téléphone (≤ 760 px)  | Une bande de logos sert de sommaire, avec le nom de chaque groupe au-dessus et un filet entre les groupes. Dessous, le compteur et les flèches, puis une carte à la fois, à balayer, dont la voisine dépasse. |
 
 Dans les deux vues avec JavaScript, l'entrée affichée est celle de l'ancre de l'URL : menu, logos, flèches et balayage ne font que changer cette ancre. Passer d'une vue à l'autre (rotation, fenêtre redimensionnée) garde donc la même entrée.
 
@@ -22,12 +22,16 @@ Dans le menu, chaque groupe est un `<details>` natif, ouvert à l'arrivée, avec
 
 ### Cartes du téléphone
 
-La bande de cartes est un défilement horizontal natif qui s'arrête sur chaque carte (`scroll-snap`), mise en page par le CSS dès le premier affichage. [`card-scroller.ts`](../../components/experience/card-scroller.ts) fait le lien avec l'ancre :
+La bande de cartes est un défilement horizontal natif qui s'arrête sur chaque carte (`scroll-snap`), mise en page par le CSS dès le premier affichage. [`card-scroller.ts`](../../components/ui/card-scroller.ts) fait le lien avec l'ancre :
 
 - une flèche ou un logo fait glisser la bande jusqu'à la carte ; les cartes traversées ne sont pas choisies ;
 - après un balayage, la carte la plus proche du centre est choisie une fois le défilement arrêté (100 ms) ;
-- la bande prend alors la hauteur de cette carte, jamais pendant le glissement, pour que les flèches restent sous le doigt ;
+- la bande prend alors la hauteur de cette carte, jamais pendant le glissement, pour que la page ne saute pas ;
 - avec `prefers-reduced-motion`, la carte change sans glisser.
+
+La bande de logos a le geste de l'en-tête : un anneau entoure le logo courant, on peut l'attraper, le glisser ou le lancer vers un autre logo ; la carte change quand on le relâche. Tenu près d'un bord, il fait défiler la bande. Ailleurs, le doigt la fait défiler.
+
+Ces éléments sont partagés avec Conférences : [`phone-strip.tsx`](../../components/ui/phone-strip.tsx) (bande), [`phone-cards.tsx`](../../components/ui/phone-cards.tsx) (cartes et liens) et `phone-cards.module.css`.
 
 ### Tags par famille
 

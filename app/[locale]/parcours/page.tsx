@@ -68,6 +68,9 @@ export default async function Page({
         <ExperienceRail groups={groups} locale={locale} />
       </div>
       <ExperienceStrip groups={groups} locale={locale} />
+      <div className={styles.pageControls}>
+        <ExperienceControls tone="page" />
+      </div>
       <ExperienceCards className={styles.panel}>
         <div className={styles.bandControls}>
           <ExperienceControls tone="band" />
@@ -95,9 +98,6 @@ export default async function Page({
           </section>
         ))}
       </ExperienceCards>
-      <div className={styles.pageControls}>
-        <ExperienceControls tone="page" />
-      </div>
     </ExperienceExplorer>
   );
 }

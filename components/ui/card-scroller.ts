@@ -11,7 +11,7 @@ export type CardScroller = ReturnType<typeof createCardScroller>;
  * The cards of a phone, one at a time in a native horizontal scroll area:
  * `show` brings a card to the center, and `onPick` tells which card a swipe
  * stopped on. The area is as tall as the card shown, and changes height only
- * once the scroll is over: the arrows under it stay under the finger.
+ * once the scroll is over: the page does not jump during a swipe.
  */
 export function createCardScroller(
   area: HTMLElement,

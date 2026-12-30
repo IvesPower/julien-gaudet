@@ -30,31 +30,30 @@ Then(
   },
 );
 
-/** Contained, below the band and above the date: nothing covers or cuts it. */
+/** Contained, below the abstract: nothing covers or cuts it. */
 async function expectWholePhoto(page: Page) {
   const session = shownSession(page);
   const image = session.locator("figure:visible img");
   await expect(image).toHaveCSS("object-fit", "contain");
   const photo = await image.boundingBox();
   const entry = await page.locator("main article:visible").boundingBox();
-  const chips = await page
-    .getByRole("list", { name: "Sessions de ce talk", exact: true })
-    .boundingBox();
   const date = await session.locator("time").first().boundingBox();
-  if (!photo || !entry || !chips || !date) throw new Error("Not laid out");
+  const abstract = await page
+    .locator("main article:visible > p")
+    .last()
+    .boundingBox();
+  if (!photo || !entry || !abstract || !date) throw new Error("Not laid out");
   expect(photo.x).toBeGreaterThanOrEqual(entry.x);
   expect(photo.x + photo.width).toBeLessThanOrEqual(entry.x + entry.width);
-  expect(photo.y).toBeGreaterThanOrEqual(chips.y + chips.height);
-  expect(photo.y + photo.height).toBeLessThanOrEqual(date.y);
+  expect(abstract.y).toBeGreaterThanOrEqual(date.y + date.height);
+  expect(photo.y).toBeGreaterThanOrEqual(abstract.y + abstract.height);
+  expect(photo.y + photo.height).toBeLessThanOrEqual(entry.y + entry.height);
   return photo;
 }
 
-Then(
-  "the shown photo is whole, between the band and the detail",
-  async ({ page }) => {
-    await expectWholePhoto(page);
-  },
-);
+Then("the shown photo is whole, under the abstract", async ({ page }) => {
+  await expectWholePhoto(page);
+});
 
 Then(
   "every photo of the session is whole and at most {int} pixels tall",
@@ -92,34 +91,69 @@ Then(
   },
 );
 
+Then("the session shows no image", async ({ page }) => {
+  await expect(shownSession(page).locator("img")).toHaveCount(0);
+  await expect(thumbnails(page)).toHaveCount(0);
+});
+
 Then(
-  "the session shows the image {string} and no thumbnail",
-  async ({ page }, alt: string) => {
-    // Wait for the single-panel layout (slow to hydrate on a cold CI).
-    await expect(shownSession(page)).toHaveCount(1);
-    await expect(
-      shownSession(page).getByRole("img", { name: alt, exact: true }),
-    ).toBeVisible();
-    await expect(thumbnails(page)).toHaveCount(0);
+  "the photo arrows are glass buttons close to the photo",
+  async ({ page }) => {
+    const next = page.getByRole("button", { name: "Photo suivante" });
+    await expect(next).toHaveCSS("backdrop-filter", /blur/);
+    const arrow = await next.boundingBox();
+    const area = await shownSession(page)
+      .locator("figure:visible")
+      .boundingBox();
+    if (!arrow || !area) throw new Error("Not laid out");
+    expect(area.width).toBeLessThanOrEqual(700);
+    expect(arrow.x + arrow.width).toBeLessThanOrEqual(area.x + area.width + 3);
+  },
+);
+
+Then("the thumbnails are centered under the photo", async ({ page }) => {
+  const photo = await shownSession(page)
+    .locator("figure:visible img")
+    .boundingBox();
+  const first = await thumbnails(page).first().boundingBox();
+  const last = await thumbnails(page).last().boundingBox();
+  if (!photo || !first || !last) throw new Error("Not laid out");
+  const middle = (first.x + last.x + last.width) / 2;
+  expect(Math.abs(middle - (photo.x + photo.width / 2))).toBeLessThan(1);
+  expect(first.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+});
+
+Then(
+  "the current entry shows {string} above its chips",
+  async ({ page }, label: string) => {
+    const entry = page.locator("main article:visible");
+    await expect(entry).toHaveCount(1);
+    const title = await entry.getByText(label, { exact: true }).boundingBox();
+    const chips = await entry.getByRole("list").first().boundingBox();
+    if (!title || !chips) throw new Error("Not laid out");
+    expect(title.y + title.height).toBeLessThanOrEqual(chips.y + 8);
+  },
+);
+
+When(
+  "I pick the session {string} of the card on screen",
+  async ({ page }, text: string) => {
+    await page
+      .locator("main article a:visible")
+      .filter({ hasText: text })
+      .first()
+      .click();
   },
 );
 
 Then(
-  "the talk {string} shows {int} sessions",
+  "the talk {string} shows {int} session(s)",
   async ({ page }, slug: string, count: number) => {
     await expect(
       page.locator(`article[id="${slug}"] li[id]:visible`),
     ).toHaveCount(count);
   },
 );
-
-Then("the list {string} is not visible", async ({ page }, name: string) => {
-  await expect(page.getByRole("list", { name, exact: true })).toHaveCount(0);
-});
-
-Then("no button {string} is visible", async ({ page }, name: string) => {
-  await expect(page.getByRole("button", { name, exact: true })).toHaveCount(0);
-});
 
 Then(
   /^the focus ring of the (link|button|session chip) "([^"]+)" is (white|rust)$/,
