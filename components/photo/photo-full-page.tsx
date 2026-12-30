@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { wrapIndex } from "@/lib/photo-order";
 import { formatCounter } from "@/lib/panel-nav";
 import { dismissSwipe, swipeStep } from "@/lib/photo-rail";
-import { PlayPauseButton, StepButton } from "./photo-controls";
+import { PhotoProgress, PlayPauseButton, StepButton } from "./photo-controls";
 import { OverlayLoader } from "./photo-loader";
 import { usePhotoSelection } from "./photo-selection";
 import styles from "./photo-full-page.module.css";
@@ -187,6 +187,7 @@ export function PhotoFullPage({ photos }: { photos: FullPagePhoto[] }) {
           →
         </StepButton>
       </div>
+      {open ? <PhotoProgress className={styles.progress} /> : null}
     </dialog>
   );
 }

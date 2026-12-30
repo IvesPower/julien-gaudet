@@ -13,6 +13,9 @@
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
   column-gap: 28px;
+  box-sizing: border-box;
+  max-width: var(--page-max);
+  margin-inline: auto;
   /* The layout's <main> already pads 16 px on each side. */
   padding: 20px 16px 24px;
 }
@@ -147,7 +150,6 @@
     grid-template-columns: 160px minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
     min-height: max(calc(100dvh - var(--header-offset) - 24px), 560px);
-    box-sizing: border-box;
   }
 
   .side {

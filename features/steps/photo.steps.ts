@@ -67,6 +67,54 @@ Then("the selected thumbnail is centred in the rail", async ({ page }) => {
     .toBeLessThanOrEqual(2);
 });
 
+/** Room left at an end of the rail: the 0.84 scale, the border, a scrollbar. */
+const END_GAP_MAX = 24;
+
+/**
+ * The gap (px) between one end of the rail and the thumbnail at that end, on
+ * the axis the rail scrolls: horizontal for the phone's strip.
+ */
+async function endGap(page: Page, end: "start" | "end") {
+  const nav = rail(page);
+  const links = nav.getByRole("link");
+  const [r, l] = await Promise.all([
+    nav.boundingBox(),
+    (end === "start" ? links.first() : links.last()).boundingBox(),
+  ]);
+  if (!r || !l) return Infinity;
+  const horizontal = r.width > r.height;
+  const [railFrom, railSize, linkFrom, linkSize] = horizontal
+    ? [r.x, r.width, l.x, l.width]
+    : [r.y, r.height, l.y, l.height];
+  return Math.round(
+    end === "start"
+      ? linkFrom - railFrom
+      : railFrom + railSize - (linkFrom + linkSize),
+  );
+}
+
+/** Polls: the rail scrolls smoothly to the thumbnail. */
+async function expectNoSpaceAt(page: Page, end: "start" | "end") {
+  await desktopLayout(page);
+  await expect
+    .poll(async () => {
+      const gap = await endGap(page, end);
+      return gap >= 0 && gap <= END_GAP_MAX ? "no empty space" : gap;
+    })
+    .toBe("no empty space");
+}
+
+Then(
+  "the first thumbnail starts at the start of the rail",
+  async ({ page }) => {
+    await expectNoSpaceAt(page, "start");
+  },
+);
+
+Then("the last thumbnail ends at the end of the rail", async ({ page }) => {
+  await expectNoSpaceAt(page, "end");
+});
+
 Then("the shown photo is contained in its frame", async ({ page }) => {
   await desktopLayout(page);
   const image = shownFigure(page).locator("img");
@@ -816,3 +864,59 @@ Then(
       .toBe(true);
   },
 );
+
+/** The full page's time line: the only decorative box holding another. */
+const fullPageLine = (page: Page) =>
+  fullPage(page).locator('[aria-hidden="true"]:has(> div)');
+
+Then(
+  "the full page shows its time line at the bottom of the screen",
+  async ({ page }) => {
+    await expect(fullPageLine(page)).toBeVisible();
+    const box = await fullPageLine(page).boundingBox();
+    const viewport = page.viewportSize();
+    if (!box || !viewport) throw new Error("No box");
+    expect(box.x).toBe(0);
+    expect(box.width).toBe(viewport.width);
+    expect(box.height).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(box.y + box.height - viewport.height)).toBeLessThanOrEqual(
+      1,
+    );
+  },
+);
+
+When(
+  "I click the button {string} in the full page",
+  async ({ page }, name: string) => {
+    await fullPage(page).getByRole("button", { name, exact: true }).click();
+  },
+);
+
+Then("the full page has no time line", async ({ page }) => {
+  await expect(fullPage(page)).toHaveCount(1);
+  await expect(fullPageLine(page)).toHaveCount(0);
+});
+
+When("the mouse leaves the photo", async ({ page }) => {
+  // To the window's corner: a mouse left on the photo would hold the
+  // slideshow.
+  await page.mouse.move(2, 2);
+});
+
+Then(
+  "the button {string} is pressed in the full page",
+  async ({ page }, name: string) => {
+    await expect(
+      fullPage(page).getByRole("button", { name, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+Then("no time line is visible", async ({ page }) => {
+  // The page's line and the full page's, both inside <main>.
+  await expect(
+    page
+      .locator('main [aria-hidden="true"]:has(> div)')
+      .filter({ visible: true }),
+  ).toHaveCount(0);
+});

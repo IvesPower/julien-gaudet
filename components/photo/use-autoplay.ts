@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { type Countdown, createCountdown } from "@/lib/countdown";
 
 /** Time each photo stays on screen while the slideshow plays. */
-export const AUTOPLAY_MS = 20_000;
+export const AUTOPLAY_MS = 10_000;
 
 export type Autoplay = {
   /** True while the slideshow is switched on (the visitor's ⏵ / ⏸). */
@@ -28,7 +28,8 @@ export function useAutoplay(options: {
   /** Whether the slideshow plays when the visit starts. */
   startPlaying: boolean;
   loaded: boolean;
-  /** The shown photo and the visitor's choices and rail scrolls. */
+  /** The shown photo, the visitor's choices and rail scrolls, and whether
+      the full page is open. */
   restartKey: string;
   /** The element whose photos, when hovered, hold the slideshow. */
   hoverRoot: React.RefObject<HTMLElement | null>;

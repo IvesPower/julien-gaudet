@@ -22,6 +22,8 @@
   --radius: 12px;
   --control-height: 52px;
   --content-max: 1200px;
+  /* The widest a page's content gets. */
+  --page-max: 1440px;
 
   --duration-fast: 150ms;
   --duration-base: 200ms;
@@ -43,7 +45,6 @@
   --glass-dark-blur: blur(18px) saturate(160%);
   --glass-menu-bg: rgba(251, 242, 241, 0.92);
   --nav-link-bg-hover: rgba(255, 255, 255, 0.45);
-  --nav-link-bg-current: rgba(255, 255, 255, 0.55);
   --nav-divider: rgba(94, 74, 68, 0.25);
 
   --shadow-glass:

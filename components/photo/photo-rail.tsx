@@ -28,7 +28,8 @@ const reducedMotion = () =>
 
 /**
  * Scrolls `rail` so that `item` sits at its centre, on both axes: the
- * vertical rail ignores `left`, the phone's strip ignores `top`.
+ * vertical rail ignores `left`, the phone's strip ignores `top`. Near an end
+ * the browser stops the scroll there, so the rail never shows empty space.
  */
 function centreInRail(item: HTMLElement, rail: HTMLElement, smooth: boolean) {
   const top = item.offsetTop + item.offsetHeight / 2 - rail.clientHeight / 2;
@@ -51,8 +52,8 @@ const RailContext = createContext<RailRefs | null>(null);
 /**
  * The thumbnail rail: a scrolling nav of anchor links, in the visit's
  * shuffled order. On desktop, ↑ and ↓ buttons frame it and the selected
- * thumbnail is kept at its centre. The wheel, the finger and a mouse drag
- * scroll it freely; a click chooses.
+ * thumbnail is kept at its centre, away from the ends. The wheel, the finger
+ * and a mouse drag scroll it freely; a click chooses.
  */
 export function PhotoRail({
   thumbnails,
@@ -222,8 +223,9 @@ function RailLink({
   const selected = enhanced && id === currentId;
   const link = useRef<HTMLAnchorElement>(null);
 
-  // Keep the selected thumbnail at the centre of the rail; the page itself
-  // does not move. The first centring is instant.
+  // Keep the selected thumbnail at the centre of the rail (as near as the
+  // rail's ends allow); the page itself does not move. The first centring is
+  // instant.
   useEffect(() => {
     const item = link.current;
     const rail = railRefs?.nav.current;

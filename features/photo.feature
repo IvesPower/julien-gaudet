@@ -86,6 +86,23 @@ Feature: Photo page
       | 390   |
       | 1440  |
 
+  Scenario Outline: The rail has no empty space at its ends at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/photo"
+    Then the first thumbnail starts at the start of the rail
+    When I press "ArrowLeft"
+    Then the last thumbnail ends at the end of the rail
+
+    Examples:
+      | width |
+      | 390   |
+      | 1440  |
+
+  Scenario: Away from the ends, the selected thumbnail is centred
+    When I open "/fr/photo"
+    And I pick the thumbnail at position 10
+    Then the selected thumbnail is centred in the rail
+
   Scenario: Picking a thumbnail scrolls the rail smoothly
     When I open "/fr/photo"
     Then the shown photo is the one at position 1 in the rail
@@ -115,11 +132,11 @@ Feature: Photo page
     And the loading indicator disappears
     Then the next photo in the rail has been requested
 
-  Scenario: The photo changes on its own every 20 seconds
+  Scenario: The photo changes on its own every 10 seconds
     Given the clock is under test control
     When I open "/fr/photo"
     And the loading indicator disappears
-    And 20 seconds pass
+    And 10 seconds pass
     Then the counter reads "02 / 90"
     And the URL has no photo anchor
 
@@ -200,7 +217,7 @@ Feature: Photo page
     And full-size photos fail to load
     When I open "/fr/photo"
     And the loading indicator disappears
-    And 20 seconds pass
+    And 10 seconds pass
     Then the counter reads "02 / 90"
 
   Scenario: Scrolling the rail restarts the time line only a few times
@@ -209,11 +226,11 @@ Feature: Photo page
     And 20 wheel events reach the rail at once
     Then the time line restarted at most 3 times
 
-  Scenario: Play after a pause gives the photo a full 20 seconds
+  Scenario: Play after a pause gives the photo a full 10 seconds
     Given the clock is under test control
     When I open "/fr/photo"
     And the loading indicator disappears
-    And 15 seconds pass
+    And 8 seconds pass
     And I click the button "Lecture automatique"
     And I click the button "Lecture automatique"
     And 6 seconds pass
@@ -224,7 +241,7 @@ Feature: Photo page
     When I open "/fr/photo"
     And the loading indicator disappears
     And I focus the selected thumbnail
-    And 20 seconds pass
+    And 10 seconds pass
     Then the counter reads "02 / 90"
     And the focused element is the thumbnail at position 1
 
@@ -288,7 +305,7 @@ Feature: Photo page
     And I click the shown photo
     And the full-page photo has arrived
     And the page still believes the mouse is on its photo
-    And 20 seconds pass
+    And 10 seconds pass
     Then the counter reads "02 / 90"
 
   Scenario: On a phone, swipes in full page
@@ -335,3 +352,44 @@ Feature: Photo page
     And I open the full page with its button
     And the full-page photo has arrived
     Then the photo at position 2 in the rail has been requested at full-page size
+
+  Scenario: The full page shows the time left
+    When I open "/fr/photo"
+    And I open the full page with its button
+    And the full-page photo has arrived
+    Then the full page shows its time line at the bottom of the screen
+    When I click the button "Lecture automatique" in the full page
+    Then the full page has no time line
+
+  Scenario: Opening the full page gives the photo its full time again
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And 8 seconds pass
+    And I click the shown photo
+    And the full-page photo has arrived
+    And 6 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: Closing the full page gives the photo its full time again
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I click the shown photo
+    And the full-page photo has arrived
+    And 8 seconds pass
+    And I click the button "Fermer la pleine page"
+    And the mouse leaves the photo
+    And 6 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: With reduced motion, the slideshow goes on without a time line
+    Given I prefer reduced motion
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    Then the button "Lecture automatique" is pressed
+    And no time line is visible
+    When I open the full page with its button
+    And the full-page photo has arrived
+    Then the button "Lecture automatique" is pressed in the full page
+    And no time line is visible

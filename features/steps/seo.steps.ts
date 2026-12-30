@@ -83,3 +83,17 @@ Then(
     expect(response.headers()["content-type"]).toBe(type);
   },
 );
+
+Then(
+  "the {string} icon answers as an image",
+  async ({ page, request }, rel: string) => {
+    const href = await page
+      .locator(`link[rel="${rel}"]`)
+      .first()
+      .getAttribute("href");
+    expect(href).toBeTruthy();
+    const response = await request.get(href ?? "");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toMatch(/^image\//);
+  },
+);

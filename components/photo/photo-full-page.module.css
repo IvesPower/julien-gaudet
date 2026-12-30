@@ -104,6 +104,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Time left, along the bottom edge. A click there still closes. */
+.progress {
+  --progress-height: 4px;
+  --progress-track: var(--glass-dark-bg-hover);
+  /* The accent is too dark on the near-black page. */
+  --progress-fill: var(--color-white);
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 /* The accent ring is too dark on the near-black page (WCAG 1.4.11). */
 .close:focus-visible,
 .button:focus-visible {
