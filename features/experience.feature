@@ -77,7 +77,12 @@ Feature: Experience page
   Scenario: A tall entry stays above the footer on a short screen
     Given the viewport is 800 by 600 pixels
     When I open "/en/experience#bold-2022"
-    Then the current entry ends above the footer
+    Then the current entry ends at least 40 pixels above the footer
+
+  Scenario: The panel keeps a gap above the footer
+    Given the viewport is 1440 by 900 pixels
+    When I open "/fr/parcours"
+    Then the current entry ends at least 40 pixels above the footer
 
   Scenario: The rail has the site's scrollbar
     When I open "/fr/parcours"

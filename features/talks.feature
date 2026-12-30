@@ -116,3 +116,8 @@ Feature: Talks page
   Scenario: The rail has the site's scrollbar
     When I open "/fr/conferences"
     Then the navigation "Liste des talks" has the site's scrollbar
+
+  Scenario: The panel keeps a gap above the footer
+    Given the viewport is 1440 by 900 pixels
+    When I open "/fr/conferences"
+    Then the current entry ends at least 40 pixels above the footer

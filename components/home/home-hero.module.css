@@ -6,8 +6,10 @@
 }
 
 .glow {
+  /* Space left on each side of the centred --page-max band. */
+  --side: max(0px, calc((100% - var(--page-max)) / 2));
   position: absolute;
-  right: 8vw;
+  right: max(8vw, var(--side));
   bottom: 10vh;
   width: min(50vw, 760px);
   aspect-ratio: 1.5;
@@ -17,8 +19,9 @@
 }
 
 .avatar {
+  --side: max(0px, calc((100% - var(--page-max)) / 2));
   position: absolute;
-  right: 3vw;
+  right: max(3vw, var(--side));
   bottom: 4vh;
   z-index: 1;
   width: min(58vw, 880px, calc(78vh * 1.51));
@@ -26,8 +29,9 @@
 }
 
 .text {
+  --side: max(0px, calc((100% - var(--page-max)) / 2));
   position: absolute;
-  left: 32px;
+  left: calc(var(--side) + 32px);
   bottom: 40px;
   z-index: 4;
   display: flex;

@@ -172,3 +172,36 @@ Then("the header fits on one line inside the screen", async ({ page }) => {
     expect(height).toBeLessThanOrEqual(56);
   }
 });
+
+Then(
+  "the page content is centred and at most {int} pixels wide",
+  async ({ page }, max: number) => {
+    // The first screen: on the home page the hero's heading and avatar,
+    // elsewhere the explorer, once hydrated (slow on a cold CI).
+    const home = (await page.locator("#hero-title").count()) > 0;
+    const content = home
+      ? page.locator('#hero-title, section[aria-labelledby="hero-title"] > img')
+      : page.locator("main [data-enhanced]");
+    await expect(content).toHaveCount(home ? 2 : 1);
+    const boxes = await content.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const { left, right } = node.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    const screen = await page.evaluate(
+      () => document.documentElement.clientWidth,
+    );
+    const left = Math.min(...boxes.map((box) => box.left));
+    const right = Math.max(...boxes.map((box) => box.right));
+    expect(right - left).toBeLessThanOrEqual(max);
+    if (home) {
+      // Heading and avatar are not symmetrical: both stay in the band.
+      const side = Math.max(0, (screen - max) / 2);
+      expect(left).toBeGreaterThanOrEqual(side);
+      expect(right).toBeLessThanOrEqual(screen - side);
+    } else {
+      expect(Math.abs(left - (screen - right))).toBeLessThanOrEqual(1);
+    }
+  },
+);

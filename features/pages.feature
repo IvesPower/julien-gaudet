@@ -42,3 +42,17 @@ Feature: Skeleton pages
     When I open "/fr"
     And I press "Tab"
     Then the focused element is the link "Aller au contenu"
+
+  Scenario Outline: On a very wide screen, <path> stays centred at <width> pixels
+    Given the viewport is <width> by 1440 pixels
+    When I open "<path>"
+    Then the page content is centred and at most 1440 pixels wide
+    And the page does not scroll horizontally
+
+    Examples:
+      | path            | width |
+      | /fr             | 2560  |
+      | /fr/parcours    | 2560  |
+      | /fr/conferences | 2560  |
+      | /fr/photo       | 2560  |
+      | /fr/parcours    | 1500  |

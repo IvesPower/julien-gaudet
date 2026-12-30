@@ -79,13 +79,21 @@ Then(
   },
 );
 
-Then("the current entry ends above the footer", async ({ page }) => {
-  // Wait for the single-panel layout (slow to hydrate on a cold CI).
-  await expect(page.locator("main article:visible")).toHaveCount(1);
-  const entry = await page.locator("main article:visible").boundingBox();
-  const footer = await page.locator("footer").boundingBox();
-  expect(entry && footer && entry.y + entry.height <= footer.y).toBe(true);
-});
+Then(
+  "the current entry ends at least {int} pixels above the footer",
+  async ({ page }, gap: number) => {
+    // Wait for the single-panel layout (slow to hydrate on a cold CI).
+    const shown = page.locator("main article:visible");
+    await expect(shown).toHaveCount(1);
+    const entry = await shown.boundingBox();
+    const footer = await page.locator("footer").boundingBox();
+    expect(entry).not.toBeNull();
+    expect(footer).not.toBeNull();
+    if (entry && footer) {
+      expect(footer.y - (entry.y + entry.height)).toBeGreaterThanOrEqual(gap);
+    }
+  },
+);
 
 When(
   "I follow the skip link {string} with the keyboard",
