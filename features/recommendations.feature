@@ -1,6 +1,7 @@
 Feature: Recommendations page
-  What Julien watches, reads and listens to: one month, then
-  one yearly recap, each picked with a wheel; the recaps come from his Letterboxd lists.
+  What Julien watches, reads and listens to, in three tabs drawn as fans of
+  posters: the picks of a month, the top of a year and its catch-ups, each
+  picked with a wheel. The yearly lists come from Letterboxd.
 
   Scenario Outline: Read a month of picks
     When I open "<path>"
@@ -16,8 +17,8 @@ Feature: Recommendations page
 
     Examples:
       | path                | heading         | month         | favorite | verdict       | recommended | not recommended | listen                   | playlist                |
-      | /fr/recommandations | Mes recos Novembre 2026 | Novembre 2026 | Club Kid | Coup de cœur  | Recommandé  | Déconseillé     | Écouter sur Apple Music  | La playlist de novembre |
-      | /en/recommendations | My picks November 2026 | November 2026 | Club Kid | Favorite      | Recommended | Not recommended | Listen on Apple Music    | The November playlist   |
+      | /fr/recommandations | Recommandations | Novembre 2026 | Club Kid | Coup de cœur  | Recommandé  | Déconseillé     | Écouter sur Apple Music  | La playlist de novembre |
+      | /en/recommendations | Recommendations | November 2026 | Club Kid | Favorite      | Recommended | Not recommended | Listen on Apple Music    | The November playlist   |
 
   Scenario: Tell the kinds of works apart
     When I open "/fr/recommandations"
@@ -38,12 +39,12 @@ Feature: Recommendations page
       | /en/recommendations | My profiles | If you want to follow me directly, here are my culture profiles |
 
   Scenario Outline: One year at a time, picked with the arrows
-    When I open "<path>"
+    When I open "<path>#2026"
     Then the film ranked 1 of "<recap 2026>" is "Digger"
     And the recap "<recap 2025>" is not shown
     And the button "<newer>" is disabled
     When I click the button "<older>"
-    Then the film ranked 1 of "<recap 2025>" is "The Life of Chuck"
+    Then the film ranked 1 of "<recap 2025>" is "<chuck>"
     And the recap "<recap 2026>" is not shown
     And the URL hash is "#2025"
     And the button "<older>" is disabled
@@ -51,14 +52,14 @@ Feature: Recommendations page
     Then the film ranked 1 of "<recap 2026>" is "Digger"
 
     Examples:
-      | path                | recap 2026 | recap 2025 | newer          | older            |
-      | /fr/recommandations | Récap 2026 | Récap 2025 | Année suivante | Année précédente |
-      | /en/recommendations | 2026 recap | 2025 recap | Next year      | Previous year    |
+      | path                | recap 2026 | recap 2025 | newer          | older            | chuck |
+      | /fr/recommandations | Top 2026 | Top 2025 | Année suivante | Année précédente | Life of Chuck |
+      | /en/recommendations | 2026 top | 2025 top | Next year      | Previous year    | The Life of Chuck |
 
   Scenario: Turn the year with the mouse wheel
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026"
     And I turn the wheel "Année" down
-    Then the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+    Then the film ranked 1 of "Top 2025" is "Life of Chuck"
 
   Scenario: At the last year, the mouse wheel scrolls the page again
     When I open "/fr/recommandations#2025"
@@ -66,60 +67,69 @@ Feature: Recommendations page
     And turning the wheel "Année" down scrolls the page
 
   Scenario: The films of a year come in one after another
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026"
     And I click the button "Année précédente"
     Then the films move in one after another
-    And the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+    And the film ranked 1 of "Top 2025" is "Life of Chuck"
 
   Scenario: The films of a year only fade in when I prefer reduced motion
     Given I prefer reduced motion
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026"
     And I click the button "Année précédente"
     Then the films fade in without moving
-    And the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+    And the film ranked 1 of "Top 2025" is "Life of Chuck"
 
   Scenario: Quick clicks end on the year I asked for
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026"
     And I click the button "Année précédente"
     And I click the button "Année suivante"
-    Then the film ranked 1 of "Récap 2026" is "Digger"
+    Then the film ranked 1 of "Top 2026" is "Digger"
     And the wheel "Année" reads "2026"
 
-  Scenario: Cards and posters grow under the mouse
+  Scenario: Cards grow under the mouse
     When I open "/fr/recommandations"
     Then the pick "Hope" of "Novembre 2026" grows under the mouse
-    And the poster ranked 2 of "Récap 2026" grows under the mouse
-    And the poster ranked 5 of "Récap 2026" grows under the mouse
 
-  Scenario: Cards and posters stay still when I prefer reduced motion
+  Scenario: Posters of a list grow under the mouse
+    When I open "/fr/recommandations#2026"
+    Then the poster ranked 2 of "Top 2026" grows under the mouse
+    And the poster ranked 5 of "Top 2026" grows under the mouse
+
+  Scenario: Cards stay still when I prefer reduced motion
     Given I prefer reduced motion
     When I open "/fr/recommandations"
     Then the pick "Hope" of "Novembre 2026" does not grow under the mouse
-    And the poster ranked 2 of "Récap 2026" does not grow under the mouse
+
+  Scenario: Posters of a list stay still when I prefer reduced motion
+    Given I prefer reduced motion
+    When I open "/fr/recommandations#2026"
+    Then the poster ranked 2 of "Top 2026" does not grow under the mouse
 
   Scenario: Turn the year with the keyboard
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026"
     And I press "ArrowDown" on the wheel "Année"
     Then the wheel "Année" reads "2025"
-    And the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+    And the film ranked 1 of "Top 2025" is "Life of Chuck"
     When I press "ArrowUp" on the wheel "Année"
     Then the wheel "Année" reads "2026"
 
   Scenario: A single month has no wheel
     When I open "/fr/recommandations"
-    Then the wheel "Année" reads "2026"
+    Then the heading "Mes recos Novembre 2026" is visible
     And there is no wheel "Mois"
 
-  Scenario: Every year without JavaScript
-    Then without JavaScript "/fr/recommandations" shows the recaps "Récap 2026" and "Récap 2025"
+  Scenario: Every part without JavaScript
+    Then without JavaScript "/fr/recommandations" shows the recaps "Top 2026" and "Top 2025"
+    And without JavaScript "/fr/recommandations" shows the recaps "Rattrapages 2026" and "Rattrapages 2025"
+    And without JavaScript "/fr/recommandations" has the tab "Mes tops" to "#2026"
 
   Scenario Outline: A podium, then posters of one size at <width> pixels
     Given the viewport is <width> pixels wide
-    When I open "/fr/recommandations"
-    Then every rank number of "Récap 2026" sits on the corner of its poster
-    And the top 3 of "Récap 2026" is a podium on one line
-    And the posters 4 to 10 of "Récap 2026" have the same size
-    And every poster of "Récap 2026" is inside the screen
+    When I open "/fr/recommandations#2026"
+    Then every rank number of "Top 2026" sits on the corner of its poster
+    And the top 3 of "Top 2026" is a podium on one line
+    And the posters 4 to 10 of "Top 2026" have the same size
+    And every poster of "Top 2026" is inside the screen
 
     Examples:
       | width |
@@ -127,31 +137,136 @@ Feature: Recommendations page
       | 1440  |
       | 2000  |
 
-  Scenario: Unfold the rest of the top films
+  Scenario Outline: Unfold the posters of the other films of <list>
+    When I open "/fr/recommandations<anchor>"
+    And I unfold "Les films 11 à" with the keyboard
+    Then the film ranked 11 of "<list>" is visible
+    And every film of "<list>" has a poster
+
+    Examples:
+      | list             | anchor            |
+      | Top 2026         | #2026             |
+      | Rattrapages 2026 | #rattrapages-2026 |
+
+  Scenario: A single film after the first ten
+    When I open "/fr/recommandations#rattrapages-2025"
+    And I unfold "Le film 11" with the keyboard
+    Then the film ranked 11 of "Rattrapages 2025" is visible
+
+  Scenario: A long title does not widen its poster on a phone
+    Given the viewport is 375 pixels wide
+    When I open "/fr/recommandations#rattrapages-2026"
+    And I unfold "Les films 11 à" with the keyboard
+    Then every poster of the list "Rattrapages 2026" has the same width
+
+  Scenario Outline: The films have the title of the page language
+    When I open "<path>"
+    Then the film ranked 1 of "<list>" is "<title>"
+
+    Examples:
+      | path                                 | list             | title                  |
+      | /fr/recommandations#rattrapages-2026 | Rattrapages 2026 | Le Tombeau des Lucioles |
+      | /en/recommendations#rattrapages-2026 | 2026 catch-ups   | Grave of the Fireflies |
+
+  @fixture-feed
+  Scenario Outline: A film added on Letterboxd shows up by itself
+    When I open "<path>#2026"
+    Then the film ranked 5 of "<list>" is "<title>"
+
+    Examples:
+      | path                | list     | title                |
+      | /fr/recommandations | Top 2026 | Le Film de l'exemple |
+      | /en/recommendations | 2026 top | The Example Film     |
+
+  Scenario Outline: Open a part with its fan
+    When I open "<path>"
+    Then the tab "<months>" is open
+    When I open the tab "<tops>"
+    Then the tab "<tops>" is open
+    And the film ranked 1 of "<top 2026>" is "Digger"
+    And the URL hash is "#2026"
+    And the films have come in
+    And the page has no accessibility violations
+    When I open the tab "<catch-ups>"
+    Then the tab "<catch-ups>" is open
+    And the recap "<top 2026>" is not shown
+    And the URL hash is "#rattrapages-2026"
+    And the films have come in
+    And the page has no accessibility violations
+    When I open the tab "<months>"
+    Then the pick "Club Kid" of "<month>" shows "<verdict>"
+
+    Examples:
+      | path                | months            | tops      | catch-ups       | top 2026 | month         | verdict      |
+      | /fr/recommandations | Mes recos du mois | Mes tops  | Mes rattrapages | Top 2026 | Novembre 2026 | Coup de cœur |
+      | /en/recommendations | My monthly picks  | My tops   | My catch-ups    | 2026 top | November 2026 | Favorite     |
+
+  Scenario: Tops and catch-ups share the year
+    When I open "/fr/recommandations#2026"
+    And I click the button "Année précédente"
+    And I open the tab "Mes rattrapages"
+    Then the wheel "Année" reads "2025"
+    And the film ranked 1 of "Rattrapages 2025" is "La La Land"
+    When I click the button "Année suivante"
+    And I open the tab "Mes tops"
+    Then the wheel "Année" reads "2026"
+
+  Scenario: Open a part with the keyboard
     When I open "/fr/recommandations"
-    And I unfold "Les films 11 à 64" with the keyboard
-    Then the film ranked 11 of "Récap 2026" is visible
+    And I press "Enter" on the tab "Mes tops"
+    Then the tab "Mes tops" is open
+    And the tab "Mes tops" has the focus
+
+  Scenario Outline: The anchor <anchor> opens its part
+    When I open "/fr/recommandations<anchor>"
+    Then the tab "<tab>" is open
+
+    Examples:
+      | anchor            | tab               |
+      | #2026-11          | Mes recos du mois |
+      | #2025             | Mes tops          |
+      | #rattrapages-2025 | Mes rattrapages   |
+      | #rattrapages-1999 | Mes recos du mois |
+
+  Scenario: A link followed on the page opens its part
+    When I open "/fr/recommandations"
+    And the address changes to "#rattrapages-2025"
+    Then the tab "Mes rattrapages" is open
+    And the heading "Mes rattrapages 2025" lands right below the header
+
+  Scenario: The fans do not move when I prefer reduced motion
+    Given I prefer reduced motion
+    When I open "/fr/recommandations"
+    And I open the tab "Mes tops"
+    Then the films fade in without moving
+    And the fan of "Mes tops" opens at once
 
   Scenario Outline: Share a direct link to a year at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/recommandations#2025"
-    Then the film ranked 1 of "Récap 2025" is "The Life of Chuck"
+    Then the film ranked 1 of "Top 2025" is "Life of Chuck"
     And the wheel "Année" reads "2025"
-    And the heading "Mon récap 2025" lands right below the header
+    And the heading "Mon top 2025" lands right below the header
 
     Examples:
       | width |
       | 390   |
       | 1440  |
 
-  Scenario Outline: The page at <width> pixels
+  Scenario Outline: The page<anchor> at <width> pixels
     Given the viewport is <width> pixels wide
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations<anchor>"
     Then the page does not scroll horizontally
     And the page has no accessibility violations
 
     Examples:
-      | width |
-      | 320   |
-      | 390   |
-      | 1440  |
+      | width | anchor            |
+      | 320 |  |
+      | 320 | #2026 |
+      | 320 | #rattrapages-2026 |
+      | 375 |  |
+      | 375 | #2026 |
+      | 375 | #rattrapages-2026 |
+      | 1440 |  |
+      | 1440 | #2026 |
+      | 1440 | #rattrapages-2026 |

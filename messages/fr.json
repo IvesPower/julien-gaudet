@@ -227,7 +227,7 @@
   },
   "LegalPage": {
     "title": "Mentions légales",
-    "updated": "Dernière mise à jour : novembre 2026"
+    "updated": "Dernière mise à jour : décembre 2026"
   },
   "RecommendationsPage": {
     "title": "Recommandations",
@@ -239,13 +239,20 @@
       "babelio": "Livres et BD",
       "appleMusic": "Playlists"
     },
+    "tabs": {
+      "label": "Mes listes",
+      "months": "Mes recos du mois",
+      "tops": "Mes tops",
+      "catchUps": "Mes rattrapages"
+    },
     "monthsTitle": "Mes recos",
     "monthWheel": {
       "label": "Mois",
       "newer": "Mois suivant",
       "older": "Mois précédent"
     },
-    "yearsTitle": "Mon récap",
+    "topsTitle": "Mon top",
+    "catchUpsTitle": "Mes rattrapages",
     "yearWheel": {
       "label": "Année",
       "newer": "Année suivante",
@@ -267,10 +274,10 @@
     "playlistTag": "Playlist",
     "playlist": "La playlist {vowel, select, true {d''{month}} other {de {month}}}",
     "listen": "Écouter sur Apple Music",
-    "recap": "Récap {year}",
+    "top": "Top {year}",
     "topFilms": "Top films de l'année",
-    "topFilmsMore": "Les films {from} à {to}",
-    "catchUps": "Rattrapages",
+    "moreFilms": "{count, plural, one {Le film {to}} other {Les films {from} à {to}}}",
+    "catchUps": "Rattrapages {year}",
     "yearFavorites": {
       "film": "Coups de cœur films",
       "book": "Coups de cœur livres",

@@ -45,13 +45,13 @@ export function PickCard({
       </div>
       <div className={styles.body}>
         <KindTag kind={item.category}>{t(`category.${item.category}`)}</KindTag>
-        <h2
+        <h3
           id={headingId}
           className={styles.title}
           lang={langAttr(item.title, locale)}
         >
           <ExternalLink href={item.url}>{item.title.text}</ExternalLink>
-        </h2>
+        </h3>
         <p className={styles.meta}>
           {[item.creator, item.platform, item.year].filter(Boolean).join(" · ")}
         </p>

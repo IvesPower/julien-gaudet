@@ -1,11 +1,11 @@
 ---
 name: recommandations
-description: Publish Julien's monthly picks (films, series, books, video games, Apple Music playlist) or a yearly Letterboxd recap on the Recommendations page (/fr/recommandations). Use when Julien gives the works of a month, even loosely ("this month: Perfect Days 4.5 coup de cœur, Klara…"), asks to add or fix a pick, or sends a new Letterboxd export for the yearly recap.
+description: Publish Julien's monthly picks (films, series, books, video games, Apple Music playlist) or a new Letterboxd export (yearly tops, catch-ups, podcast seasons) on the Recommendations page (/fr/recommandations). Use when Julien gives the works of a month, even loosely ("this month: Perfect Days 4.5 coup de cœur, Klara…"), asks to add or fix a pick, or sends a new Letterboxd export.
 ---
 
 # Recommendations
 
-The page reads `content/recommandations/<YYYY-MM>.json` (one file per month) and `content/recommandations/recap/<YYYY>.json` (one recap per year), validated by `lib/schemas.ts`. Covers live in `public/recommandations/`. Never write a cover by hand: the scripts download, resize and name it. Read `docs/features/recommendations.md` for the format.
+The page reads `content/recommandations/<YYYY-MM>.json` (one file per month) and `content/recommandations/recap/<YYYY>.json` (the ranked lists of a year), validated by `lib/schemas.ts`. Covers live in `public/recommandations/`. Never write a cover by hand: the scripts download, resize and name it. Read `docs/features/recommendations.md` for the format.
 
 ## A month
 
@@ -30,7 +30,7 @@ Then run one command per work, from the repository root:
 
 Always pass `--note-en` with `--note`: translate his sentence and show him the translation, or the English page falls back to French.
 
-Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work corrects it: the favorite, the sentence, the English title and the platform are kept unless given again (`--no-favorite` clears the favorite). `--cover` and `--poster` also take the path of a local file, for an image whose margins had to be trimmed.
+Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<en>"`, `--id <kebab-case>`. Running a command again for the same work corrects it: the favorite, the sentence, the English title and the platform are kept unless given again (`--no-favorite` clears the favorite). `--cover` also takes the path of a local file, for an image whose margins had to be trimmed.
 
 - The film rating, year, poster and review link come from Julien's Letterboxd feed; the director does not: ask or look it up and say where it comes from.
 - A book: find the ISBN of the edition he read (ask, or look it up and confirm with him). Open Library gives the original title: pass `--title` with the French title when he read it in French.
@@ -41,18 +41,18 @@ Common flags: `--favorite`, `--note "<fr>"`, `--note-en "<en>"`, `--title-en "<e
 
 Once the month is written, show Julien the list (title, rating, verdict, favorite, sentence) and wait for his OK.
 
-## A yearly recap
+## The ranked lists (tops, catch-ups, podcast seasons)
 
-Julien exports his data from Letterboxd (Settings → Data → Export your data) and gives the unzipped folder. Run:
+The first 10 films of each list follow Letterboxd every day by themselves. For the rest, Julien exports his data from Letterboxd (Settings → Data → Export your data) and gives the unzipped folder. Run:
 
 ```bash
-pnpm recos:recap <YYYY> <export-folder>
+pnpm lists:sync <export-folder>
 ```
 
-It reads the lists `mon-top-<YYYY>` and `mes-rattrapages-<YYYY>` and `ratings.csv`. The first 10 films of the top get a poster: taken from a month where the film was picked, kept from the previous recap, or given with `--poster <rank>=<image-url>`. The script names each film still without a poster: propose poster URLs to Julien and re-run with the `--poster` flags he approves.
+It rewrites every `mon-top-<YYYY>`, `mes-rattrapages-<YYYY>` and `pizza-ananar-saison-<n>` list, and finds new films on TMDB (French title, posters). It lists the films it cannot settle: compare director, cast and vote count on TMDB, then re-run with `--tmdb "<title> (<year>)=<id>"`. A single match can still be an obscure namesake: check short or common titles. A film TMDB does not have needs `--poster <list>:<rank>=<image>`: propose the poster to Julien first.
 
 ## Check and publish
 
 1. `pnpm test` and `pnpm build`, both green.
 2. Open `/fr/recommandations` (`pnpm start` after the build, or the dev server) and look at the month at desktop and phone widths.
-3. Branch `feat/recos-<YYYY-MM>` (or `feat/recos-recap-<YYYY>`), commit `feat(content): add the <Month YYYY> picks / ajouter les recommandations de <mois AAAA>`, then a pull request following the global rules (English then French description). Never push to `main`.
+3. Branch `feat/recos-<YYYY-MM>` (or `feat/lists-<YYYY-MM-DD>`), commit `feat(content): add the <Month YYYY> picks / ajouter les recommandations de <mois AAAA>`, then a pull request following the global rules (English then French description). Never push to `main`.

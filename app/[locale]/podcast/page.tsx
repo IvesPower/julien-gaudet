@@ -8,10 +8,11 @@ import {
   PeriodExplorer,
   PeriodPanel,
 } from "@/components/recommendations/period-explorer";
-import { FilmList, Podium } from "@/components/recommendations/ranked-films";
+import { RankedFilms } from "@/components/recommendations/ranked-films";
 import { ExternalLink } from "@/components/ui/external-link";
 import { getPathname } from "@/i18n/navigation";
-import { getPodcast } from "@/lib/content";
+import { getPodcast, getProfile } from "@/lib/content";
+import { getLiveLists } from "@/lib/live-lists";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getPodcastSeasons } from "@/lib/podcast-seasons";
@@ -19,11 +20,8 @@ import { getSiteUrl } from "@/lib/site-url";
 import { jsonLdScript, podcastSeriesJsonLd } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
-// Regenerated daily to pick up new episodes from the RSS feed.
+// Regenerated daily to pick up new episodes and the changes of the lists.
 export const revalidate = 86400;
-
-/** Films of a season on the podium; the next ones are a list. */
-const PODIUM = 3;
 
 export function generateMetadata({ params }: PageProps<"/[locale]/podcast">) {
   return pageMetadata(params, "PodcastPage", "/podcast");
@@ -34,7 +32,9 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
   const [t, podcast, seasons] = await Promise.all([
     getTranslations("PodcastPage"),
     getPodcast(locale),
-    getPodcastSeasons(),
+    getProfile().then(async ({ letterboxd }) =>
+      getPodcastSeasons(locale, await getLiveLists(letterboxd)),
+    ),
   ]);
   const pageUrl = `${getSiteUrl().origin}${getPathname({ locale, href: "/podcast" })}`;
   const allEpisodesUrl = podcast.listen[0]?.url;
@@ -95,12 +95,7 @@ export default async function Page({ params }: PageProps<"/[locale]/podcast">) {
                 label={String(season)}
               >
                 <p className={styles.seasonIntro}>{t("seasonsIntro")}</p>
-                <Podium films={films.slice(0, PODIUM)} />
-                {films.length > PODIUM && (
-                  <div className={styles.others} data-enter="">
-                    <FilmList films={films.slice(PODIUM)} />
-                  </div>
-                )}
+                <RankedFilms films={films} podium />
               </PeriodPanel>
             ))}
           </PeriodExplorer>

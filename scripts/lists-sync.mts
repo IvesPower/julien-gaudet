@@ -1,3 +1,4 @@
+// oxlint-disable no-await-in-loop -- one film at a time: TMDB limits the requests per second
 // Writes every ranked list of the site from a Letterboxd data export: the tops
 // ("mon-top-<YYYY>") and catch-ups ("mes-rattrapages-<YYYY>") of each year, and
 // the podcast seasons ("pizza-ananar-saison-<n>"), with Julien's ratings and,
@@ -129,7 +130,6 @@ try {
     );
     const previous = new Map(stored.map((film) => [film.url, film]));
     const done: RecapFilm[] = [];
-    // One at a time: TMDB limits the requests per second.
     for (const film of films) {
       const old = previous.get(film.url);
       const found =

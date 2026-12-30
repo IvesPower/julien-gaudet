@@ -9,23 +9,34 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [90],
     deviceSizes: [640, 1080, 1600, 2048, 2560],
-    // Posters of the last Letterboxd film, on the 404 ticket.
+    // Posters of the last Letterboxd film, on the 404 ticket, and TMDB posters
+    // of the ranked lists (lib/ranked-film.ts).
     remotePatterns: [
       { protocol: "https", hostname: "a.ltrbxd.com", pathname: "/resized/**" },
+      {
+        protocol: "https",
+        hostname: "image.tmdb.org",
+        pathname: "/t/p/w780/**",
+      },
     ],
   },
   // The tracer cannot tell that the ISR pages only check the public photo
   // folders for existence, so it would bundle every file of public/photos into
   // both functions. Conferences still needs public/conferences (checked at each
-  // regeneration); the podcast page reads no photo at all. The home reads the
-  // gallery data without checking its files (lib/content.ts getHome), but its
-  // upcoming talk still checks public/conferences through getTalks. Keys match
+  // regeneration); the podcast and recommendations pages read no photo at all.
+  // The home reads the gallery data without checking its files (lib/content.ts
+  // getHome), but its upcoming talk still checks public/conferences through
+  // getTalks. Keys match
   // routes as substrings: "/[locale]" also matches every page below it, which
   // is harmless as long as no other ISR page reads public/photos.
   outputFileTracingExcludes: {
     "/\\[locale\\]": ["public/photos/**/*"],
     "/\\[locale\\]/conferences": ["public/photos/**/*"],
     "/\\[locale\\]/podcast": ["public/photos/**/*", "public/conferences/**/*"],
+    "/\\[locale\\]/recommandations": [
+      "public/photos/**/*",
+      "public/conferences/**/*",
+    ],
   },
 };
 

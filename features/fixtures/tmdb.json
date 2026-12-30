@@ -1,0 +1,23 @@
+{
+  "/search/movie The Example Film": {
+    "total_pages": 1,
+    "results": [
+      {
+        "id": 1,
+        "title": "The Example Film",
+        "original_title": "The Example Film",
+        "release_date": "2026-12-01"
+      }
+    ]
+  },
+  "/movie/1 fr-FR": {
+    "id": 1,
+    "title": "Le Film de l'exemple",
+    "poster_path": null
+  },
+  "/movie/1 en-US": {
+    "id": 1,
+    "title": "The Example Film",
+    "poster_path": null
+  }
+}

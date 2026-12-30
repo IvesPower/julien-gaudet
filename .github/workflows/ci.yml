@@ -9,10 +9,11 @@ jobs:
     name: ci
     runs-on: ubuntu-latest
     env:
-      # Tests never reach the network: the podcast and Letterboxd feeds are read
-      # from local files.
+      # Tests never reach the network for data: the podcast and Letterboxd feeds
+      # and the answers of TMDB are read from local files.
       PODCAST_FEED_FILE: features/fixtures/podcast-feed.xml
       LETTERBOXD_FEED_FILE: features/fixtures/letterboxd-feed.xml
+      TMDB_FIXTURE_FILE: features/fixtures/tmdb.json
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

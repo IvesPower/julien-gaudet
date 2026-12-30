@@ -8,7 +8,8 @@ import {
   photoCollections,
 } from "@/lib/photos/collections";
 import { getEpisodes } from "@/lib/podcast-feed";
-import { getLatestCovers, type ResolvedCover } from "@/lib/recommendations";
+import type { ResolvedCover } from "@/lib/ranked-film";
+import { getLatestCovers } from "@/lib/recommendations";
 import {
   type Episode,
   type Experience,

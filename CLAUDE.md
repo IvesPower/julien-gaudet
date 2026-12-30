@@ -33,8 +33,8 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
   - `content/projets/<slug>.<langue>.mdx` : un projet par slug, tous affichés sur `/projets` (pas de page par projet pour l'instant).
   - `content/conferences.json` : talks et leurs sessions, tous affichés sur `/conferences` avec une ancre par talk et par session (voir `docs/features/talks.md`).
   - `content/podcast.json` : présentation de Pizza Ananar ; les épisodes viennent du flux RSS, jamais du dépôt (voir `docs/features/podcast.md`).
-  - `content/podcast-saisons/<n>.json` : films d'une saison, du meilleur au pire, écrits par `pnpm podcast:season` ; affiches du top 3 dans `public/podcast/saison-<n>/` (voir `docs/features/podcast.md`).
-  - `content/recommandations/` : un fichier par mois (`AAAA-MM.json`) et un récap par année (`recap/AAAA.json`), couvertures dans `public/recommandations/` ; écrits par `pnpm recos:add` et `pnpm recos:recap`, ou par le skill `recommandations` (voir `docs/features/recommendations.md`).
+  - `content/podcast-saisons/<n>.json` : films d'une saison, du meilleur au pire, écrits par `pnpm lists:sync` et tenus à jour par le flux Letterboxd ; affiches choisies à la main dans `public/podcast/saison-<n>/` (voir `docs/features/podcast.md`).
+  - `content/recommandations/` : un fichier par mois (`AAAA-MM.json`) et un récap par année (`recap/AAAA.json`), couvertures dans `public/recommandations/` ; écrits par `pnpm recos:add` et `pnpm lists:sync`, ou par le skill `recommandations` (voir `docs/features/recommendations.md`).
   - `content/conference-photos.json` : photos de talks, servies depuis `public/conferences/`.
   - `content/home.json` : accroche et affiches de l'accueil (voir `docs/features/home.md`).
   - `content/mentions-legales.<langue>.mdx` : texte des mentions légales.
@@ -44,6 +44,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 - `lib/contact.ts` : validation, anti-spam et construction de l'e-mail du formulaire ; `lib/contact-sender.ts` : envoi par Resend (voir `docs/features/contact.md`).
 - `app/tokens.css` : seules couleurs et valeurs de design autorisées ; matières (verre, pâte à modeler) dans `components/ui/materials.module.css` (voir `docs/features/design-system.md`).
 - `public/photos/` + `content/photos.json` : tenu à jour par `pnpm photos:meta`, textes écrits à la main (voir `docs/features/photos.md`).
+- `lib/live-lists.ts` + `lib/tmdb.ts` : listes Letterboxd du flux, fusionnées chaque jour avec celles du dépôt, titres français et affiches (voir `docs/features/recommendations.md`).
 - `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `lib/og-image.tsx` + un `opengraph-image.tsx` par page : sitemap, robots (fermé tant que la production est sur `vercel.app`) et images de partage ; polices et avatars PNG dans `assets/` (voir `docs/features/seo.md`).
 - `features/` : scénarios Gherkin et steps Playwright BDD.
 - `docs/features/` : documentation des features.
@@ -54,7 +55,7 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 
 - `pnpm dev` : serveur de développement.
 - `pnpm build` puis `pnpm start` : build de production et serveur local.
-- `pnpm build:e2e` : `pnpm build` avec `PODCAST_FEED_FILE` et `LETTERBOXD_FEED_FILE` sur les fixtures des flux, à lancer avant `pnpm test:e2e`.
+- `pnpm build:e2e` : `pnpm build` avec `PODCAST_FEED_FILE`, `LETTERBOXD_FEED_FILE` et `TMDB_FIXTURE_FILE` sur les fixtures, à lancer avant `pnpm test:e2e`.
 - `pnpm lint` : Oxlint avec les types, les avertissements font échouer.
 - `pnpm format` / `pnpm format:check` : Prettier, écriture ou vérification.
 - `pnpm typecheck` : génère les types des routes (`next typegen`) puis `tsc --noEmit`.
@@ -63,10 +64,10 @@ Node 26 LTS (`.nvmrc`) et pnpm.
 - `pnpm check:static` : après `pnpm build`, échoue si une page de `app/[locale]/` n'est plus prérendue.
 - `pnpm photos:meta [--collection conferences] <dossier>` : synchronise un dossier d'originaux avec `public/photos/` et `content/photos.json` (galerie, par défaut) ou, avec `--collection conferences`, avec `public/conferences/` et `content/conference-photos.json`.
 - `pnpm recos:add <AAAA-MM> <film|book|series|game|playlist> …` : ajoute ou remplace une œuvre d'un mois et télécharge sa couverture.
-- `pnpm recos:recap <AAAA> <dossier-export-letterboxd>` : construit le récap d'une année.
-- `pnpm podcast:season <n> <dossier-export-letterboxd>` : écrit le top d'une saison du podcast.
+- `pnpm lists:sync <dossier-export-letterboxd> [--tmdb "<titre> (<année>)=<id>"] [--poster <liste>:<rang>=<image>]` : réécrit tous les tops, rattrapages et saisons depuis un export, avec titres et affiches TMDB (`TMDB_API_KEY` dans `.env.local`).
 - `PODCAST_FEED_FILE=<chemin>` : variable d'environnement lue au build (pas au démarrage) ; le flux du podcast vient alors d'un fichier local au lieu du réseau. `pnpm build:e2e` la fixe sur `features/fixtures/podcast-feed.xml`, comme la CI.
-- `LETTERBOXD_FEED_FILE=<chemin>` : comme `PODCAST_FEED_FILE`, pour le flux Letterboxd de la 404 ; `pnpm build:e2e` la fixe sur `features/fixtures/letterboxd-feed.xml`, comme la CI.
+- `LETTERBOXD_FEED_FILE=<chemin>` : comme `PODCAST_FEED_FILE`, pour le flux Letterboxd de la 404 et des listes ; `pnpm build:e2e` la fixe sur `features/fixtures/letterboxd-feed.xml`, comme la CI.
+- `TMDB_FIXTURE_FILE=<chemin>` : réponses TMDB lues dans un fichier au lieu du réseau ; `pnpm build:e2e` la fixe sur `features/fixtures/tmdb.json`, comme la CI. Sans elle, le site lit `TMDB_API_KEY` (côté serveur seulement).
 - `CONTACT_DRY_RUN=1` : variable d'environnement de test, lue à l'exécution ; le formulaire de contact n'envoie plus d'e-mail (ignorée quand `VERCEL_ENV=production`). `playwright.config.ts` la fixe pour le serveur de test ; les scénarios `@mail-dry-run` sont ignorés contre un site déployé, comme `@local-build` (robots fermé). Le formulaire réel lit `RESEND_API_KEY`, `CONTACT_FROM` et `CONTACT_TO` (voir `docs/features/contact.md`).
 
 ## MCP du projet

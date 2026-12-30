@@ -35,9 +35,9 @@ export function PlaylistCard({
       </div>
       <div>
         <KindTag kind="music">{t("playlistTag")}</KindTag>
-        <h2 className={styles.title}>
+        <h3 className={styles.title}>
           {t("playlist", { month: name, vowel: String(vowel) })}
-        </h2>
+        </h3>
         <ExternalLink href={playlist.url} className={styles.listen}>
           {t("listen")}
         </ExternalLink>

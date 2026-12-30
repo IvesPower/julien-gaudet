@@ -30,6 +30,6 @@ La page exporte `revalidate = 86400` (ISR), comme le podcast : le film change au
 
 ## `LETTERBOXD_FEED_FILE` pour les tests
 
-Les tests ne touchent jamais le réseau pour les données : si `LETTERBOXD_FEED_FILE` est défini, le flux est lu dans ce fichier. `pnpm build:e2e` et la CI la fixent sur [`features/fixtures/letterboxd-feed.xml`](../../features/fixtures/letterboxd-feed.xml) (une liste, un film sans note, puis « Avengers: Doomsday » noté 2, donc « Déconseillé »). L'affiche de la fixture n'existe pas : le serveur de test journalise un 403 pour elle, c'est attendu.
+Les tests ne touchent jamais le réseau pour les données : si `LETTERBOXD_FEED_FILE` est défini, le flux est lu dans ce fichier. `pnpm build:e2e` et la CI la fixent sur [`features/fixtures/letterboxd-feed.xml`](../../features/fixtures/letterboxd-feed.xml) (une liste, qui sert aussi aux recommandations, un film sans note, puis « Avengers: Doomsday » noté 2, donc « Déconseillé »). L'affiche de la fixture n'existe pas : le serveur de test journalise un 403 pour elle, c'est attendu.
 
 Scénarios : `features/not-found.feature` (ticket dans les deux langues, HTML brut, largeurs 375 et 1280 px, inclinaison et mouvement réduit, tagués `@fixture-feed`) et `lib/letterboxd-feed.test.ts`.

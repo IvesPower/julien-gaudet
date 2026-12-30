@@ -31,7 +31,7 @@ describe("getPodcastSeasons", () => {
       "10.json": { films: [film(1)] },
       "1.json": { films: [film(1), film(2)] },
     });
-    const seasons = await getPodcastSeasons(dir);
+    const seasons = await getPodcastSeasons("fr", undefined, dir);
     expect(seasons.map((s) => s.season)).toEqual([10, 2, 1]);
     expect(seasons[2]?.films[1]).toMatchObject({
       title: "Film 2",
@@ -41,23 +41,52 @@ describe("getPodcastSeasons", () => {
 
   it("is empty without a season file", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "seasons-"));
-    expect(await getPodcastSeasons(dir)).toEqual([]);
+    expect(await getPodcastSeasons("fr", undefined, dir)).toEqual([]);
   });
 
   it("names the file when its name or content is wrong", async () => {
     await expect(
-      getPodcastSeasons(await setup({ "saison-3.json": { films: [film(1)] } })),
+      getPodcastSeasons(
+        "fr",
+        undefined,
+        await setup({ "saison-3.json": { films: [film(1)] } }),
+      ),
     ).rejects.toThrow("podcast-saisons/saison-3.json");
     await expect(
-      getPodcastSeasons(await setup({ "3.json": { films: [] } })),
+      getPodcastSeasons(
+        "fr",
+        undefined,
+        await setup({ "3.json": { films: [] } }),
+      ),
     ).rejects.toThrow("podcast-saisons/3.json");
+  });
+
+  it("adds a season that only the live lists have", async () => {
+    const dir = await setup({ "1.json": { films: [film(1)] } });
+    const seasons = await getPodcastSeasons(
+      "fr",
+      {
+        slugs: ["pizza-ananar-saison-2", "mon-top-2026"],
+        merge: (slug, stored) =>
+          Promise.resolve(
+            slug === "pizza-ananar-saison-2"
+              ? [{ rank: 1, title: "New", url: "https://letterboxd.com/n/" }]
+              : stored,
+          ),
+      },
+      dir,
+    );
+    expect(seasons.map((s) => [s.season, s.films[0]?.title])).toEqual([
+      [2, "New"],
+      [1, "Film 1"],
+    ]);
   });
 
   // The page is regenerated in a function without public/: checked here.
   it("cites only posters that exist", async () => {
-    const missing = (await getPodcastSeasons())
+    const missing = (await getPodcastSeasons("fr"))
       .flatMap((s) => s.films)
-      .flatMap((f) => (f.cover ? [f.cover.src] : []))
+      .flatMap((f) => (f.cover?.src.startsWith("/") ? [f.cover.src] : []))
       .filter((src) => !existsSync(path.join(process.cwd(), "public", src)));
     expect(missing).toEqual([]);
   });

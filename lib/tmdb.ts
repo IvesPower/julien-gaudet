@@ -122,9 +122,9 @@ export function createTmdb(env: Env = process.env): Tmdb | undefined {
       .map((film) => ({
         id: film.id,
         title: film.title,
-        ...(film.release_date
-          ? { year: Number(film.release_date.slice(0, 4)) }
-          : {}),
+        year: film.release_date
+          ? Number(film.release_date.slice(0, 4))
+          : undefined,
       }));
   };
 

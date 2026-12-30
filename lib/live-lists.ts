@@ -98,26 +98,23 @@ async function mergeList(
     };
     return { film, wanted, known: take(wanted) };
   });
-  const fresh = await Promise.all(
-    heads.map(({ film, wanted, known }) =>
-      known ? undefined : newFilm(film, wanted, tmdb),
-    ),
+  const first = await Promise.all(
+    heads.map(async ({ film, wanted, known }) => ({
+      known,
+      found: known ?? (await newFilm(film, wanted, tmdb)),
+    })),
   );
-  const first = heads.map(({ film, known }, index) => {
-    if (known) return known;
-    const found = fresh[index] ?? { title: film.title, url: film.url };
+  const films: ListFilm[] = [];
+  for (const { known, found } of first) {
     // Letterboxd can rename a film: TMDB then tells it is a stored one.
-    const renamed = found.tmdb
-      ? left.find((other) => other.tmdb?.id === found.tmdb?.id)
-      : undefined;
+    const renamed =
+      !known && found.tmdb
+        ? left.find((film) => film.tmdb?.id === found.tmdb?.id)
+        : undefined;
     if (renamed) left.splice(left.indexOf(renamed), 1);
-    return { ...renamed, ...found };
-  });
-
-  const films: ListFilm[] = [...first, ...left].map((film, index) => ({
-    ...film,
-    rank: index + 1,
-  }));
+    films.push({ ...renamed, ...found, rank: films.length + 1 });
+  }
+  for (const film of left) films.push({ ...film, rank: films.length + 1 });
   // Oldest first: the newest rating of a film watched again wins.
   for (const { rating, ...wanted } of ratings.toReversed()) {
     const film = findFilm(films, wanted);
