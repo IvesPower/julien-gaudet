@@ -72,7 +72,7 @@ Les tops (`mon-top-<année>`), les rattrapages (`mes-rattrapages-<année>`) et l
 1. **Le flux RSS du profil Letterboxd**, lu au build puis une fois par jour (`revalidate = 86400`) : les 10 premiers films de chaque liste et les dernières notes. Rien à faire. Une nouvelle liste nommée ainsi apparaît seule.
 2. **Les fichiers du dépôt** (`content/recommandations/recap/`, `content/podcast-saisons/`), pour la suite : les films du flux passent devant, puis viennent les films enregistrés qui n'y sont pas.
 
-Deux limites : un film retiré d'une liste reste dans la suite, et un film ajouté après le 10e rang n'apparaît pas, jusqu'au prochain export :
+Trois limites, jusqu'au prochain export : un film retiré d'une liste reste dans la suite, un film ajouté après le 10e rang n'apparaît pas, et un film que seul le flux connaît disparaît s'il sort des 10 premiers. L'export remet tout d'aplomb :
 
 ```bash
 pnpm lists:sync ~/Desktop/letterboxd-export
