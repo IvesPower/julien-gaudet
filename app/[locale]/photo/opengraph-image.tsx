@@ -14,5 +14,5 @@ export const contentType = OG_CONTENT_TYPE;
 export const generateStaticParams = ogStaticParams;
 
 export default function Image({ params }: Props) {
-  return ogImage(params, "PhotoPage", "wave");
+  return ogImage(params, "PhotoPage", "camera");
 }
