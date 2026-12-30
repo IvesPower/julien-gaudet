@@ -3,10 +3,11 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedExperience } from "@/lib/content";
 import { formatPeriod } from "@/lib/format-period";
 import { langAttr } from "@/lib/lang-attr";
-import styles from "./experience-entry.module.css";
 import { OrgMark } from "@/components/ui/org-mark";
+import { TagFamilies } from "./tag-families";
+import styles from "./experience-entry.module.css";
 
-/** One job or degree, drawn as the mockup's dark detail panel. */
+/** One job or degree, as a rust band and its white detail. */
 export async function ExperienceEntry({
   entry,
   locale,
@@ -24,8 +25,8 @@ export async function ExperienceEntry({
     : kind;
   return (
     <article id={entry.slug} className={styles.entry}>
-      <OrgMark mark={entry} size="panel" />
-      <div className={styles.heading}>
+      <header className={styles.band}>
+        <OrgMark mark={entry} size="panel" />
         <p className={styles.kicker}>
           {label} ·{" "}
           <time dateTime={entry.start}>
@@ -35,7 +36,7 @@ export async function ExperienceEntry({
         <h3 className={styles.role} lang={langAttr(entry.role, locale)}>
           {entry.role.text}
         </h3>
-        <p className={styles.org}>
+        <p className={styles.place}>
           <span lang={langAttr(entry.org, locale)}>{entry.org.text}</span>
           {entry.place && (
             <>
@@ -46,23 +47,19 @@ export async function ExperienceEntry({
             </>
           )}
         </p>
-      </div>
-      <div className={styles.details}>
-        <ul className={styles.highlights}>
+      </header>
+      <div className={styles.detail}>
+        <ul className={styles.points}>
           {entry.highlights.map((h) => (
             <li key={h.text} lang={langAttr(h, locale)}>
               {h.text}
             </li>
           ))}
         </ul>
-        {entry.tags.length > 0 && (
-          <ul className={styles.tags} aria-label={t("tags")}>
-            {entry.tags.map((tag) => (
-              <li key={tag.text} lang={langAttr(tag, locale)}>
-                {tag.text}
-              </li>
-            ))}
-          </ul>
+        {entry.tagFamilies.length > 0 && (
+          <div className={styles.families}>
+            <TagFamilies families={entry.tagFamilies} locale={locale} />
+          </div>
         )}
       </div>
     </article>

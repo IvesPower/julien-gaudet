@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
+import { expectRustBand } from "./rust-band";
 import { Given, Then, When } from "./fixtures";
 
 Then(
@@ -74,10 +75,7 @@ Then(
 Then(
   "the project {string} has a rust band with {string}",
   async ({ page }, slug: string, text: string) => {
-    const band = page.locator(`article[id="${slug}"] > header`);
-    await expect(band).toContainText(text);
-    await expect(band).toHaveCSS("background-color", "rgb(148, 56, 12)");
-    await expect(band).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expectRustBand(page.locator(`article[id="${slug}"]`), text);
   },
 );
 

@@ -96,7 +96,12 @@
       "freelance": "Freelance"
     },
     "present": "present",
-    "tags": "Technologies",
+    "tagFamilies": {
+      "language": "Languages",
+      "framework": "Frameworks",
+      "method": "Methods",
+      "tool": "Tools and fields"
+    },
     "rail": "Timeline",
     "previous": "Previous item",
     "next": "Next item"

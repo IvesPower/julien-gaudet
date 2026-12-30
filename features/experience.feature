@@ -109,3 +109,26 @@ Feature: Experience page
   Scenario: The rail has the site's scrollbar
     When I open "/fr/parcours"
     Then the navigation "Chronologie" has the site's scrollbar
+
+  Scenario Outline: The tags of an entry are sorted by family
+    When I open "<path>"
+    Then the current entry lists "<tags>" under "<family>"
+
+    Examples:
+      | path                    | family             | tags                  |
+      | /fr/parcours            | Langages           | TypeScript, CSS       |
+      | /fr/parcours            | Outils et domaines | GenAI                 |
+      | /en/experience#ovh-2015 | Tools and fields   | DNS, Hosting, Support |
+
+  Scenario: The panel is as tall as its content on a large screen
+    Given the viewport is 2560 by 1440 pixels
+    When I open "/fr/parcours#lesaffre-phileo-2023"
+    Then the current entry is at most 600 pixels tall
+    And the current entry has a rust band with "Lesaffre · Phileo"
+
+  Scenario: The arrows stay in place from one entry to the next
+    When I open "/fr/parcours"
+    And I note where the button "Élément suivant" is
+    And I click the button "Élément suivant"
+    Then the current entry contains "BOLD"
+    And the button "Élément suivant" has not moved

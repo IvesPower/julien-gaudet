@@ -68,7 +68,6 @@ export type ResolvedExperience = {
   org: ResolvedText;
   place?: ResolvedText;
   highlights: ResolvedText[];
-  tags: ResolvedText[];
   /** The tags by family, without the empty families. */
   tagFamilies: ResolvedTagFamily[];
   /** Public URL of the organisation logo. */
@@ -206,7 +205,6 @@ function resolveExperience(
     org,
     place: e.place && resolveText(e.place, locale),
     highlights: e.highlights.map((h) => resolveText(h, locale)),
-    tags: e.tags.map((t) => resolveText(t, locale)),
     tagFamilies: resolveTagFamilies(e.tags, tags, locale),
     logo: e.logo && `/experience/${e.logo}`,
     monogram: e.monogram ?? monogramOf(resolveText(e.org, "fr").text),

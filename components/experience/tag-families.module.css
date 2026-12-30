@@ -1,0 +1,66 @@
+.label {
+  margin: 0 0 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px 0 5px;
+  border: 1px solid var(--color-line-hover);
+  border-radius: 10px;
+  background: var(--color-white);
+  font-size: 14px;
+}
+
+/* One shape of mark per family, on top of its written name. */
+.mark {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 7px;
+  color: var(--color-accent);
+  font-family: var(--font-heading-stack);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.language {
+  composes: mark;
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.framework {
+  composes: mark;
+}
+
+.method {
+  composes: mark;
+  border-color: var(--color-text-muted);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+}
+
+.tool {
+  composes: mark;
+  border-color: var(--color-surface);
+  background: var(--color-surface);
+}

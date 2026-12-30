@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { Then, When } from "./fixtures";
+import { expectRustBand } from "./rust-band";
 
 const timeline = (page: Page) =>
   page.getByRole("navigation", { name: /^(Chronologie|Timeline)$/ });
@@ -169,4 +170,61 @@ Then("the timeline scrolls to its end", async ({ page }) => {
   ).toBeGreaterThan(20);
   await expect.poll(left).toBeLessThan(2);
   await page.mouse.up();
+});
+
+const shownEntry = (page: Page) => page.locator("main article:visible");
+
+Then(
+  "the current entry lists {string} under {string}",
+  async ({ page }, tags: string, family: string) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    const items = shownEntry(page)
+      .getByRole("list", { name: family, exact: true })
+      .getByRole("listitem");
+    // As read aloud: the mark next to a tag is decorative.
+    const labels = await items.evaluateAll((list) =>
+      list.map((item) =>
+        [...item.children]
+          .filter((child) => !child.matches('[aria-hidden="true"]'))
+          .map((child) => child.textContent)
+          .join(""),
+      ),
+    );
+    expect(labels.join(", ")).toBe(tags);
+  },
+);
+
+Then(
+  "the current entry is at most {int} pixels tall",
+  async ({ page }, height: number) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    expect((await boxOf(shownEntry(page))).height).toBeLessThanOrEqual(height);
+  },
+);
+
+Then(
+  "the current entry has a rust band with {string}",
+  async ({ page }, text: string) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    await expectRustBand(shownEntry(page), text);
+  },
+);
+
+let notedButton = { x: 0, y: 0 };
+
+async function placeOfButton(page: Page, name: string) {
+  // Its center: a button grows under the mouse.
+  const box = await boxOf(page.getByRole("button", { name, exact: true }));
+  return {
+    x: Math.round(box.x + box.width / 2),
+    y: Math.round(box.y + box.height / 2),
+  };
+}
+
+When("I note where the button {string} is", async ({ page }, name: string) => {
+  notedButton = await placeOfButton(page, name);
+});
+
+Then("the button {string} has not moved", async ({ page }, name: string) => {
+  expect(await placeOfButton(page, name)).toEqual(notedButton);
 });

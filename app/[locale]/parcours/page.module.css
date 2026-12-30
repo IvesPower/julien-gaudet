@@ -1,9 +1,9 @@
 /*
  * Three states (docs/features/experience.md):
  * - list: no JavaScript or before hydration, desktop: sticky rail as a table
- *   of contents, every entry stacked as a dark card;
+ *   of contents, every entry stacked;
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
- *   and one panel filling the screen;
+ *   and one panel as tall as its entry;
  * - phone (≤ 760 px): no rail, every entry stacked.
  */
 .page {
@@ -87,8 +87,9 @@
   list-style: none;
 }
 
-/* Enhanced: the page fills the screen under the header, the rail scrolls
-   inside, both groups share one cell and only the selected entry shows.
+/* Enhanced: the page fills the screen under the header, so the footer stays
+   in place and the rail scrolls inside; the panel stops at its content. All
+   groups share one cell and only the selected entry shows.
    min-height, not height: an entry taller than the screen (short window,
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
@@ -110,18 +111,14 @@
 
 .page[data-enhanced] .panel {
   display: grid;
-  grid-template: 1fr / minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
 }
 
 .page[data-enhanced] .group {
   grid-area: 1 / 1;
   margin: 0;
   pointer-events: none;
-}
-
-.page[data-enhanced] .entries,
-.page[data-enhanced] .entry {
-  height: 100%;
 }
 
 .page[data-enhanced] .entry {

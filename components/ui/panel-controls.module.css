@@ -1,0 +1,61 @@
+/* Counter and arrows of a panel. The page places them. */
+.band,
+.page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.band {
+  color: var(--color-white);
+}
+
+.page {
+  color: var(--color-text);
+}
+
+.counter {
+  margin-right: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bandArrow {
+  composes: arrow;
+  composes: glassDark growIcon from "./materials.module.css";
+  /* The dark glass would turn the rust behind it bright red. */
+  backdrop-filter: none;
+  color: var(--color-white);
+}
+
+/* The rust ring would vanish on the band (WCAG 1.4.11). */
+.bandArrow:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.pageArrow {
+  composes: arrow;
+  composes: glass growIcon from "./materials.module.css";
+  color: var(--color-accent);
+}
+
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.bandArrow[aria-disabled="true"]:hover {
+  background: var(--glass-dark-bg);
+}
+
+.pageArrow[aria-disabled="true"]:hover {
+  background: var(--glass-bg);
+}

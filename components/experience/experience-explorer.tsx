@@ -17,8 +17,9 @@ import {
   useDesktop,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
+import { PanelControls } from "@/components/ui/panel-controls";
 import { RailPill } from "@/components/ui/rail-pill";
-import { clampIndex, formatCounter, indexFromHash } from "@/lib/panel-nav";
+import { clampIndex, indexFromHash } from "@/lib/panel-nav";
 import styles from "./experience-explorer.module.css";
 
 type Explorer = {
@@ -164,37 +165,16 @@ export function ExperienceControls() {
   const t = useTranslations("ExperiencePage");
   const { slugs, enhanced, current, select } = useExplorer();
   if (!enhanced) return null;
-  const first = current === 0;
-  const last = current === slugs.length - 1;
-  // aria-disabled rather than disabled: the focused arrow keeps the focus
-  // when it reaches the end of the timeline.
   return (
     <div className={styles.controls}>
-      <span className={styles.counter}>
-        {formatCounter(current, slugs.length)}
-      </span>
-      <button
-        type="button"
-        className={styles.arrow}
-        aria-label={t("previous")}
-        aria-disabled={first}
-        onClick={() => {
-          if (!first) select(current - 1);
-        }}
-      >
-        ←
-      </button>
-      <button
-        type="button"
-        className={styles.arrow}
-        aria-label={t("next")}
-        aria-disabled={last}
-        onClick={() => {
-          if (!last) select(current + 1);
-        }}
-      >
-        →
-      </button>
+      <PanelControls
+        index={current}
+        length={slugs.length}
+        previousLabel={t("previous")}
+        nextLabel={t("next")}
+        onStep={(step) => select(current + step)}
+        tone="band"
+      />
     </div>
   );
 }
