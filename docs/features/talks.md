@@ -7,7 +7,7 @@ La page `/conferences` (`/en/talks` en anglais) liste chaque talk et chacune de 
 1. **Fichier** : `content/conferences.json`, un tableau de talks.
 2. **Schéma** : [`lib/schemas.ts`](../../lib/schemas.ts) (`talkSchema`, `talkSessionSchema`, `talksSchema`). Les types en sont dérivés.
 3. **Chargeur** : `getTalks(locale)` dans [`lib/content.ts`](../../lib/content.ts) valide le fichier, résout les textes dans la langue de la page, rattache les photos et calcule « à venir / passé ». Le tri et le calcul de date sont dans [`lib/talks.ts`](../../lib/talks.ts).
-4. **Page statique** : `app/[locale]/conferences/page.tsx` affiche le rail ([`components/talks/talks-rail.tsx`](../../components/talks/talks-rail.tsx)) et chaque talk ([`components/talks/talk-article.tsx`](../../components/talks/talk-article.tsx)), qui contient ses sessions ([`components/talks/talk-session.tsx`](../../components/talks/talk-session.tsx)).
+4. **Page statique** : `app/[locale]/conferences/page.tsx` affiche le menu et la bande de logos ([`components/talks/talks-menu.tsx`](../../components/talks/talks-menu.tsx)), puis un groupe par talk et un bloc par session ([`components/talks/talk-session.tsx`](../../components/talks/talk-session.tsx)).
 
 ## Talk et session
 
@@ -82,19 +82,19 @@ Chaque talk a l'ancre `#<slug du talk>` (sur l'`<article>`) et chaque session l'
 
 La page a trois états, comme le Parcours (voir [`experience.md`](experience.md)) :
 
-- **Sans JavaScript, ou avant l'hydratation** : chaque talk est affiché avec toutes ses sessions ; sur ordinateur, le menu de gauche est une table des matières collante. Chaque session est un bloc : bandeau rouille (événement), détail sur fond blanc (date, lieu, intervenants, liens), puis photos entières.
-- **Avec JavaScript, sur ordinateur** (`[data-enhanced]`) : le menu choisit un talk, affiché seul dans un bloc aussi haut que son contenu. De haut en bas : le bandeau rouille (compteur `01 / 03`, flèches, événement, titre du talk, puis « Sessions » et ses pastilles), le détail blanc (date, lieu, résumé, liens), et les photos.
-- **Avec JavaScript, sur téléphone (≤ 760 px)** : comme sur Parcours, une bande de logos à attraper, le compteur et les flèches, puis une carte par talk, à balayer. La carte est le même bloc que sur ordinateur, avec ses pastilles pour changer de session (voir [« Cartes du téléphone »](experience.md#cartes-du-téléphone)).
+- **Sans JavaScript, ou avant l'hydratation** : toutes les sessions sont affichées, sous le titre de leur talk ; sur ordinateur, le menu de gauche est une table des matières collante. Chaque session est un bloc : bandeau rouille (type et date, titre du talk, événement et lieu), détail sur fond blanc (intervenants, résumé, liens), puis photos entières.
+- **Avec JavaScript, sur ordinateur** (`[data-enhanced]`) : le même menu que Parcours, avec une section repliable par talk et ses sessions dedans. Il choisit la session affichée, seule, dans un bloc aussi haut que son contenu ; le compteur et les flèches parcourent toutes les sessions.
+- **Avec JavaScript, sur téléphone (≤ 760 px)** : comme sur Parcours, une bande de logos à attraper, avec le titre de chaque talk au-dessus de ses sessions, le compteur et les flèches, puis une carte par session, à balayer (voir [« Cartes du téléphone »](experience.md#cartes-du-téléphone)). Un titre plus long que ses logos est coupé.
 
-Avec JavaScript (`[data-single]`), un talk montre une session et une photo à la fois. Des flèches et des vignettes centrées changent de photo. Chaque photo est **entière**, dans un cadre de même hauteur pour toutes (200 à 320 px sur ordinateur, 240 px sous 1 100 px) : une photo en portrait n'allonge pas le bloc. Une session sans photo n'a que son texte. Sous 1 100 px, les boutons de liens passent sous le résumé.
+Avec JavaScript (`[data-single]`), une session montre une photo à la fois. Des flèches et des vignettes centrées changent de photo. Chaque photo est **entière**, dans un cadre de même hauteur pour toutes (200 à 320 px sur ordinateur, 240 px sous 1 100 px) : une photo en portrait n'allonge pas le bloc. Une session sans photo n'a que son texte. Sous 1 100 px, les boutons de liens passent sous le résumé.
 
 La photo entière remplace la photo recadrée du 3 décembre 2026 (voir le [design du 29 décembre](../superpowers/specs/2026-12-29-rust-panels-design.md)). Le bloc est partagé avec Parcours et Projets : [`panel.module.css`](../../components/ui/panel.module.css) et [`panel-controls.tsx`](../../components/ui/panel-controls.tsx).
 
-Une entrée du rail est dessinée à partir de la **session mise en avant** du talk : sa date, sa tuile (`logo` ou `monogram`), son événement et le nombre de sessions. Le code client est dans [`components/talks/talks-explorer.tsx`](../../components/talks/talks-explorer.tsx) et [`components/talks/session-photos.tsx`](../../components/talks/session-photos.tsx) ; la logique pure (ancre → talk et session) dans [`lib/talks-nav.ts`](../../lib/talks-nav.ts). Le lien principal d'une session (bouton rouille) est son replay ou sa billetterie ; les autres liens sont en verre clair.
+L'ancre d'un talk ouvre sa session mise en avant ([`lib/talks-nav.ts`](../../lib/talks-nav.ts)) ; celle d'une session, cette session. Le menu et la sélection sont partagés avec Parcours : [`explorer.tsx`](../../components/ui/explorer.tsx), [`explorer-rail.tsx`](../../components/ui/explorer-rail.tsx) et `explorer-page.module.css`. Les photos sont dans [`session-photos.tsx`](../../components/talks/session-photos.tsx). Le lien principal d'une session (bouton rouille) est son replay ou sa billetterie ; les autres liens sont en verre clair.
 
 ## À venir et passé
 
-« Aujourd'hui » se calcule en heure de Paris (`Europe/Paris`). Une session est à venir tant que son jour, ou la fin de son mois ou de son année quand le jour manque, n'est pas passé. Un talk est « à venir » s'il a au moins une session à venir. Les talks à venir passent devant, puis les passés, chaque groupe trié par sa session la plus récente. Une section vide (« À venir » ou « Passés ») est masquée : sans talk à venir, seule la section des passés s'affiche.
+« Aujourd'hui » se calcule en heure de Paris (`Europe/Paris`). Une session est à venir tant que son jour, ou la fin de son mois ou de son année quand le jour manque, n'est pas passé. Un talk est « à venir » s'il a au moins une session à venir. Les talks à venir passent devant, puis les passés, chaque groupe trié par sa session la plus récente. Une session à venir porte la mention « À venir » dans le menu et sur son bandeau.
 
 ## Régénération quotidienne
 

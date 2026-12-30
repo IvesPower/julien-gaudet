@@ -1,0 +1,144 @@
+/* A session of a talk: the shared block (ui/panel.module.css). */
+.session {
+  composes: panel from "../ui/panel.module.css";
+}
+
+.band {
+  composes: band from "../ui/panel.module.css";
+  padding: 32px 36px 28px;
+}
+
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kicker {
+  composes: kicker from "../ui/panel.module.css";
+}
+
+.title {
+  composes: title from "../ui/panel.module.css";
+  max-width: 24ch;
+  margin: 10px 0 12px;
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+.sessionTitle {
+  max-width: 48ch;
+  margin: 0 0 8px;
+  font-family: var(--font-heading-stack);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.place {
+  composes: place from "../ui/panel.module.css";
+}
+
+.detail {
+  composes: detail from "../ui/panel.module.css";
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  align-items: flex-start;
+  padding: 28px 36px 36px;
+}
+
+.text {
+  flex: 1.6 1 360px;
+  max-width: 62ch;
+}
+
+.meta {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.abstract {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.links {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkBase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link {
+  composes: glass grow from "../ui/materials.module.css";
+  composes: linkBase;
+  color: var(--color-accent);
+}
+
+.linkPrimary {
+  composes: glassAccent grow from "../ui/materials.module.css";
+  composes: linkBase;
+}
+
+@media (max-width: 760px) {
+  .band,
+  .detail {
+    padding: 20px;
+  }
+
+  .top {
+    margin-bottom: 18px;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+
+  .place,
+  .abstract {
+    font-size: 15px;
+  }
+
+  .text,
+  .links {
+    flex-basis: 100%;
+  }
+}
+
+/* A card among its neighbours: a line instead of the relief. */
+@media (scripting: enabled) and (max-width: 760px) {
+  .session {
+    border: 1px solid var(--color-line);
+    box-shadow: none;
+  }
+}

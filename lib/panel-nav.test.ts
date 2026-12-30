@@ -9,6 +9,12 @@ import {
 const slugs = ["axa-france-2024", "bold-2022"];
 
 describe("indexFromHash", () => {
+  it("opens the entry an alias names", () => {
+    const aliases = { talk: "b" };
+    expect(indexFromHash("#talk", ["a", "b"], aliases)).toBe(1);
+    expect(indexFromHash("#constructor", ["a", "b"], aliases)).toBe(0);
+  });
+
   it("finds the entry of a known anchor", () => {
     expect(indexFromHash("#bold-2022", slugs)).toBe(1);
   });

@@ -1,10 +1,12 @@
-import type { ComponentType, ReactNode } from "react";
+import { ExplorerStripLink, ExplorerStripPill } from "./explorer";
 import { OrgMark } from "./org-mark";
 import styles from "./phone-cards.module.css";
 
 export type StripGroup = {
   id: string;
   label: string;
+  /** Language of the label, when it is not the page's. */
+  lang?: string;
   items: ReadonlyArray<{
     slug: string;
     mark: { logo?: string; monogram: string };
@@ -14,40 +16,44 @@ export type StripGroup = {
   }>;
 };
 
+/** As wide as its logos (52 px, 10 px apart), or a bit more over one or two. */
+const labelWidth = (logos: number) => Math.max(150, logos * 62 - 10);
+
 /** The logos above the cards of a phone: one anchor per entry, by group. */
 export function PhoneStrip({
   label,
   groups,
-  Pill,
-  Link,
 }: {
   label: string;
   groups: readonly StripGroup[];
-  /** The page's own pill and links, which know what is selected. */
-  Pill: ComponentType<{ children: ReactNode }>;
-  Link: ComponentType<{ slug: string; children: ReactNode }>;
 }) {
   return (
     <nav className={styles.strip} aria-label={label}>
-      <Pill>
+      <ExplorerStripPill>
         {groups.map((group) => (
           <div key={group.id} className={styles.group}>
-            <p className={styles.label}>{group.label}</p>
+            <p
+              className={styles.label}
+              lang={group.lang}
+              style={{ maxWidth: labelWidth(group.items.length) }}
+            >
+              {group.label}
+            </p>
             <ol className={styles.logos} aria-label={group.label}>
               {group.items.map(({ slug, mark, name, lang }) => (
                 <li key={slug}>
-                  <Link slug={slug}>
+                  <ExplorerStripLink slug={slug}>
                     <OrgMark mark={mark} size="strip" />
                     <span className={styles.name} lang={lang}>
                       {name}
                     </span>
-                  </Link>
+                  </ExplorerStripLink>
                 </li>
               ))}
             </ol>
           </div>
         ))}
-      </Pill>
+      </ExplorerStripPill>
     </nav>
   );
 }

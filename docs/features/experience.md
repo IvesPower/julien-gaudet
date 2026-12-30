@@ -14,7 +14,7 @@ Tout le parcours est dans le HTML prérendu ; le JavaScript ne fait qu'ajouter l
 
 Dans les deux vues avec JavaScript, l'entrée affichée est celle de l'ancre de l'URL : menu, logos, flèches et balayage ne font que changer cette ancre. Passer d'une vue à l'autre (rotation, fenêtre redimensionnée) garde donc la même entrée.
 
-Code : `app/[locale]/parcours/page.tsx` et [`components/experience/`](../../components/experience/). `ExperienceExplorer` (client) lit l'ancre ; les autres composants de `experience-explorer.tsx` s'en servent autour des entrées rendues côté serveur. La logique pure est dans [`lib/panel-nav.ts`](../../lib/panel-nav.ts).
+Code : `app/[locale]/parcours/page.tsx` et [`components/experience/`](../../components/experience/). `ExplorerRoot` (client, [`explorer.tsx`](../../components/ui/explorer.tsx), partagé avec Conférences) lit l'ancre ; les autres composants du fichier s'en servent autour des entrées rendues côté serveur. La logique pure est dans [`lib/panel-nav.ts`](../../lib/panel-nav.ts).
 
 ### Groupes repliables
 

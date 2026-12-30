@@ -10,20 +10,23 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { useTranslations } from "next-intl";
 import {
   keepInView,
   replaceAnchor,
   type Layout,
   useLayout,
   usePanelHash,
-} from "@/components/ui/use-anchor-panel";
-import { PanelControls } from "@/components/ui/panel-controls";
-import { PhoneCards, PhoneStripLink } from "@/components/ui/phone-cards";
-import { RailPill } from "@/components/ui/rail-pill";
+} from "./use-anchor-panel";
+import { PanelControls } from "./panel-controls";
+import { PhoneCards, PhoneStripLink } from "./phone-cards";
+import { RailPill } from "./rail-pill";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
 
+/** Read aloud: the names of the cards and of the arrows. */
+export type ExplorerLabels = { cards: string; previous: string; next: string };
+
 type Explorer = {
+  labels: ExplorerLabels;
   slugs: readonly string[];
   layout: Layout;
   /** True once hydrated on a desktop viewport. */
@@ -36,29 +39,40 @@ const ExplorerContext = createContext<Explorer | null>(null);
 
 function useExplorer(): Explorer {
   const explorer = useContext(ExplorerContext);
-  if (!explorer) throw new Error("Used outside <ExperienceExplorer>");
+  if (!explorer) throw new Error("Used outside <ExplorerRoot>");
   return explorer;
 }
 
+const NO_ALIASES = {};
+
 /**
- * Turns the server-rendered timeline into the mockup's rail + single panel
- * on desktop, or into cards to swipe on a phone. Before hydration and without
+ * Experience and Talks: turns the server-rendered list into the mockup's rail
+ * + single panel on desktop, or into cards to swipe on a phone. Before hydration and without
  * JavaScript, every entry stays visible. The URL's anchor is the selection.
  */
-export function ExperienceExplorer({
+export function ExplorerRoot({
   slugs,
+  aliases = NO_ALIASES,
+  labels,
   className,
   children,
 }: {
   /** Entry anchors, in rail order. */
   slugs: string[];
+  /** Other anchors, and the entry each one opens. */
+  aliases?: Readonly<Record<string, string>>;
+  labels: ExplorerLabels;
   className?: string;
   children: ReactNode;
 }) {
   const layout = useLayout();
   const enhanced = layout === "desktop";
-  const hash = usePanelHash(slugs);
-  const current = indexFromHash(hash, slugs);
+  const anchors = useMemo(
+    () => [...slugs, ...Object.keys(aliases)],
+    [slugs, aliases],
+  );
+  const hash = usePanelHash(anchors);
+  const current = indexFromHash(hash, slugs, aliases);
   const root = useRef<HTMLDivElement>(null);
 
   // The browser jumped to the anchored entry of the full list; once that
@@ -78,8 +92,8 @@ export function ExperienceExplorer({
     [slugs],
   );
   const value = useMemo(
-    () => ({ slugs, layout, enhanced, current, select }),
-    [slugs, layout, enhanced, current, select],
+    () => ({ labels, slugs, layout, enhanced, current, select }),
+    [labels, slugs, layout, enhanced, current, select],
   );
 
   return (
@@ -95,8 +109,8 @@ export function ExperienceExplorer({
   );
 }
 
-/** A list item of the timeline, hidden when another entry is selected. */
-export function ExperienceItem({
+/** An entry of the list, hidden when another entry is selected. */
+export function ExplorerItem({
   slug,
   className,
   children,
@@ -117,13 +131,13 @@ export function ExperienceItem({
 }
 
 /** The rail's links and the pill under the selected one. */
-export function ExperienceRailPill({ children }: { children: ReactNode }) {
+export function ExplorerRailPill({ children }: { children: ReactNode }) {
   const { enhanced, current } = useExplorer();
   return <RailPill current={enhanced ? current : null}>{children}</RailPill>;
 }
 
 /** A rail link: an anchor, which selects its entry on desktop. */
-export function ExperienceRailLink({
+export function ExplorerRailLink({
   slug,
   className,
   children,
@@ -167,7 +181,7 @@ export function ExperienceRailLink({
 }
 
 /** The logos of a phone's strip and the ring around the current one. */
-export function ExperienceStripPill({ children }: { children: ReactNode }) {
+export function ExplorerStripPill({ children }: { children: ReactNode }) {
   const { layout, current } = useExplorer();
   return (
     <RailPill axis="x" current={layout === "phone" ? current : null}>
@@ -177,7 +191,7 @@ export function ExperienceStripPill({ children }: { children: ReactNode }) {
 }
 
 /** A logo of the strip: an anchor, which brings its card on a phone. */
-export function ExperienceStripLink({
+export function ExplorerStripLink({
   slug,
   children,
 }: {
@@ -199,20 +213,19 @@ export function ExperienceStripLink({
 }
 
 /** The entries: the panel of a desktop, or the cards a phone swipes. */
-export function ExperienceCards({
+export function ExplorerCards({
   className,
   children,
 }: {
   className?: string;
   children: ReactNode;
 }) {
-  const t = useTranslations("ExperiencePage");
-  const { layout, current, select } = useExplorer();
+  const { labels, layout, current, select } = useExplorer();
   return (
     <PhoneCards
       phone={layout === "phone"}
       current={current}
-      label={t("cards")}
+      label={labels.cards}
       onPick={select}
       className={className}
     >
@@ -222,16 +235,15 @@ export function ExperienceCards({
 }
 
 /** Counter and arrows: on the band of a desktop, above a phone's cards. */
-export function ExperienceControls({ tone }: { tone: "band" | "page" }) {
-  const t = useTranslations("ExperiencePage");
-  const { slugs, layout, current, select } = useExplorer();
+export function ExplorerControls({ tone }: { tone: "band" | "page" }) {
+  const { labels, slugs, layout, current, select } = useExplorer();
   if (layout !== (tone === "band" ? "desktop" : "phone")) return null;
   return (
     <PanelControls
       index={current}
       length={slugs.length}
-      previousLabel={t("previous")}
-      nextLabel={t("next")}
+      previousLabel={labels.previous}
+      nextLabel={labels.next}
       onStep={(step) => select(current + step)}
       tone={tone}
     />

@@ -1,5 +1,12 @@
-/** Index of the entry named by a URL anchor; the first one when unknown. */
-export function indexFromHash(hash: string, slugs: readonly string[]): number {
+/**
+ * Index of the entry named by a URL anchor, or by an alias of it (a talk opens
+ * one of its sessions); the first one when unknown.
+ */
+export function indexFromHash(
+  hash: string,
+  slugs: readonly string[],
+  aliases: Readonly<Record<string, string>> = {},
+): number {
   const raw = hash.startsWith("#") ? hash.slice(1) : hash;
   let slug: string;
   try {
@@ -7,7 +14,8 @@ export function indexFromHash(hash: string, slugs: readonly string[]): number {
   } catch {
     return 0;
   }
-  return Math.max(0, slugs.indexOf(slug));
+  const entry = Object.hasOwn(aliases, slug) ? aliases[slug] : slug;
+  return Math.max(0, slugs.indexOf(entry ?? slug));
 }
 
 /** Keeps `index` between the first and the last entry. */

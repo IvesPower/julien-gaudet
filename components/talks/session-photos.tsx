@@ -3,7 +3,7 @@
 import { Children, type ReactNode, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useSingleSession } from "./talks-explorer";
+import { useLayout } from "@/components/ui/use-anchor-panel";
 import styles from "./session-photos.module.css";
 
 type Thumb = {
@@ -30,14 +30,14 @@ export function SessionPhotos({
   children: ReactNode;
 }) {
   const t = useTranslations("TalksPage");
-  const single = useSingleSession();
+  const single = useLayout() !== "static";
   const [shown, setShown] = useState(0);
   const photos = Children.toArray(children);
   const isFirst = shown === 0;
   const isLast = shown === thumbs.length - 1;
 
   return (
-    <div className={styles.media}>
+    <div className={styles.media} data-single={single ? "" : undefined}>
       <div className={styles.photos}>
         {photos.map((photo, index) => (
           <div

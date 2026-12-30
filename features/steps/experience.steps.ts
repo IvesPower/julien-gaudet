@@ -292,7 +292,7 @@ Then(
 /** The scroll area of the cards, on a phone. */
 const cards = (page: Page) =>
   page.getByRole("group", {
-    name: /^(Cartes du parcours|Timeline cards|Cartes des talks|Talk cards)$/,
+    name: /^(Cartes du parcours|Timeline cards|Cartes des sessions|Session cards)$/,
   });
 
 /** Index of the card whose center is the closest to the window's center. */
@@ -397,7 +397,9 @@ Then(
   "the strip {string} names {string} above its logos",
   async ({ page }, name: string, labels: string) => {
     const strip = stripOf(page, name);
-    await expect(strip.locator("p")).toHaveText(labels.split(", "));
+    await expect(strip.locator("p")).toHaveText(
+      labels.split(/, (?=[A-Z])(?!BMAD)/),
+    );
     const label = await boxOf(strip.locator("p").first());
     const logo = await boxOf(strip.getByRole("link").first());
     expect(label.y + label.height).toBeLessThanOrEqual(logo.y);
@@ -410,7 +412,9 @@ Then(
   async ({ page }, name: string) => {
     const strip = await boxOf(stripOf(page, name));
     const next = await boxOf(
-      page.getByRole("button", { name: /^(Élément|Talk) suivant$/ }),
+      page.getByRole("button", {
+        name: /^(Élément suivant|Session suivante)$/,
+      }),
     );
     const area = await boxOf(cards(page));
     expect(next.y).toBeGreaterThanOrEqual(strip.y + strip.height);

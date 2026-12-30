@@ -1,12 +1,12 @@
 /*
- * Three states (docs/features/talks.md):
+ * The page of Experience and Talks, in three states (docs/features/experience.md):
  * - list: no JavaScript or before hydration, desktop: sticky rail as a table
- *   of contents, every talk and session stacked;
+ *   of contents, every entry stacked;
  * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
- *   and one talk panel as tall as its content;
- * - phone (≤ 760 px with JavaScript): one talk at a time, to swipe, under a
- *   strip of logos and the arrows (ui/phone-cards.module.css); without
- *   JavaScript every entry stays stacked.
+ *   and one panel as tall as its entry;
+ * - phone (≤ 760 px with JavaScript): one card at a time, to swipe, under a
+ *   strip of logos and the arrows (phone-cards.module.css). It is laid out by
+ *   CSS from the first paint; without JavaScript every entry stays stacked.
  */
 .page {
   display: grid;
@@ -50,7 +50,7 @@
 }
 
 .external {
-  composes: glass grow from "../../../components/ui/materials.module.css";
+  composes: glass grow from "./materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -68,7 +68,7 @@
   min-width: 0;
 }
 
-/* On the band, level with its icon, as on Experience. */
+/* On the band, level with the logo (32 px of padding, a 60 px tile). */
 .bandControls {
   position: absolute;
   top: 40px;
@@ -77,7 +77,7 @@
 }
 
 .pageControls {
-  composes: controls from "../../../components/ui/phone-cards.module.css";
+  composes: controls from "./phone-cards.module.css";
 }
 
 .group + .group {
@@ -92,7 +92,7 @@
   letter-spacing: var(--tracking-heading);
 }
 
-.talks {
+.entries {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -102,9 +102,9 @@
 }
 
 /* Enhanced: the page fills the screen under the header, so the footer stays
-   in place and the rail scrolls inside; the panel stops at its content. Both
-   groups share one cell and only the selected talk shows.
-   min-height, not height: a talk taller than the screen (short window,
+   in place and the rail scrolls inside; the panel stops at its content. All
+   groups share one cell and only the selected entry shows.
+   min-height, not height: an entry taller than the screen (short window,
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
   min-height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
@@ -135,7 +135,7 @@
   pointer-events: none;
 }
 
-.page[data-enhanced] .talk {
+.page[data-enhanced] .entry {
   pointer-events: auto;
 }
 
@@ -168,7 +168,7 @@
     font-size: 36px;
   }
 
-  .talks {
+  .entries {
     gap: 16px;
   }
 }
@@ -179,11 +179,11 @@
   }
 
   .group,
-  .talks {
+  .entries {
     display: contents;
   }
 
-  .talk {
+  .entry {
     flex: none;
     width: calc(100% - 36px);
     scroll-snap-align: center;

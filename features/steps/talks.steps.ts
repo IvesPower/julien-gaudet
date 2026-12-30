@@ -1,8 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
-/** Sessions are the `<li>` with an anchor; only the shown one is visible. */
-const shownSession = (page: Page) => page.locator("main li[id]:visible");
+/** Each session is an article with an anchor; a desktop shows one. */
+const shownSession = (page: Page) => page.locator("main article[id]:visible");
 
 const thumbnails = (page: Page) =>
   page.getByRole("button", { name: /^Photo \d+ (sur|of) \d+$/ });
@@ -10,14 +10,6 @@ const thumbnails = (page: Page) =>
 Then("the current session is {string}", async ({ page }, slug: string) => {
   await expect(shownSession(page)).toHaveCount(1);
   await expect(shownSession(page)).toHaveAttribute("id", slug);
-});
-
-When("I pick the session {string}", async ({ page }, text: string) => {
-  await page
-    .getByRole("list", { name: /^Sessions (de ce talk|of this talk)$/ })
-    .getByRole("link")
-    .filter({ hasText: text })
-    .click();
 });
 
 Then(
@@ -37,15 +29,12 @@ async function expectWholePhoto(page: Page) {
   await expect(image).toHaveCSS("object-fit", "contain");
   const photo = await image.boundingBox();
   const entry = await page.locator("main article:visible").boundingBox();
-  const date = await session.locator("time").first().boundingBox();
-  const abstract = await page
-    .locator("main article:visible > p")
-    .last()
+  const abstract = await session
+    .getByText(/^(Le vibe|Que devient|Vibe coding)/)
     .boundingBox();
-  if (!photo || !entry || !abstract || !date) throw new Error("Not laid out");
+  if (!photo || !entry || !abstract) throw new Error("Not laid out");
   expect(photo.x).toBeGreaterThanOrEqual(entry.x);
   expect(photo.x + photo.width).toBeLessThanOrEqual(entry.x + entry.width);
-  expect(abstract.y).toBeGreaterThanOrEqual(date.y + date.height);
   expect(photo.y).toBeGreaterThanOrEqual(abstract.y + abstract.height);
   expect(photo.y + photo.height).toBeLessThanOrEqual(entry.y + entry.height);
   return photo;
@@ -124,39 +113,7 @@ Then("the thumbnails are centered under the photo", async ({ page }) => {
 });
 
 Then(
-  "the current entry shows {string} above its chips",
-  async ({ page }, label: string) => {
-    const entry = page.locator("main article:visible");
-    await expect(entry).toHaveCount(1);
-    const title = await entry.getByText(label, { exact: true }).boundingBox();
-    const chips = await entry.getByRole("list").first().boundingBox();
-    if (!title || !chips) throw new Error("Not laid out");
-    expect(title.y + title.height).toBeLessThanOrEqual(chips.y + 8);
-  },
-);
-
-When(
-  "I pick the session {string} of the card on screen",
-  async ({ page }, text: string) => {
-    await page
-      .locator("main article a:visible")
-      .filter({ hasText: text })
-      .first()
-      .click();
-  },
-);
-
-Then(
-  "the talk {string} shows {int} session(s)",
-  async ({ page }, slug: string, count: number) => {
-    await expect(
-      page.locator(`article[id="${slug}"] li[id]:visible`),
-    ).toHaveCount(count);
-  },
-);
-
-Then(
-  /^the focus ring of the (link|button|session chip) "([^"]+)" is (white|rust)$/,
+  /^the focus ring of the (link|button) "([^"]+)" is (white|rust)$/,
   async ({ page }, target: string, name: string, color: string) => {
     // A link of the shown talk (not the light rail), or a panel button.
     const control =
@@ -171,5 +128,27 @@ Then(
       "outline-color",
       color === "white" ? "rgb(255, 255, 255)" : "rgb(148, 56, 12)",
     );
+  },
+);
+
+const railNamed = (page: Page, name: string) =>
+  page.getByRole("navigation", { name, exact: true });
+
+When(
+  "I fold {string} in the rail {string}",
+  async ({ page }, group: string, rail: string) => {
+    await railNamed(page, rail)
+      .locator("summary")
+      .filter({ hasText: group })
+      .click();
+  },
+);
+
+Then(
+  /^the rail "([^"]+)" (shows|hides) "([^"]+)"$/,
+  async ({ page }, rail: string, state: string, text: string) => {
+    await expect(
+      railNamed(page, rail).locator("a").filter({ hasText: text }),
+    ).toBeVisible({ visible: state === "shows" });
   },
 );

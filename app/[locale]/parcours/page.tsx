@@ -1,17 +1,17 @@
 import { getTranslations } from "next-intl/server";
 import { ExperienceEntry } from "@/components/experience/experience-entry";
 import {
-  ExperienceCards,
-  ExperienceControls,
-  ExperienceExplorer,
-  ExperienceItem,
-} from "@/components/experience/experience-explorer";
+  ExplorerCards,
+  ExplorerControls,
+  ExplorerRoot,
+  ExplorerItem,
+} from "@/components/ui/explorer";
 import { ExperienceRail } from "@/components/experience/experience-rail";
 import { ExperienceStrip } from "@/components/experience/experience-strip";
 import { getExperiences, getProfile } from "@/lib/content";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
-import styles from "./page.module.css";
+import styles from "@/components/ui/explorer-page.module.css";
 import { ExternalLink } from "@/components/ui/external-link";
 
 export function generateMetadata({ params }: PageProps<"/[locale]/parcours">) {
@@ -43,12 +43,20 @@ export default async function Page({
   const slugs = groups.flatMap((g) => g.entries.map((e) => e.slug));
 
   return (
-    <ExperienceExplorer slugs={slugs} className={styles.page}>
+    <ExplorerRoot
+      slugs={slugs}
+      labels={{
+        cards: t("cards"),
+        previous: t("previous"),
+        next: t("next"),
+      }}
+      className={styles.page}
+    >
       <div className={styles.side}>
         <h1 className={styles.title}>{t("title")}</h1>
         <p className={styles.intro}>{t("intro")}</p>
         <p className={styles.links}>
-          <ExternalLink href={profile.linkedin} className={styles.linkedin}>
+          <ExternalLink href={profile.linkedin} className={styles.external}>
             {t("linkedin")}
             <svg
               width="15"
@@ -69,11 +77,11 @@ export default async function Page({
       </div>
       <ExperienceStrip groups={groups} locale={locale} />
       <div className={styles.pageControls}>
-        <ExperienceControls tone="page" />
+        <ExplorerControls tone="page" />
       </div>
-      <ExperienceCards className={styles.panel}>
+      <ExplorerCards className={styles.panel}>
         <div className={styles.bandControls}>
-          <ExperienceControls tone="band" />
+          <ExplorerControls tone="band" />
         </div>
         {groups.map(({ key, label, entries }) => (
           <section
@@ -86,18 +94,18 @@ export default async function Page({
             </h2>
             <ol className={styles.entries}>
               {entries.map((entry) => (
-                <ExperienceItem
+                <ExplorerItem
                   key={entry.slug}
                   slug={entry.slug}
                   className={styles.entry}
                 >
                   <ExperienceEntry entry={entry} locale={locale} />
-                </ExperienceItem>
+                </ExplorerItem>
               ))}
             </ol>
           </section>
         ))}
-      </ExperienceCards>
-    </ExperienceExplorer>
+      </ExplorerCards>
+    </ExplorerRoot>
   );
 }

@@ -4,10 +4,6 @@
   background: var(--color-surface);
 }
 
-[data-single] .media {
-  grid-area: photos;
-}
-
 .photos {
   position: relative;
   display: flex;

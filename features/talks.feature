@@ -1,9 +1,9 @@
 Feature: Talks page
-  Every talk is one block listing each time it was given, with an anchor
-  per talk and per session. Without JavaScript, every talk and session is on
-  the page. With it, a rail picks the talk shown in a single panel on a
-  desktop, a phone shows one talk at a time, to swipe, and chips pick its
-  session.
+  Every talk is a group listing each time it was given, with an anchor per
+  talk and per session. Without JavaScript, every session is on the page.
+  With it, a menu folds the sessions under their talk and picks the one shown
+  in a single panel on a desktop; a phone shows one session at a time, to
+  swipe.
 
   Scenario Outline: Browse the talks
     When I open "<path>"
@@ -16,11 +16,11 @@ Feature: Talks page
       | /fr/conferences | Conférences | Profil Sessionize  |
       | /en/talks       | Talks       | Sessionize profile |
 
-  Scenario: A talk given several times is a single block
+  Scenario: A talk given several times is a single group
     Given the viewport is 375 pixels wide
     When I open "/fr/conferences"
     Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" lists 5 sessions
-    And the page has exactly one block for that talk
+    And the page has exactly one group for that talk
 
   Scenario Outline: Share a direct link to a session at <width> pixels
     Given the viewport is <width> pixels wide
@@ -45,42 +45,52 @@ Feature: Talks page
     Then the session "axa-summit-barcelona-2024" shows "En anglais"
 
   Scenario: The talks without JavaScript
-    Then without JavaScript "/fr/conferences" lists 3 entries and no button "Talk suivant"
+    Then without JavaScript "/fr/conferences" lists 8 entries and no button "Session suivante"
 
-  Scenario: Pick a talk, then a session
+  Scenario: Pick a session under its talk
     When I open "/fr/conferences"
     Then the current entry contains "Don’t be mad, BMAD"
-    And the counter reads "01 / 03"
-    And the button "Talk précédent" is disabled
+    And the counter reads "01 / 08"
+    And the button "Session précédente" is disabled
     And the current session is "ikivia-2026"
-    When I pick "Concevons-nous toujours" in the rail "Liste des talks"
-    Then the URL hash is "#concevons-nous-toujours-des-applications-pour-les-humains"
-    And the counter reads "02 / 03"
-    And the current session is "devlille-2026"
-    When I pick the session "Epitech Summit Lille"
+    When I pick "Epitech Summit Lille" in the rail "Liste des sessions"
     Then the URL hash is "#epitech-summit-lille-2026"
+    And the counter reads "05 / 08"
     And the current session is "epitech-summit-lille-2026"
-    When I click the button "Talk suivant"
-    Then the current entry contains "Popover & Anchor position API"
-    And the button "Talk suivant" is disabled
+    And the current entry contains "Concevons-nous toujours"
+    When I click the button "Session suivante"
+    Then the current session is "front-end-and-beers-2026"
 
-  Scenario: Drag the pill of the talks
+  Scenario: Fold the sessions of a talk
     When I open "/fr/conferences"
-    And I drag the rail's pill over "Concevons-nous toujours" without releasing it
+    And I fold "Concevons-nous toujours" in the rail "Liste des sessions"
+    Then the rail "Liste des sessions" hides "DevLille 2026"
+    When I click the button "Session suivante"
+    And I click the button "Session suivante"
+    Then the current session is "devlille-2026"
+    And the rail "Liste des sessions" shows "DevLille 2026"
+
+  Scenario: Drag the pill of the sessions
+    When I open "/fr/conferences"
+    And I drag the rail's pill over "DevLille 2026" without releasing it
     And I release the pill
-    Then the counter reads "02 / 03"
-    And the rail's pill is under "Concevons-nous toujours"
+    Then the counter reads "03 / 08"
+    And the rail's pill is under "DevLille 2026"
 
   Scenario: A talk anchor opens its featured session
-    When I open "/fr/conferences#dont-be-mad-bmad"
-    Then the current session is "ikivia-2026"
+    When I open "/fr/conferences#concevons-nous-toujours-des-applications-pour-les-humains"
+    Then the current session is "devlille-2026"
 
-  Scenario: A session anchor opens its talk on that session
+  Scenario: A session anchor opens that session
     When I open "/en/talks#axa-summit-seville-2025"
-    Then the counter reads "02 / 03"
+    Then the counter reads "07 / 08"
     And the current session is "axa-summit-seville-2025"
 
-  Scenario: An unknown anchor opens the first talk
+  Scenario: The last session has no next one
+    When I open "/fr/conferences#axa-summit-barcelona-2024"
+    Then the button "Session suivante" is disabled
+
+  Scenario: An unknown anchor opens the first session
     When I open "/fr/conferences#nope"
     Then the current session is "ikivia-2026"
 
@@ -113,8 +123,7 @@ Feature: Talks page
 
   Scenario: The keyboard focus stays visible on the panel
     When I open "/fr/conferences#amsterdam-2026"
-    Then the focus ring of the button "Talk suivant" is white
-    And the focus ring of the session chip "(Ikivia)" is white
+    Then the focus ring of the button "Session suivante" is white
     And the focus ring of the link "Sessionize" is rust
     And the focus ring of the button "Photo 2 sur 4" is rust
 
@@ -123,50 +132,38 @@ Feature: Talks page
     Then the current session is "devoxx-france-2026"
     And the session shows no image
 
-  Scenario Outline: The chips have a title
-    When I open "/fr/conferences#<talk>"
-    Then the current entry shows "<label>" above its chips
-
-    Examples:
-      | talk                        | label    |
-      | dont-be-mad-bmad            | Sessions |
-      | popover-anchor-position-api | Session  |
-
-  Scenario: One talk at a time on a phone
+  Scenario: One session at a time on a phone
     Given the viewport is 390 by 844 pixels
     When I open "/fr/conferences"
-    Then the card on screen contains "Don’t be mad, BMAD"
+    Then the card on screen contains "(Ikivia)"
     And the next card sticks out on the right
-    And the counter reads "01 / 03"
-    And the strip "Sommaire des talks" names "Passés" above its logos
-    And the arrows are between the strip "Sommaire des talks" and the cards
+    And the counter reads "01 / 08"
+    And the strip "Sommaire des conférences" names "Don’t be mad, BMAD, Concevons-nous toujours des applications pour les Humains ?, Popover & Anchor position API — The chosen one of modal window solution" above its logos
+    And the arrows are between the strip "Sommaire des conférences" and the cards
     And the page does not scroll horizontally
     And the page has no accessibility violations
     When I swipe to the next card
-    Then the card on screen contains "Concevons-nous toujours"
-    And the counter reads "02 / 03"
-    When I click the button "Talk suivant"
-    Then the card on screen contains "Popover & Anchor position API"
-    When I drag the rail's pill over "BMAD" without releasing it
+    Then the card on screen contains "Amsterdam"
+    And the counter reads "02 / 08"
+    When I click the button "Session suivante"
+    Then the card on screen contains "DevLille 2026"
+    When I drag the rail's pill over "Devoxx" without releasing it
     And I release the pill
-    Then the card on screen contains "Don’t be mad, BMAD"
-    And the counter reads "01 / 03"
+    Then the card on screen contains "Devoxx France 2026"
+    And the counter reads "04 / 08"
 
-  Scenario: Pick a session on a phone
+  Scenario: A session anchor opens its card on a phone
     Given the viewport is 390 by 844 pixels
-    When I open "/fr/conferences#devlille-2026"
-    Then the card on screen contains "Concevons-nous toujours"
-    When I pick the session "Epitech Summit Lille" of the card on screen
-    Then the URL hash is "#epitech-summit-lille-2026"
-    And the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 1 session
+    When I open "/fr/conferences#epitech-summit-lille-2026"
+    Then the card on screen contains "Epitech Summit Lille"
     And the card on screen is not cut
-    And the counter reads "02 / 03"
+    And the counter reads "05 / 08"
 
   Scenario: From desktop to phone without reloading
     When I open "/fr/conferences"
     And the viewport becomes 375 pixels wide
-    Then the talk "concevons-nous-toujours-des-applications-pour-les-humains" shows 1 session
-    And the card on screen contains "Don’t be mad, BMAD"
+    Then the card on screen contains "Don’t be mad, BMAD"
+    And the counter reads "01 / 08"
 
   Scenario Outline: The talks page at <width> pixels
     Given the viewport is <width> pixels wide
@@ -181,7 +178,7 @@ Feature: Talks page
 
   Scenario: The rail has the site's scrollbar
     When I open "/fr/conferences"
-    Then the navigation "Liste des talks" has the site's scrollbar
+    Then the navigation "Liste des sessions" has the site's scrollbar
 
   Scenario: The panel keeps a gap above the footer
     Given the viewport is 1440 by 900 pixels
