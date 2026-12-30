@@ -176,12 +176,18 @@ function resolveExperience(
   };
 }
 
-/** The timeline, newest first, split into jobs and education. */
+const isFreelance = (e: Experience) => e.contract === "freelance";
+
+/** The timeline, newest first, split into jobs, freelance work and education. */
 export async function getExperiences(
   locale: AppLocale,
   contentDir: string = defaultContentDir,
   publicDir: string = path.join(process.cwd(), "public"),
-): Promise<{ work: ResolvedExperience[]; education: ResolvedExperience[] }> {
+): Promise<{
+  work: ResolvedExperience[];
+  freelance: ResolvedExperience[];
+  education: ResolvedExperience[];
+}> {
   const file = "parcours.json";
   const raw = validate(
     experiencesSchema,
@@ -213,11 +219,13 @@ export async function getExperiences(
     seen.add(slug);
   });
   const entries = raw.toSorted(newestFirst); // stable: a full tie keeps the file order
-  const group = (kind: Experience["kind"]) =>
-    entries
-      .filter((e) => e.kind === kind)
-      .map((e) => resolveExperience(e, locale));
-  return { work: group("work"), education: group("education") };
+  const group = (belongs: (e: Experience) => boolean) =>
+    entries.filter(belongs).map((e) => resolveExperience(e, locale));
+  return {
+    work: group((e) => e.kind === "work" && !isFreelance(e)),
+    freelance: group((e) => e.kind === "work" && isFreelance(e)),
+    education: group((e) => e.kind === "education"),
+  };
 }
 
 export type ResolvedProject = Omit<ProjectFrontmatter, "tagline"> & {

@@ -24,6 +24,7 @@
   "HomePage": {
     "title": "Julien Gaudet",
     "description": "Julien Gaudet, front-end developer at AXA France. Talks, photography and the Pizza Ananar podcast.",
+    "shareTagline": "On stage, behind the camera and on the mic of Pizza Ananar.",
     "explore": "Explore",
     "scrollDown": "Scroll to the next section",
     "upcoming": "Upcoming",
@@ -34,7 +35,7 @@
     "nextPoster": "Next poster",
     "posterLabel": "{title}: open the page",
     "contactHeading": "A project, a question?",
-    "contactIntro": "Write to me, I read and answer every message myself.",
+    "contactIntro": "Get in touch and let’s talk about it!",
     "contactElsewhere": "Or find me here",
     "contactNote": "Your message reaches me by email; nothing is stored on the site.",
     "contactLegal": "Legal notice",
@@ -77,10 +78,11 @@
   "ExperiencePage": {
     "title": "Experience",
     "description": "Julien Gaudet's path as a front-end developer: jobs and education.",
-    "intro": "Jobs and education, newest first.",
+    "intro": "Jobs, freelance work and education, newest first.",
     "linkedin": "LinkedIn",
     "groups": {
       "work": "Experience",
+      "freelance": "Freelance work",
       "education": "Education"
     },
     "kind": {
@@ -210,7 +212,7 @@
     "logoAlt": "Pizza Ananar, a film podcast",
     "seasonsTitle": "The top of season",
     "seasonName": "Season {season}",
-    "seasonsIntro": "Every film of the season, from best to worst. This is Julien's ranking, not Franck's.",
+    "seasonsIntro": "My ranking of every film of the season, from best to worst.",
     "seasonWheel": {
       "label": "Season",
       "newer": "Next season",

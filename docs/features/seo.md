@@ -31,12 +31,12 @@ Décision du 19 décembre 2026 : attendre le domaine plutôt que de laisser Goog
 
 ## Images de partage
 
-Une image 1200 × 630 par page et par langue, prérendue au build (option B de la maquette) : monogramme JG, titre de la page (aucun sur l'accueil), « Julien Gaudet », métier et adresse du site à gauche ; un avatar sur un panneau rosé à droite.
+Une image 1200 × 630 par page et par langue, prérendue au build (option B de la maquette) : monogramme JG, titre de la page (aucun sur l'accueil), « Julien Gaudet », métier et adresse du site à gauche (sur l'accueil, `HomePage.shareTagline` remplace l'adresse) ; un avatar sur un panneau rosé à droite.
 
-- Composant commun : [`lib/og-image.tsx`](../../lib/og-image.tsx). Chaque page a un `opengraph-image.tsx` qui choisit son espace de messages et son avatar : `wave` (accueil, Photo), `desk` (Parcours, Projets, Mentions légales), `stage` (Conférences), `mic` (Podcast).
+- Composant commun : [`lib/og-image.tsx`](../../lib/og-image.tsx). Chaque page a un `opengraph-image.tsx` qui choisit son espace de messages et son avatar : `wave` (accueil), `study` (Parcours), `hoodie` (Projets), `camera` (Photo), `stage` (Conférences), `mic` (Podcast), `cinema` (Recommandations), `desk` (Mentions légales).
 - **Couleurs** : `ImageResponse` ne lit pas les variables CSS. [`lib/og-tokens.ts`](../../lib/og-tokens.ts) reprend les valeurs de `app/tokens.css`, et son test échoue si elles divergent.
 - **Polices** : Inter 400 et Inter Tight 500 en TTF statiques (Google Fonts, licence OFL) dans `assets/fonts/`. Le moteur de `next/og` ne lit ni les polices variables ni le WOFF2.
-- **Avatars** : copies PNG de 600 px dans `assets/og/`, parce que `next/og` n'affiche pas le WebP. Après un changement d'avatar dans `public/avatars/`, regénérer la copie : `sips -s format png public/avatars/<nom>.webp --out assets/og/<nom>.png && sips -Z 600 assets/og/<nom>.png`.
+- **Avatars** : PNG dans `assets/og/`, parce que `next/og` n'affiche pas le WebP. `study`, `hoodie`, `camera` et `cinema` ne servent qu'ici : recadrés au plus près du personnage, 880 px de large ou 1120 px de haut au plus. Les autres sont des copies de 600 px des avatars des pages. Après un changement d'avatar dans `public/avatars/`, regénérer la copie : `sips -s format png public/avatars/<nom>.webp --out assets/og/<nom>.png && sips -Z 600 assets/og/<nom>.png`.
 - **Prérendu** : sous `[locale]`, une image n'est prérendue que si son fichier exporte `generateStaticParams` (`ogStaticParams`). Sans cela, elle serait calculée à chaque visite.
 - **Texte alternatif** : « Julien Gaudet », le même dans les deux langues. Au build, `generateImageMetadata` ne reçoit pas la langue, ce qui empêche un texte traduit.
 - **Chemins traduits** : l'URL de l'image suit le dossier interne (`/en/conferences/opengraph-image…` pour `/en/talks`) et répond bien. `proxy.ts` n'a pas eu besoin de changer.
@@ -46,12 +46,12 @@ Une image 1200 × 630 par page et par langue, prérendue au build (option B de l
 
 ## Icônes
 
-« JG » en blanc (`--color-white`) sur un carré rouille (`--color-accent`), en Inter Tight Medium (`assets/fonts/InterTight-Medium.ttf`) avec `letter-spacing: -0.06em`, comme le monogramme de l'en-tête. Next.js ajoute les balises `<link>` à partir du nom des fichiers.
+Le visage de Julien en pâte à modeler sur un fond rosé (`--color-surface`), lisible sur un onglet clair ou sombre. Next.js ajoute les balises `<link>` à partir du nom des fichiers.
 
-- [`app/favicon.ico`](../../app/favicon.ico) : trois images PNG de 16, 32 et 48 px, coins arrondis à 22 %, transparentes autour. Les lettres occupent environ 62 % de la largeur, et 90 % à 16 px pour rester lisibles (décalées d'un demi-pixel vers la gauche, pour garder un vide entre le J et le G).
-- [`app/apple-icon.png`](../../app/apple-icon.png) : icône iPhone de 180 px, carré plein et opaque (iOS arrondit lui-même les coins), lettres à 62 % de la largeur.
+- [`app/favicon.ico`](../../app/favicon.ico) : trois images PNG de 16, 32 et 48 px, coins arrondis à 22 %, cadrées sur la tête.
+- [`app/apple-icon.png`](../../app/apple-icon.png) : icône iPhone de 180 px, carré plein et opaque (iOS arrondit lui-même les coins), tête et épaules.
 
-Chaque taille est rendue à part (jamais réduite depuis la grande), par un script Playwright jetable qui n'est pas dans le dépôt.
+Chaque taille est réduite depuis l'image d'origine (1254 px), par un script jetable qui n'est pas dans le dépôt.
 
 ## Mesure d'audience
 
