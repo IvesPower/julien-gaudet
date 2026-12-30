@@ -125,7 +125,7 @@ export const photoSchema = z.strictObject({
   sourceHash: z.string().regex(/^[0-9a-f]{64}$/, "expected a SHA-256 hex"),
   width: z.int().positive(),
   height: z.int().positive(),
-  blurDataURL: z.string().startsWith("data:image/"),
+  blurDataURL: z.templateLiteral(["data:image/", z.string()]),
   takenAt: z
     .string()
     .regex(

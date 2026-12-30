@@ -45,6 +45,9 @@
   --glass-dark-blur: blur(18px) saturate(160%);
   --glass-menu-bg: rgba(251, 242, 241, 0.92);
   --nav-link-bg-hover: rgba(255, 255, 255, 0.45);
+  /* The current section: at rest, and while the pill is held. */
+  --nav-current-bg: rgba(148, 56, 12, 0.12);
+  --nav-current-bg-held: rgba(148, 56, 12, 0.08);
   --nav-divider: rgba(94, 74, 68, 0.25);
 
   --shadow-glass:

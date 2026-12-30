@@ -10,7 +10,7 @@ type Thumb = {
   src: string;
   width: number;
   height: number;
-  blurDataURL: string;
+  blurDataURL: `data:image/${string}`;
 };
 
 /**
@@ -72,8 +72,7 @@ export function SessionPhotos({
                     alt=""
                     sizes="56px"
                     style={{ objectFit: "cover" }}
-                    placeholder="blur"
-                    blurDataURL={thumb.blurDataURL}
+                    placeholder={thumb.blurDataURL}
                   />
                 </button>
               ))}

@@ -48,9 +48,49 @@
   list-style: none;
 }
 
+/* The sections of the bar and the pill behind them (nav-pill.tsx). */
+.track {
+  position: relative;
+  /* A finger drags the pill sideways and still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.pill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill[data-shown] {
+  opacity: 1;
+  transition: opacity var(--duration-base);
+}
+
+/* The tint is on a layer of its own: the pill's transform changes on every
+   frame, this one only when it is held. */
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--nav-current-bg);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base);
+}
+
+.track[data-held] .pill::before {
+  background: var(--nav-current-bg-held);
+  transform: scale(1.05, 1.12);
+}
+
 .barLinks {
+  /* Above the pill. */
+  position: relative;
   display: flex;
   align-items: center;
+  user-select: none;
 }
 
 .barLink,
@@ -165,8 +205,34 @@
 .menuLink[aria-current="page"],
 .menuLegal[aria-current="page"] {
   color: var(--color-accent);
-  background: var(--color-surface);
-  box-shadow: inset 0 -3px 0 var(--color-accent);
+  background: var(--nav-current-bg);
+}
+
+/* With the pill, the rust text follows it and the link has no tint. */
+.track[data-pill-ready] .barLink[aria-current="page"]:not([data-near]) {
+  color: var(--color-text);
+  background: transparent;
+}
+
+.track[data-pill-ready] .barLink[data-near] {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.track[data-held],
+.track[data-held] .barLink {
+  cursor: grabbing;
+}
+
+/* Holding the pill on a tablet is not asking for the link's preview. */
+.barLink[aria-current="page"] {
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track[data-held] .pill::before {
+    transform: none;
+  }
 }
 
 /* Six sections in French need tighter links just above the phone breakpoint. */
@@ -177,7 +243,7 @@
 }
 
 @media (max-width: 760px) {
-  .barLinks,
+  .track,
   .divider {
     display: none;
   }

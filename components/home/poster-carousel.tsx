@@ -34,8 +34,7 @@ function PosterCard({
           alt=""
           sizes="(max-width: 760px) 70vw, 340px"
           draggable={false}
-          placeholder={poster.image.blurDataURL ? "blur" : "empty"}
-          blurDataURL={poster.image.blurDataURL}
+          placeholder={poster.image.blurDataURL ?? "empty"}
           className={poster.fit === "contain" ? styles.logo : styles.cover}
         />
       ) : null}
