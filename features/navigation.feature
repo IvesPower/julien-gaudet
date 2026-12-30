@@ -5,16 +5,80 @@ Feature: Site navigation
     When I open "/fr/projets"
     Then the link "Projets" is marked as the current page
 
-  Scenario Outline: The current section stands out at <width> pixels
-    Given the viewport is <width> pixels wide
+  Scenario: The current section stands out in the bar
     When I open "/fr/projets"
-    And I open the phone menu if there is one
-    Then the current section "Projets" has a filled background and a rust underline
+    Then the pill is under "Projets"
 
-    Examples:
-      | width |
-      | 390   |
-      | 1440  |
+  Scenario: The current section stands out in the phone menu
+    Given the viewport is 390 pixels wide
+    When I open "/fr/projets"
+    And I click the button "Menu"
+    Then the current section "Projets" has a rust tint and no underline
+
+  Scenario: The current section stands out without JavaScript
+    Then without JavaScript "/fr/projets" tints the current section "Projets"
+
+  Scenario: The pill slides to the section I choose
+    When I open "/fr/parcours"
+    And I watch the pill
+    And I choose the section "Podcast" in the bar
+    Then the URL path is "/fr/podcast"
+    And the pill is under "Podcast"
+    And the pill slid there
+
+  Scenario: Drag the pill to a section
+    When I open "/fr/parcours"
+    And I drag the pill over "Photo" without releasing it
+    Then the pill is under "Photo"
+    And the URL path is "/fr/parcours"
+    When I release the pill
+    Then the URL path is "/fr/photo"
+    And the pill is under "Photo"
+
+  Scenario: A pill put back where it was opens nothing
+    When I open "/fr/photo"
+    And I drag the pill over "Podcast" without releasing it
+    And I drag the pill over "Photo" without releasing it
+    And I release the pill
+    Then the pill is under "Photo"
+    And the URL path is "/fr/photo"
+
+  Scenario: Past the end of the bar the pill comes back to the last section
+    When I open "/fr/podcast"
+    And I drag the pill 300 pixels past "Recos"
+    And I release the pill
+    Then the URL path is "/fr/recommandations"
+    And the pill is under "Recos"
+
+  Scenario: The pill follows the browser's back button
+    When I open "/fr/parcours"
+    And I choose the section "Projets" in the bar
+    Then the URL path is "/fr/projets"
+    When I go back
+    Then the URL path is "/fr/parcours"
+    And the pill is under "Parcours"
+
+  Scenario: No pill outside the sections
+    When I open "/fr"
+    Then the bar has no pill
+    When I choose the section "Photo" in the bar
+    Then the URL path is "/fr/photo"
+    And the pill is under "Photo"
+    When I click the link "Julien Gaudet, accueil"
+    Then the bar has no pill
+
+  Scenario: The pill follows a resized window
+    When I open "/fr/recommandations"
+    And the viewport becomes 800 pixels wide
+    Then the pill is under "Recos"
+
+  Scenario: With reduced motion the pill does not slide
+    Given I prefer reduced motion
+    When I open "/fr/parcours"
+    And I watch the pill
+    And I choose the section "Podcast" in the bar
+    Then the pill is under "Podcast"
+    And the pill did not slide
 
   Scenario: The recommendations are a section like the others
     When I open "/fr/recommandations"

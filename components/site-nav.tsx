@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { NavLink } from "@/components/nav-link";
+import { NavPill } from "@/components/nav-pill";
 import type { StaticPathname } from "@/lib/alternates";
 import styles from "./site-header.module.css";
 
@@ -19,7 +20,7 @@ const sections = [
 export async function SiteNav({ variant }: { variant: "bar" | "menu" }) {
   const t = await getTranslations("Navigation");
   const linkClass = variant === "bar" ? styles.barLink : styles.menuLink;
-  return (
+  const list = (
     <ul className={variant === "bar" ? styles.barLinks : styles.menuLinks}>
       {sections.map(({ href, key }) => (
         <li key={href}>
@@ -37,4 +38,5 @@ export async function SiteNav({ variant }: { variant: "bar" | "menu" }) {
       )}
     </ul>
   );
+  return variant === "bar" ? <NavPill>{list}</NavPill> : list;
 }
