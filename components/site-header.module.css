@@ -75,11 +75,6 @@
   background: var(--nav-link-bg-hover);
 }
 
-.barLink[aria-current="page"] {
-  color: var(--color-accent);
-  background: var(--nav-link-bg-current);
-}
-
 .divider {
   width: 1px;
   height: 20px;
@@ -160,10 +155,18 @@
 }
 
 .menuLink:hover,
-.menuLegal:hover,
+.menuLegal:hover {
+  color: var(--color-accent);
+}
+
+/* The current section, in the bar and in the menu. Kept after the hover
+   rules so that hovering it changes nothing. */
+.barLink[aria-current="page"],
 .menuLink[aria-current="page"],
 .menuLegal[aria-current="page"] {
   color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
 }
 
 /* Six sections in French need tighter links just above the phone breakpoint. */

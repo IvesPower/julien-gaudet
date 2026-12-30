@@ -13,6 +13,23 @@ Then(
   },
 );
 
+When("I open the phone menu if there is one", async ({ page }) => {
+  const burger = page.getByRole("button", { name: "Menu", exact: true });
+  if (await burger.isVisible()) await burger.click();
+});
+
+Then(
+  "the current section {string} has a filled background and a rust underline",
+  async ({ page }, name: string) => {
+    const current = page
+      .getByRole("link", { name, exact: true })
+      .and(page.locator('a[aria-current="page"]'))
+      .filter({ visible: true });
+    await expect(current).toHaveCSS("background-color", "rgb(244, 225, 220)");
+    await expect(current).toHaveCSS("box-shadow", /rgb\(148, 56, 12\).*inset/);
+  },
+);
+
 Then("the link {string} is visible", async ({ page }, name: string) => {
   await expect(
     page.getByRole("link", { name, exact: true }).filter({ visible: true }),

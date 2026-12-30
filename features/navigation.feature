@@ -5,6 +5,17 @@ Feature: Site navigation
     When I open "/fr/projets"
     Then the link "Projets" is marked as the current page
 
+  Scenario Outline: The current section stands out at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/projets"
+    And I open the phone menu if there is one
+    Then the current section "Projets" has a filled background and a rust underline
+
+    Examples:
+      | width |
+      | 390   |
+      | 1440  |
+
   Scenario: The recommendations are a section like the others
     When I open "/fr/recommandations"
     Then the link "Recos" is marked as the current page
