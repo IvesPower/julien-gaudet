@@ -1,0 +1,90 @@
+/*
+ * The block shared by Projects, Experience and Talks: a rust band on top,
+ * the detail in ink on white under it. It is as tall as its content. A page
+ * may set its own paddings, never its own colors.
+ */
+.panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-white);
+  box-shadow: var(--shadow-clay-light);
+  color: var(--color-text);
+}
+
+/* White at full opacity only: dimmed, it falls under 4.5:1 on the rust. */
+.band {
+  padding: 28px 28px 22px;
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* The rust focus ring would vanish on the band. */
+.band :focus-visible {
+  outline-color: var(--color-white);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.place {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.detail {
+  padding: 22px 28px 28px;
+  background: var(--color-white);
+}
+
+/* Key points: a list with square rust bullets. */
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.points > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.points > li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.75em - 3.5px);
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .band,
+  .detail {
+    padding: 20px;
+  }
+}

@@ -245,7 +245,6 @@ const neutralFields = [
   "license",
   "install",
   "order",
-  "theme",
 ] as const satisfies ReadonlyArray<keyof ProjectFrontmatter>;
 
 // A slug is lowercase words joined by hyphens: it becomes the page anchor and

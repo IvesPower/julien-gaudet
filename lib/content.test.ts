@@ -239,13 +239,13 @@ describe("getProjects", () => {
     await expect(getProjects("fr", dir)).rejects.toThrow(/status: differs/);
   });
 
-  it("rejects a theme that differs between languages", async () => {
+  it("rejects a license that differs between languages", async () => {
     const dir = await writeContent({
-      "projets/a.fr.mdx": frontmatter({ theme: "accent" }),
-      "projets/a.en.mdx": frontmatter(),
+      "projets/a.fr.mdx": frontmatter({ license: "MIT" }),
+      "projets/a.en.mdx": frontmatter({ license: "Apache-2.0" }),
     });
     await expect(getProjects("fr", dir)).rejects.toThrow(
-      /projets\/a\.en\.mdx.*theme: differs/,
+      /projets\/a\.en\.mdx.*license: differs/,
     );
   });
 

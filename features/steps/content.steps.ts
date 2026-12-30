@@ -45,7 +45,7 @@ Then(
 );
 
 Then(
-  /^the focus ring of the (GitHub link|install command) of "([^"]+)" is white$/,
+  /^the focus ring of the (GitHub link|install command) of "([^"]+)" is rust$/,
   async ({ page }, target: string, slug: string) => {
     const card = page.locator(`article[id="${slug}"]`);
     const element =
@@ -65,9 +65,19 @@ Then(
     });
     expect(ring).toEqual({
       visible: true,
-      color: "rgb(255, 255, 255)",
+      color: "rgb(148, 56, 12)",
       width: "2px",
     });
+  },
+);
+
+Then(
+  "the project {string} has a rust band with {string}",
+  async ({ page }, slug: string, text: string) => {
+    const band = page.locator(`article[id="${slug}"] > header`);
+    await expect(band).toContainText(text);
+    await expect(band).toHaveCSS("background-color", "rgb(148, 56, 12)");
+    await expect(band).toHaveCSS("color", "rgb(255, 255, 255)");
   },
 );
 
