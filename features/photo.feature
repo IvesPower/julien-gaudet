@@ -370,3 +370,26 @@ Feature: Photo page
     And the full-page photo has arrived
     And 6 seconds pass
     Then the counter reads "01 / 90"
+
+  Scenario: Closing the full page gives the photo its full time again
+    Given the clock is under test control
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    And I click the shown photo
+    And the full-page photo has arrived
+    And 8 seconds pass
+    And I click the button "Fermer la pleine page"
+    And the mouse leaves the photo
+    And 6 seconds pass
+    Then the counter reads "01 / 90"
+
+  Scenario: With reduced motion, the slideshow goes on without a time line
+    Given I prefer reduced motion
+    When I open "/fr/photo"
+    And the loading indicator disappears
+    Then the button "Lecture automatique" is pressed
+    And no time line is visible
+    When I open the full page with its button
+    And the full-page photo has arrived
+    Then the button "Lecture automatique" is pressed in the full page
+    And no time line is visible

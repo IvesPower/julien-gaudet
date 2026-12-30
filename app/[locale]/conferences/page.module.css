@@ -93,7 +93,6 @@
    zoomed text) grows the page instead of spilling over the footer. */
 .page[data-enhanced] {
   min-height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
-  box-sizing: border-box;
 }
 
 .page[data-enhanced] .side {

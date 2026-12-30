@@ -42,7 +42,8 @@ export async function PhotoFigure({
           blurDataURL={photo.blurDataURL}
           // Also sizes the blur placeholder: it stays inside the photo.
           style={{ objectFit: "contain" }}
-          sizes="(min-width: 761px) calc(100vw - 252px), 100vw"
+          // The page stops widening at --page-max: the photo is then 1220 px.
+          sizes="(min-width: 1472px) 1220px, (min-width: 761px) calc(100vw - 252px), 100vw"
         />
         <PhotoLoader id={photo.id} />
       </div>

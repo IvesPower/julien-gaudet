@@ -896,3 +896,27 @@ Then("the full page has no time line", async ({ page }) => {
   await expect(fullPage(page)).toHaveCount(1);
   await expect(fullPageLine(page)).toHaveCount(0);
 });
+
+When("the mouse leaves the photo", async ({ page }) => {
+  // To the window's corner: a mouse left on the photo would hold the
+  // slideshow.
+  await page.mouse.move(2, 2);
+});
+
+Then(
+  "the button {string} is pressed in the full page",
+  async ({ page }, name: string) => {
+    await expect(
+      fullPage(page).getByRole("button", { name, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+Then("no time line is visible", async ({ page }) => {
+  // The page's line and the full page's, both inside <main>.
+  await expect(
+    page
+      .locator('main [aria-hidden="true"]:has(> div)')
+      .filter({ visible: true }),
+  ).toHaveCount(0);
+});

@@ -52,6 +52,14 @@
   border-color: var(--color-accent);
 }
 
+/* The rail starts and ends flush: leave room for the focus ring (2 px at
+   3 px offset, app/base.css) of its first and last thumbnails. */
+@media (min-width: 761px) {
+  :global([data-enhanced]) .rail {
+    padding-block: 6px;
+  }
+}
+
 .railArrow,
 .arrow {
   composes: glass from "../ui/materials.module.css";
@@ -123,6 +131,14 @@
   }
 }
 
+/* app/base.css removes animations then: the line would look full all along
+   while the slideshow goes on. */
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
+}
+
 /* Phone with JavaScript: the rail is a horizontal strip of thumbnails of
    the same height, without its ↑ ↓ buttons. */
 @media (scripting: enabled) and (max-width: 760px) {
@@ -135,6 +151,9 @@
     flex-direction: row;
     height: 84px;
     overflow: auto hidden;
+    /* Room for the focus ring of the first and last thumbnails. */
+    box-sizing: border-box;
+    padding-inline: 6px;
     /* The strip never sizes the page's column. */
     contain: size;
   }
