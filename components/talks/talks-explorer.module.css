@@ -18,7 +18,7 @@
 }
 
 .arrow {
-  composes: glassDark from "../ui/materials.module.css";
+  composes: glassDark growIcon from "../ui/materials.module.css";
   box-sizing: border-box;
   width: 44px;
   height: 44px;

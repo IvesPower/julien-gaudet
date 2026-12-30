@@ -65,6 +65,7 @@
 }
 
 .listen {
+  composes: grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   min-height: 48px;
@@ -75,7 +76,6 @@
   color: var(--color-accent);
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--duration-base);
 }
 
 .listen:hover {

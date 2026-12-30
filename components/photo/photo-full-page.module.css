@@ -68,7 +68,7 @@
 
 .close,
 .button {
-  composes: glassDark from "../ui/materials.module.css";
+  composes: glassDark growIcon from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: center;

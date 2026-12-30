@@ -3,7 +3,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedExperience } from "@/lib/content";
 import { formatPeriod } from "@/lib/format-period";
 import { langAttr } from "@/lib/lang-attr";
-import { ExperienceRailLink } from "./experience-explorer";
+import { ExperienceRailLink, ExperienceRailPill } from "./experience-explorer";
 import styles from "./experience-rail.module.css";
 import { OrgMark } from "@/components/ui/org-mark";
 
@@ -22,42 +22,44 @@ export async function ExperienceRail({
   return (
     <nav className={styles.rail} aria-label={t("rail")}>
       <span className={styles.line} aria-hidden="true" />
-      {groups.map(({ label, entries }) => (
-        <div key={label}>
-          <p className={styles.group}>{label}</p>
-          <ol className={styles.list}>
-            {entries.map((entry) => (
-              <li key={entry.slug}>
-                <ExperienceRailLink slug={entry.slug} className={styles.item}>
-                  <OrgMark mark={entry} size="rail" />
-                  <span className={styles.text}>
-                    <span className={styles.when}>
-                      {formatPeriod(
-                        entry.start,
-                        entry.end,
-                        locale,
-                        t("present"),
-                      )}
+      <ExperienceRailPill>
+        {groups.map(({ label, entries }) => (
+          <div key={label}>
+            <p className={styles.group}>{label}</p>
+            <ol className={styles.list}>
+              {entries.map((entry) => (
+                <li key={entry.slug}>
+                  <ExperienceRailLink slug={entry.slug} className={styles.item}>
+                    <OrgMark mark={entry} size="rail" />
+                    <span className={styles.text}>
+                      <span className={styles.when}>
+                        {formatPeriod(
+                          entry.start,
+                          entry.end,
+                          locale,
+                          t("present"),
+                        )}
+                      </span>
+                      <span
+                        className={styles.title}
+                        lang={langAttr(entry.role, locale)}
+                      >
+                        {entry.role.text}
+                      </span>
+                      <span
+                        className={styles.org}
+                        lang={langAttr(entry.org, locale)}
+                      >
+                        {entry.org.text}
+                      </span>
                     </span>
-                    <span
-                      className={styles.title}
-                      lang={langAttr(entry.role, locale)}
-                    >
-                      {entry.role.text}
-                    </span>
-                    <span
-                      className={styles.org}
-                      lang={langAttr(entry.org, locale)}
-                    >
-                      {entry.org.text}
-                    </span>
-                  </span>
-                </ExperienceRailLink>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+                  </ExperienceRailLink>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </ExperienceRailPill>
     </nav>
   );
 }

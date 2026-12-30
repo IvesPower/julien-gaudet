@@ -184,13 +184,13 @@
 }
 
 .link {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass grow from "../ui/materials.module.css";
   composes: linkBase;
   color: var(--color-accent);
 }
 
 .linkPrimary {
-  composes: glassAccent from "../ui/materials.module.css";
+  composes: glassAccent grow from "../ui/materials.module.css";
   composes: linkBase;
 }
 
@@ -319,7 +319,7 @@
 }
 
 .chip {
-  composes: glassDark from "../ui/materials.module.css";
+  composes: glassDark grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;

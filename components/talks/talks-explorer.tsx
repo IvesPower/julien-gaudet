@@ -17,6 +17,7 @@ import {
   useDesktop,
   usePanelHash,
 } from "@/components/ui/use-anchor-panel";
+import { RailPill } from "@/components/ui/rail-pill";
 import { clampIndex, formatCounter } from "@/lib/panel-nav";
 import { allSlugs, selectionFromHash, type TalkAnchors } from "@/lib/talks-nav";
 import styles from "./talks-explorer.module.css";
@@ -125,6 +126,12 @@ export function TalkItem({
       {children}
     </li>
   );
+}
+
+/** The rail's links and the pill under the selected one. */
+export function TalkRailPill({ children }: { children: ReactNode }) {
+  const { enhanced, talk } = useExplorer();
+  return <RailPill current={enhanced ? talk : null}>{children}</RailPill>;
 }
 
 /** A rail link: the talk anchor, which selects the talk on desktop. */

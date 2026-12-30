@@ -142,7 +142,7 @@
 }
 
 .github {
-  composes: glassDark from "./ui/materials.module.css";
+  composes: glassDark grow from "./ui/materials.module.css";
   display: inline-flex;
   align-self: flex-start;
   align-items: center;

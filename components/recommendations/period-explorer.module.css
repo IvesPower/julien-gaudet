@@ -88,7 +88,7 @@
 }
 
 .arrow {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass growIcon from "../ui/materials.module.css";
   display: grid;
   place-items: center;
   box-sizing: border-box;

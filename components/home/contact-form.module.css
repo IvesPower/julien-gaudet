@@ -32,7 +32,7 @@
 }
 
 .choice {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -50,7 +50,7 @@
 }
 
 .choiceOn {
-  composes: glassAccent from "../ui/materials.module.css";
+  composes: glassAccent grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -111,18 +111,42 @@
   composes: field from "../ui/materials.module.css";
 }
 
-/* An error draws a 2px accent border, thicker than the 1px of the focused
-   field: the inset shadow adds the second pixel without moving the layout. */
-.field[aria-invalid="true"],
-.field[aria-invalid="true"]:focus {
+/* An error draws a thin accent border; the focus ring is drawn on the same
+   border, thicker, so there is never a second line around the field. */
+.field[aria-invalid="true"] {
   border-color: var(--color-accent);
-  box-shadow:
-    inset 0 0 0 1px var(--color-accent),
-    var(--shadow-field);
 }
 
 textarea.field {
   resize: vertical;
+}
+
+/* Unfolds under its field. Closed, it also takes back the gap above it. */
+.errorSlot {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -6px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out),
+    opacity var(--duration-base),
+    visibility var(--duration-base);
+}
+
+.errorSlot[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.errorSlot > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.errorSlot .error {
+  padding-top: 6px;
 }
 
 .error,
@@ -177,7 +201,7 @@ textarea.field {
 }
 
 .submit {
-  composes: glassAccent from "../ui/materials.module.css";
+  composes: glassAccent grow from "../ui/materials.module.css";
   display: inline-flex;
   align-items: center;
   gap: 8px;

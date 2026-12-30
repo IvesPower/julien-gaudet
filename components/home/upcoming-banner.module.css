@@ -1,6 +1,6 @@
 /* Under the floating header, on the first screen only (desktop). */
 .banner {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass grow from "../ui/materials.module.css";
   position: absolute;
   top: 84px;
   left: 50%;

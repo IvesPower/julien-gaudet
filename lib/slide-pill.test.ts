@@ -8,7 +8,7 @@ import {
   springPath,
   stepSpring,
   widthAt,
-} from "./nav-pill";
+} from "./slide-pill";
 
 describe("widthAt", () => {
   const centers = [50, 150, 270];

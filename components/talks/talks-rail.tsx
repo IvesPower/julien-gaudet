@@ -4,7 +4,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ResolvedTalk } from "@/lib/content";
 import { formatSessionDate } from "@/lib/format-session-date";
 import { langAttr } from "@/lib/lang-attr";
-import { TalkRailLink } from "./talks-explorer";
+import { TalkRailLink, TalkRailPill } from "./talks-explorer";
 import styles from "./talks-rail.module.css";
 
 /**
@@ -26,47 +26,49 @@ export async function TalksRail({
   return (
     <nav className={styles.rail} aria-label={t("rail")}>
       <span className={styles.line} aria-hidden="true" />
-      {groups.map(({ id, label, talks }) => (
-        <div key={id}>
-          <p className={styles.group}>{label}</p>
-          <ol className={styles.list}>
-            {talks.map(({ talk, index }) => {
-              const featured = talk.sessions[talk.featured];
-              if (!featured) return null;
-              const count = talk.sessions.length;
-              return (
-                <li key={talk.slug}>
-                  <TalkRailLink
-                    index={index}
-                    className={talk.upcoming ? styles.itemSoon : styles.item}
-                  >
-                    <OrgMark mark={featured} size="rail" />
-                    <span className={styles.text}>
-                      <span className={styles.when}>
-                        {formatSessionDate(featured.date, locale)}
-                      </span>
-                      <span
-                        className={styles.title}
-                        lang={langAttr(talk.title, locale)}
-                      >
-                        {talk.title.text}
-                      </span>
-                      <span className={styles.org}>
-                        <span lang={langAttr(featured.event, locale)}>
-                          {featured.event.text}
+      <TalkRailPill>
+        {groups.map(({ id, label, talks }) => (
+          <div key={id}>
+            <p className={styles.group}>{label}</p>
+            <ol className={styles.list}>
+              {talks.map(({ talk, index }) => {
+                const featured = talk.sessions[talk.featured];
+                if (!featured) return null;
+                const count = talk.sessions.length;
+                return (
+                  <li key={talk.slug}>
+                    <TalkRailLink
+                      index={index}
+                      className={talk.upcoming ? styles.itemSoon : styles.item}
+                    >
+                      <OrgMark mark={featured} size="rail" />
+                      <span className={styles.text}>
+                        <span className={styles.when}>
+                          {formatSessionDate(featured.date, locale)}
                         </span>
-                        {count > 1
-                          ? ` · ${t("sessionCount", { count })}`
-                          : null}
+                        <span
+                          className={styles.title}
+                          lang={langAttr(talk.title, locale)}
+                        >
+                          {talk.title.text}
+                        </span>
+                        <span className={styles.org}>
+                          <span lang={langAttr(featured.event, locale)}>
+                            {featured.event.text}
+                          </span>
+                          {count > 1
+                            ? ` · ${t("sessionCount", { count })}`
+                            : null}
+                        </span>
                       </span>
-                    </span>
-                  </TalkRailLink>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      ))}
+                    </TalkRailLink>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))}
+      </TalkRailPill>
     </nav>
   );
 }

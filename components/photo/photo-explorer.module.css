@@ -62,7 +62,7 @@
 
 .railArrow,
 .arrow {
-  composes: glass from "../ui/materials.module.css";
+  composes: glass growIcon from "../ui/materials.module.css";
   /* The icon (SVG or arrow glyph) sits at the very centre. */
   display: inline-flex;
   align-items: center;

@@ -63,6 +63,13 @@ Feature: Talks page
     Then the current entry contains "Popover & Anchor position API"
     And the button "Talk suivant" is disabled
 
+  Scenario: Drag the pill of the talks
+    When I open "/fr/conferences"
+    And I drag the rail's pill over "Concevons-nous toujours" without releasing it
+    And I release the pill
+    Then the counter reads "02 / 03"
+    And the rail's pill is under "Concevons-nous toujours"
+
   Scenario: A talk anchor opens its featured session
     When I open "/fr/conferences#dont-be-mad-bmad"
     Then the current session is "ikivia-2026"

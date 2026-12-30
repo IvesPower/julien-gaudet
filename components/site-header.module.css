@@ -15,7 +15,7 @@
 }
 
 .monogram {
-  composes: glass from "./ui/materials.module.css";
+  composes: glass growIcon from "./ui/materials.module.css";
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -142,7 +142,7 @@
 }
 
 .contact {
-  composes: glassAccent from "./ui/materials.module.css";
+  composes: glassAccent grow from "./ui/materials.module.css";
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -155,7 +155,7 @@
 }
 
 .burger {
-  composes: glass from "./ui/materials.module.css";
+  composes: glass growIcon from "./ui/materials.module.css";
   display: none;
   flex: none;
   align-items: center;
