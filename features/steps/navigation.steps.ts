@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { headerContrasts } from "./contrast";
 import { Given, Then, When } from "./fixtures";
 
 Then(
@@ -13,6 +14,8 @@ Then(
   },
 );
 
+const RUST = "rgb(148, 56, 12)";
+const WHITE = "rgb(255, 255, 255)";
 const TINT = "rgba(148, 56, 12, 0.12)";
 
 const barLink = (page: Page, name: string) =>
@@ -40,12 +43,13 @@ Then(
 );
 
 Then(
-  "without JavaScript {string} tints the current section {string}",
+  "without JavaScript {string} fills the current section {string}",
   async ({ browser }, path: string, name: string) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto(path);
-    await expect(barLink(page, name)).toHaveCSS("background-color", TINT);
+    await expect(barLink(page, name)).toHaveCSS("background-color", RUST);
+    await expect(barLink(page, name)).toHaveCSS("color", WHITE);
     await expect(pill(page)).toBeHidden();
     await context.close();
   },
@@ -58,6 +62,7 @@ Then("the pill is under {string}", async ({ page }, name: string) => {
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
+  await expect(barLink(page, name)).toHaveCSS("color", WHITE);
   await expect
     .poll(async () => {
       const [a, b] = await Promise.all([
@@ -72,6 +77,33 @@ Then("the pill is under {string}", async ({ page }, name: string) => {
       );
     })
     .toBeLessThan(1);
+});
+
+Given("I watch the rust behind the current section", async ({ page }) => {
+  await page.addInitScript(() => {
+    let lowest = 1;
+    const watch = () => {
+      const link = document.querySelector(
+        '[data-nav-track] a[aria-current="page"]',
+      );
+      const node = document.querySelector("[data-nav-pill]");
+      if (link && node) {
+        const channels =
+          getComputedStyle(link).backgroundColor.match(/[\d.]+/g) ?? [];
+        const own = Number(channels[3] ?? 1);
+        const over = Number(getComputedStyle(node).opacity);
+        lowest = Math.min(lowest, 1 - (1 - own) * (1 - over));
+        document.documentElement.dataset.lowestRust = String(lowest);
+      }
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  });
+});
+
+Then("the rust never faded", async ({ page }) => {
+  const lowest = await page.locator("html").getAttribute("data-lowest-rust");
+  expect(Number(lowest)).toBeGreaterThan(0.95);
 });
 
 Then("the bar has no pill", async ({ page }) => {
@@ -240,6 +272,39 @@ Then(
     await expect(page.getByRole("contentinfo")).toContainText(
       `© ${new Date().getFullYear()} Julien Gaudet`,
     );
+  },
+);
+
+When(
+  /^(the page|a rust band|black) is behind the header$/,
+  async ({ page }, background: string) => {
+    await expect(pill(page)).toHaveAttribute("data-shown", "");
+    if (background === "the page") return;
+    // As wide as the screen, so that every text is over it at once.
+    await page.evaluate(
+      (color) => {
+        const band = document.createElement("div");
+        band.style.cssText = `position: fixed; inset: 0; z-index: 20; background: ${color}`;
+        document.body.append(band);
+      },
+      background === "black" ? "black" : "var(--color-accent)",
+    );
+  },
+);
+
+When(
+  "I hover the section {string} in the bar",
+  async ({ page }, name: string) => {
+    await barLink(page, name).hover();
+  },
+);
+
+Then(
+  "every text of the header has a contrast of at least {float}",
+  async ({ page }, minimum: number) => {
+    const texts = await headerContrasts(page);
+    expect(texts.length).toBeGreaterThan(3);
+    expect(texts.filter(({ contrast }) => contrast < minimum)).toEqual([]);
   },
 );
 

@@ -4,6 +4,9 @@
   top: 0;
   z-index: 30;
   height: 0;
+  /* Everything of glass in the header, over whatever the page scrolls. */
+  --glass-bg: var(--glass-header-bg);
+  --glass-bg-hover: var(--glass-header-bg-hover);
 }
 
 .bar {
@@ -27,7 +30,7 @@
   font-size: 20px;
   font-weight: 500;
   letter-spacing: var(--tracking-mark);
-  color: var(--color-accent);
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -67,21 +70,18 @@
   transition: opacity var(--duration-base);
 }
 
-/* The tint is on a layer of its own: the pill's transform changes on every
-   frame, this one only when it is held. */
-.pill::before {
-  content: "";
+/* The rust is on a layer of its own: the pill's transform changes on every
+   frame, this one only when it is held. A real element: axe does not see a
+   pseudo-element, and would read white text on the glass. */
+.fill {
   position: absolute;
   inset: 0;
   border-radius: 10px;
-  background: var(--nav-current-bg);
-  transition:
-    transform var(--duration-base) var(--ease-out),
-    background-color var(--duration-base);
+  background: var(--color-accent);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.track[data-held] .pill::before {
-  background: var(--nav-current-bg-held);
+.track[data-held] .fill {
   transform: scale(1.05, 1.12);
 }
 
@@ -134,11 +134,6 @@
 
 .locale {
   padding: 0 8px;
-  color: var(--color-text-muted);
-}
-
-.locale[aria-current="true"] {
-  color: var(--color-text);
 }
 
 .contact {
@@ -201,22 +196,33 @@
 
 /* The current section, in the bar and in the menu. Kept after the hover
    rules so that hovering it changes nothing. */
-.barLink[aria-current="page"],
+.barLink[aria-current="page"] {
+  color: var(--color-white);
+  background: var(--color-accent);
+}
+
 .menuLink[aria-current="page"],
 .menuLegal[aria-current="page"] {
   color: var(--color-accent);
   background: var(--nav-current-bg);
 }
 
-/* With the pill, the rust text follows it and the link has no tint. */
+/* With the pill, the white text follows it and the link has no background. */
 .track[data-pill-ready] .barLink[aria-current="page"]:not([data-near]) {
   color: var(--color-text);
   background: transparent;
 }
 
 .track[data-pill-ready] .barLink[data-near] {
-  color: var(--color-accent);
+  color: var(--color-white);
   background: transparent;
+}
+
+/* On loading, the link keeps its rust until the pill has faded in over it. */
+.track[data-pill-ready] .barLink[aria-current="page"][data-near] {
+  transition:
+    background-color 0s var(--duration-base),
+    color var(--duration-fast);
 }
 
 .track[data-held],
@@ -230,7 +236,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track[data-held] .pill::before {
+  .track[data-held] .fill {
     transform: none;
   }
 }
