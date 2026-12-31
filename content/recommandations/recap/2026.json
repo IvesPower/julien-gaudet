@@ -232,6 +232,21 @@
     },
     {
       "rank": 13,
+      "title": "I Play Rocky",
+      "year": 2026,
+      "url": "https://boxd.it/N6is",
+      "rating": 4,
+      "tmdb": {
+        "id": 1286656,
+        "title": "I Play Rocky",
+        "poster": {
+          "fr": "/qY5KwIwC3MsfFXLEVVnR8GJFMro.jpg",
+          "en": "/dvIH9e3WyiyRwFaZF6D8k3FBJgp.jpg"
+        }
+      }
+    },
+    {
+      "rank": 14,
       "title": "Ray Gunn",
       "year": 2026,
       "url": "https://boxd.it/zs0M",
@@ -246,7 +261,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "Toy Story 5",
       "year": 2026,
       "url": "https://boxd.it/F06E",
@@ -261,7 +276,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "title": "Send Help",
       "year": 2026,
       "url": "https://boxd.it/JuhA",
@@ -276,7 +291,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
       "title": "Hamnet",
       "year": 2025,
       "url": "https://boxd.it/woVy",
@@ -291,7 +306,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 18,
       "title": "Rental Family",
       "year": 2025,
       "url": "https://boxd.it/JQOw",
@@ -306,7 +321,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 19,
       "title": "Club Kid",
       "year": 2026,
       "url": "https://boxd.it/Z6lK",
@@ -321,7 +336,22 @@
       }
     },
     {
-      "rank": 19,
+      "rank": 20,
+      "title": "How to Make a Killing",
+      "year": 2026,
+      "url": "https://boxd.it/gLi8",
+      "rating": 4,
+      "tmdb": {
+        "id": 467905,
+        "title": "L'Ultime Héritier",
+        "poster": {
+          "fr": "/j1cWNJO6iKNZoKEQ70fgl7QrhVS.jpg",
+          "en": "/yQ7OP2HYxl9YmkWNMkuUA2YaF5.jpg"
+        }
+      }
+    },
+    {
+      "rank": 21,
       "title": "De Gaulle: Résistance",
       "year": 2026,
       "url": "https://boxd.it/I688",
@@ -336,7 +366,7 @@
       }
     },
     {
-      "rank": 20,
+      "rank": 22,
       "title": "Good Luck, Have Fun, Don't Die",
       "year": 2025,
       "url": "https://boxd.it/Glua",
@@ -351,7 +381,7 @@
       }
     },
     {
-      "rank": 21,
+      "rank": 23,
       "title": "No Other Choice",
       "year": 2025,
       "url": "https://boxd.it/nKiA",
@@ -366,7 +396,22 @@
       }
     },
     {
-      "rank": 22,
+      "rank": 24,
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "url": "https://boxd.it/ImWe",
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1170608,
+        "title": "Dune : Troisième partie",
+        "poster": {
+          "fr": "/fhVg3nhNWxG31dyGEl01HTBhzQN.jpg",
+          "en": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg"
+        }
+      }
+    },
+    {
+      "rank": 25,
       "title": "Spider-Man: Brand New Day",
       "year": 2026,
       "url": "https://boxd.it/ACJE",
@@ -381,7 +426,7 @@
       }
     },
     {
-      "rank": 23,
+      "rank": 26,
       "title": "Resident Evil",
       "year": 2026,
       "url": "https://boxd.it/SEXE",
@@ -396,7 +441,7 @@
       }
     },
     {
-      "rank": 24,
+      "rank": 27,
       "title": "Another Day",
       "year": 2026,
       "url": "https://boxd.it/W4Lq",
@@ -411,7 +456,7 @@
       }
     },
     {
-      "rank": 25,
+      "rank": 28,
       "title": "Violette",
       "year": 2026,
       "url": "https://boxd.it/SD5m",
@@ -426,7 +471,22 @@
       }
     },
     {
-      "rank": 26,
+      "rank": 29,
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "year": 2026,
+      "url": "https://boxd.it/TZdY",
+      "rating": 3.5,
+      "tmdb": {
+        "id": 1457866,
+        "title": "Les Nouvelles Mésaventures de Cliff Booth",
+        "poster": {
+          "fr": "/bnDQDRV4kRzg3NOkzOUg6qVKS6N.jpg",
+          "en": "/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg"
+        }
+      }
+    },
+    {
+      "rank": 30,
       "title": "Clayface",
       "year": 2026,
       "url": "https://boxd.it/RTVm",
@@ -441,7 +501,7 @@
       }
     },
     {
-      "rank": 27,
+      "rank": 31,
       "title": "Guru",
       "year": 2025,
       "url": "https://boxd.it/M2jE",
@@ -456,7 +516,7 @@
       }
     },
     {
-      "rank": 28,
+      "rank": 32,
       "title": "A Place for Her",
       "year": 2025,
       "url": "https://boxd.it/OjEe",
@@ -471,7 +531,7 @@
       }
     },
     {
-      "rank": 29,
+      "rank": 33,
       "title": "Primetime",
       "year": 2026,
       "url": "https://boxd.it/QX5s",
@@ -486,7 +546,7 @@
       }
     },
     {
-      "rank": 30,
+      "rank": 34,
       "title": "Is This Thing On?",
       "year": 2025,
       "url": "https://boxd.it/H73Q",
@@ -501,7 +561,7 @@
       }
     },
     {
-      "rank": 31,
+      "rank": 35,
       "title": "Evil Dead Burn",
       "year": 2026,
       "url": "https://boxd.it/K1R2",
@@ -516,7 +576,7 @@
       }
     },
     {
-      "rank": 32,
+      "rank": 36,
       "title": "Stranger Things 5: The Finale",
       "year": 2025,
       "url": "https://boxd.it/YqXW",
@@ -528,7 +588,7 @@
       }
     },
     {
-      "rank": 33,
+      "rank": 37,
       "title": "One Night Only",
       "year": 2026,
       "url": "https://boxd.it/T2gO",
@@ -543,7 +603,7 @@
       }
     },
     {
-      "rank": 34,
+      "rank": 38,
       "title": "Wildwood",
       "year": 2026,
       "url": "https://boxd.it/tLD2",
@@ -558,7 +618,7 @@
       }
     },
     {
-      "rank": 35,
+      "rank": 39,
       "title": "The Super Mario Galaxy Movie",
       "year": 2026,
       "url": "https://boxd.it/KzPa",
@@ -573,7 +633,7 @@
       }
     },
     {
-      "rank": 36,
+      "rank": 40,
       "title": "They Will Kill You",
       "year": 2026,
       "url": "https://boxd.it/Nk5i",
@@ -588,7 +648,7 @@
       }
     },
     {
-      "rank": 37,
+      "rank": 41,
       "title": "De Gaulle: Liberté",
       "year": 2026,
       "url": "https://boxd.it/I68i",
@@ -603,7 +663,7 @@
       }
     },
     {
-      "rank": 38,
+      "rank": 42,
       "title": "Backrooms",
       "year": 2026,
       "url": "https://boxd.it/EY6W",
@@ -618,7 +678,7 @@
       }
     },
     {
-      "rank": 39,
+      "rank": 43,
       "title": "The Whisper Man",
       "year": 2026,
       "url": "https://boxd.it/wv6M",
@@ -633,7 +693,22 @@
       }
     },
     {
-      "rank": 40,
+      "rank": 44,
+      "title": "Brawlers",
+      "year": 2026,
+      "url": "https://boxd.it/Sw8e",
+      "rating": 3,
+      "tmdb": {
+        "id": 1418709,
+        "title": "Bagarre",
+        "poster": {
+          "fr": "/lQRKadGZSBUjkFfjF7kDV047MUN.jpg",
+          "en": "/lQRKadGZSBUjkFfjF7kDV047MUN.jpg"
+        }
+      }
+    },
+    {
+      "rank": 45,
       "title": "Hope",
       "year": 2026,
       "url": "https://boxd.it/E3vU",
@@ -648,7 +723,7 @@
       }
     },
     {
-      "rank": 41,
+      "rank": 46,
       "title": "Whalefall",
       "year": 2026,
       "url": "https://boxd.it/LPec",
@@ -663,7 +738,7 @@
       }
     },
     {
-      "rank": 42,
+      "rank": 47,
       "title": "The End of Oak Street",
       "year": 2026,
       "url": "https://boxd.it/FF9a",
@@ -678,7 +753,7 @@
       }
     },
     {
-      "rank": 43,
+      "rank": 48,
       "title": "The Invite",
       "year": 2026,
       "url": "https://boxd.it/zRNY",
@@ -693,7 +768,7 @@
       }
     },
     {
-      "rank": 44,
+      "rank": 49,
       "title": "Street Fighter",
       "year": 2026,
       "url": "https://boxd.it/HEgI",
@@ -708,7 +783,7 @@
       }
     },
     {
-      "rank": 45,
+      "rank": 50,
       "title": "Call My Agent! The Movie",
       "year": 2026,
       "url": "https://boxd.it/QBgo",
@@ -723,7 +798,7 @@
       }
     },
     {
-      "rank": 46,
+      "rank": 51,
       "title": "The Social Reckoning",
       "year": 2026,
       "url": "https://boxd.it/MRPQ",
@@ -738,7 +813,7 @@
       }
     },
     {
-      "rank": 47,
+      "rank": 52,
       "title": "Disclosure Day",
       "year": 2026,
       "url": "https://boxd.it/MDJY",
@@ -753,7 +828,7 @@
       }
     },
     {
-      "rank": 48,
+      "rank": 53,
       "title": "Wild Horse Nine",
       "year": 2026,
       "url": "https://boxd.it/xG0M",
@@ -768,7 +843,7 @@
       }
     },
     {
-      "rank": 49,
+      "rank": 54,
       "title": "Avengers: Doomsday",
       "year": 2026,
       "url": "https://boxd.it/BVqy",
@@ -783,7 +858,7 @@
       }
     },
     {
-      "rank": 50,
+      "rank": 55,
       "title": "The Last House",
       "year": 2026,
       "url": "https://boxd.it/MZEw",
@@ -798,7 +873,7 @@
       }
     },
     {
-      "rank": 51,
+      "rank": 56,
       "title": "The Wizard of the Kremlin",
       "year": 2025,
       "url": "https://boxd.it/NhhA",
@@ -813,7 +888,7 @@
       }
     },
     {
-      "rank": 52,
+      "rank": 57,
       "title": "Michael",
       "year": 2026,
       "url": "https://boxd.it/zi5M",
@@ -828,7 +903,7 @@
       }
     },
     {
-      "rank": 53,
+      "rank": 58,
       "title": "Heart of the Beast",
       "year": 2026,
       "url": "https://boxd.it/M95u",
@@ -843,7 +918,7 @@
       }
     },
     {
-      "rank": 54,
+      "rank": 59,
       "title": "Scary Movie",
       "year": 2026,
       "url": "https://boxd.it/MxEo",
@@ -858,7 +933,7 @@
       }
     },
     {
-      "rank": 55,
+      "rank": 60,
       "title": "The Mandalorian and Grogu",
       "year": 2026,
       "url": "https://boxd.it/KCpk",
@@ -873,7 +948,7 @@
       }
     },
     {
-      "rank": 56,
+      "rank": 61,
       "title": "Colony",
       "year": 2026,
       "url": "https://boxd.it/QXtO",
@@ -888,7 +963,7 @@
       }
     },
     {
-      "rank": 57,
+      "rank": 62,
       "title": "Paper Tiger",
       "year": 2026,
       "url": "https://boxd.it/RaaU",
@@ -903,7 +978,7 @@
       }
     },
     {
-      "rank": 58,
+      "rank": 63,
       "title": "The Devil Wears Prada 2",
       "year": 2026,
       "url": "https://boxd.it/Oags",
@@ -918,7 +993,7 @@
       }
     },
     {
-      "rank": 59,
+      "rank": 64,
       "title": "The Dog Stars",
       "year": 2026,
       "url": "https://boxd.it/RfZI",
@@ -933,7 +1008,7 @@
       }
     },
     {
-      "rank": 60,
+      "rank": 65,
       "title": "Forsaken",
       "year": 2026,
       "url": "https://boxd.it/11lqO",
@@ -948,7 +1023,7 @@
       }
     },
     {
-      "rank": 61,
+      "rank": 66,
       "title": "Apex",
       "year": 2026,
       "url": "https://boxd.it/OjMW",
@@ -963,7 +1038,7 @@
       }
     },
     {
-      "rank": 62,
+      "rank": 67,
       "title": "The Bride!",
       "year": 2026,
       "url": "https://boxd.it/HSw6",
@@ -978,7 +1053,7 @@
       }
     },
     {
-      "rank": 63,
+      "rank": 68,
       "title": "Scream 7",
       "year": 2026,
       "url": "https://boxd.it/HRvQ",
@@ -993,7 +1068,22 @@
       }
     },
     {
-      "rank": 64,
+      "rank": 69,
+      "title": "Proxies",
+      "year": 2026,
+      "url": "https://boxd.it/10zvQ",
+      "rating": 1,
+      "tmdb": {
+        "id": 1623160,
+        "title": "Au nom d'un autre",
+        "poster": {
+          "fr": "/25KobNlL95tUdQNxGSsKNybREYA.jpg",
+          "en": "/3WZXLIvgxsz2S9DcGEgsg4mYa5l.jpg"
+        }
+      }
+    },
+    {
+      "rank": 70,
       "title": "Return to Silent Hill",
       "year": 2026,
       "url": "https://boxd.it/po3C",
@@ -1176,6 +1266,21 @@
     },
     {
       "rank": 12,
+      "title": "Barbarian",
+      "year": 2022,
+      "url": "https://boxd.it/yohi",
+      "rating": 3,
+      "tmdb": {
+        "id": 913290,
+        "title": "Barbare",
+        "poster": {
+          "fr": "/rJS3o7TgR0pvdtD045kQJQpHXMd.jpg",
+          "en": "/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg"
+        }
+      }
+    },
+    {
+      "rank": 13,
       "title": "Ghost in the Shell",
       "year": 1995,
       "url": "https://boxd.it/1YYc",
@@ -1190,7 +1295,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "title": "Holy Cow",
       "year": 2024,
       "url": "https://boxd.it/EPbI",
@@ -1205,7 +1310,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "My Neighbor Totoro",
       "year": 1988,
       "url": "https://boxd.it/20eA",
@@ -1220,7 +1325,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "title": "Snowpiercer",
       "year": 2013,
       "url": "https://boxd.it/3Icg",
@@ -1235,7 +1340,22 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
+      "title": "The Eternal Memory",
+      "year": 2023,
+      "url": "https://boxd.it/D4g0",
+      "rating": 2.5,
+      "tmdb": {
+        "id": 1032760,
+        "title": "La Mémoire Éternelle",
+        "poster": {
+          "fr": "/nz4z87ViuvY8ugGUg7IEUXeP8D6.jpg",
+          "en": "/dKIcHpK6EtKocvE2PHVfmkYtrdK.jpg"
+        }
+      }
+    },
+    {
+      "rank": 18,
       "title": "Mean Girls",
       "year": 2004,
       "url": "https://boxd.it/1VNg",
@@ -1250,7 +1370,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 19,
       "title": "Save the Last Dance",
       "year": 2001,
       "url": "https://boxd.it/1XK4",
@@ -1265,7 +1385,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 20,
       "title": "The Lobster",
       "year": 2015,
       "url": "https://boxd.it/7tnw",
