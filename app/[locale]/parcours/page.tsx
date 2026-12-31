@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { ExperienceEntry } from "@/components/experience/experience-entry";
 import {
   ExplorerCards,
-  ExplorerControls,
   ExplorerRoot,
   ExplorerItem,
 } from "@/components/ui/explorer";
@@ -47,8 +46,6 @@ export default async function Page({
       slugs={slugs}
       labels={{
         cards: t("cards"),
-        previous: t("previous"),
-        next: t("next"),
       }}
       className={styles.page}
     >
@@ -77,9 +74,6 @@ export default async function Page({
       </div>
       <ExperienceStrip groups={groups} locale={locale} />
       <ExplorerCards className={styles.panel}>
-        <div className={styles.bandControls}>
-          <ExplorerControls />
-        </div>
         {groups.map(({ key, label, entries }) => (
           <section
             key={key}

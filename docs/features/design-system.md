@@ -36,13 +36,12 @@ Sans prise en charge du flou (`backdrop-filter`), le verre devient opaque pour g
 Parcours, Conférences et Projets présentent leur contenu dans le même bloc : un bandeau rouille au texte blanc, puis le détail sur fond blanc, aussi haut que son contenu.
 
 - [`components/ui/panel.module.css`](../../components/ui/panel.module.css) : `panel`, `band`, `kicker`, `title`, `place`, `detail` et `points`, à reprendre avec `composes`.
-- [`components/ui/panel-controls.tsx`](../../components/ui/panel-controls.tsx) : le compteur `01 / 11` et les flèches, sur le bandeau.
 
 Sur le bandeau, le texte blanc reste à pleine opacité et l'anneau de focus est blanc ; ailleurs il est rouille. Un verre posé sur le bandeau (`glassDark`) retire son flou (`backdrop-filter: none`), qui rendrait la rouille rouge vif.
 
 ## Barre de défilement
 
-[`components/ui/scrollbar.module.css`](../../components/ui/scrollbar.module.css) : `scrollbar`, la barre de défilement des listes qui défilent seules (rail de la page Photo et sa bande sur téléphone, rails de Parcours et Conférences). Toujours visible pour savoir où l'on en est, fine (6 px), poignée `--color-accent` sur une piste `--color-line`. Chrome et Safari la dessinent avec `::-webkit-scrollbar`, ce qui la garde aussi à l'écran avec les barres flottantes de macOS ; les autres navigateurs (Firefox) reçoivent `scrollbar-width: thin` et `scrollbar-color`, et sur macOS elle n'y apparaît qu'au défilement. Une nouvelle liste défilante la réutilise avec `composes: scrollbar from "…/ui/scrollbar.module.css";`.
+[`components/ui/scrollbar.module.css`](../../components/ui/scrollbar.module.css) : `scrollbar`, la barre de défilement des listes qui défilent seules (rail de la page Photo et sa bande sur téléphone, rails et blocs de Parcours et Conférences). Toujours visible pour savoir où l'on en est, fine (6 px), poignée `--color-accent` sur une piste `--color-line`. Chrome et Safari la dessinent avec `::-webkit-scrollbar`, ce qui la garde aussi à l'écran avec les barres flottantes de macOS ; les autres navigateurs (Firefox) reçoivent `scrollbar-width: thin` et `scrollbar-color`, et sur macOS elle n'y apparaît qu'au défilement. Une nouvelle liste défilante la réutilise avec `composes: scrollbar from "…/ui/scrollbar.module.css";`.
 
 ## Gabarit
 

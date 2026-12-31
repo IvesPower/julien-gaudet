@@ -108,9 +108,7 @@
     },
     "rail": "Timeline",
     "strip": "Timeline overview",
-    "cards": "Timeline cards",
-    "previous": "Previous item",
-    "next": "Next item"
+    "cards": "Timeline cards"
   },
   "ProjectsPage": {
     "title": "Projects",
@@ -188,8 +186,6 @@
     "rail": "List of sessions",
     "strip": "Talks overview",
     "cards": "Session cards",
-    "previous": "Previous session",
-    "next": "Next session",
     "previousPhoto": "Previous photo",
     "nextPhoto": "Next photo"
   },

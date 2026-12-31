@@ -1,6 +1,7 @@
 /*
  * The site's scrollbar for lists that scroll on their own (the photo rail
- * and strip, the Parcours and Conférences rails): always visible, so the
+ * and strip, the Parcours and Conférences rails and
+ * entries): always visible, so the
  * visitor sees where they are; thin, an accent thumb on the line colour.
  * Compose it: `composes: scrollbar from "…/ui/scrollbar.module.css"`.
  *

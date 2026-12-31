@@ -49,3 +49,24 @@ export function keepEntryHash(
   }
   return slugs.includes(decoded) ? hash : previous;
 }
+
+/** Where the eyes are, in the scroll area: 30% of the way down. */
+const READING_LINE = 0.3;
+
+/**
+ * The entry being read. `tops`: top of each entry in the scrolled content.
+ * Over the last screen the reading line goes down to the bottom, so that
+ * short entries that never reach the top are picked in turn.
+ */
+export function readingIndex(
+  tops: readonly number[],
+  { top, view, height }: { top: number; view: number; height: number },
+): number {
+  if (top <= 0) return 0;
+  const left = height - view - top;
+  const line = top + Math.min(view, Math.max(view * READING_LINE, view - left));
+  return Math.max(
+    0,
+    tops.findLastIndex((entry) => entry <= line),
+  );
+}
