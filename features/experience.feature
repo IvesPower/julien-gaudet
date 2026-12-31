@@ -139,6 +139,7 @@ Feature: Experience page
     Then the rail's pill is under "AXA France"
 
   Scenario: The pill skips the entries of a folded group
+    Given the viewport is 1440 by 900 pixels
     When I open "/fr/parcours#ovh-2015"
     And I click the timeline group "Missions freelance"
     And I drag the rail's pill over "Efficom" without releasing it

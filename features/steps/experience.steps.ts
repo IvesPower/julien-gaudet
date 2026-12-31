@@ -122,12 +122,39 @@ Then("the rail's pill is under {string}", async ({ page }, text: string) => {
     .toBeLessThan(1);
 });
 
+/** Where a held pill scrolls the list: `SCROLL_EDGE` of the pill. */
+const SCROLL_EDGE = 48;
+
+/** How far the center of a link is from the nearest edge that scrolls. */
+const clearOfEdges = (link: Locator) =>
+  link.evaluate((element) => {
+    const list = element.closest("nav");
+    if (!list) return Infinity;
+    const box = element.getBoundingClientRect();
+    const area = list.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    return Math.min(
+      list.scrollHeight > list.clientHeight
+        ? Math.min(y - area.top, area.bottom - y)
+        : Infinity,
+      list.scrollWidth > list.clientWidth
+        ? Math.min(x - area.left, area.right - x)
+        : Infinity,
+    );
+  });
+
 When(
   "I drag the rail's pill over {string} without releasing it",
   async ({ page }, text: string) => {
     await expect(railPill(page)).toHaveCSS("opacity", "1");
     const from = await boxOf(railPill(page));
     const to = await boxOf(railLink(page, text));
+    // Nearer, the list scrolls under the held pill: the entry chosen would
+    // depend on how long the machine holds it.
+    expect(await clearOfEdges(railLink(page, text))).toBeGreaterThanOrEqual(
+      SCROLL_EDGE,
+    );
     await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await page.mouse.down();
     await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
