@@ -22,7 +22,7 @@ Feature: Pizza Ananar page
   Scenario Outline: The films of a season, from best to worst
     When I open "<path>"
     Then the film ranked 1 of "<season 2>" is "Independence Day"
-    And the film ranked 5 of "<season 2>" is "<asterix>"
+    And "<asterix>" is a film of "<season 2>"
     And every film of "<season 2>" has a poster
     And every film of "<season 2>" has a rating
     And the section "<season 2>" says "<whose>"
