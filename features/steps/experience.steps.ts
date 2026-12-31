@@ -595,3 +595,20 @@ Then(
     expect(footer.y - (entry.y + entry.height)).toBeGreaterThanOrEqual(gap);
   },
 );
+
+Then(
+  "the block leaves room for the shadow of its entries",
+  async ({ page }) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    const area = await boxOf(cards(page));
+    const entry = await boxOf(shownEntry(page));
+    const screen = await page.evaluate(
+      () => document.documentElement.clientWidth,
+    );
+    // --shadow-clay-light: 14px + 32px of blur on the right, up to the edge
+    // of the window; a white glow on the left, up to the rail.
+    const right = Math.min(screen, entry.x + entry.width + 46);
+    expect(area.x + area.width).toBeGreaterThanOrEqual(right);
+    expect(entry.x - area.x).toBeGreaterThanOrEqual(28);
+  },
+);

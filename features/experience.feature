@@ -325,3 +325,14 @@ Feature: Experience page
       | /fr/parcours    | 800 by 600  |
       | /fr/conferences | 1440 by 900 |
       | /fr/conferences | 800 by 600  |
+
+  Scenario Outline: The shadows of the entries are whole at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/parcours"
+    Then the block leaves room for the shadow of its entries
+
+    Examples:
+      | width |
+      | 768   |
+      | 1440  |
+      | 2560  |

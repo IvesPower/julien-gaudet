@@ -106,10 +106,13 @@
     max-height: none;
   }
 
-  /* Over the page's own padding, so that no shadow is cut on the sides. */
+  /* Past the page's own padding, so that no shadow is cut on the sides: to
+     the rail on the left, to the edge of the window or 64px on the right. */
   .panel {
-    margin: -24px -16px -48px -20px;
-    padding: 24px 16px 48px 20px;
+    --bleed: clamp(32px, (100vw - var(--page-max)) / 2, 64px);
+
+    margin: -24px calc(-1 * var(--bleed)) -48px -28px;
+    padding: 24px var(--bleed) 48px 28px;
     overflow: hidden auto;
     scroll-padding-top: 24px;
   }
