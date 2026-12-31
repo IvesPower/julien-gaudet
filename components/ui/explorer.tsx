@@ -17,13 +17,12 @@ import {
   useLayout,
   usePanelHash,
 } from "./use-anchor-panel";
-import { PanelControls } from "./panel-controls";
 import { PhoneCards, PhoneStripLink } from "./phone-cards";
 import { RailPill } from "./rail-pill";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
 
-/** Read aloud: the names of the cards and of the arrows. */
-export type ExplorerLabels = { cards: string; previous: string; next: string };
+/** Read aloud: the name of the cards. */
+export type ExplorerLabels = { cards: string };
 
 type Explorer = {
   labels: ExplorerLabels;
@@ -236,20 +235,5 @@ export function ExplorerCards({
     >
       {children}
     </PhoneCards>
-  );
-}
-
-/** Counter and arrows on the band of a computer; the page hides them on a tablet. */
-export function ExplorerControls() {
-  const { labels, slugs, layout, current, select } = useExplorer();
-  if (layout !== "desktop") return null;
-  return (
-    <PanelControls
-      index={current}
-      length={slugs.length}
-      previousLabel={labels.previous}
-      nextLabel={labels.next}
-      onStep={(step) => select(current + step)}
-    />
   );
 }

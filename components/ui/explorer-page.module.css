@@ -68,21 +68,6 @@
   min-width: 0;
 }
 
-/* On the band, level with the logo (32 px of padding, a 60 px tile). */
-.bandControls {
-  position: absolute;
-  top: 40px;
-  right: 36px;
-  z-index: 1;
-}
-
-/* A tablet picks its entries with a finger, in the rail. */
-@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
-  .bandControls {
-    display: none;
-  }
-}
-
 .group + .group {
   margin-top: 40px;
 }

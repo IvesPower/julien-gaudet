@@ -108,9 +108,7 @@
     },
     "rail": "Chronologie",
     "strip": "Sommaire du parcours",
-    "cards": "Cartes du parcours",
-    "previous": "Élément précédent",
-    "next": "Élément suivant"
+    "cards": "Cartes du parcours"
   },
   "ProjectsPage": {
     "title": "Projets",
@@ -188,8 +186,6 @@
     "rail": "Liste des sessions",
     "strip": "Sommaire des conférences",
     "cards": "Cartes des sessions",
-    "previous": "Session précédente",
-    "next": "Session suivante",
     "previousPhoto": "Photo précédente",
     "nextPhoto": "Photo suivante"
   },

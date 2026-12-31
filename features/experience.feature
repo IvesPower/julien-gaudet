@@ -28,13 +28,10 @@ Feature: Experience page
   Scenario: Pick an entry in the timeline
     When I open "/fr/parcours"
     Then the current entry contains "AXA France"
-    And the counter reads "01 / 11"
-    And the button "Élément précédent" is disabled
     When I pick "BOLD" in the timeline
     Then the current entry contains "BOLD"
     And the URL hash is "#bold-2022"
-    And the counter reads "02 / 11"
-    When I click the button "Élément suivant"
+    When I pick "Alithya" in the timeline
     Then the current entry contains "Alithya"
     And the URL hash is "#alithya-2019"
 
@@ -47,11 +44,6 @@ Feature: Experience page
     Then the current entry contains "BOLD"
     And the URL hash is "#bold-2022"
     And the rail's pill is under "BOLD"
-
-  Scenario: The pill of the timeline follows the arrows
-    When I open "/fr/parcours"
-    And I click the button "Élément suivant"
-    Then the rail's pill is under "BOLD"
 
   Scenario: The pill starts its slide from where it is
     When I open "/fr/parcours"
@@ -66,18 +58,11 @@ Feature: Experience page
   Scenario: An anchor opens its entry
     When I open "/en/experience#efficom-2017"
     Then the current entry contains "Efficom"
-    And the counter reads "08 / 11"
     And the selected timeline entry is in view
 
   Scenario: An unknown anchor opens the first entry
     When I open "/fr/parcours#nope"
     Then the current entry contains "AXA France"
-
-  Scenario: The last entry has no next one
-    When I open "/fr/parcours#lycee-albert-chatelet-2009"
-    Then the counter reads "11 / 11"
-    And the button "Élément suivant" is disabled
-    And the button "Élément précédent" is enabled
 
   Scenario: From desktop to phone without reloading
     When I open "/fr/parcours"
@@ -99,7 +84,6 @@ Feature: Experience page
     When I open "/fr/parcours#bold-2022"
     And I follow the skip link "Aller au contenu" with the keyboard
     Then the current entry contains "BOLD"
-    And the counter reads "02 / 11"
 
   Scenario: A tall entry stays above the footer on a short screen
     Given the viewport is 800 by 600 pixels
@@ -150,7 +134,9 @@ Feature: Experience page
     Then the page shows no counter and no button "<next>"
 
     Examples:
-      | device               | size         | path            | next             |
+      | device                 | size        | path            | next             |
+      | a computer, Experience | 1440 by 900 | /fr/parcours    | Élément suivant  |
+      | a computer, Talks    | 1440 by 900  | /fr/conferences | Session suivante |
       | a phone, Experience  | 390 by 844   | /fr/parcours    | Élément suivant  |
       | a phone, Talks       | 390 by 844   | /fr/conferences | Session suivante |
       | a tablet, Experience | 768 by 1024  | /fr/parcours    | Élément suivant  |
@@ -181,15 +167,6 @@ Feature: Experience page
     Then the current entry contains "Efficom"
     And the timeline group "Missions freelance" is folded
     And the rail's pill is under "Efficom"
-
-  Scenario: An arrow opens the folded group it reaches
-    When I open "/fr/parcours#ovh-2015"
-    And I click the timeline group "Missions freelance"
-    And I click the button "Élément suivant"
-    Then the current entry contains "Lesaffre · Phileo"
-    And the timeline group "Missions freelance" is open and counts 2 entries
-    And the selected timeline entry is in view
-    And the rail's pill is under "Lesaffre · Phileo"
 
   Scenario: A shared link opens the folded group it names
     When I open "/fr/parcours"

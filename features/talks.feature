@@ -50,23 +50,19 @@ Feature: Talks page
   Scenario: Pick a session under its talk
     When I open "/fr/conferences"
     Then the current entry contains "Don’t be mad, BMAD"
-    And the counter reads "01 / 08"
-    And the button "Session précédente" is disabled
     And the current session is "ikivia-2026"
     When I pick "Epitech Summit Lille" in the rail "Liste des sessions"
     Then the URL hash is "#epitech-summit-lille-2026"
-    And the counter reads "05 / 08"
     And the current session is "epitech-summit-lille-2026"
     And the current entry contains "Concevons-nous toujours"
-    When I click the button "Session suivante"
+    When I pick "Front-end & Beers" in the rail "Liste des sessions"
     Then the current session is "front-end-and-beers-2026"
 
   Scenario: Fold the sessions of a talk
     When I open "/fr/conferences"
     And I fold "Concevons-nous toujours" in the rail "Liste des sessions"
     Then the rail "Liste des sessions" hides "DevLille 2026"
-    When I click the button "Session suivante"
-    And I click the button "Session suivante"
+    When the URL hash becomes "#devlille-2026"
     Then the current session is "devlille-2026"
     And the rail "Liste des sessions" shows "DevLille 2026"
 
@@ -74,8 +70,8 @@ Feature: Talks page
     When I open "/fr/conferences"
     And I drag the rail's pill over "DevLille 2026" without releasing it
     And I release the pill
-    Then the counter reads "03 / 08"
-    And the rail's pill is under "DevLille 2026"
+    Then the rail's pill is under "DevLille 2026"
+    And the current session is "devlille-2026"
 
   Scenario: A talk anchor opens its featured session
     When I open "/fr/conferences#concevons-nous-toujours-des-applications-pour-les-humains"
@@ -83,12 +79,7 @@ Feature: Talks page
 
   Scenario: A session anchor opens that session
     When I open "/en/talks#axa-summit-seville-2025"
-    Then the counter reads "07 / 08"
-    And the current session is "axa-summit-seville-2025"
-
-  Scenario: The last session has no next one
-    When I open "/fr/conferences#axa-summit-barcelona-2024"
-    Then the button "Session suivante" is disabled
+    Then the current session is "axa-summit-seville-2025"
 
   Scenario: An unknown anchor opens the first session
     When I open "/fr/conferences#nope"
@@ -139,8 +130,7 @@ Feature: Talks page
 
   Scenario: The keyboard focus stays visible on the panel
     When I open "/fr/conferences#amsterdam-2026"
-    Then the focus ring of the button "Session suivante" is white
-    And the focus ring of the link "Sessionize" is rust
+    Then the focus ring of the link "Sessionize" is rust
     And the focus ring of the button "Photo suivante" is rust
 
   Scenario: A session without photo is text only

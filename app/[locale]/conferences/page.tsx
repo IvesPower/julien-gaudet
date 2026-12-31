@@ -3,7 +3,6 @@ import { TalkSession } from "@/components/talks/talk-session";
 import { TalksRail, TalksStrip } from "@/components/talks/talks-menu";
 import {
   ExplorerCards,
-  ExplorerControls,
   ExplorerItem,
   ExplorerRoot,
 } from "@/components/ui/explorer";
@@ -51,8 +50,6 @@ export default async function Page({
       aliases={aliases}
       labels={{
         cards: t("cards"),
-        previous: t("previous"),
-        next: t("next"),
       }}
       className={styles.page}
     >
@@ -83,9 +80,6 @@ export default async function Page({
       </div>
       <TalksStrip talks={talks} locale={locale} />
       <ExplorerCards className={styles.panel}>
-        <div className={styles.bandControls}>
-          <ExplorerControls />
-        </div>
         {talks.map((talk) => (
           <section
             key={talk.slug}
