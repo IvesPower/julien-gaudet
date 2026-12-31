@@ -538,3 +538,18 @@ Then(
     await context.close();
   },
 );
+
+Then(
+  "only the first cover of {string} loads at once",
+  async ({ page }, month: string) => {
+    // The image with a text: the blurred copy behind it has none.
+    const covers = region(page, month).locator("article img:not([alt=''])");
+    await expect(covers.first()).toHaveAttribute("loading", "eager");
+    await expect(covers.first()).toHaveAttribute("fetchpriority", "high");
+    const others = await covers.evaluateAll((images) =>
+      images.slice(1).map((image) => image.getAttribute("loading")),
+    );
+    expect(others.length).toBeGreaterThan(0);
+    expect(new Set(others)).toEqual(new Set(["lazy"]));
+  },
+);

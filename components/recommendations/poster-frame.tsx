@@ -7,10 +7,13 @@ export function PosterFrame({
   cover,
   alt,
   sizes,
+  first = false,
 }: {
   cover: ResolvedCover;
   alt: string;
   sizes: string;
+  /** True for the poster on screen on arrival: it loads at once. */
+  first?: boolean;
 }) {
   const image = { src: cover.src, width: cover.width, height: cover.height };
   return (
@@ -28,6 +31,8 @@ export function PosterFrame({
           alt={alt}
           quality={90}
           sizes={sizes}
+          loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : undefined}
         />
       </span>
     </span>

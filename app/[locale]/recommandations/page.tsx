@@ -87,7 +87,7 @@ export default async function Page({
             label: monthLabel(month),
           }))}
         >
-          {months.map((month) => (
+          {months.map((month, index) => (
             <PeriodPanel
               key={month.month}
               id={month.month}
@@ -95,7 +95,7 @@ export default async function Page({
               title={t("monthsTitle")}
               label={monthLabel(month.month)}
             >
-              <MonthPicks month={month} locale={locale} />
+              <MonthPicks month={month} locale={locale} first={index === 0} />
             </PeriodPanel>
           ))}
         </PeriodExplorer>

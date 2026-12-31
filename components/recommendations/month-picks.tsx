@@ -8,12 +8,22 @@ import styles from "./picks.module.css";
 export function MonthPicks({
   month,
   locale,
+  first = false,
 }: {
   month: ResolvedRecoMonth;
   locale: AppLocale;
+  /** True for the month shown on arrival. */
+  first?: boolean;
 }) {
+  const firstPick = first ? (month.favorites[0] ?? month.others[0]) : undefined;
   const card = (item: ResolvedRecoMonth["others"][number]) => (
-    <PickCard key={item.id} item={item} month={month.month} locale={locale} />
+    <PickCard
+      key={item.id}
+      item={item}
+      month={month.month}
+      locale={locale}
+      first={item === firstPick}
+    />
   );
   return (
     <>
