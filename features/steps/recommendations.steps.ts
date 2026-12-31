@@ -30,6 +30,23 @@ Then(
   },
 );
 
+// Whatever its rank: Julien reorders his lists, and a film can be folded away.
+// Counting hidden links adds their new-tab hint to the name: no exact match.
+Then(
+  "{string} is a film of {string}",
+  async ({ page }, title: string, list: string) => {
+    const film = region(page, list)
+      .locator("[data-rank]")
+      .filter({
+        has: page.getByRole("link", {
+          name: title,
+          includeHidden: true,
+        }),
+      });
+    await expect(film.first()).toBeAttached();
+  },
+);
+
 Then(
   "the film ranked {int} of {string} is visible",
   async ({ page }, rank: number, recap: string) => {
