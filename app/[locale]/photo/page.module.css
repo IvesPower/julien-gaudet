@@ -180,6 +180,23 @@
   }
 }
 
+/* Tablet and small window: beside the controls, the caption would be a few
+   pixels wide. The controls go under it. */
+@media (scripting: enabled) and (min-width: 761px) and (max-width: 1200px) {
+  .page {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .side {
+    grid-row-end: 4;
+  }
+
+  .controls {
+    grid-area: 3 / 2 / 4 / 4;
+    justify-content: flex-start;
+  }
+}
+
 /* Phone: title, intro, photo, caption, strip, controls, one per row. The
    side column and the panel let their pieces land in those rows. */
 @media (scripting: enabled) and (max-width: 760px) {
@@ -231,8 +248,11 @@
     justify-content: center;
     margin-top: 12px;
   }
+}
 
-  /* Buttons on the first line, Instagram and © on the next. */
+/* Too narrow for one line of controls: the buttons first, Instagram and © on
+   the next line. */
+@media (scripting: enabled) and (max-width: 1000px) {
   .controls::before {
     content: "";
     order: 1;

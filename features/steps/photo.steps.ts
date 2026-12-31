@@ -51,6 +51,28 @@ Then(
   },
 );
 
+Then(
+  "the shown photo's caption is at least {int} pixels wide",
+  async ({ page }, width: number) => {
+    await desktopLayout(page);
+    const box = await shownFigure(page).locator("figcaption").boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(width);
+  },
+);
+
+Then("the caption and the controls do not overlap", async ({ page }) => {
+  const caption = await shownFigure(page).locator("figcaption").boundingBox();
+  const controls = await page
+    .getByRole("button", { name: "Lecture automatique" })
+    .locator("..")
+    .boundingBox();
+  if (!caption || !controls) throw new Error("no caption or no controls");
+  expect(
+    caption.x + caption.width <= controls.x ||
+      caption.y + caption.height <= controls.y,
+  ).toBe(true);
+});
+
 Then("the selected thumbnail is centred in the rail", async ({ page }) => {
   const nav = rail(page);
   const selected = nav.locator('a[aria-current="true"]');

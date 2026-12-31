@@ -100,7 +100,11 @@ Feature: Home page
   Scenario: Ways to reach Julien
     When I open "/en"
     Then the section "A project, a question?" has a link "LinkedIn" to "https://www.linkedin.com/in/juliengaudet/"
-    And the section "A project, a question?" has no link "Instagram"
+    And the section "A project, a question?" has a link "Instagram" to "https://www.instagram.com/ives_power/"
+
+  Scenario: The contact panel stays in the colors of the charter
+    When I open "/fr"
+    Then the glass of the contact panel does not blur the rust
 
   Scenario: The contact links share a line on a phone
     Given the viewport is 390 by 844 pixels
