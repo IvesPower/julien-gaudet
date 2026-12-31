@@ -514,13 +514,23 @@ Then(
   },
 );
 
+/** `--header-offset` in app/tokens.css. */
+const HEADER_OFFSET = 120;
+
 const entryNamed = (page: Page, slug: string) =>
   page.locator(`main article[id="${slug}"]`);
 
-/** Distance from the top of the block to the top of an entry. */
+/** The part of the block below the space kept for the header. */
+async function clearBox(page: Page) {
+  const area = await boxOf(cards(page));
+  const top = Math.max(area.y, HEADER_OFFSET);
+  return { ...area, y: top, height: area.y + area.height - top };
+}
+
+/** Distance from the top of the clear part to the top of an entry. */
 async function belowTop(page: Page, slug: string) {
   const [area, entry] = [
-    await boxOf(cards(page)),
+    await clearBox(page),
     await boxOf(entryNamed(page, slug)),
   ];
   return entry.y - area.y;
@@ -607,7 +617,7 @@ When(
 Then("the current entry is the one being read", async ({ page }) => {
   // Once everything is still.
   await page.waitForTimeout(1000);
-  const area = await boxOf(cards(page));
+  const area = await clearBox(page);
   const entry = await boxOf(shownEntry(page));
   const line = area.y + area.height * 0.3;
   expect(entry.y).toBeLessThanOrEqual(line);
@@ -709,5 +719,23 @@ Then(
   "the focus is on a link of the entry {string}",
   async ({ page }, slug: string) => {
     await expect(entryNamed(page, slug).locator("a:focus")).toHaveCount(1);
+  },
+);
+
+Then(
+  "the entry {string} goes on behind the header, up to the top of the window",
+  async ({ page }, slug: string) => {
+    await expect.poll(() => belowTop(page, slug)).toBeLessThan(-HEADER_OFFSET);
+    // The entry is there at each height, under the header's bar or beside it.
+    const isPainted = await entryNamed(page, slug).evaluate((entry) => {
+      const box = entry.getBoundingClientRect();
+      const x = box.right - 24;
+      return [2, 60, 110].every((y) =>
+        document.elementsFromPoint(x, y).some((node) => entry.contains(node)),
+      );
+    });
+    expect(isPainted).toBe(true);
+    const header = page.getByRole("banner").getByRole("link").first();
+    await header.click({ trial: true });
   },
 );

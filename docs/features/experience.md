@@ -22,9 +22,9 @@ Dans le menu, chaque groupe est un `<details>` natif, ouvert à l'arrivée, avec
 
 ### Défilement du bloc
 
-Sur ordinateur et tablette, la page occupe l'écran (560 px au moins) et ne bouge pas : seul le bloc de droite défile, librement, avec la barre de défilement du site. La mise en page est en CSS dès le premier affichage. [`entry-scroller.ts`](../../components/ui/entry-scroller.ts) fait le lien avec l'ancre :
+Sur ordinateur et tablette, la page occupe l'écran (560 px au moins) et ne bouge pas : seul le bloc de droite défile, librement, avec la barre de défilement du site. Ce bloc monte jusqu'en haut de la fenêtre : les entrées passent derrière l'en-tête flottant, comme sur les pages qui défilent en entier ; `scroll-padding-top` garde le haut d'une entrée choisie sous l'en-tête. La mise en page est en CSS dès le premier affichage. [`entry-scroller.ts`](../../components/ui/entry-scroller.ts) fait le lien avec l'ancre :
 
-- l'entrée lue est celle qui se trouve à 30 % de la hauteur du bloc ; sur le dernier écran, ce repère descend jusqu'en bas, pour que les entrées courtes de la fin soient choisies une à une (`readingIndex` dans [`lib/panel-nav.ts`](../../lib/panel-nav.ts)) ;
+- l'entrée lue est celle qui se trouve à 30 % de la hauteur du bloc, sans compter la partie sous l'en-tête ; sur le dernier écran, ce repère descend jusqu'en bas, pour que les entrées courtes de la fin soient choisies une à une (`readingIndex` dans [`lib/panel-nav.ts`](../../lib/panel-nav.ts)) ;
 - un clic dans le menu fait glisser jusqu'au haut de l'entrée ; les entrées traversées ne sont pas choisies, et la molette, le doigt ou le clavier interrompent le glissement ;
 - une entrée ouverte par un clic ou une ancre reste choisie jusqu'au prochain défilement, même si elle ne peut pas atteindre le haut du bloc ;
 - choisir une entrée au clavier (Entrée) y amène aussi le focus : Tab continue dans l'entrée ;

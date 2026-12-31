@@ -106,15 +106,25 @@
     max-height: none;
   }
 
-  /* Past the page's own padding, so that no shadow is cut on the sides: to
-     the rail on the left, to the edge of the window or 64px on the right. */
+  /* Up to the top of the window: the entries go behind the floating header,
+     as on the pages that scroll whole. Past the page's own padding too, so
+     that no shadow is cut on the sides: to the rail on the left, to the edge
+     of the window or 64px on the right. */
   .panel {
     --bleed: clamp(32px, (100vw - var(--page-max)) / 2, 64px);
 
-    margin: -24px calc(-1 * var(--bleed)) -48px -28px;
-    padding: 24px var(--bleed) 48px 28px;
+    --clear: calc(var(--header-offset) + 24px);
+
+    margin: calc(-1 * var(--clear)) calc(-1 * var(--bleed)) -48px -28px;
+    padding: var(--clear) var(--bleed) 48px 28px;
     overflow: hidden auto;
-    scroll-padding-top: 24px;
+    scroll-padding-top: var(--header-offset);
+  }
+
+  /* The block keeps the same space as the page, and the entry adds its own:
+     following an anchor scrolls the block without moving the page. */
+  .panel article {
+    scroll-margin-top: 24px;
   }
 
   .group + .group {

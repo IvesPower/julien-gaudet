@@ -278,6 +278,7 @@ Feature: Experience page
     Then after 1 second the URL hash is still "#universite-de-lille-2012"
     When the URL hash becomes "#axa-france-2024"
     Then the entry "axa-france-2024" is at the top of the block
+    And the page has not moved
     When the URL hash becomes "#universite-de-lille-2012"
     Then after 1 second the URL hash is still "#universite-de-lille-2012"
 
@@ -357,3 +358,18 @@ Feature: Experience page
     When I open "/fr/parcours" and scroll to "alithya-2019" before the JavaScript
     Then the current entry contains "Alithya"
     And the entry "alithya-2019" is at the top of the block
+
+  Scenario Outline: The entries of <path> scroll behind the header at <size> pixels
+    Given the viewport is <size> pixels
+    When I open "<path>"
+    Then the entry "<entry>" is at the top of the block
+    When I scroll the entries by 160 pixels
+    Then the entry "<entry>" goes on behind the header, up to the top of the window
+    And the page has not moved
+
+    Examples:
+      | path            | entry           | size        |
+      | /fr/parcours    | axa-france-2024 | 1440 by 900 |
+      | /fr/parcours    | axa-france-2024 | 768 by 1024 |
+      | /fr/conferences | ikivia-2026     | 1440 by 900 |
+      | /fr/conferences | ikivia-2026     | 768 by 1024 |

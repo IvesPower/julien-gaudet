@@ -23,8 +23,8 @@ export function createEntryScroller(
   /** Where the area stopped on the entry it was sent to. */
   let held: number | undefined;
   /**
-   * How far the visitor scrolled past the top of `shown`: a share of its
-   * height, or pixels when it starts lower.
+   * How far the visitor scrolled past the top of `shown`, from under the
+   * header: a share of its height, or pixels when it starts lower.
    */
   let past = 0;
   let width = area.clientWidth;
@@ -33,6 +33,8 @@ export function createEntryScroller(
   let still: ReturnType<typeof setTimeout> | undefined;
   let frame = 0;
 
+  /** Space kept at the top of the area, where the header covers it. */
+  const clear = () => parseFloat(getComputedStyle(area).scrollPaddingTop) || 0;
   /** Top of an entry in the scrolled content. */
   const topOf = (entry: HTMLElement) =>
     entry.getBoundingClientRect().top -
@@ -41,9 +43,9 @@ export function createEntryScroller(
   const target = () => {
     const entry = entries[shown];
     if (!entry) return 0;
-    const margin = parseFloat(getComputedStyle(area).scrollPaddingTop) || 0;
+    const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0;
     const end = area.scrollHeight - area.clientHeight;
-    return Math.min(Math.max(topOf(entry) - margin, 0), end);
+    return Math.min(Math.max(topOf(entry) - margin - clear(), 0), end);
   };
   const jump = () => {
     clearTimeout(still);
@@ -54,7 +56,7 @@ export function createEntryScroller(
   const remember = () => {
     const entry = entries[shown];
     if (!entry) return;
-    const offset = area.scrollTop - topOf(entry);
+    const offset = area.scrollTop + clear() - topOf(entry);
     past = offset > 0 ? offset / entry.offsetHeight : offset;
   };
   /** Back to the same place of `shown`, whatever its new height. */
@@ -62,14 +64,22 @@ export function createEntryScroller(
     const entry = entries[shown];
     if (!entry) return;
     const offset = past > 0 ? past * entry.offsetHeight : past;
-    area.scrollTo({ top: topOf(entry) + offset, behavior: "instant" });
+    area.scrollTo({
+      top: topOf(entry) + offset - clear(),
+      behavior: "instant",
+    });
   };
   const pick = () => {
-    const index = readingIndex(entries.map(topOf), {
-      top: area.scrollTop,
-      view: area.clientHeight,
-      height: area.scrollHeight,
-    });
+    // What the header covers is not read.
+    const covered = clear();
+    const index = readingIndex(
+      entries.map((entry) => topOf(entry) - covered),
+      {
+        top: area.scrollTop,
+        view: area.clientHeight - covered,
+        height: area.scrollHeight - covered,
+      },
+    );
     const isNew = index !== shown;
     shown = index;
     remember();
