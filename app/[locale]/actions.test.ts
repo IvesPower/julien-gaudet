@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ContactState } from "@/lib/contact";
+import type { ContactState } from "@/lib/contact-fields";
 import { sendContact } from "./actions";
 
 const IDLE: ContactState = { status: "idle" };

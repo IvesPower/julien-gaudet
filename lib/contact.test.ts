@@ -1,13 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  buildEmail,
-  handleContact,
-  topicFromSearch,
-  validateContact,
-  type ContactValues,
-  type SendEmail,
-} from "./contact";
+import { buildEmail, handleContact, type SendEmail } from "./contact";
+import type { ContactValues } from "./contact-fields";
 
 const valid: ContactValues = {
   topic: "question",
@@ -15,81 +9,6 @@ const valid: ContactValues = {
   email: "ada@example.com",
   message: "Hello Julien, I have a question.",
 };
-
-describe("validateContact", () => {
-  it("accepts valid values", () => {
-    expect(validateContact(valid)).toEqual({});
-  });
-
-  it("requires a name", () => {
-    expect(validateContact({ ...valid, name: "   " })).toEqual({
-      name: "required",
-    });
-  });
-
-  it("rejects a name over 100 characters", () => {
-    expect(validateContact({ ...valid, name: "a".repeat(101) })).toEqual({
-      name: "tooLong",
-    });
-  });
-
-  it("rejects a malformed email", () => {
-    expect(validateContact({ ...valid, email: "julien@" })).toEqual({
-      email: "invalid",
-    });
-  });
-
-  it("requires an email", () => {
-    expect(validateContact({ ...valid, email: "" })).toEqual({
-      email: "required",
-    });
-  });
-
-  it("rejects a message shorter than 10 characters once trimmed", () => {
-    expect(validateContact({ ...valid, message: "  court  " })).toEqual({
-      message: "tooShort",
-    });
-  });
-
-  it("rejects a message over 5,000 characters", () => {
-    expect(validateContact({ ...valid, message: "a".repeat(5001) })).toEqual({
-      message: "tooLong",
-    });
-  });
-
-  it("requires a message", () => {
-    expect(validateContact({ ...valid, message: "          " })).toEqual({
-      message: "required",
-    });
-  });
-
-  it("rejects an unknown topic", () => {
-    expect(validateContact({ ...valid, topic: "photo" })).toEqual({
-      topic: "invalid",
-    });
-  });
-});
-
-describe("topicFromSearch", () => {
-  it.each([
-    ["?sujet=conference", "fr", "talk"],
-    ["?sujet=projet", "fr", "project"],
-    ["?sujet=question", "fr", "question"],
-    ["?topic=talk", "en", "talk"],
-    ["?topic=project", "en", "project"],
-  ] as const)("reads %s in %s as %s", (search, locale, expected) => {
-    expect(topicFromSearch(search, locale)).toBe(expected);
-  });
-
-  it.each([
-    ["?sujet=photo", "fr"],
-    ["?sujet=", "fr"],
-    ["?sujet=projet", "en"],
-    ["", "fr"],
-  ] as const)("reads %j in %s as null", (search, locale) => {
-    expect(topicFromSearch(search, locale)).toBeNull();
-  });
-});
 
 describe("buildEmail", () => {
   it("builds the subject, reply-to and plain-text body", () => {

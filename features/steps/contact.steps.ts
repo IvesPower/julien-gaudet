@@ -200,3 +200,31 @@ Then(
     }
   },
 );
+
+When("I focus the field {string}", async ({ page }, name: string) => {
+  await field(page, name).focus();
+});
+
+/** True when a script fetched by the page, preloads included, holds Zod. */
+function holdsFormChecks(page: Page) {
+  return page.evaluate(async () => {
+    const urls = performance
+      .getEntriesByType("resource")
+      .map((entry) => entry.name)
+      .filter((name) => new URL(name).pathname.endsWith(".js"));
+    const sources = await Promise.all(
+      urls.map(async (url) => (await fetch(url)).text()),
+    );
+    return sources.some((source) => source.includes("ZodError"));
+  });
+}
+
+Then("no script of the page holds the form checks", async ({ page }) => {
+  // The links of the page prefetch the scripts of the other pages.
+  await page.waitForLoadState("networkidle");
+  expect(await holdsFormChecks(page)).toBe(false);
+});
+
+Then("a script of the page holds the form checks", async ({ page }) => {
+  await expect.poll(() => holdsFormChecks(page)).toBe(true);
+});

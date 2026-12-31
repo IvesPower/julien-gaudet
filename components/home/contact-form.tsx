@@ -23,9 +23,8 @@ import {
   DEFAULT_TOPIC,
   TOPICS,
   topicFromSearch,
-  validateContact,
   valuesFromForm,
-} from "@/lib/contact";
+} from "@/lib/contact-fields";
 import styles from "./contact-form.module.css";
 
 const IDLE: ContactState = { status: "idle" };
@@ -35,6 +34,18 @@ const FIELD_ORDER: readonly ContactField[] = [
   "email",
   "message",
 ];
+
+/**
+ * The field checks, downloaded on first use: they weigh more than the form.
+ * Without them (offline), the server action still checks everything.
+ */
+async function loadChecks(): Promise<(values: ContactValues) => ContactErrors> {
+  try {
+    return (await import("@/lib/contact-validation")).validateContact;
+  } catch {
+    return () => ({});
+  }
+}
 
 function errorKey(field: ContactField, code: ContactErrorCode) {
   if (field === "topic") return "contactErrors.topic.invalid" as const;
@@ -187,13 +198,15 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     const { form, name } = target;
     // Another window or tab took the focus: the visitor is still in the field.
     if (!form || document.activeElement === target) return;
-    // Showing an error moves what is below. Wait for the end of a click, or
-    // the button being pressed would slip away from under the mouse.
-    press.current?.whenUp(() => {
-      if (!target.isConnected) return;
-      const found = validateContact(valuesFromForm(new FormData(form)));
-      const field = FIELD_ORDER.find((known) => known === name);
-      if (field) setChecked((all) => ({ ...all, [field]: found[field] }));
+    void loadChecks().then((validateContact) => {
+      // Showing an error moves what is below. Wait for the end of a click, or
+      // the button being pressed would slip away from under the mouse.
+      press.current?.whenUp(() => {
+        if (!target.isConnected) return;
+        const found = validateContact(valuesFromForm(new FormData(form)));
+        const field = FIELD_ORDER.find((known) => known === name);
+        if (field) setChecked((all) => ({ ...all, [field]: found[field] }));
+      });
     });
   }
 
@@ -207,12 +220,18 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
     const submitted = valuesFromForm(form);
     focusNext.current = true;
     setChecked({});
-    const found = validateContact(submitted);
-    if (Object.keys(found).length > 0) {
-      setClientState({ status: "invalid", values: submitted, errors: found });
-      return;
-    }
     startTransition(async () => {
+      const found = (await loadChecks())(submitted);
+      if (Object.keys(found).length > 0) {
+        startTransition(() =>
+          setClientState({
+            status: "invalid",
+            values: submitted,
+            errors: found,
+          }),
+        );
+        return;
+      }
       let next: ContactState;
       try {
         next = await sendContact(IDLE, form);
@@ -285,6 +304,7 @@ export function ContactForm({ locale }: { locale: AppLocale }) {
       required: true,
       defaultValue: values?.[field] ?? "",
       className: styles.field,
+      onFocus: () => void loadChecks(),
       onBlur,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? errorId(field) : undefined,

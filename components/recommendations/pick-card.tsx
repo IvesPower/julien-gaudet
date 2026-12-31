@@ -22,10 +22,13 @@ export function PickCard({
   item,
   month,
   locale,
+  first = false,
 }: {
   item: ResolvedRecoItem;
   month: string;
   locale: AppLocale;
+  /** True for the first pick of the page. */
+  first?: boolean;
 }) {
   const t = useTranslations("RecommendationsPage");
   const headingId = `${month}-${item.id}`;
@@ -41,6 +44,7 @@ export function PickCard({
           cover={item.cover}
           alt={t("coverAlt", { title: item.title.text })}
           sizes={favorite ? "(max-width: 760px) 90vw, 280px" : "96px"}
+          first={first}
         />
       </div>
       <div className={styles.body}>

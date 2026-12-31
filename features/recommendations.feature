@@ -20,6 +20,10 @@ Feature: Recommendations page
       | /fr/recommandations | Recommandations | Novembre 2026 | Club Kid | Coup de cœur  | Recommandé  | Déconseillé     | Écouter sur Apple Music  | La playlist de novembre |
       | /en/recommendations | Recommendations | November 2026 | Club Kid | Favorite      | Recommended | Not recommended | Listen on Apple Music    | The November playlist   |
 
+  Scenario: The first cover loads at once, the others when they come near
+    When I open "/fr/recommandations"
+    Then only the first cover of "Novembre 2026" loads at once
+
   Scenario: Tell the kinds of works apart
     When I open "/fr/recommandations"
     Then the pick "Club Kid" of "Novembre 2026" has the tag "Film"

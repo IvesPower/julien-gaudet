@@ -12,6 +12,12 @@ function photoIds(): string[] {
   return entries.map((entry) => entry.id);
 }
 
+function secondPhotoId(): string {
+  const id = photoIds()[1];
+  if (!id) throw new Error("photos.json lacks a second photo");
+  return id;
+}
+
 const rail = (page: Page) =>
   page.getByRole("navigation", { name: /^(Vignettes|Thumbnails)$/ });
 
@@ -378,14 +384,70 @@ Then("the URL hash names the shown photo", async ({ page }) => {
 /** The loading indicators on screen (the frame's, or the shown photo's). */
 const visibleLoader = (page: Page) => page.locator("main output:visible");
 
+/** Scripting stays enabled, but the page never hydrates. */
+async function openWithoutScripts(page: Page, path: string) {
+  await page.route("**/_next/static/**/*.js", (route) => route.abort());
+  await page.goto(path, { waitUntil: "domcontentloaded" });
+}
+
 When(
   "I open {string} with its scripts blocked",
   async ({ page }, path: string) => {
-    // Scripting stays enabled, but the page never hydrates.
-    await page.route("**/_next/static/chunks/**/*.js", (route) =>
-      route.abort(),
-    );
-    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await openWithoutScripts(page, path);
+  },
+);
+
+When(
+  "I open the second photo's anchor with the page's scripts blocked",
+  async ({ page }) => {
+    await openWithoutScripts(page, `/fr/photo#${secondPhotoId()}`);
+  },
+);
+
+/** The ids of the photos requested in full size, not as thumbnails, in order. */
+function requestedPhotos(page: Page) {
+  return page.evaluate(() => {
+    const ids = performance.getEntriesByType("resource").flatMap(({ name }) => {
+      const { searchParams } = new URL(name);
+      const file = /^\/photos\/(.+)\.jpg$/.exec(searchParams.get("url") ?? "");
+      return file?.[1] && Number(searchParams.get("w")) >= 640 ? [file[1]] : [];
+    });
+    return [...new Set(ids)];
+  });
+}
+
+Then("a single full-size photo has been requested", async ({ page }) => {
+  await expect
+    .poll(async () => (await requestedPhotos(page)).length, { timeout: 15_000 })
+    .toBe(1);
+});
+
+Then(
+  "the first full-size photo requested is the second one",
+  async ({ page }) => {
+    expect((await requestedPhotos(page))[0]).toBe(secondPhotoId());
+  },
+);
+
+Then(
+  "the first full-size photo requested is the shown one",
+  async ({ page }) => {
+    const shown = await shownFigure(page).getAttribute("id");
+    expect((await requestedPhotos(page))[0]).toBe(shown);
+  },
+);
+
+Then(
+  "the rail of {string} has the same place before and after the scripts run",
+  async ({ page }, path: string) => {
+    await openWithoutScripts(page, path);
+    await page.evaluate(() => document.fonts.ready);
+    const before = await rail(page).boundingBox();
+    await page.unrouteAll();
+    await page.reload();
+    await desktopLayout(page);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await rail(page).boundingBox()).toEqual(before);
   },
 );
 
@@ -596,6 +658,14 @@ Given("full-size photos never finish loading", async ({ page }) => {
     return width >= 640 ? undefined : route.continue();
   });
 });
+
+When(
+  "I open {string} without waiting for its photo",
+  async ({ page }, path: string) => {
+    // The first photo is fetched from the HTML: the page's "load" waits for it.
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+  },
+);
 
 /** The loading indicator of the shown photo. */
 const photoLoader = (page: Page) => shownFigure(page).locator("output");

@@ -101,17 +101,28 @@ function linkedId(ids: readonly string[]): string | undefined {
 type Arrival = { order: readonly string[]; arrivedFromLink: boolean };
 
 /**
+ * The photo the inline script is already fetching (lib/early-photo.ts), taken
+ * once: coming back to the page draws another one.
+ */
+function takeEarlyId(): string | undefined {
+  const id = window.earlyPhoto?.id;
+  delete window.earlyPhoto;
+  return id;
+}
+
+/**
  * The visit's arrival, drawn once per mounted page on the client: the
- * photo named by the link first, else a shuffle that avoids last visit's
- * arrival photo.
+ * photo named by the link first, else the one already on its way, else a
+ * shuffle that avoids last visit's arrival photo.
  */
 function drawArrival(ids: readonly string[]): Arrival {
-  const first = linkedId(ids);
-  if (first) {
-    return { order: shuffledOrder(ids, { first }), arrivedFromLink: true };
-  }
+  const early = takeEarlyId();
+  const linked = linkedId(ids);
   const avoid = readLastArrival(browserStorage());
-  return { order: shuffledOrder(ids, { avoid }), arrivedFromLink: false };
+  return {
+    order: shuffledOrder(ids, { first: linked ?? early, avoid }),
+    arrivedFromLink: linked !== undefined,
+  };
 }
 
 const noSubscription = () => () => {};

@@ -142,6 +142,24 @@ Feature: Photo page
     Then no photo is visible
     And the loading indicator is visible
 
+  Scenario: The first photo starts loading before the scripts run
+    When I open "/fr/photo" with its scripts blocked
+    Then a single full-size photo has been requested
+
+  Scenario: A shared photo starts loading before the scripts run
+    When I open the second photo's anchor with the page's scripts blocked
+    Then a single full-size photo has been requested
+    And the first full-size photo requested is the second one
+
+  Scenario: The photo that starts loading first is the one shown
+    When I open "/fr/photo"
+    Then the shown photo is loaded
+    And the first full-size photo requested is the shown one
+
+  Scenario: The rail does not move when the scripts take over
+    Given the viewport is 1440 pixels wide
+    Then the rail of "/fr/photo" has the same place before and after the scripts run
+
   Scenario: The loading indicator goes away once the photo is there
     When I open "/fr/photo"
     Then the loading indicator disappears
@@ -267,7 +285,7 @@ Feature: Photo page
 
   Scenario: The loading indicator sits on the photo, centred
     Given full-size photos never finish loading
-    When I open "/fr/photo"
+    When I open "/fr/photo" without waiting for its photo
     Then the loading indicator is inside the shown photo, centred on it
     And the loading indicator shows only after a short delay
 
@@ -354,7 +372,7 @@ Feature: Photo page
 
   Scenario: Opening the full page shows a loader until its photo arrives
     Given full-size photos never finish loading
-    When I open "/fr/photo"
+    When I open "/fr/photo" without waiting for its photo
     And I open the full page with its button
     Then the full page shows its loader and no photo yet
 

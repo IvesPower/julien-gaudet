@@ -1,22 +1,14 @@
-import { z } from "zod";
-
 import type { AppLocale } from "@/i18n/routing";
+import {
+  type ContactState,
+  DEFAULT_TOPIC,
+  type Topic,
+  TOPICS,
+  valuesFromForm,
+} from "./contact-fields";
+import { validateContact } from "./contact-validation";
 
-export const TOPICS = ["talk", "project", "question"] as const;
-export type Topic = (typeof TOPICS)[number];
-export const DEFAULT_TOPIC: Topic = "question";
 export const MIN_ELAPSED_MS = 3000;
-
-export type ContactField = "topic" | "name" | "email" | "message";
-export type ContactErrorCode = "required" | "invalid" | "tooShort" | "tooLong";
-export type ContactErrors = Partial<Record<ContactField, ContactErrorCode>>;
-export type ContactValues = Record<ContactField, string>;
-
-export type ContactState =
-  | { status: "idle" }
-  | { status: "sent" }
-  | { status: "invalid"; values: ContactValues; errors: ContactErrors }
-  | { status: "tooFast" | "unavailable"; values: ContactValues };
 
 export type OutgoingEmail = {
   replyTo: string;
@@ -26,96 +18,6 @@ export type OutgoingEmail = {
 
 /** Sends one email; rejects on failure. */
 export type SendEmail = (email: OutgoingEmail) => Promise<void>;
-
-const FIELDS: readonly ContactField[] = ["topic", "name", "email", "message"];
-
-const NAME_MAX = 100;
-const EMAIL_MAX = 254;
-const MESSAGE_MIN = 10;
-const MESSAGE_MAX = 5000;
-
-// The messages are the error codes: the first failing check of a field wins.
-const schema = z.object({
-  topic: z.enum(TOPICS, "invalid"),
-  name: z.string().trim().min(1, "required").max(NAME_MAX, "tooLong"),
-  email: z
-    .string()
-    .trim()
-    .min(1, "required")
-    .max(EMAIL_MAX, "invalid")
-    .pipe(z.email("invalid")),
-  message: z
-    .string()
-    .trim()
-    .min(1, "required")
-    .min(MESSAGE_MIN, "tooShort")
-    .max(MESSAGE_MAX, "tooLong"),
-});
-
-const ERROR_CODES: ReadonlySet<string> = new Set([
-  "required",
-  "invalid",
-  "tooShort",
-  "tooLong",
-]);
-
-function isErrorCode(value: string): value is ContactErrorCode {
-  return ERROR_CODES.has(value);
-}
-
-function isField(value: PropertyKey): value is ContactField {
-  return FIELDS.some((field) => field === value);
-}
-
-export function valuesFromForm(form: FormData): ContactValues {
-  const read = (key: string): string => {
-    const value = form.get(key);
-    return typeof value === "string" ? value : "";
-  };
-  return {
-    topic: read("topic"),
-    name: read("name"),
-    email: read("email"),
-    message: read("message"),
-  };
-}
-
-export function validateContact(values: ContactValues): ContactErrors {
-  const result = schema.safeParse(values);
-  if (result.success) return {};
-  const errors: ContactErrors = {};
-  for (const issue of result.error.issues) {
-    const field = issue.path[0];
-    if (field === undefined || !isField(field) || errors[field]) continue;
-    errors[field] = isErrorCode(issue.message) ? issue.message : "invalid";
-  }
-  return errors;
-}
-
-const SEARCH_TOPICS: Record<
-  AppLocale,
-  { param: string; topics: Record<string, Topic> }
-> = {
-  fr: {
-    param: "sujet",
-    topics: { conference: "talk", projet: "project", question: "question" },
-  },
-  en: {
-    param: "topic",
-    topics: { talk: "talk", project: "project", question: "question" },
-  },
-};
-
-/** Topic preselected by a `?sujet=` (fr) or `?topic=` (en) parameter. */
-export function topicFromSearch(
-  search: string,
-  locale: AppLocale,
-): Topic | null {
-  const { param, topics } = SEARCH_TOPICS[locale];
-  const value = new URLSearchParams(search).get(param);
-  if (value === null) return null;
-  return Object.hasOwn(topics, value) ? (topics[value] ?? null) : null;
-}
 
 const TOPIC_LABELS: Record<Topic, string> = {
   talk: "A talk",

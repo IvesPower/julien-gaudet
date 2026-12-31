@@ -10,6 +10,7 @@ import { PhotoFullPage } from "@/components/photo/photo-full-page";
 import { PhotoRail } from "@/components/photo/photo-rail";
 import { PhotoExplorer, PhotoItem } from "@/components/photo/photo-selection";
 import { getPhotos, getProfile } from "@/lib/content";
+import { EARLY_PHOTO_SCRIPT } from "@/lib/early-photo";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/page-metadata";
 import styles from "./page.module.css";
@@ -84,6 +85,8 @@ export default async function Page({ params }: PageProps<"/[locale]/photo">) {
             </PhotoItem>
           ))}
         </ol>
+        {/* Right after the list, which it reads. */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_PHOTO_SCRIPT }} />
         <div className={styles.loader}>
           <PhotoFrameLoader />
         </div>

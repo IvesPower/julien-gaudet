@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [90],
-    deviceSizes: [640, 1080, 1600, 2048, 2560],
+    deviceSizes: [640, 828, 1080, 1200, 1600, 2048, 2560],
     // Posters of the last Letterboxd film, on the 404 ticket, and TMDB posters
     // of the ranked lists (lib/ranked-film.ts).
     remotePatterns: [

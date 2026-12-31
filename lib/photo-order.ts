@@ -1,7 +1,8 @@
 /** A source of numbers in [0, 1), like `Math.random`. */
 export type Random = () => number;
 
-const LAST_ARRIVAL_KEY = "photo:last-arrival";
+/** Where the browser keeps the last visit's arrival photo. */
+export const LAST_ARRIVAL_KEY = "photo:last-arrival";
 
 /**
  * A new order of `ids` (Fisher-Yates). `first`, when it is one of `ids`,
