@@ -1,8 +1,9 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { Then, When } from "./fixtures";
 
-/** Each session is an article with an anchor; a desktop shows one. */
-const shownSession = (page: Page) => page.locator("main article[id]:visible");
+/** The session selected on a desktop: an article with an anchor. */
+const shownSession = (page: Page) =>
+  page.locator("main [data-current] article[id]");
 
 /** The print on top of a session's pile. */
 const topPrint = (session: Locator) =>
@@ -17,12 +18,11 @@ Then("the current session is {string}", async ({ page }, slug: string) => {
 });
 
 /** Contained, below the abstract: nothing covers or cuts it. */
-async function expectWholePhoto(page: Page) {
-  const session = shownSession(page);
+async function expectWholePhoto(session: Locator) {
   const image = topPrint(session).locator("img");
   await expect(image).toHaveCSS("object-fit", "contain");
   const photo = await image.boundingBox();
-  const entry = await page.locator("main article:visible").boundingBox();
+  const entry = await session.boundingBox();
   const abstract = await session
     .getByText(/^(Le vibe|Que devient|Vibe coding)/)
     .boundingBox();
@@ -35,7 +35,7 @@ async function expectWholePhoto(page: Page) {
 }
 
 Then("the shown photo is whole, under the abstract", async ({ page }) => {
-  await expectWholePhoto(page);
+  await expectWholePhoto(shownSession(page));
 });
 
 Then(
@@ -53,6 +53,13 @@ Then(
   },
 );
 
+When(
+  "I click the button {string} of the current entry",
+  async ({ page }, name: string) => {
+    await shownSession(page).getByRole("button", { name, exact: true }).click();
+  },
+);
+
 When("I click the pile of photos", async ({ page }) => {
   await shownSession(page).locator("[data-pile-shortcut]").click();
 });
@@ -67,7 +74,10 @@ When(
 Then(
   "every photo of the session is whole and at most {int} pixels tall",
   async ({ page }, height: number) => {
-    const session = shownSession(page);
+    // By name: reaching a button may scroll on to the next session.
+    await expect(shownSession(page)).toHaveCount(1);
+    const slug = await shownSession(page).getAttribute("id");
+    const session = sessionNamed(page, slug ?? "");
     await expect(topPrint(session)).toHaveCount(1);
     const total = await session.locator("figure").count();
     for (let shown = 1; shown <= total; shown += 1) {
@@ -77,10 +87,10 @@ Then(
         new RegExp(`-${shown}$`),
       );
       // oxlint-disable-next-line no-await-in-loop -- see above.
-      const photo = await expectWholePhoto(page);
+      const photo = await expectWholePhoto(session);
       expect(photo.height).toBeLessThanOrEqual(height);
       // oxlint-disable-next-line no-await-in-loop -- see above.
-      await page.getByRole("button", { name: "Photo suivante" }).click();
+      await session.getByRole("button", { name: "Photo suivante" }).click();
     }
   },
 );
@@ -115,17 +125,6 @@ Then(
   },
 );
 
-Then(
-  "the current entry ends above the bottom of the screen",
-  async ({ page }) => {
-    const entry = page.locator("main article:visible");
-    await expect(entry).toHaveCount(1);
-    const box = await entry.boundingBox();
-    const bottom = page.viewportSize()?.height ?? 0;
-    expect(box ? box.y + box.height : Infinity).toBeLessThan(bottom);
-  },
-);
-
 Then("the session shows no photo", async ({ page }) => {
   // The logo of the event, in the band, is hidden from screen readers.
   await expect(
@@ -139,11 +138,8 @@ Then(
     // A link of the shown talk (not the light rail), or a panel button.
     const control =
       target === "button"
-        ? page.getByRole("button", { name, exact: true })
-        : page
-            .locator("main article:visible")
-            .getByRole("link", { name })
-            .first();
+        ? shownSession(page).getByRole("button", { name, exact: true })
+        : shownSession(page).getByRole("link", { name }).first();
     await control.focus();
     await expect(control).toHaveCSS(
       "outline-color",

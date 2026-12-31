@@ -5,10 +5,12 @@ import { expectRustBand } from "./rust-band";
 const timeline = (page: Page) =>
   page.getByRole("navigation", { name: /^(Chronologie|Timeline)$/ });
 
+/** The selected entry, once hydrated on a desktop. */
+const shownEntry = (page: Page) => page.locator("main [data-current] article");
+
 Then("the current entry contains {string}", async ({ page }, text: string) => {
-  const shown = page.locator("main article:visible");
-  await expect(shown).toHaveCount(1);
-  await expect(shown).toContainText(text);
+  await expect(shownEntry(page)).toHaveCount(1);
+  await expect(shownEntry(page)).toContainText(text);
 });
 
 Then("the counter reads {string}", async ({ page }, text: string) => {
@@ -77,22 +79,6 @@ Then(
       page.getByRole("button", { name: button, exact: true }),
     ).toHaveCount(0);
     await context.close();
-  },
-);
-
-Then(
-  "the current entry ends at least {int} pixels above the footer",
-  async ({ page }, gap: number) => {
-    // Wait for the single-panel layout (slow to hydrate on a cold CI).
-    const shown = page.locator("main article:visible");
-    await expect(shown).toHaveCount(1);
-    const entry = await shown.boundingBox();
-    const footer = await page.locator("footer").boundingBox();
-    expect(entry).not.toBeNull();
-    expect(footer).not.toBeNull();
-    if (entry && footer) {
-      expect(footer.y - (entry.y + entry.height)).toBeGreaterThanOrEqual(gap);
-    }
   },
 );
 
@@ -174,8 +160,6 @@ Then("the timeline scrolls to its end", async ({ page }) => {
   await expect.poll(left).toBeLessThan(2);
   await page.mouse.up();
 });
-
-const shownEntry = (page: Page) => page.locator("main article:visible");
 
 Then(
   "the current entry lists {string} under {string}",
@@ -270,7 +254,7 @@ Then(
   },
 );
 
-/** The scroll area of the cards, on a phone. */
+/** The scroll area: the cards of a phone, the block of a desktop. */
 const cards = (page: Page) =>
   page.getByRole("group", {
     name: /^(Cartes du parcours|Timeline cards|Cartes des sessions|Session cards)$/,
@@ -361,21 +345,6 @@ Then(
     await expect(
       page.getByText(/^\d\d \/ \d\d$/).filter({ visible: true }),
     ).toHaveCount(0);
-  },
-);
-
-Then(
-  "the current entry is centered in the height of the page",
-  async ({ page }) => {
-    const shown = page.locator("main article:visible");
-    await expect(shown).toHaveCount(1);
-    const entry = await boxOf(shown);
-    // The column of the title and the menu, which takes the whole height.
-    const side = await boxOf(page.locator("main h1").locator(".."));
-    expect(entry.height).toBeLessThan(side.height);
-    const above = entry.y - side.y;
-    const below = side.y + side.height - entry.y - entry.height;
-    expect(Math.abs(above - below)).toBeLessThan(2);
   },
 );
 
@@ -474,10 +443,11 @@ Then("the card on screen is not cut", async ({ page }) => {
 When("I watch the cards scroll", async ({ page }) => {
   await cards(page).evaluate((area) => {
     area.dataset["moves"] = "0";
-    let last = area.scrollLeft;
+    const place = () => area.scrollLeft + area.scrollTop;
+    let last = place();
     area.addEventListener("scroll", () => {
-      if (area.scrollLeft === last) return;
-      last = area.scrollLeft;
+      if (place() === last) return;
+      last = place();
       area.dataset["moves"] = String(Number(area.dataset["moves"]) + 1);
     });
   });
@@ -514,5 +484,114 @@ Then(
     });
     expect(Math.abs(first.top - from.y)).toBeLessThan(1);
     expect(Math.abs(first.height - from.height)).toBeLessThan(1);
+  },
+);
+
+const entryNamed = (page: Page, slug: string) =>
+  page.locator(`main article[id="${slug}"]`);
+
+/** Distance from the top of the block to the top of an entry. */
+async function belowTop(page: Page, slug: string) {
+  const [area, entry] = [
+    await boxOf(cards(page)),
+    await boxOf(entryNamed(page, slug)),
+  ];
+  return entry.y - area.y;
+}
+
+/** Turns the wheel over the entries, once the page is hydrated. */
+async function wheel(page: Page, distance: number) {
+  await expect(shownEntry(page)).toHaveCount(1);
+  const area = await boxOf(cards(page));
+  await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+  await page.mouse.wheel(0, distance);
+}
+
+When("I scroll the entries to {string}", async ({ page }, slug: string) => {
+  await expect(shownEntry(page)).toHaveCount(1);
+  await wheel(page, Math.round((await belowTop(page, slug)) - 24));
+  await expect
+    .poll(async () => Math.abs((await belowTop(page, slug)) - 24))
+    .toBeLessThan(8);
+});
+
+When(
+  "I scroll the entries by {int} pixels",
+  async ({ page }, distance: number) => {
+    await wheel(page, distance);
+  },
+);
+
+When("I scroll the entries to the end", async ({ page }) => {
+  await wheel(page, 100_000);
+  await expect
+    .poll(() =>
+      cards(page).evaluate(
+        (area) => area.scrollHeight - area.clientHeight - area.scrollTop,
+      ),
+    )
+    .toBeLessThan(2);
+});
+
+When("I press {string} in the entries", async ({ page }, key: string) => {
+  await expect(shownEntry(page)).toHaveCount(1);
+  await cards(page).focus();
+  await page.keyboard.press(key);
+});
+
+Then(
+  "the entry {string} is at the top of the block",
+  async ({ page }, slug: string) => {
+    await expect
+      .poll(async () => Math.abs((await belowTop(page, slug)) - 24))
+      .toBeLessThan(8);
+  },
+);
+
+Then(
+  "the entry {string} is above the top of the block",
+  async ({ page }, slug: string) => {
+    await expect.poll(() => belowTop(page, slug)).toBeLessThan(-100);
+  },
+);
+
+Then("the page has not moved", async ({ page }) => {
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("main h1")).toBeInViewport({ ratio: 1 });
+});
+
+When(
+  "I pick {string} in the timeline and turn the wheel up at once",
+  async ({ page }, text: string) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    const area = await boxOf(cards(page));
+    // The click without the mouse, which waits over the entries.
+    await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+    await timeline(page)
+      .getByRole("link")
+      .filter({ hasText: text })
+      .evaluate((link) => {
+        if (link instanceof HTMLElement) link.click();
+      });
+    await page.mouse.wheel(0, -50);
+  },
+);
+
+Then("the current entry is the one being read", async ({ page }) => {
+  // Once everything is still.
+  await page.waitForTimeout(1000);
+  const area = await boxOf(cards(page));
+  const entry = await boxOf(shownEntry(page));
+  const line = area.y + area.height * 0.3;
+  expect(entry.y).toBeLessThanOrEqual(line);
+  expect(entry.y + entry.height + 24).toBeGreaterThanOrEqual(line);
+});
+
+Then(
+  "the last entry ends at least {int} pixels above the footer",
+  async ({ page }, gap: number) => {
+    const entry = await boxOf(page.locator("main article").last());
+    const footer = await boxOf(page.locator("footer"));
+    expect(footer.y - (entry.y + entry.height)).toBeGreaterThanOrEqual(gap);
   },
 );

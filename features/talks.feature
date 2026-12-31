@@ -1,9 +1,9 @@
 Feature: Talks page
   Every talk is a group listing each time it was given, with an anchor per
   talk and per session. Without JavaScript, every session is on the page.
-  With it, a menu folds the sessions under their talk and picks the one shown
-  in a single panel on a desktop; a phone shows one session at a time, to
-  swipe.
+  With it, a menu folds the sessions under their talk and follows the one read
+  in the block that scrolls beside it on a desktop; a phone shows one session
+  at a time, to swipe.
 
   Scenario Outline: Browse the talks
     When I open "<path>"
@@ -67,6 +67,7 @@ Feature: Talks page
     And the rail "Liste des sessions" shows "DevLille 2026"
 
   Scenario: Drag the pill of the sessions
+    Given the viewport is 1440 by 900 pixels
     When I open "/fr/conferences"
     And I drag the rail's pill over "DevLille 2026" without releasing it
     And I release the pill
@@ -86,19 +87,20 @@ Feature: Talks page
     Then the current session is "ikivia-2026"
 
   Scenario: Browse the pile of photos of a session
+    Given the viewport is 1440 by 1200 pixels
     When I open "/fr/conferences#amsterdam-2026"
     Then the pile shows photo 1 of 4
     And the shown photo is whole, under the abstract
     And the current entry has a rust band with "Don’t be mad, BMAD"
-    When I click the button "Photo suivante"
+    When I click the button "Photo suivante" of the current entry
     Then the pile shows photo 2 of 4
     When I click the pile of photos
     Then the pile shows photo 3 of 4
-    When I click the button "Photo précédente"
-    And I click the button "Photo précédente"
-    And I click the button "Photo précédente"
+    When I click the button "Photo précédente" of the current entry
+    And I click the button "Photo précédente" of the current entry
+    And I click the button "Photo précédente" of the current entry
     Then the pile shows photo 4 of 4
-    When I click the button "Photo suivante"
+    When I click the button "Photo suivante" of the current entry
     Then the pile shows photo 1 of 4
 
   Scenario Outline: The prints of <session> at <width> pixels
@@ -121,12 +123,6 @@ Feature: Talks page
     When I tap the pile of the session "devlille-2026"
     Then the session "devlille-2026" shows "2 / 6"
     And the card on screen contains "DevLille 2026"
-
-  Scenario: The panel stops at its content on a large screen
-    Given the viewport is 2560 by 1440 pixels
-    When I open "/fr/conferences"
-    Then the current entry ends above the bottom of the screen
-    And the current entry is at most 1150 pixels tall
 
   Scenario: The keyboard focus stays visible on the panel
     When I open "/fr/conferences#amsterdam-2026"
@@ -183,7 +179,23 @@ Feature: Talks page
     When I open "/fr/conferences"
     Then the navigation "Liste des sessions" has the site's scrollbar
 
-  Scenario: The panel keeps a gap above the footer
+  Scenario: Scroll through the sessions
     Given the viewport is 1440 by 900 pixels
     When I open "/fr/conferences"
-    Then the current entry ends at least 40 pixels above the footer
+    And I scroll the entries to "devlille-2026"
+    Then the current session is "devlille-2026"
+    And the URL hash is "#devlille-2026"
+    And the rail's pill is under "DevLille 2026"
+    And the page has not moved
+
+  Scenario Outline: The link <anchor> lands on its session
+    When I open "/fr/conferences#<anchor>"
+    Then the current session is "<session>"
+    And the entry "<session>" is at the top of the block
+    And the page has not moved
+
+    Examples:
+      | anchor                                                   | session                 |
+      | devlille-2026                                            | devlille-2026           |
+      | axa-summit-seville-2025                                  | axa-summit-seville-2025 |
+      | concevons-nous-toujours-des-applications-pour-les-humains | devlille-2026           |

@@ -1,12 +1,12 @@
 /*
  * The page of Experience and Talks, in three states (docs/features/experience.md):
- * - list: no JavaScript or before hydration, desktop: sticky rail as a table
- *   of contents, every entry stacked;
- * - enhanced ([data-enhanced], desktop with JavaScript): the mockup, a rail
- *   and one panel as tall as its entry;
+ * - no JavaScript: every entry stacked, beside a sticky rail as a table of
+ *   contents on a desktop;
+ * - desktop with JavaScript: the title and the rail stay still, the entries
+ *   scroll in their own block;
  * - phone (≤ 760 px with JavaScript): one card at a time, to swipe, under a
- *   strip of logos (phone-cards.module.css). It is laid out by
- *   CSS from the first paint; without JavaScript every entry stays stacked.
+ *   strip of logos (phone-cards.module.css).
+ * The last two are laid out by CSS from the first paint.
  */
 .page {
   display: grid;
@@ -64,6 +64,7 @@
 }
 
 .panel {
+  composes: scrollbar from "./scrollbar.module.css";
   position: relative;
   min-width: 0;
 }
@@ -89,51 +90,43 @@
   list-style: none;
 }
 
-/* Enhanced: the page fills the screen under the header, so the footer stays
-   in place and the rail scrolls inside; the panel stops at its content,
-   centered in that height. All groups share one cell and only the selected entry shows.
-   min-height, not height: an entry taller than the screen (short window,
-   zoomed text) grows the page instead of spilling over the footer. */
-.page[data-enhanced] {
-  min-height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
-}
+/* The page fills the screen under the header, so the footer stays in place;
+   the rail and the entries scroll inside, each on its own. On a short window
+   the page keeps 560px and scrolls too. By CSS from the first paint: nothing
+   jumps on hydration. */
+@media (scripting: enabled) and (min-width: 761px) {
+  .page {
+    grid-template-rows: minmax(0, 1fr);
+    height: max(calc(100dvh - var(--header-offset) - 28px), 560px);
+  }
 
-.page[data-enhanced] .side {
-  position: static;
-  align-self: stretch;
-  max-height: none;
-  min-height: 0;
-}
+  .side {
+    position: static;
+    align-self: stretch;
+    max-height: none;
+  }
 
-/* The rail scrolls inside the height the panel gives it: it does not size
-   the row itself. */
-.page[data-enhanced] .side nav {
-  contain: size;
-}
+  /* Over the page's own padding, so that no shadow is cut on the sides. */
+  .panel {
+    margin: -24px -16px -48px -20px;
+    padding: 24px 16px 48px 20px;
+    overflow: hidden auto;
+    scroll-padding-top: 24px;
+  }
 
-.page[data-enhanced] .panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-self: center;
-}
+  .group + .group {
+    margin-top: 24px;
+  }
 
-.page[data-enhanced] .group {
-  grid-area: 1 / 1;
-  margin: 0;
-  pointer-events: none;
-}
-
-.page[data-enhanced] .entry {
-  pointer-events: auto;
-}
-
-.page[data-enhanced] .groupTitle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  .groupTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 760px) {

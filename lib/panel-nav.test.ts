@@ -4,6 +4,7 @@ import {
   formatCounter,
   indexFromHash,
   keepEntryHash,
+  readingIndex,
 } from "./panel-nav";
 
 const slugs = ["axa-france-2024", "bold-2022"];
@@ -63,5 +64,30 @@ describe("keepEntryHash", () => {
   it("keeps the previous entry on any other anchor", () => {
     expect(keepEntryHash("#main", "#bold-2022", slugs)).toBe("#bold-2022");
     expect(keepEntryHash("", "#bold-2022", slugs)).toBe("#bold-2022");
+  });
+});
+
+describe("readingIndex", () => {
+  // Three tall entries, then two short ones that share the last screen.
+  const tops = [0, 800, 1600, 2400, 2800];
+  const at = (top: number) =>
+    readingIndex(tops, { top, view: 800, height: 3200 });
+
+  it("picks the first entry at the top", () => {
+    expect(at(0)).toBe(0);
+  });
+  it("keeps an entry whose end is still being read", () => {
+    expect(at(500)).toBe(0);
+  });
+  it("picks the next one once it passes 30% of the view", () => {
+    expect(at(559)).toBe(0);
+    expect(at(560)).toBe(1);
+  });
+  it("picks each short entry in turn on the last screen", () => {
+    expect(at(2100)).toBe(3);
+    expect(at(2400)).toBe(4);
+  });
+  it("picks the first entry when nothing scrolls", () => {
+    expect(readingIndex([0, 300], { top: 0, view: 800, height: 600 })).toBe(0);
   });
 });

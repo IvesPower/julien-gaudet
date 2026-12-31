@@ -4,6 +4,7 @@ import {
   createContext,
   type MouseEvent,
   type ReactNode,
+  type RefObject,
   useContext,
   useCallback,
   useEffect,
@@ -17,7 +18,9 @@ import {
   useLayout,
   usePanelHash,
 } from "./use-anchor-panel";
-import { PhoneCards, PhoneStripLink } from "./phone-cards";
+import { EntryArea } from "./entry-area";
+import type { EntryScroller } from "./entry-scroller";
+import { PhoneStripLink } from "./phone-cards";
 import { RailPill } from "./rail-pill";
 import { clampIndex, indexFromHash } from "@/lib/panel-nav";
 
@@ -31,7 +34,12 @@ type Explorer = {
   /** True once hydrated on a desktop viewport. */
   enhanced: boolean;
   current: number;
+  /** Picks the entry a scroll or a swipe reached. */
+  pick: (index: number) => void;
+  /** Picks an entry and goes to its top. */
   select: (index: number) => void;
+  /** The block of a desktop. */
+  scroller: RefObject<EntryScroller | null>;
 };
 
 const ExplorerContext = createContext<Explorer | null>(null);
@@ -45,9 +53,9 @@ function useExplorer(): Explorer {
 const NO_ALIASES = {};
 
 /**
- * Experience and Talks: turns the server-rendered list into the mockup's rail
- * + single panel on desktop, or into cards to swipe on a phone. Before hydration and without
- * JavaScript, every entry stays visible. The URL's anchor is the selection.
+ * Experience and Talks: links the server-rendered list to its menu, a rail
+ * beside a block to scroll on a desktop, a strip above cards to swipe on a
+ * phone. The URL's anchor is the selection.
  */
 export function ExplorerRoot({
   slugs,
@@ -74,15 +82,16 @@ export function ExplorerRoot({
   const current = indexFromHash(hash, slugs, aliases);
   const root = useRef<HTMLDivElement>(null);
 
-  // The browser jumped to the anchored entry of the full list; once that
-  // entry is the panel or the card, bring it back to the top of the page.
+  // The browser jumped to the anchored entry, and may have moved the page;
+  // the entry shows in its own scroll area, with the page at its top.
   useEffect(() => {
     if (layout !== "static" && window.location.hash !== "") {
       root.current?.scrollIntoView({ block: "start" });
     }
   }, [layout]);
 
-  const select = useCallback(
+  const scroller = useRef<EntryScroller>(null);
+  const pick = useCallback(
     (index: number) => {
       const slug = slugs[clampIndex(index, slugs.length)];
       if (slug === undefined) return;
@@ -90,9 +99,25 @@ export function ExplorerRoot({
     },
     [slugs],
   );
+  const select = useCallback(
+    (index: number) => {
+      pick(index);
+      scroller.current?.bring(clampIndex(index, slugs.length));
+    },
+    [pick, slugs],
+  );
   const value = useMemo(
-    () => ({ labels, slugs, layout, enhanced, current, select }),
-    [labels, slugs, layout, enhanced, current, select],
+    () => ({
+      labels,
+      slugs,
+      layout,
+      enhanced,
+      current,
+      pick,
+      select,
+      scroller,
+    }),
+    [labels, slugs, layout, enhanced, current, pick, select],
   );
 
   return (
@@ -108,7 +133,7 @@ export function ExplorerRoot({
   );
 }
 
-/** An entry of the list, hidden when another entry is selected. */
+/** An entry of the list, marked when selected on a desktop. */
 export function ExplorerItem({
   slug,
   className,
@@ -122,7 +147,9 @@ export function ExplorerItem({
   return (
     <li
       className={className}
-      hidden={enhanced && slugs.indexOf(slug) !== current}
+      data-current={
+        enhanced && slugs.indexOf(slug) === current ? "" : undefined
+      }
     >
       {children}
     </li>
@@ -216,7 +243,7 @@ export function ExplorerStripLink({
   );
 }
 
-/** The entries: the panel of a desktop, or the cards a phone swipes. */
+/** The entries: the block a desktop scrolls, or the cards a phone swipes. */
 export function ExplorerCards({
   className,
   children,
@@ -224,16 +251,17 @@ export function ExplorerCards({
   className?: string;
   children: ReactNode;
 }) {
-  const { labels, layout, current, select } = useExplorer();
+  const { labels, layout, current, pick, scroller } = useExplorer();
   return (
-    <PhoneCards
-      phone={layout === "phone"}
+    <EntryArea
+      layout={layout}
       current={current}
       label={labels.cards}
-      onPick={select}
+      onPick={pick}
+      scrollerRef={scroller}
       className={className}
     >
       {children}
-    </PhoneCards>
+    </EntryArea>
   );
 }

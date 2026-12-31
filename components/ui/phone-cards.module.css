@@ -91,7 +91,11 @@
     scrollbar-width: none;
   }
 
-  .cards:focus-visible {
-    outline-offset: -2px;
+  .cards::-webkit-scrollbar {
+    display: none;
   }
+}
+
+.cards:focus-visible {
+  outline-offset: -2px;
 }
