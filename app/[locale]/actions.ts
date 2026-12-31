@@ -1,6 +1,7 @@
 "use server";
 
-import { handleContact, type ContactState } from "@/lib/contact";
+import { handleContact } from "@/lib/contact";
+import type { ContactState } from "@/lib/contact-fields";
 import { createSender } from "@/lib/contact-sender";
 
 export async function sendContact(

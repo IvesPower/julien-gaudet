@@ -40,6 +40,20 @@ Feature: Contact form
     And I leave the field "E-mail"
     Then the field "E-mail" shows no error
 
+  Scenario Outline: The checks are downloaded only for a visitor who writes (<path>)
+    When I open "<path>"
+    Then no script of the page holds the form checks
+
+    Examples:
+      | path        |
+      | /fr         |
+      | /fr/projets |
+
+  Scenario: Entering the form downloads the checks
+    When I open "/fr"
+    And I focus the field "Nom"
+    Then a script of the page holds the form checks
+
   Scenario: A field in error has a single ring
     When I open "/fr"
     And I click the button "Envoyer"
