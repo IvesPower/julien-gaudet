@@ -15,7 +15,7 @@ Une seconde collection, les photos de conférences, suit exactement le même tra
 
 ## La page Photo
 
-Sans JavaScript, toutes les photos sont empilées dans l'ordre de `photos.json` ; sur ordinateur, le rail de vignettes à gauche sert de sommaire (chaque vignette est un lien vers l'ancre de sa photo). Avec JavaScript, à toutes les largeurs, une seule photo est affichée, entière (`object-fit: contain`). Cette mise en page s'applique dès le premier affichage (`@media (scripting: enabled)`) : avant l'hydratation, le cadre est vide avec l'indicateur de chargement.
+Sans JavaScript, toutes les photos sont empilées dans l'ordre de `photos.json` ; sur ordinateur, le rail de vignettes à gauche sert de sommaire (chaque vignette est un lien vers l'ancre de sa photo). Avec JavaScript, à toutes les largeurs, une seule photo est affichée, entière (`object-fit: contain`). Cette mise en page s'applique dès le premier affichage (`@media (scripting: enabled)`) : avant l'hydratation, le cadre est vide avec l'indicateur de chargement, et la place des boutons ↑ et ↓ du rail est déjà réservée.
 
 Le code est dans [`components/photo/`](../../components/photo/) : `photo-selection.tsx` (ordre, photo affichée, clavier, balayage, chargement), `use-autoplay.ts` (défilement automatique), `photo-rail.tsx` (rail ou bande), `photo-controls.tsx` (barre de contrôles, barre de temps), `photo-loader.tsx`. La logique pure est dans [`lib/photo-order.ts`](../../lib/photo-order.ts), [`lib/photo-rail.ts`](../../lib/photo-rail.ts) et [`lib/countdown.ts`](../../lib/countdown.ts).
 
@@ -28,7 +28,7 @@ Le code est dans [`components/photo/`](../../components/photo/) : `photo-selecti
 - **Pleine page** : un clic (ou un toucher) sur la photo affichée, ou le bouton « Voir en pleine page », l'ouvre dans un `<dialog>` modal qui couvre la fenêtre, fond presque noir, photo entière à la largeur de la fenêtre ([`components/photo/photo-full-page.tsx`](../../components/photo/photo-full-page.tsx)). En bas : lecture / pause, ← → et le compteur ; × en haut à droite. Les touches et le balayage gauche / droite changent de photo ; Échap, ×, un clic hors de la photo ou un balayage vers le bas ferment, et l'on retrouve la page sur la photo regardée. Le diaporama continue, avec sa barre de temps au bord inférieur de la fenêtre (blanche, 4 px, sans capter les clics ; absente quand le diaporama est coupé) ; ouvrir ou fermer ne change pas l'URL ; la page derrière ne défile pas.
 - **Tablette et petite fenêtre** (761 à 1200 px) : les contrôles passent sous la légende, qui garde ainsi toute la largeur. Sous 1000 px, ils tiennent sur deux lignes : les boutons, puis Instagram et ©.
 - **Téléphone** (760 px et moins) : la photo, sa légende, une bande horizontale de vignettes, puis les contrôles (Instagram et © en dessous). Balayer la photo vers la gauche ou la droite passe à la suivante ou à la précédente.
-- **Chargement** : aucune photo n'est préchargée par le HTML (la première n'est connue qu'après le mélange). Un indicateur fait partie de chaque photo : centré sur elle, il apparaît après 200 ms si elle n'est pas encore arrivée (avant l'hydratation, le cadre vide montre le même indicateur) ; dès qu'elle l'est, la suivante dans l'ordre est préchargée à la même taille.
+- **Chargement** : un petit script en ligne, juste après la liste des photos ([`lib/early-photo.ts`](../../lib/early-photo.ts)), tire la photo d'arrivée et lance son chargement sans attendre les scripts de la page, qui reprennent ensuite ce choix (`window.earlyPhoto`) et mélangent le reste. S'il échoue, ou si le visiteur arrive d'une autre page du site, la page tire la photo elle-même. Un indicateur fait partie de chaque photo : centré sur elle, il apparaît après 200 ms si elle n'est pas encore arrivée (avant l'hydratation, le cadre vide montre le même indicateur) ; dès qu'elle l'est, la suivante dans l'ordre est préchargée à la même taille.
 
 Les vignettes gardent le ratio de leur photo (`aspect-ratio` exact : 130 px de large sur ordinateur, 72 px de haut sur téléphone).
 
@@ -113,9 +113,9 @@ Le script lui-même échoue, sans modifier `photos.json` (des fichiers servis on
 
 ## Réglages `next/image` et quota Vercel
 
-Dans [`next.config.ts`](../../next.config.ts) : `qualities: [90]` (aucune autre qualité n'est acceptée, d'où `quality={90}` sur chaque image), formats `image/avif` puis `image/webp`, `deviceSizes: [640, 1080, 1600, 2048, 2560]`. Les `sizes` de `PhotoFigure` annoncent la largeur d'affichage de la photo : 1 220 px à partir de 1 472 px d'écran (la page s'arrête à 1 440 px), la largeur de la fenêtre moins 252 px entre 761 et 1 471 px, toute la largeur sur téléphone.
+Dans [`next.config.ts`](../../next.config.ts) : `qualities: [90]` (aucune autre qualité n'est acceptée, d'où `quality={90}` sur chaque image), formats `image/avif` puis `image/webp`, `deviceSizes: [640, 828, 1080, 1200, 1600, 2048, 2560]` (828 et 1200 évitent aux téléphones de charger une image bien plus grande que leur écran). Les `sizes` de `PhotoFigure` annoncent la largeur d'affichage de la photo : 1 220 px à partir de 1 472 px d'écran (la page s'arrête à 1 440 px), la largeur de la fenêtre moins 252 px entre 761 et 1 471 px, toute la largeur sur téléphone.
 
-Quota : le plan Hobby inclut 5 000 transformations d'images par mois. Chaque combinaison photo × largeur × format compte une fois. Au pire, 90 photos × 5 largeurs × 2 formats font 900 transformations, et en pratique beaucoup moins, car chaque écran n'en demande qu'une partie.
+Quota : le plan Hobby inclut 5 000 transformations d'images par mois. Chaque combinaison photo × largeur × format compte une fois. Au pire, 90 photos × 7 largeurs × 2 formats font 1 260 transformations, et en pratique beaucoup moins, car chaque écran n'en demande qu'une partie.
 
 ### Cache et remplacement d'une photo
 

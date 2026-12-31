@@ -159,6 +159,12 @@
     max-height: none;
   }
 
+  /* The room of the ↑ and ↓ buttons, which come with hydration: 40 px and
+     the 10 px gap. */
+  .page:not([data-enhanced]) .railColumn {
+    padding-block: 50px;
+  }
+
   /* The rail scrolls inside the height the panel gives it. */
   .railColumn nav {
     contain: size;
