@@ -86,6 +86,26 @@ Feature: Photo page
       | 390   |
       | 1440  |
 
+  Scenario Outline: The caption keeps room to be read at <width> pixels
+    Given the viewport is <width> by <height> pixels
+    When I open "/fr/photo"
+    Then the shown photo's caption is at least 220 pixels wide
+    And the caption and the controls do not overlap
+    And the page does not scroll horizontally
+
+    Examples:
+      | width | height |
+      | 761   | 1024   |
+      | 820   | 1180   |
+      | 1024  | 768    |
+      | 1200  | 800    |
+      | 1201  | 800    |
+      | 1440  | 900    |
+
+  Scenario: The photo page links to Instagram
+    When I open "/fr/photo"
+    Then the page has a link "Instagram" to "https://www.instagram.com/ives_power/"
+
   Scenario Outline: The rail has no empty space at its ends at <width> pixels
     Given the viewport is <width> pixels wide
     When I open "/fr/photo"

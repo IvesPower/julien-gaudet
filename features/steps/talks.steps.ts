@@ -56,7 +56,18 @@ Then(
 When(
   "I click the button {string} of the current entry",
   async ({ page }, name: string) => {
-    await shownSession(page).getByRole("button", { name, exact: true }).click();
+    const button = shownSession(page).getByRole("button", {
+      name,
+      exact: true,
+    });
+    // A former hover may still make the button spring back. Playwright retries
+    // on a moving button, then scrolls the area: another entry gets selected.
+    await button.evaluate((element) =>
+      Promise.allSettled(
+        element.getAnimations().map((animation) => animation.finished),
+      ),
+    );
+    await button.click();
   },
 );
 

@@ -252,3 +252,17 @@ Then(
     }
   },
 );
+
+// Blurred and saturated, the rust behind the glass turns bright red.
+Then(
+  "the glass of the contact panel does not blur the rust",
+  async ({ page }) => {
+    const panel = page.locator("#contact div:has(> div > #contact-title)");
+    const glass = panel.locator("span:has(> svg), ul a");
+    await expect(glass).toHaveCount(4);
+    const filters = await glass.evaluateAll((items) =>
+      items.map((item) => getComputedStyle(item).backdropFilter),
+    );
+    expect(new Set(filters)).toEqual(new Set(["none"]));
+  },
+);

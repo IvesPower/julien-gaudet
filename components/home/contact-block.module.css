@@ -71,6 +71,8 @@
   width: 52px;
   height: 52px;
   margin-bottom: 28px;
+  /* The dark glass would turn the rust behind it bright red. */
+  backdrop-filter: none;
 }
 
 .heading {
@@ -114,6 +116,7 @@
   height: 40px;
   padding: 0 14px;
   color: var(--color-white);
+  backdrop-filter: none;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
