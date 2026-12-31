@@ -27,6 +27,8 @@ Sur ordinateur et tablette, la page occupe l'écran (560 px au moins) et ne boug
 - l'entrée lue est celle qui se trouve à 30 % de la hauteur du bloc ; sur le dernier écran, ce repère descend jusqu'en bas, pour que les entrées courtes de la fin soient choisies une à une (`readingIndex` dans [`lib/panel-nav.ts`](../../lib/panel-nav.ts)) ;
 - un clic dans le menu fait glisser jusqu'au haut de l'entrée ; les entrées traversées ne sont pas choisies, et la molette, le doigt ou le clavier interrompent le glissement ;
 - une entrée ouverte par un clic ou une ancre reste choisie jusqu'au prochain défilement, même si elle ne peut pas atteindre le haut du bloc ;
+- choisir une entrée au clavier (Entrée) y amène aussi le focus : Tab continue dans l'entrée ;
+- tourner une tablette garde la place dans l'entrée lue ; un défilement commencé avant le JavaScript n'est pas annulé ;
 - avec `prefers-reduced-motion`, le bloc change d'entrée sans glisser.
 
 Le bloc reçoit le focus : flèches, Page suivante, Début et Fin le font défiler. [`entry-area.tsx`](../../components/ui/entry-area.tsx) choisit entre ce défilement et les cartes du téléphone.

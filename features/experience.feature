@@ -336,3 +336,23 @@ Feature: Experience page
       | 768   |
       | 1440  |
       | 2560  |
+
+  Scenario: A press stops a glide on the entry being read
+    When I open "/fr/parcours"
+    And I pick "OVH" in the timeline and press the block at once
+    Then the current entry is the one being read
+
+  Scenario: Turning a tablet keeps the entry being read
+    Given the viewport is 768 by 1024 pixels
+    When I open "/fr/parcours"
+    And I scroll the entries to "ovh-2015"
+    And I scroll the entries by 120 pixels
+    And the tablet turns to 1024 by 768 pixels, without scroll anchoring
+    Then the current entry contains "OVH"
+    And the current entry is the one being read
+
+  Scenario: Scrolling before the JavaScript is not undone
+    Given the viewport is 1440 by 900 pixels
+    When I open "/fr/parcours" and scroll to "alithya-2019" before the JavaScript
+    Then the current entry contains "Alithya"
+    And the entry "alithya-2019" is at the top of the block

@@ -172,7 +172,7 @@ export function ExplorerRailLink({
   className?: string;
   children: ReactNode;
 }) {
-  const { slugs, enhanced, current, select } = useExplorer();
+  const { slugs, enhanced, current, select, scroller } = useExplorer();
   const index = slugs.indexOf(slug);
   const selected = enhanced && index === current;
   const link = useRef<HTMLAnchorElement>(null);
@@ -197,6 +197,9 @@ export function ExplorerRailLink({
     if (!enhanced || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     select(index);
+    // Enter on the link, not a mouse nor the pill (which clicks by script):
+    // as with any anchor, the keyboard goes on from the entry.
+    if (event.detail === 0 && event.isTrusted) scroller.current?.focus(index);
   };
   return (
     <a

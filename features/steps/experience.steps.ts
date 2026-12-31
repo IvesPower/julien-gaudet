@@ -612,3 +612,75 @@ Then(
     expect(entry.x - area.x).toBeGreaterThanOrEqual(28);
   },
 );
+
+When(
+  "I pick {string} in the timeline and press the block at once",
+  async ({ page }, text: string) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    // Right after a scroll event: no other one follows the press.
+    const pressed = cards(page).evaluate(
+      (area) =>
+        new Promise<void>((resolve) => {
+          const press = () => {
+            if (area.scrollTop < 900) return;
+            area.removeEventListener("scroll", press);
+            area.dispatchEvent(new PointerEvent("pointerdown"));
+            resolve();
+          };
+          area.addEventListener("scroll", press);
+        }),
+    );
+    await timeline(page).getByRole("link").filter({ hasText: text }).click();
+    await pressed;
+  },
+);
+
+When(
+  "the tablet turns to {int} by {int} pixels, without scroll anchoring",
+  async ({ page }, width: number, height: number) => {
+    // Safari does not keep the place by itself.
+    await cards(page).evaluate((area) => {
+      area.style.overflowAnchor = "none";
+    });
+    await page.waitForTimeout(500);
+    await page.setViewportSize({ width, height });
+  },
+);
+
+When(
+  "I open {string} and scroll to {string} before the JavaScript",
+  async ({ page }, path: string, slug: string) => {
+    const { promise: released, resolve: release } =
+      Promise.withResolvers<void>();
+    await page.route("**/*.js*", async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    const entry = entryNamed(page, slug);
+    await entry.waitFor();
+    await entry.evaluate((node) => node.scrollIntoView({ block: "start" }));
+    await expect(page.locator("[data-enhanced]")).toHaveCount(0);
+    release();
+    await expect(shownEntry(page)).toHaveCount(1);
+  },
+);
+
+When(
+  "I press {string} on {string} in the rail {string}",
+  async ({ page }, key: string, text: string, rail: string) => {
+    await expect(shownEntry(page)).toHaveCount(1);
+    await page
+      .getByRole("navigation", { name: rail, exact: true })
+      .getByRole("link")
+      .filter({ hasText: text })
+      .press(key);
+  },
+);
+
+Then(
+  "the focus is on a link of the entry {string}",
+  async ({ page }, slug: string) => {
+    await expect(entryNamed(page, slug).locator("a:focus")).toHaveCount(1);
+  },
+);

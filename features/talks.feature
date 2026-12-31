@@ -106,9 +106,9 @@ Feature: Talks page
   Scenario Outline: The prints of <session> at <width> pixels
     Given the viewport is <width> by 900 pixels
     When I open "/fr/conferences#<session>"
-    Then every photo of the session is whole and at most 320 pixels tall
-    And the pile stays inside the block
+    Then the pile stays inside the block
     And the print on top is at least 180 pixels wide
+    And every photo of the session is whole and at most 320 pixels tall
 
     Examples:
       | width | session        |
@@ -199,3 +199,11 @@ Feature: Talks page
       | devlille-2026                                            | devlille-2026           |
       | axa-summit-seville-2025                                  | axa-summit-seville-2025 |
       | concevons-nous-toujours-des-applications-pour-les-humains | devlille-2026           |
+
+  Scenario: From the menu to a session with the keyboard
+    When I open "/fr/conferences"
+    And I press "Enter" on "DevLille 2026" in the rail "Liste des sessions"
+    Then the entry "devlille-2026" is at the top of the block
+    When I press "Tab"
+    Then the focus is on a link of the entry "devlille-2026"
+    And the current session is "devlille-2026"
