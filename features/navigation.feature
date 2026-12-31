@@ -9,6 +9,12 @@ Feature: Site navigation
     When I open "/fr/projets"
     Then the pill is under "Projets"
 
+  Scenario: The current section does not blink while the page loads
+    Given I watch the rust behind the current section
+    When I open "/fr/projets"
+    Then the pill is under "Projets"
+    And the rust never faded
+
   Scenario: The current section stands out in the phone menu
     Given the viewport is 390 pixels wide
     When I open "/fr/projets"
@@ -16,7 +22,7 @@ Feature: Site navigation
     Then the current section "Projets" has a rust tint and no underline
 
   Scenario: The current section stands out without JavaScript
-    Then without JavaScript "/fr/projets" tints the current section "Projets"
+    Then without JavaScript "/fr/projets" fills the current section "Projets"
 
   Scenario: The pill slides to the section I choose
     When I open "/fr/parcours"
@@ -125,6 +131,33 @@ Feature: Site navigation
   Scenario: The navigation is frosted glass
     When I open "/fr"
     Then the main navigation blurs what is behind it
+
+  Scenario Outline: The header stays readable at <width> px over <background>
+    Given the viewport is <width> pixels wide
+    When I open "/fr/projets"
+    And <background> is behind the header
+    Then every text of the header has a contrast of at least 4.5
+
+    Examples:
+      | width | background  |
+      | 1440  | the page    |
+      | 1440  | a rust band |
+      | 1440  | black       |
+      | 768   | a rust band |
+      | 390   | a rust band |
+
+  Scenario: A section under the mouse stays readable over a rust band
+    When I open "/fr/projets"
+    And a rust band is behind the header
+    And I hover the section "Photo" in the bar
+    Then every text of the header has a contrast of at least 4.5
+
+  Scenario: The phone menu stays readable over a rust band
+    Given the viewport is 390 pixels wide
+    When I open "/fr/projets"
+    And a rust band is behind the header
+    And I click the button "Menu"
+    Then every text of the header has a contrast of at least 4.5
 
   Scenario: Choosing a section closes the phone menu
     Given the viewport is 390 pixels wide
