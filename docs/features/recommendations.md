@@ -29,7 +29,7 @@ Une œuvre (`items`) :
 
 **Le verdict est calculé** : coup de cœur si `favorite`, recommandé au-dessus de 2,5, déconseillé à 2,5 ou moins. Un mois sans coup de cœur est valable.
 
-Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, côte à côte à partir de trois), puis les autres œuvres, et la playlist en vinyle sur toute la largeur. Un tag (icône et couleur) distingue films, livres, séries et jeux. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur.
+Mise en page (« Vitrine ») : les coups de cœur en grand (à plat s'il y en a un ou deux, trois sur une seule ligne qui prend toute la largeur, par rangées de quatre au-delà ; une seule colonne sur téléphone), puis les autres œuvres, et la playlist en vinyle sur toute la largeur. Un tag (icône et couleur) distingue films, livres, séries et jeux. Une année n'apparaît que si elle a un top, des rattrapages ou un coup de cœur.
 
 ## Les onglets
 

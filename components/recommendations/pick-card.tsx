@@ -43,7 +43,7 @@ export function PickCard({
         <PosterFrame
           cover={item.cover}
           alt={t("coverAlt", { title: item.title.text })}
-          sizes={favorite ? "(max-width: 760px) 90vw, 280px" : "96px"}
+          sizes={favorite ? "(max-width: 760px) 90vw, 320px" : "96px"}
           first={first}
         />
       </div>
