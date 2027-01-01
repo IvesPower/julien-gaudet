@@ -288,6 +288,9 @@ Then("the films have come in", async ({ page }) => {
 
 /** Width gained by `target` once the mouse has been on it for a while. */
 const growth = async (page: Page, target: Locator) => {
+  // Left where the last step put it, the mouse could be over the target once
+  // scrolled: it would already be growing when first measured.
+  await page.mouse.move(0, 0);
   await target.scrollIntoViewIfNeeded();
   const before = (await target.boundingBox())?.width ?? 0;
   await target.hover();
