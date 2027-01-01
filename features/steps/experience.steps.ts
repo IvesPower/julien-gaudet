@@ -696,6 +696,17 @@ When(
     await page.goto(path, { waitUntil: "commit" });
     const entry = entryNamed(page, slug);
     await entry.waitFor();
+    // Before its styles, the page is not painted and the block does not scroll
+    // on its own: nobody could scroll it yet.
+    await page.waitForFunction(
+      () =>
+        document.readyState !== "loading" &&
+        [
+          ...document.querySelectorAll<HTMLLinkElement>(
+            'link[rel="stylesheet"]',
+          ),
+        ].every((link) => link.sheet !== null),
+    );
     await entry.evaluate((node) => node.scrollIntoView({ block: "start" }));
     await expect(page.locator("[data-enhanced]")).toHaveCount(0);
     release();
