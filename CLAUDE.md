@@ -46,6 +46,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 - `public/photos/` + `content/photos.json` : tenu à jour par `pnpm photos:meta`, textes écrits à la main (voir `docs/features/photos.md`).
 - `lib/live-lists.ts` + `lib/tmdb.ts` : listes Letterboxd du flux, fusionnées chaque jour avec celles du dépôt, titres français et affiches (voir `docs/features/recommendations.md`).
 - `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `lib/og-image.tsx` + un `opengraph-image.tsx` par page : sitemap, robots (fermé tant que la production est sur `vercel.app`) et images de partage ; polices et avatars PNG dans `assets/` (voir `docs/features/seo.md`).
+- `<Analytics />` dans `app/[locale]/layout.tsx` : pages vues avec Vercel Web Analytics ; les événements de clic ne sont pas inclus dans le plan Hobby (voir `docs/features/analytics.md`).
 - `features/` : scénarios Gherkin et steps Playwright BDD.
 - `docs/features/` : documentation des features.
 
