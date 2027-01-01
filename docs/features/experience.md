@@ -37,9 +37,9 @@ Le bloc reçoit le focus : flèches, Page suivante, Début et Fin le font défil
 
 La bande de cartes est un défilement horizontal natif qui s'arrête sur chaque carte (`scroll-snap`), mise en page par le CSS dès le premier affichage. [`card-scroller.ts`](../../components/ui/card-scroller.ts) fait le lien avec l'ancre :
 
-- un logo fait glisser la bande jusqu'à la carte ; les cartes traversées ne sont pas choisies ;
+- un logo fait glisser la bande jusqu'à la carte en 320 ms, quelle que soit la distance ; les cartes traversées ne sont pas choisies ;
 - après un balayage, la carte la plus proche du centre est choisie une fois le défilement arrêté (100 ms) ;
-- la bande prend alors la hauteur de cette carte, jamais pendant le glissement, pour que la page ne saute pas ;
+- pendant le mouvement, la bande prend tout de suite la hauteur de la plus grande carte visible, pour qu'aucune ne soit coupée ; une fois arrêtée, elle redescend en douceur à la hauteur de la carte choisie ;
 - avec `prefers-reduced-motion`, la carte change sans glisser.
 
 La bande de logos a le geste de l'en-tête : un anneau entoure le logo courant, on peut l'attraper, le glisser ou le lancer vers un autre logo ; la carte change quand on le relâche. Tenu près d'un bord, il fait défiler la bande. Ailleurs, le doigt la fait défiler.

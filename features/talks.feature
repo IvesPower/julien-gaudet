@@ -139,7 +139,7 @@ Feature: Talks page
     When I open "/fr/conferences"
     Then the card on screen contains "(Ikivia)"
     And the next card sticks out on the right
-    And the strip "Sommaire des conférences" names "Don’t be mad, BMAD, Concevons-nous toujours des applications pour les Humains ?, Popover & Anchor position API — The chosen one of modal window solution" above its logos
+    And the strip "Sommaire des conférences" names "Don’t be mad, BMAD, Concevons-nous toujours des applications pour les Humains ?, Popover & Anchor position API - The chosen one of modal window solution" above its logos
     And the names of the strip "Sommaire des conférences" are whole, on two lines at most
     And the page does not scroll horizontally
     And the page has no accessibility violations
@@ -152,6 +152,16 @@ Feature: Talks page
     And I release the pill
     Then the card on screen contains "Devoxx France 2026"
     And the URL hash is "#devoxx-france-2026"
+
+  Scenario Outline: The bottom of a card is there as soon as the card (<from> to <to>)
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/conferences#<from>"
+    Then the glide to "<to>" never cuts its card and ends within 600 ms
+
+    Examples:
+      | from               | to             |
+      | ikivia-2026        | devlille-2026  |
+      | devoxx-france-2026 | amsterdam-2026 |
 
   Scenario: A session anchor opens its card on a phone
     Given the viewport is 390 by 844 pixels
