@@ -228,3 +228,32 @@ Then("no script of the page holds the form checks", async ({ page }) => {
 Then("a script of the page holds the form checks", async ({ page }) => {
   await expect.poll(() => holdsFormChecks(page)).toBe(true);
 });
+
+Then(
+  "the text and the background of the topic {string} change together",
+  async ({ page }, name: string) => {
+    const chip = contact(page)
+      .locator("label")
+      .filter({ has: page.getByRole("radio", { name, exact: true }) });
+    const other = contact(page)
+      .locator("label")
+      .filter({ hasText: "Une question" });
+    // Until the page is hydrated, the chip does not change.
+    await expect(async () => {
+      await other.click();
+      await chip.click();
+      const running = await chip.evaluate((label) =>
+        label
+          .getAnimations()
+          .map((animation) =>
+            animation instanceof CSSTransition
+              ? animation.transitionProperty
+              : "",
+          ),
+      );
+      expect(running).toEqual(
+        expect.arrayContaining(["background-color", "color"]),
+      );
+    }).toPass({ timeout: 5000 });
+  },
+);

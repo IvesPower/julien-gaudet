@@ -58,12 +58,12 @@ async function pageTitle(
   return t("title");
 }
 
-/** Last line of the image: what Julien does on the home page, the site elsewhere. */
+/** Last lines of the image: the page in a sentence, or the site on the legal notice. */
 async function pageFooter(
   params: Promise<{ locale: string }>,
   namespace: PageNamespace,
 ): Promise<string> {
-  if (namespace !== "HomePage") return getSiteUrl().host;
+  if (namespace === "LegalPage") return getSiteUrl().host;
   const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace });
   return t("shareTagline");
@@ -148,12 +148,16 @@ export async function ogImage(
           style={{
             display: "flex",
             flexDirection: "column",
+            paddingRight: 24,
             fontSize: 28,
             color: OG_COLORS.textMuted,
           }}
         >
           <span>{resolveText(profile.jobTitle, locale).text}</span>
-          <span style={{ color: OG_COLORS.accent }}>{footer}</span>
+          {/* Small enough for the longest sentence to fit on two lines. */}
+          <span style={{ marginTop: 6, fontSize: 24, color: OG_COLORS.accent }}>
+            {footer}
+          </span>
         </div>
       </div>
       <div

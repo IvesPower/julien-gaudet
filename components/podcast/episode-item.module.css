@@ -45,6 +45,45 @@
   line-height: 1.5;
 }
 
+.full .excerpt + .excerpt {
+  margin-top: 12px;
+}
+
+.full a {
+  overflow-wrap: anywhere;
+}
+
+/* A text button, with room around it for a finger. */
+.more {
+  margin: 0 0 -10px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Beside a long text, the date and the listen link stay at its top. */
+.episode:has(.more[aria-expanded="true"]) {
+  align-items: start;
+}
+
+@media (scripting: none) {
+  .full[hidden] {
+    display: block;
+  }
+
+  .short,
+  .more {
+    display: none;
+  }
+}
+
 .listen {
   composes: glass grow from "../ui/materials.module.css";
   display: inline-flex;

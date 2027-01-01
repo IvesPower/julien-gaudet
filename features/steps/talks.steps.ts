@@ -188,3 +188,38 @@ Then(
     expect(print?.width ?? 0).toBeGreaterThanOrEqual(width);
   },
 );
+
+Then(
+  "the glide to {string} never cuts its card and ends within {int} ms",
+  async ({ page }, slug: string, limit: number) => {
+    await expect(
+      page.locator('main [role="group"][tabindex="0"]'),
+    ).toBeVisible();
+    const glide = await sessionNamed(page, slug).evaluate(async (card) => {
+      const area = card.closest('[role="group"]');
+      const link = [
+        ...document.querySelectorAll<HTMLElement>(`nav a[href="#${card.id}"]`),
+      ].find((item) => item.offsetParent !== null);
+      if (!area || !link) throw new Error("No card to glide to");
+      const start = performance.now();
+      link.click();
+      let cut = 0;
+      let arrival = Infinity;
+      while (performance.now() - start < 1200) {
+        // oxlint-disable-next-line no-await-in-loop -- one look per frame.
+        await new Promise(requestAnimationFrame);
+        const box = card.getBoundingClientRect();
+        if (box.left < window.innerWidth && box.right > 0) {
+          cut = Math.max(cut, box.bottom - area.getBoundingClientRect().bottom);
+        }
+        const offset = box.left + box.width / 2 - window.innerWidth / 2;
+        if (Math.abs(offset) < 1 && arrival === Infinity) {
+          arrival = performance.now() - start;
+        }
+      }
+      return { cut, arrival };
+    });
+    expect(glide.cut).toBeLessThanOrEqual(1);
+    expect(glide.arrival).toBeLessThanOrEqual(limit);
+  },
+);

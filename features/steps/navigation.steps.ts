@@ -433,3 +433,14 @@ Then(
     }
   },
 );
+
+const skipLink = (page: Page) => page.locator('a[href="#main"]');
+
+Then("the skip link is visible", async ({ page }) => {
+  await expect(skipLink(page)).toHaveCSS("opacity", "1");
+  await expect(skipLink(page)).toBeInViewport({ ratio: 1 });
+});
+
+Then("the skip link is transparent", async ({ page }) => {
+  await expect(skipLink(page)).toHaveCSS("opacity", "0");
+});

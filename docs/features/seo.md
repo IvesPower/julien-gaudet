@@ -31,7 +31,7 @@ Décision du 19 décembre 2026 : attendre le domaine plutôt que de laisser Goog
 
 ## Images de partage
 
-Une image 1200 × 630 par page et par langue, prérendue au build (option B de la maquette) : monogramme JG, titre de la page (aucun sur l'accueil), « Julien Gaudet », métier et adresse du site à gauche (sur l'accueil, `HomePage.shareTagline` remplace l'adresse) ; un avatar sur un panneau rosé à droite.
+Une image 1200 × 630 par page et par langue, prérendue au build (option B de la maquette) : monogramme JG, titre de la page (aucun sur l'accueil), « Julien Gaudet », métier et sous-titre de la page (`shareTagline` dans `messages/`) à gauche ; les mentions légales montrent l'adresse du site à la place du sous-titre ; un avatar sur un panneau rosé à droite.
 
 - Composant commun : [`lib/og-image.tsx`](../../lib/og-image.tsx). Chaque page a un `opengraph-image.tsx` qui choisit son espace de messages et son avatar : `wave` (accueil), `study` (Parcours), `hoodie` (Projets), `camera` (Photo), `stage` (Conférences), `mic` (Podcast), `cinema` (Recommandations), `desk` (Mentions légales).
 - **Couleurs** : `ImageResponse` ne lit pas les variables CSS. [`lib/og-tokens.ts`](../../lib/og-tokens.ts) reprend les valeurs de `app/tokens.css`, et son test échoue si elles divergent.
@@ -42,7 +42,7 @@ Une image 1200 × 630 par page et par langue, prérendue au build (option B de l
 - **Chemins traduits** : l'URL de l'image suit le dossier interne (`/en/conferences/opengraph-image…` pour `/en/talks`) et répond bien. `proxy.ts` n'a pas eu besoin de changer.
 - L'adresse affichée vient de `getSiteUrl()` : `julien-gaudet.vercel.app` tant que le domaine n'est pas branché, `localhost:3000` en local.
 
-**Ajouter une page** : déclarer son chemin dans `i18n/routing.ts` (le sitemap suit), lui donner un `title` dans `messages/`, et copier un `opengraph-image.tsx` voisin en changeant l'espace de messages et l'avatar.
+**Ajouter une page** : déclarer son chemin dans `i18n/routing.ts` (le sitemap suit), lui donner un `title` et un `shareTagline` dans `messages/`, et copier un `opengraph-image.tsx` voisin en changeant l'espace de messages et l'avatar.
 
 ## Icônes
 

@@ -1,4 +1,6 @@
-/* Hidden until focused, then shown above the floating header. */
+/* Hidden until focused, then shown above the floating header. Transparent
+   rather than moved above the page, where pulling the page down on a phone
+   would show it. */
 .skipLink {
   composes: glass from "../../components/ui/materials.module.css";
   position: absolute;
@@ -9,11 +11,13 @@
   color: var(--color-accent);
   font-weight: 500;
   text-decoration: none;
-  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skipLink:focus {
-  transform: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Pages set their own container; the frame keeps the header free and a

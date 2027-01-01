@@ -4,6 +4,7 @@ import {
   createContext,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -26,6 +27,9 @@ type Labels = { label: string; newer: string; older: string };
 
 /** The id of the only period to show; undefined when all of them are. */
 const ShownPeriod = createContext<string | undefined>(undefined);
+
+/** True while a click on a tab opens the part: the page then stays in place. */
+export const OpenedByTab = createContext<RefObject<boolean> | null>(null);
 
 /** The old list fades away in the direction of the turn. */
 function fadeOut(panel: Element, direction: number): Animation {
@@ -65,6 +69,7 @@ export function PeriodExplorer({
   /** The period still on screen while it fades out. */
   const [leaving, setLeaving] = useState<number>();
   const shown = ids[leaving ?? current];
+  const openedByTab = useContext(OpenedByTab);
   const root = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const exit = useRef<{ animation: Animation; direction: number }>(undefined);
@@ -77,12 +82,12 @@ export function PeriodExplorer({
         bar.current?.scrollIntoView({ block: "start" });
       }
     };
-    reveal();
+    if (!openedByTab?.current) reveal();
     // The tab that holds this explorer may open on the same change.
     const onHash = () => requestAnimationFrame(reveal);
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [enhanced, ids]);
+  }, [enhanced, ids, openedByTab]);
 
   const shownPanel = () =>
     root.current?.querySelector("[data-period]:not([hidden])");

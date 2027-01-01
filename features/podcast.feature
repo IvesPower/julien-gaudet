@@ -19,6 +19,26 @@ Feature: Pizza Ananar page
       | /fr/podcast | On parle ciné qui a mal vieilli, mais avec amour. | Derniers épisodes | Les coulisses du montage podcleaner-clips et podcleaner-editor sont nés pour ce podcast. | /fr/projets  |
       | /en/podcast | Films that aged badly, discussed with love.       | Latest episodes   | Behind the edit podcleaner-clips and podcleaner-editor were built for this podcast.      | /en/projects |
 
+  @fixture-feed
+  Scenario Outline: Read a whole description (<path>)
+    Given the viewport is 390 by 844 pixels
+    When I open "<path>"
+    Then the episode "Mission Impossible 2" does not show "se passer d'espionnage"
+    When I click the button "<more> Mission Impossible 2"
+    Then the episode "Mission Impossible 2" shows "se passer d'espionnage"
+    And the page has no accessibility violations
+    When I click the button "<less> Mission Impossible 2"
+    Then the episode "Mission Impossible 2" does not show "se passer d'espionnage"
+
+    Examples:
+      | path        | more            | less       |
+      | /fr/podcast | Lire la suite : | Réduire :  |
+      | /en/podcast | Read more:      | Show less: |
+
+  @fixture-feed
+  Scenario: A whole description without JavaScript
+    Then without JavaScript the episode "Mission Impossible 2" of "/fr/podcast" shows "se passer d'espionnage"
+
   Scenario Outline: The films of a season, from best to worst
     When I open "<path>"
     Then the film ranked 1 of "<season 2>" is "Independence Day"

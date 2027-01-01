@@ -13,6 +13,7 @@ const episode: Episode = {
   publishedAt: "2026-11-11T05:00:00.000Z",
   durationSeconds: 8760,
   excerpt: "Le film d’Alain Chabat.",
+  description: ["Le film d’Alain Chabat."],
   url: "https://example.com/episode",
 };
 
@@ -42,6 +43,30 @@ describe("EpisodeItem", () => {
     const html = render(withoutDuration, "fr");
     expect(html.match(/<time /g)).toHaveLength(1);
     expect(html).not.toContain(" · ");
+  });
+
+  it("has no button when the excerpt is the whole text", () => {
+    expect(render(episode, "fr")).not.toContain("<button");
+  });
+
+  it("folds the rest of a long text, with its links", () => {
+    const html = render(
+      {
+        ...episode,
+        excerpt: "Le film…",
+        description: [
+          "Le film d’Alain Chabat.",
+          "Liens : https://example.com/a",
+        ],
+      },
+      "fr",
+    );
+    expect(html).toContain(
+      'aria-label="Lire la suite : Astérix &amp; Obélix : Mission Cléopâtre"',
+    );
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toMatch(/<div[^>]*hidden=""[^>]*><p[^>]*>Le film d’Alain/);
+    expect(html).toContain('href="https://example.com/a"');
   });
 
   it("keeps the feed in French on the English page", () => {

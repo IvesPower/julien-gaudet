@@ -15,6 +15,7 @@ import { indexFromHash } from "@/lib/panel-nav";
 import { tabFromHash, tabTarget, yearOfAnchor } from "@/lib/reco-tabs";
 import styles from "./fan-tabs.module.css";
 import { comeIn } from "./panel-motion";
+import { OpenedByTab } from "./period-explorer";
 
 /** A poster of a fan; without a cover, its title on a dark card. */
 export type FanPoster = { title: string; src?: string };
@@ -95,6 +96,7 @@ export function FanTabs({
   const month = monthly[indexFromHash(usePanelHash(monthly), monthly)];
 
   const panels = useRef<HTMLDivElement>(null);
+  const openedByTab = useRef(false);
 
   const open = (event: MouseEvent, index: number, target: string) => {
     // A new tab or window of the browser follows the link as usual.
@@ -104,10 +106,13 @@ export function FanTabs({
     event.preventDefault();
     if (index === current) return;
     // The new part has to be on the page before it comes in.
+    openedByTab.current = true;
     flushSync(() => replaceAnchor(target));
+    openedByTab.current = false;
     const part = panels.current;
     if (!part) return;
-    // The fans follow the scroll: a new part still opens at its top.
+    // Beside the list, the fans follow the scroll: a new part still opens at its
+    // top. Above it, on a phone, the page does not move.
     if (part.getBoundingClientRect().top < 0) part.scrollIntoView();
     comeIn(part, 1);
   };
@@ -153,7 +158,7 @@ export function FanTabs({
             // to be measured when its tab opens.
             (!enhanced || index === current) && (
               <div key={name} className={styles.panel}>
-                {content}
+                <OpenedByTab value={openedByTab}>{content}</OpenedByTab>
               </div>
             ),
         )}

@@ -44,9 +44,11 @@
   cursor: pointer;
 }
 
-.choice:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+@media (hover: hover) {
+  .choice:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }
 
 .choiceOn {
@@ -59,6 +61,19 @@
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
+}
+
+/* The chosen chip changes as one: its text, border and relief follow its
+   background, and the browser adds no flash of its own on a tap. */
+.choice,
+.choiceOn {
+  transition:
+    background-color var(--duration-base),
+    color var(--duration-base),
+    border-color var(--duration-base),
+    box-shadow var(--duration-base),
+    scale var(--duration-grow) var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* The radio is hidden; its keyboard focus shows on the chip. */

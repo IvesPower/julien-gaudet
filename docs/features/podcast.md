@@ -7,11 +7,11 @@ La page `/podcast` présente Pizza Ananar. La présentation vient de `content/po
 D'après la maquette « Podcast » :
 
 - **Premier écran** : l'avatar de Julien au micro (`public/avatars/mic.webp`, texte alternatif dans `messages/*.json`), le sur-titre « Un podcast cinéma avec Franck et Julien », l'accroche (`tagline`) comme titre de la page, la présentation (`intro`) et les boutons d'écoute. La première plateforme de `listen` est mise en avant (bouton rouille) et sert aussi au lien « Tous les épisodes ».
-- **Derniers épisodes** : bande rosée avec le logo (`public/podcast/pizza-ananar.webp`), une ligne par épisode (date courte, durée, titre, extrait, bouton « Écouter »). Titres et extraits restent marqués en français sur la page anglaise.
+- **Derniers épisodes** : bande rosée avec le logo (`public/podcast/pizza-ananar.webp`), une ligne par épisode (date courte, durée, titre, extrait, « Lire la suite » pour déplier la description entière, bouton « Écouter »). Titres et textes restent marqués en français sur la page anglaise.
 - **Le top de la saison** : une saison à la fois, choisie avec la même roulette que la page Recommandations (voir [`recommendations.md`](recommendations.md)). Le top 3 en podium, puis une affiche pour chaque autre film, les derniers repliés, avec les notes de Julien. Une phrase précise que c'est son classement, pas celui de Franck. Chaque saison a son ancre (`#saison-2`).
 - **Nous suivre** : sur une carte rouille, une case par réseau de `follow` ; en dessous, une carte vers la page Projets.
 
-Seule la roulette des saisons utilise du JavaScript ; sans lui, toutes les saisons restent sur la page.
+La roulette des saisons et « Lire la suite » utilisent du JavaScript ; sans lui, toutes les saisons et les descriptions entières sont sur la page.
 
 ## `content/podcast.json`
 
@@ -33,7 +33,7 @@ Une affiche choisie à la main (`--poster pizza-ananar-saison-3:1=<URL ou fichie
 
 ## D'où viennent les épisodes
 
-Les épisodes ne sont pas dans le dépôt. `getPodcast(locale)` ([`lib/content.ts`](../../lib/content.ts)) appelle `getEpisodes(feed)` ([`lib/podcast-feed.ts`](../../lib/podcast-feed.ts)), qui lit le flux, l'analyse (`fast-xml-parser`) et garde les **6** épisodes les plus récents, du plus récent au plus ancien. Pour chacun : titre, date de publication, durée (facultative), lien, et un extrait en texte brut d'environ **160** caractères, coupé à une limite de mot.
+Les épisodes ne sont pas dans le dépôt. `getPodcast(locale)` ([`lib/content.ts`](../../lib/content.ts)) appelle `getEpisodes(feed)` ([`lib/podcast-feed.ts`](../../lib/podcast-feed.ts)), qui lit le flux, l'analyse (`fast-xml-parser`) et garde les **6** épisodes les plus récents, du plus récent au plus ancien. Pour chacun : titre, date de publication, durée (facultative), lien, et un extrait en texte brut d'environ **160** caractères, coupé à une limite de mot, et la description entière, paragraphe par paragraphe (ses adresses web deviennent des liens).
 
 Le flux est lu pendant le prérendu, pas par le navigateur : la page reste statique.
 

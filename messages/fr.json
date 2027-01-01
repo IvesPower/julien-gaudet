@@ -82,6 +82,7 @@
   "ExperiencePage": {
     "title": "Parcours",
     "description": "Le parcours de Julien Gaudet, développeur front : expériences et formation.",
+    "shareTagline": "Expériences, missions freelance et formation, de la plus récente à la plus ancienne.",
     "intro": "Expériences, missions freelance et formation, de la plus récente à la plus ancienne.",
     "linkedin": "LinkedIn",
     "groups": {
@@ -113,6 +114,7 @@
   "ProjectsPage": {
     "title": "Projets",
     "description": "Les outils open source de Julien Gaudet, nés pour monter le podcast Pizza Ananar.",
+    "shareTagline": "Deux outils open source en ligne de commande, nés pour monter Pizza Ananar.",
     "intro": "Deux outils open source en ligne de commande, nés pour monter Pizza Ananar. Ils tournent en local, Claude est en option.",
     "status": {
       "in-development": "En développement",
@@ -141,6 +143,7 @@
     "title": "Photographie",
     "heading": "Derrière l’objectif.",
     "description": "Les photographies de Julien Gaudet, de ses voyages et de ses balades, montrées sans recadrage.",
+    "shareTagline": "Derrière l’objectif.",
     "intro": "Des paysages, des villes et des instants pris au fil de mes voyages, présentés tels que je les ai cadrés.",
     "instagram": "Instagram",
     "copyright": "© Julien Gaudet, tous droits réservés.",
@@ -161,6 +164,7 @@
     "title": "Conférences",
     "heading": "Conférences",
     "description": "Les conférences de Julien Gaudet : chaque talk, chaque session, avec replays, slides et photos.",
+    "shareTagline": "Sur scène, seul ou à deux.",
     "intro": "Sur scène, seul ou à deux. Replays, slides et photos.",
     "sessionize": "Profil Sessionize",
     "upcoming": "À venir",
@@ -192,6 +196,7 @@
   "PodcastPage": {
     "title": "Pizza Ananar",
     "description": "Pizza Ananar, le podcast cinéma de Franck et Julien : films ratés mais cultes, blockbusters en roue libre, un épisode toutes les deux semaines.",
+    "shareTagline": "On parle ciné qui a mal vieilli, mais avec amour.",
     "heading": "Un podcast cinéma avec Franck et Julien",
     "listenOn": "Écouter le podcast",
     "platforms": {
@@ -204,6 +209,9 @@
     "allEpisodes": "Tous les épisodes",
     "listenShort": "Écouter",
     "listen": "Écouter {title}",
+    "readMore": "Lire la suite",
+    "readLess": "Réduire",
+    "readLabel": "{action} : {title}",
     "follow": "Nous suivre (et nous contredire)",
     "networks": {
       "instagram": "Instagram",
@@ -232,6 +240,7 @@
   "RecommendationsPage": {
     "title": "Recommandations",
     "description": "Les films, livres, séries, jeux et playlists de Julien Gaudet, mois par mois : ses coups de cœur et ce qu'il déconseille.",
+    "shareTagline": "Sur mon canapé, dans une salle de cinéma, toutes mes recommandations culturelles.",
     "profiles": "Mes profils",
     "profilesText": "Si tu veux me suivre directement, voilà mes profils culturels : Letterboxd pour les films, Babelio pour les livres, Apple Music pour la musique of course !",
     "networks": {

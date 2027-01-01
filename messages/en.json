@@ -82,6 +82,7 @@
   "ExperiencePage": {
     "title": "Experience",
     "description": "Julien Gaudet's path as a front-end developer: jobs and education.",
+    "shareTagline": "Jobs, freelance work and education, newest first.",
     "intro": "Jobs, freelance work and education, newest first.",
     "linkedin": "LinkedIn",
     "groups": {
@@ -113,6 +114,7 @@
   "ProjectsPage": {
     "title": "Projects",
     "description": "Julien Gaudet's open source tools, built to edit the Pizza Ananar podcast.",
+    "shareTagline": "Two open source command-line tools, born to edit Pizza Ananar.",
     "intro": "Two open source command-line tools, born to edit Pizza Ananar. They run locally; Claude is optional.",
     "status": {
       "in-development": "In development",
@@ -141,6 +143,7 @@
     "title": "Photography",
     "heading": "Behind the lens.",
     "description": "Photographs by Julien Gaudet from his travels and walks, shown uncropped.",
+    "shareTagline": "Behind the lens.",
     "intro": "Landscapes, cities and moments caught along my travels, shown exactly as I framed them.",
     "instagram": "Instagram",
     "copyright": "© Julien Gaudet, all rights reserved.",
@@ -161,6 +164,7 @@
     "title": "Talks",
     "heading": "Talks",
     "description": "Julien Gaudet’s talks: every talk and every session, with replays, slides and photos.",
+    "shareTagline": "On stage, solo or as a duo.",
     "intro": "On stage, solo or as a duo. Replays, slides and photos.",
     "sessionize": "Sessionize profile",
     "upcoming": "Upcoming",
@@ -192,6 +196,7 @@
   "PodcastPage": {
     "title": "Pizza Ananar",
     "description": "Pizza Ananar, the film podcast of Franck and Julien: flawed cult films and runaway blockbusters, a new episode every two weeks.",
+    "shareTagline": "Films that aged badly, discussed with love.",
     "heading": "A film podcast with Franck and Julien",
     "listenOn": "Listen to the podcast",
     "platforms": {
@@ -204,6 +209,9 @@
     "allEpisodes": "All episodes",
     "listenShort": "Listen",
     "listen": "Listen to {title}",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "readLabel": "{action}: {title}",
     "follow": "Follow us (and argue with us)",
     "networks": {
       "instagram": "Instagram",
@@ -232,6 +240,7 @@
   "RecommendationsPage": {
     "title": "Recommendations",
     "description": "The films, books, series, games and playlists of Julien Gaudet, month by month: his favorites and what he would skip.",
+    "shareTagline": "On my couch or in a movie theater: all my culture picks.",
     "profiles": "My profiles",
     "profilesText": "If you want to follow me directly, here are my culture profiles: Letterboxd for films, Babelio for books, Apple Music for music, of course!",
     "networks": {

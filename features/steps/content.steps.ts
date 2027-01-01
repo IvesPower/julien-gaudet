@@ -280,3 +280,38 @@ Then("every episode has a duration and a listen link", async ({ page }) => {
 Then("the page has a link to {string}", async ({ page }, href: string) => {
   await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
 });
+
+const episode = (page: Page, title: string) =>
+  page
+    .locator("main article")
+    .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+
+Then(
+  "the episode {string} shows {string}",
+  async ({ page }, title: string, text: string) => {
+    await expect(episode(page, title).getByText(text)).toBeVisible();
+  },
+);
+
+Then(
+  "the episode {string} does not show {string}",
+  async ({ page }, title: string, text: string) => {
+    await expect(episode(page, title)).toBeVisible();
+    await expect(episode(page, title).getByText(text)).toBeHidden();
+  },
+);
+
+Then(
+  "without JavaScript the episode {string} of {string} shows {string}",
+  async ({ browser, baseURL }, title: string, path: string, text: string) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      ...(baseURL ? { baseURL } : {}),
+    });
+    const page = await context.newPage();
+    await page.goto(path);
+    await expect(episode(page, title).getByText(text)).toBeVisible();
+    await expect(episode(page, title).locator("button")).toBeHidden();
+    await context.close();
+  },
+);

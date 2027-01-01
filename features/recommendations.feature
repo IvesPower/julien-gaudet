@@ -205,6 +205,14 @@ Feature: Recommendations page
       | /fr/recommandations | Mes recos du mois | Mes tops  | Mes rattrapages | Top 2026 | Novembre 2026 | Coup de cœur |
       | /en/recommendations | My monthly picks  | My tops   | My catch-ups    | 2026 top | November 2026 | Favorite     |
 
+  Scenario: A fan does not move the page of a phone
+    Given the viewport is 390 by 844 pixels
+    When I open "/fr/recommandations"
+    And I scroll the page by 20 pixels
+    And I open the tab "Mes tops"
+    Then the film ranked 1 of "Top 2026" is "Digger"
+    And the page is still scrolled by 20 pixels
+
   Scenario: Tops and catch-ups share the year
     When I open "/fr/recommandations#2026"
     And I click the button "Année précédente"
