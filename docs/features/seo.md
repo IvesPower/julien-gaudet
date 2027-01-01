@@ -55,11 +55,10 @@ Chaque taille est réduite depuis l'image d'origine (1254 px), par un script jet
 
 ## Mesure d'audience
 
-Vercel Web Analytics : `<Analytics />` (`@vercel/analytics/next`) dans `app/[locale]/layout.tsx`. Il n'utilise ni cookie ni donnée personnelle, et les mentions légales le disent (section « Cookies »). En local et en e2e, le script `/_vercel/insights/script.js` n'existe pas : c'est normal.
+Voir [analytics.md](analytics.md).
 
 ## À faire par Julien, une fois le domaine branché
 
-- [ ] Activer Web Analytics dans le tableau de bord Vercel (projet → Analytics).
 - [ ] Vérifier que `https://<domaine>/robots.txt` autorise le site et pointe vers le sitemap.
 - [ ] Dans Vercel (projet → Domains), rediriger `julien-gaudet.vercel.app` vers le domaine (308) : `robots.txt` est le même sur tous les hôtes, et sans cette redirection `vercel.app` serait aussi ouvert à Google.
 - [ ] Ajouter le domaine dans Google Search Console (vérification par enregistrement DNS chez Cloudflare), puis y soumettre `/sitemap.xml`.
