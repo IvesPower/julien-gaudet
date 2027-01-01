@@ -1,6 +1,7 @@
 /*
  * The three materials of the charter, used with
- * `composes: glass from "@/components/ui/materials.module.css"`.
+ * `composes: glass from "@/components/ui/materials.module.css"`. Hover styles
+ * are for a mouse only: on a phone they would stay after a tap.
  */
 
 .glass {
@@ -12,8 +13,10 @@
   transition: background-color var(--duration-base);
 }
 
-.glass:hover {
-  background: var(--glass-bg-hover);
+@media (hover: hover) {
+  .glass:hover {
+    background: var(--glass-bg-hover);
+  }
 }
 
 .glassAccent {
@@ -26,9 +29,11 @@
   transition: background-color var(--duration-base);
 }
 
-.glassAccent:hover {
-  background: var(--glass-accent-bg-hover);
-  color: var(--color-white);
+@media (hover: hover) {
+  .glassAccent:hover {
+    background: var(--glass-accent-bg-hover);
+    color: var(--color-white);
+  }
 }
 
 .glassDark {
@@ -40,8 +45,10 @@
   transition: background-color var(--duration-base);
 }
 
-.glassDark:hover {
-  background: var(--glass-dark-bg-hover);
+@media (hover: hover) {
+  .glassDark:hover {
+    background: var(--glass-dark-bg-hover);
+  }
 }
 
 /* A button: it grows under the mouse and sinks when pressed. `scale` leaves

@@ -20,6 +20,10 @@ Feature: Contact form
       | /fr  | Nom  | E-mail | Envoyer | Merci, message envoyé ! |
       | /en  | Name | Email  | Send    | Thanks, message sent!   |
 
+  Scenario: The chosen topic changes color as one
+    When I open "/fr"
+    Then the text and the background of the topic "Un projet" change together
+
   Scenario: A missing name is pointed out
     When I open "/fr"
     And I fill in "E-mail" with "ada@example.com"
