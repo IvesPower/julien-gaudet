@@ -216,8 +216,8 @@
   {
     "slug": "popover-anchor-position-api",
     "title": {
-      "fr": "Popover & Anchor position API — The chosen one of modal window solution",
-      "en": "Popover & Anchor position API — The chosen one of modal window solution"
+      "fr": "Popover & Anchor position API - The chosen one of modal window solution",
+      "en": "Popover & Anchor position API - The chosen one of modal window solution"
     },
     "abstract": {
       "fr": "Pop-ups, toasts, boîtes de dialogue, infobulles : depuis des années, on les construit avec des librairies JavaScript. Avec la Popover API et l’Anchor Positioning de CSS, le HTML et le CSS natifs savent désormais les ouvrir, les superposer et les placer, sans librairie.",
