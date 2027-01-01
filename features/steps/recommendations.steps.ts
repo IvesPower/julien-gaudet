@@ -133,10 +133,6 @@ Then(
   },
 );
 
-Then("there is no wheel {string}", async ({ page }, name: string) => {
-  await expect(wheel(page, name)).toHaveCount(0);
-});
-
 Then(
   "without JavaScript {string} shows the recaps {string} and {string}",
   async ({ browser, baseURL }, path: string, first: string, second: string) => {
@@ -524,10 +520,6 @@ Then(
   },
 );
 
-Then("the heading {string} is visible", async ({ page }, name: string) => {
-  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
-});
-
 Then(
   "without JavaScript {string} has the tab {string} to {string}",
   async ({ browser, baseURL }, path: string, name: string, href: string) => {
@@ -543,10 +535,38 @@ Then(
 );
 
 Then(
-  "only the first cover of {string} loads at once",
-  async ({ page }, month: string) => {
+  "the {int} favorites of {string} fill one line",
+  async ({ page }, count: number, month: string) => {
+    const cards = region(page, month)
+      .getByRole("article")
+      .filter({ has: page.getByText("Coup de cœur", { exact: true }) });
+    await expect(cards).toHaveCount(count);
+    const { tops, left, right, row } = await cards.evaluateAll((elements) => {
+      const boxes = elements.map((card) => card.getBoundingClientRect());
+      const parent = elements[0]?.parentElement?.getBoundingClientRect();
+      return {
+        tops: boxes.map((box) => Math.round(box.top)),
+        left: Math.min(...boxes.map((box) => box.left)),
+        right: Math.max(...boxes.map((box) => box.right)),
+        row: { left: parent?.left ?? 0, right: parent?.right ?? 0 },
+      };
+    });
+    expect(new Set(tops).size).toBe(1);
+    expect(left).toBeCloseTo(row.left, 0);
+    expect(right).toBeCloseTo(row.right, 0);
+  },
+);
+
+Then(
+  "only the first cover of the latest month loads at once",
+  async ({ page }) => {
+    // The page opens on the latest month, whichever it is.
+    const month = page
+      .getByRole("region")
+      .filter({ has: page.getByRole("article") })
+      .first();
     // The image with a text: the blurred copy behind it has none.
-    const covers = region(page, month).locator("article img:not([alt=''])");
+    const covers = month.locator("article img:not([alt=''])");
     await expect(covers.first()).toHaveAttribute("loading", "eager");
     await expect(covers.first()).toHaveAttribute("fetchpriority", "high");
     const others = await covers.evaluateAll((images) =>

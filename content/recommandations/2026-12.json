@@ -1,0 +1,192 @@
+{
+  "publishedOn": "2027-01-01",
+  "playlist": {
+    "url": "https://music.apple.com/fr/playlist/december26/pl.u-PDb44ZBte9KDA3q",
+    "cover": {
+      "file": "recommandations/2026-12/playlist.webp",
+      "width": 600,
+      "height": 600
+    }
+  },
+  "items": [
+    {
+      "id": "in-waves",
+      "category": "film",
+      "title": { "fr": "In Waves", "en": "In Waves" },
+      "year": 2026,
+      "creator": "Phuong Mai Nguyen",
+      "rating": 5,
+      "favorite": true,
+      "note": {
+        "fr": "J’ai pas grand-chose à dire, ça m’a profondément touché, l’animation est exceptionnelle, la direction artistique à tomber par terre.",
+        "en": "I don’t have much to say: it moved me deeply, the animation is exceptional and the art direction is stunning."
+      },
+      "url": "https://letterboxd.com/ivespower/film/in-waves/",
+      "cover": {
+        "file": "recommandations/2026-12/in-waves.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "ray-gunn",
+      "category": "film",
+      "title": { "fr": "Ray Gunn", "en": "Ray Gunn" },
+      "year": 2026,
+      "creator": "Brad Bird",
+      "rating": 4,
+      "favorite": true,
+      "note": {
+        "fr": "C’est clairement une réussite, le world building est vraiment impressionnant.",
+        "en": "It’s clearly a success, the world-building is really impressive."
+      },
+      "url": "https://letterboxd.com/ivespower/film/ray-gunn/",
+      "cover": {
+        "file": "recommandations/2026-12/ray-gunn.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "i-play-rocky",
+      "category": "film",
+      "title": { "fr": "I Play Rocky", "en": "I Play Rocky" },
+      "year": 2026,
+      "creator": "Peter Farrelly",
+      "rating": 4,
+      "favorite": true,
+      "note": {
+        "fr": "De temps en temps un bon film de hustlers comme ça, ça redonne la patate, et quoi de mieux que l’histoire de Rocky pour ça ?",
+        "en": "Every now and then, a good hustler movie like this perks you right up, and what better than the story of Rocky for that?"
+      },
+      "url": "https://letterboxd.com/ivespower/film/i-play-rocky/",
+      "cover": {
+        "file": "recommandations/2026-12/i-play-rocky.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "l-ultime-heritier",
+      "category": "film",
+      "title": { "fr": "L’Ultime Héritier", "en": "How to Make a Killing" },
+      "year": 2026,
+      "creator": "John Patton Ford",
+      "rating": 4,
+      "favorite": false,
+      "note": {
+        "fr": "Efficace, drôle et en plus, y’a Margaret au casting, que demande le peuple ?",
+        "en": "Effective, funny, and Margaret’s in the cast too: what more could you ask for?"
+      },
+      "url": "https://letterboxd.com/ivespower/film/how-to-make-a-killing-2026/",
+      "cover": {
+        "file": "recommandations/2026-12/l-ultime-heritier.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "rip-tome-2",
+      "category": "book",
+      "title": {
+        "fr": "RIP, tome 2 : Maurice, les mouches suivent toujours les charognes"
+      },
+      "year": 2019,
+      "creator": "Gaet’s et Julien Monier",
+      "rating": 3.5,
+      "favorite": false,
+      "note": {
+        "fr": "Plus ça va, plus l’intrigue semble se doter de couches de lecture supplémentaires, c’est diablement intelligent.",
+        "en": "The further it goes, the more layers of meaning the plot seems to take on: it’s fiendishly clever."
+      },
+      "url": "https://www.babelio.com/livres/Gats-RIP-tome-2--Maurice-les-mouches-suivent-toujours-/1167474/critiques/5565852",
+      "cover": {
+        "file": "recommandations/2026-12/rip-tome-2.webp",
+        "width": 438,
+        "height": 600
+      }
+    },
+    {
+      "id": "dune-troisieme-partie",
+      "category": "film",
+      "title": { "fr": "Dune : Troisième partie", "en": "Dune: Part Three" },
+      "year": 2026,
+      "creator": "Denis Villeneuve",
+      "rating": 3.5,
+      "favorite": false,
+      "note": {
+        "fr": "La scène d’intro et le climax, vraiment, je pense sincèrement que ce sont les deux plus belles scènes que j’ai vues cette année au cinéma.",
+        "en": "The opening scene and the climax, I sincerely think they’re the two most beautiful scenes I’ve seen in a cinema this year."
+      },
+      "url": "https://letterboxd.com/ivespower/film/dune-part-three/",
+      "cover": {
+        "file": "recommandations/2026-12/dune-troisieme-partie.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "les-nouvelles-mesaventures-de-cliff-booth",
+      "category": "film",
+      "title": {
+        "fr": "Les Nouvelles Mésaventures de Cliff Booth",
+        "en": "The Further Mis-Adventures of Cliff Booth"
+      },
+      "year": 2026,
+      "creator": "David Fincher",
+      "rating": 3.5,
+      "favorite": false,
+      "note": {
+        "fr": "On retrouve tout de même un bel hommage au cinéma et une lettre d’amour au Los Angeles des années 70.",
+        "en": "It’s still a lovely tribute to cinema and a love letter to 1970s Los Angeles."
+      },
+      "url": "https://letterboxd.com/ivespower/film/the-further-mis-adventures-of-cliff-booth/",
+      "cover": {
+        "file": "recommandations/2026-12/les-nouvelles-mesaventures-de-cliff-booth.webp",
+        "width": 400,
+        "height": 600
+      }
+    },
+    {
+      "id": "wayward-pines-tome-3-destruction",
+      "category": "book",
+      "title": {
+        "fr": "Wayward Pines, tome 3 : Destruction",
+        "en": "The Last Town (Wayward Pines, Book 3)"
+      },
+      "year": 2024,
+      "creator": "Blake Crouch",
+      "rating": 2.5,
+      "favorite": false,
+      "note": {
+        "fr": "Encore une fois, ça se lit facilement, mais je me demande vraiment si cette conclusion méritait un tome à part.",
+        "en": "Once again, it’s an easy read, but I really wonder whether this conclusion deserved a book of its own."
+      },
+      "url": "https://www.babelio.com/livres/Crouch-Wayward-Pines-tome-3--Destruction/1047068/critiques/5596154",
+      "cover": {
+        "file": "recommandations/2026-12/wayward-pines-tome-3-destruction.webp",
+        "width": 396,
+        "height": 600
+      }
+    },
+    {
+      "id": "avengers-doomsday",
+      "category": "film",
+      "title": { "fr": "Avengers : Doomsday", "en": "Avengers: Doomsday" },
+      "year": 2026,
+      "creator": "Anthony et Joe Russo",
+      "rating": 2,
+      "favorite": false,
+      "note": {
+        "fr": "C’est un joli bordel, ce doomsday, c’est complètement laborieux dans sa construction.",
+        "en": "It’s quite a mess, this Doomsday, and its construction is completely laborious."
+      },
+      "url": "https://letterboxd.com/ivespower/film/avengers-doomsday/",
+      "cover": {
+        "file": "recommandations/2026-12/avengers-doomsday.webp",
+        "width": 400,
+        "height": 600
+      }
+    }
+  ]
+}
