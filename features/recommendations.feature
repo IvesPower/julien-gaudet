@@ -4,7 +4,7 @@ Feature: Recommendations page
   picked with a wheel. The yearly lists come from Letterboxd.
 
   Scenario Outline: Read a month of picks
-    When I open "<path>"
+    When I open "<path>#2026-11"
     Then the main heading is "<heading>"
     And the pick "<favorite>" of "<month>" shows "<verdict>"
     And the pick "Midsommar" of "<month>" shows "<recommended>"
@@ -22,10 +22,10 @@ Feature: Recommendations page
 
   Scenario: The first cover loads at once, the others when they come near
     When I open "/fr/recommandations"
-    Then only the first cover of "Novembre 2026" loads at once
+    Then only the first cover of the latest month loads at once
 
   Scenario: Tell the kinds of works apart
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026-11"
     Then the pick "Club Kid" of "Novembre 2026" has the tag "Film"
     And the pick "Wayward Pines, tome 2 : Rébellion" of "Novembre 2026" has the tag "Livre"
 
@@ -91,7 +91,7 @@ Feature: Recommendations page
     And the wheel "Année" reads "2026"
 
   Scenario: Cards grow under the mouse
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026-11"
     Then the pick "Hope" of "Novembre 2026" grows under the mouse
 
   Scenario: Posters of a list grow under the mouse
@@ -101,7 +101,7 @@ Feature: Recommendations page
 
   Scenario: Cards stay still when I prefer reduced motion
     Given I prefer reduced motion
-    When I open "/fr/recommandations"
+    When I open "/fr/recommandations#2026-11"
     Then the pick "Hope" of "Novembre 2026" does not grow under the mouse
 
   Scenario: Posters of a list stay still when I prefer reduced motion
@@ -117,10 +117,13 @@ Feature: Recommendations page
     When I press "ArrowUp" on the wheel "Année"
     Then the wheel "Année" reads "2026"
 
-  Scenario: A single month has no wheel
-    When I open "/fr/recommandations"
-    Then the heading "Mes recos Novembre 2026" is visible
-    And there is no wheel "Mois"
+  Scenario: Turn the month with the keyboard
+    When I open "/fr/recommandations#2026-11"
+    Then the wheel "Mois" reads "Novembre 2026"
+    When I press "ArrowUp" on the wheel "Mois"
+    Then the wheel "Mois" reads "Décembre 2026"
+    And the pick "In Waves" of "Décembre 2026" shows "Coup de cœur"
+    And the URL hash is "#2026-12"
 
   Scenario: Every part without JavaScript
     Then without JavaScript "/fr/recommandations" shows the recaps "Top 2026" and "Top 2025"
@@ -183,7 +186,7 @@ Feature: Recommendations page
       | /en/recommendations | 2026 top | The Example Film     |
 
   Scenario Outline: Open a part with its fan
-    When I open "<path>"
+    When I open "<path>#2026-11"
     Then the tab "<months>" is open
     When I open the tab "<tops>"
     Then the tab "<tops>" is open

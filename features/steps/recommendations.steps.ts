@@ -133,10 +133,6 @@ Then(
   },
 );
 
-Then("there is no wheel {string}", async ({ page }, name: string) => {
-  await expect(wheel(page, name)).toHaveCount(0);
-});
-
 Then(
   "without JavaScript {string} shows the recaps {string} and {string}",
   async ({ browser, baseURL }, path: string, first: string, second: string) => {
@@ -521,10 +517,6 @@ Then(
   },
 );
 
-Then("the heading {string} is visible", async ({ page }, name: string) => {
-  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
-});
-
 Then(
   "without JavaScript {string} has the tab {string} to {string}",
   async ({ browser, baseURL }, path: string, name: string, href: string) => {
@@ -540,10 +532,15 @@ Then(
 );
 
 Then(
-  "only the first cover of {string} loads at once",
-  async ({ page }, month: string) => {
+  "only the first cover of the latest month loads at once",
+  async ({ page }) => {
+    // The page opens on the latest month, whichever it is.
+    const month = page
+      .getByRole("region")
+      .filter({ has: page.getByRole("article") })
+      .first();
     // The image with a text: the blurred copy behind it has none.
-    const covers = region(page, month).locator("article img:not([alt=''])");
+    const covers = month.locator("article img:not([alt=''])");
     await expect(covers.first()).toHaveAttribute("loading", "eager");
     await expect(covers.first()).toHaveAttribute("fetchpriority", "high");
     const others = await covers.evaluateAll((images) =>
