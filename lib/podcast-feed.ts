@@ -30,11 +30,21 @@ function decodeEntities(text: string): string {
   );
 }
 
-/** Plain-text excerpt of an HTML description, cut at a word boundary. */
-export function makeExcerpt(html: string, max = 160): string {
-  const text = decodeEntities(html.replace(/<[^>]*>/g, " "))
-    .replace(/[\s ]+/g, " ")
-    .trim();
+/** The paragraphs of an HTML description, in plain text. */
+export function toParagraphs(html: string): string[] {
+  return html
+    .split(/<\/p>|<br\s*\/?>/i)
+    .map((part) =>
+      decodeEntities(part.replace(/<[^>]*>/g, ""))
+        .replace(/\s+/g, " ")
+        .trim(),
+    )
+    .filter((text) => text !== "");
+}
+
+/** Start of a description, cut at a word boundary. */
+export function makeExcerpt(paragraphs: string[], max = 160): string {
+  const text = paragraphs.join(" ");
   if (text.length <= max) return text;
   let cut = text.slice(0, max);
   if (!/\s/.test(text.charAt(max))) {
@@ -95,12 +105,14 @@ export function parseFeed(xml: string): Episode[] {
   if (items.length === 0) throw new Error("Podcast feed has no episodes");
   return items
     .map((item, index) => {
+      const description = toParagraphs(asText(item.description));
       try {
         return episodeSchema.parse({
           title: asText(item.title),
           publishedAt: new Date(asText(item.pubDate)).toISOString(),
           durationSeconds: parseDuration(item["itunes:duration"]),
-          excerpt: makeExcerpt(asText(item.description)),
+          excerpt: makeExcerpt(description),
+          description,
           url: asText(item.link),
         });
       } catch (error) {

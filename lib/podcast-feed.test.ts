@@ -7,6 +7,7 @@ import {
   makeExcerpt,
   parseFeed,
   readFeed,
+  toParagraphs,
 } from "./podcast-feed";
 
 const fixturePath = resolve(__dirname, "../features/fixtures/podcast-feed.xml");
@@ -78,15 +79,9 @@ describe("parseFeed", () => {
 });
 
 describe("makeExcerpt", () => {
-  it("strips tags, decodes entities and normalizes spaces", () => {
-    expect(makeExcerpt("<p>On parle de l&#39;an 2000&nbsp;!</p>")).toBe(
-      "On parle de l'an 2000 !",
-    );
-  });
-
   it("cuts a long text at a word boundary and adds an ellipsis", () => {
     const text = "mot ".repeat(100).trim();
-    const excerpt = makeExcerpt(text);
+    const excerpt = makeExcerpt([text]);
     expect(excerpt.length).toBeLessThanOrEqual(161);
     expect(excerpt.endsWith("…")).toBe(true);
     const words = excerpt.slice(0, -1).split(" ");
@@ -94,7 +89,21 @@ describe("makeExcerpt", () => {
   });
 
   it("returns a short text unchanged", () => {
-    expect(makeExcerpt("<p>Short.</p>")).toBe("Short.");
+    expect(makeExcerpt(["Short.", "Too."])).toBe("Short. Too.");
+  });
+});
+
+describe("toParagraphs", () => {
+  it("strips tags, decodes entities and normalizes spaces", () => {
+    expect(toParagraphs("<p>On parle de l&#39;an 2000&nbsp;!</p>")).toEqual([
+      "On parle de l'an 2000 !",
+    ]);
+  });
+
+  it("splits paragraphs and lines, without the empty ones", () => {
+    expect(
+      toParagraphs("<p><b>Un</b>, deux<br>trois</p><p><br></p>\n<p>Quatre</p>"),
+    ).toEqual(["Un, deux", "trois", "Quatre"]);
   });
 });
 

@@ -464,6 +464,8 @@ export const episodeSchema = z.strictObject({
   publishedAt: z.iso.datetime(),
   durationSeconds: z.int().positive().optional(),
   excerpt: z.string(),
+  /** The whole description, one paragraph after another. */
+  description: z.array(nonEmpty),
   url: z.url(),
 });
 export type Episode = z.infer<typeof episodeSchema>;

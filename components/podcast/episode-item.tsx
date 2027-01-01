@@ -4,6 +4,7 @@ import type { Episode } from "@/lib/schemas";
 import { formatDuration } from "@/lib/podcast-feed";
 import { ExternalLink } from "@/components/ui/external-link";
 import { PlayIcon } from "@/components/ui/play-icon";
+import { EpisodeText } from "./episode-text";
 import styles from "./episode-item.module.css";
 
 /** The date as an `Intl` medium date, read in UTC like the feed. */
@@ -23,8 +24,8 @@ function isoDuration(seconds: number): string {
 }
 
 /**
- * One podcast episode row: date and duration, title and excerpt, listen
- * link. Titles and excerpts come from the feed, in French.
+ * One podcast episode row: date and duration, title and text, listen
+ * link. Titles and texts come from the feed, in French.
  */
 export function EpisodeItem({
   episode,
@@ -50,9 +51,11 @@ export function EpisodeItem({
         <h3 className={styles.title} lang="fr">
           {episode.title}
         </h3>
-        <p className={styles.excerpt} lang="fr">
-          {episode.excerpt}
-        </p>
+        <EpisodeText
+          title={episode.title}
+          excerpt={episode.excerpt}
+          paragraphs={episode.description}
+        />
       </div>
       <ExternalLink
         href={episode.url}
