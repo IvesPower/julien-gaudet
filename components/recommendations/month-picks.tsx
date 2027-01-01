@@ -4,6 +4,12 @@ import { PickCard } from "./pick-card";
 import { PlaylistCard } from "./playlist-card";
 import styles from "./picks.module.css";
 
+/** One or two favorites lie flat, three fill one line, more go by four. */
+function favoritesLayout(count: number) {
+  if (count < 3) return styles.favoritesWide;
+  return count === 3 ? styles.favoritesThree : styles.favorites;
+}
+
 /** One month: the favorites in large, then the other picks and the playlist. */
 export function MonthPicks({
   month,
@@ -28,12 +34,7 @@ export function MonthPicks({
   return (
     <>
       {month.favorites.length > 0 && (
-        <div
-          className={
-            // One or two favorites lie flat; more stand side by side.
-            month.favorites.length > 2 ? styles.favorites : styles.favoritesWide
-          }
-        >
+        <div className={favoritesLayout(month.favorites.length)}>
           {month.favorites.map(card)}
         </div>
       )}

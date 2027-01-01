@@ -117,6 +117,17 @@ Feature: Recommendations page
     When I press "ArrowUp" on the wheel "Année"
     Then the wheel "Année" reads "2026"
 
+  Scenario Outline: Three favorites fill one line at <width> pixels
+    Given the viewport is <width> pixels wide
+    When I open "/fr/recommandations#2026-12"
+    Then the 3 favorites of "Décembre 2026" fill one line
+
+    Examples:
+      | width |
+      | 1440  |
+      | 1100  |
+      | 800   |
+
   Scenario: Turn the month with the keyboard
     When I open "/fr/recommandations#2026-11"
     Then the wheel "Mois" reads "Novembre 2026"

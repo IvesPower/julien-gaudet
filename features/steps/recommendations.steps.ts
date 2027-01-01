@@ -532,6 +532,29 @@ Then(
 );
 
 Then(
+  "the {int} favorites of {string} fill one line",
+  async ({ page }, count: number, month: string) => {
+    const cards = region(page, month)
+      .getByRole("article")
+      .filter({ has: page.getByText("Coup de cœur", { exact: true }) });
+    await expect(cards).toHaveCount(count);
+    const { tops, left, right, row } = await cards.evaluateAll((elements) => {
+      const boxes = elements.map((card) => card.getBoundingClientRect());
+      const parent = elements[0]?.parentElement?.getBoundingClientRect();
+      return {
+        tops: boxes.map((box) => Math.round(box.top)),
+        left: Math.min(...boxes.map((box) => box.left)),
+        right: Math.max(...boxes.map((box) => box.right)),
+        row: { left: parent?.left ?? 0, right: parent?.right ?? 0 },
+      };
+    });
+    expect(new Set(tops).size).toBe(1);
+    expect(left).toBeCloseTo(row.left, 0);
+    expect(right).toBeCloseTo(row.right, 0);
+  },
+);
+
+Then(
   "only the first cover of the latest month loads at once",
   async ({ page }) => {
     // The page opens on the latest month, whichever it is.
