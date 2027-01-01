@@ -42,6 +42,11 @@ Feature: Skeleton pages
     When I open "/fr"
     And I press "Tab"
     Then the focused element is the link "Aller au contenu"
+    And the skip link is visible
+
+  Scenario: The skip link is out of sight until then, even above the page
+    When I open "/fr"
+    Then the skip link is transparent
 
   Scenario Outline: On a very wide screen, <path> stays centred at <width> pixels
     Given the viewport is <width> by 1440 pixels
