@@ -553,3 +553,14 @@ Then(
     expect(new Set(others)).toEqual(new Set(["lazy"]));
   },
 );
+
+When("I scroll the page by {int} pixels", async ({ page }, top: number) => {
+  await page.evaluate((y) => window.scrollTo(0, y), top);
+});
+
+Then(
+  "the page is still scrolled by {int} pixels",
+  async ({ page }, top: number) => {
+    expect(await page.evaluate(() => window.scrollY)).toBe(top);
+  },
+);
