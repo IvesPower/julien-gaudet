@@ -10,16 +10,18 @@ L'e-mail que Julien reçoit quand un visiteur remplit le formulaire est en texte
 
 ## Objectifs
 
-- **Bandeau rouille** avec le sujet, « <nom> wrote to you » et l'avatar qui salue _(proposé : maquette 1, conseillée parmi les deux montrées)_.
-- **Carte blanche** sur le fond crème : adresse du visiteur, langue de la page, filet, message avec ses retours à la ligne.
+- **Bandeau rouille** avec le sujet, « <nom> t’a écrit » et l'avatar qui salue _(proposé : maquette 1, conseillée parmi les deux montrées)_.
+- **Carte blanche** sur le fond crème : adresse du visiteur, mention « Message envoyé depuis la version anglaise du site » quand c'est le cas, filet, message avec ses retours à la ligne.
 - **Pas de bouton « Répondre »** (Julien, 2 janvier 2027) : l'e-mail se lit déjà dans une messagerie et `Reply-To` suffit.
-- _(proposé)_ Titre plus petit sur téléphone. Textes toujours en anglais.
+- _(proposé)_ Titre plus petit sur téléphone.
+- **Textes en français** (Julien, 2 janvier 2027, après le premier envoi réel), quelle que soit la langue de la page.
+- **Objet** : « <nom> te contacte pour une conférence / un projet / une question » _(proposé)_, à la place de `[Site] A talk — <nom>`.
 - La version texte brut reste envoyée avec la version HTML.
 
 ## Non-objectifs
 
 - Pas d'e-mail de confirmation au visiteur (option B, écartée pour l'instant).
-- Objet, destinataire, anti-spam et formulaire ne changent pas.
+- Destinataire, anti-spam et formulaire ne changent pas.
 
 ## Contraintes
 

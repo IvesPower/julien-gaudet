@@ -17,11 +17,11 @@ L'accueil reste statique : le sujet pré-rempli par l'URL est lu dans le navigat
 - Nom : 1 à 100 caractères. E-mail valide, 254 au plus. Message : 10 à 5 000 caractères. Tout est rogné avant la vérification.
 - Sujet pré-rempli par l'URL : `?sujet=conference|projet|question` sur `/fr`, `?topic=talk|project|question` sur `/en`. Une valeur inconnue est ignorée.
 
-L'e-mail reçu a pour objet `[Site] <sujet> — <nom>` et pour `Reply-To` l'adresse du visiteur : répondre suffit. Il est écrit en anglais.
+L'e-mail reçu a pour objet « <nom> te contacte pour une conférence » (ou « un projet », « une question ») et pour `Reply-To` l'adresse du visiteur : répondre suffit. Il est toujours écrit en français, puisque Julien est le seul à le lire.
 
 ## L'e-mail reçu
 
-`contactEmailHtml` dans [`lib/contact-email.ts`](../../lib/contact-email.ts) construit la version HTML, aux couleurs du site : bandeau rouille avec le sujet, le nom et l'avatar, puis l'adresse, la langue de la page et le message. Une version texte brut part avec elle.
+`contactEmailHtml` dans [`lib/contact-email.ts`](../../lib/contact-email.ts) construit la version HTML, aux couleurs du site : bandeau rouille avec le sujet, le nom et l'avatar, puis l'adresse et le message. Si le message vient du site anglais, une ligne le dit sous l'adresse. Une version texte brut part avec elle.
 
 - Tout ce que saisit le visiteur est échappé dans cette fonction.
 - Mise en page en tableaux et styles en ligne : les messageries ne lisent ni les variables CSS ni les polices du site. Les couleurs viennent de `lib/og-tokens.ts`, tenu égal à `app/tokens.css` par un test.
