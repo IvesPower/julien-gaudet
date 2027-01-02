@@ -11,37 +11,49 @@ const valid: ContactValues = {
 };
 
 describe("buildEmail", () => {
-  it("builds the subject, reply-to and plain-text body", () => {
-    const email = buildEmail({
-      topic: "talk",
-      name: "Ada\n  Lovelace",
-      email: "ada@example.com",
-      message: "Hello <b>Julien</b>",
-      locale: "fr",
-    });
+  const message = {
+    topic: "talk",
+    name: "Ada\n  Lovelace",
+    email: "ada@example.com",
+    message: "Hello <b>Julien</b>",
+    locale: "fr",
+  } as const;
+
+  it("builds the reply-to and a plain-text body in French", () => {
+    const email = buildEmail(message);
     expect(email.replyTo).toBe("ada@example.com");
-    expect(email.subject).toBe("[Site] A talk — Ada Lovelace");
     expect(email.text).toBe(
       [
-        "Topic: A talk",
-        "Name: Ada Lovelace",
-        "Email: ada@example.com",
-        "Page language: fr",
+        "Sujet : Une conférence",
+        "Nom : Ada Lovelace",
+        "E-mail : ada@example.com",
         "",
         "Hello <b>Julien</b>",
       ].join("\n"),
     );
   });
 
+  it.each([
+    ["talk", "Ada Lovelace te contacte pour une conférence"],
+    ["project", "Ada Lovelace te contacte pour un projet"],
+    ["question", "Ada Lovelace te contacte pour une question"],
+  ] as const)(
+    "says who writes and why in the subject (%s)",
+    (topic, subject) => {
+      expect(buildEmail({ ...message, topic }).subject).toBe(subject);
+    },
+  );
+
+  it("mentions the English site in the plain text when it comes from it", () => {
+    expect(buildEmail({ ...message, locale: "en" }).text).toContain(
+      "E-mail : ada@example.com\nMessage envoyé depuis la version anglaise du site\n\n",
+    );
+  });
+
   it("adds an HTML body, with the name on one line", () => {
-    const email = buildEmail({
-      topic: "talk",
-      name: "Ada\n  Lovelace",
-      email: "ada@example.com",
-      message: "Hello <b>Julien</b>",
-      locale: "fr",
-    });
-    expect(email.html).toContain("Ada Lovelace wrote to you");
+    const email = buildEmail(message);
+    expect(email.html).toContain("Ada Lovelace t’a écrit");
+    expect(email.html).toContain("Une conférence");
     expect(email.html).toContain("Hello &lt;b&gt;Julien&lt;/b&gt;");
   });
 });
@@ -130,12 +142,12 @@ describe("handleContact", () => {
   it("treats an unknown locale as French", async () => {
     const send = vi.fn<SendEmail>().mockResolvedValue(undefined);
     await handleContact(formWith({ locale: "de" }), send);
-    expect(send.mock.calls[0]?.[0].text).toContain("Page language: fr");
+    expect(send.mock.calls[0]?.[0].text).not.toContain("version anglaise");
   });
 
   it("passes the English locale through", async () => {
     const send = vi.fn<SendEmail>().mockResolvedValue(undefined);
     await handleContact(formWith({ locale: "en" }), send);
-    expect(send.mock.calls[0]?.[0].text).toContain("Page language: en");
+    expect(send.mock.calls[0]?.[0].text).toContain("version anglaise");
   });
 });

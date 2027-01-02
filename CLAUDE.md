@@ -16,7 +16,7 @@ Site carte de visite bilingue FR / EN en Next.js (App Router) + TypeScript stric
 ## Conventions
 
 - TypeScript strict, pas de `any`. Les types du contenu sont dérivés des schémas Zod (`lib/schemas.ts`).
-- Code, commentaires et messages en anglais. Le contenu du site est en français et en anglais.
+- Code, commentaires et messages en anglais. Le contenu du site est en français et en anglais. Exception : l'e-mail du formulaire de contact est toujours en français, Julien est le seul à le lire.
 - Styles en CSS Modules, uniquement avec les tokens CSS définis dans la charte (aucune autre couleur).
 - Images via `next/image`, photos jamais recadrées ; texte alternatif FR/EN obligatoire.
 - Pages statiques (`generateStaticParams`), JavaScript client limité au strict nécessaire.

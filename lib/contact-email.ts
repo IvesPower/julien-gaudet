@@ -10,10 +10,9 @@ export type ContactEmailContent = {
   locale: AppLocale;
 };
 
-const PAGE_LANGUAGES: Record<AppLocale, string> = {
-  fr: "French",
-  en: "English",
-};
+/** Tells Julien to answer in English; nothing is said about the French site. */
+export const ENGLISH_SITE_MENTION =
+  "Message envoyé depuis la version anglaise du site";
 
 // Mailboxes load no web font: Inter shows only where it is installed.
 const BODY_FONT = "font-family:Inter,Helvetica,Arial,sans-serif";
@@ -40,7 +39,7 @@ function mailtoHref(email: string): string {
 }
 
 /**
- * The HTML body of the contact email: tables and inline styles, the only
+ * The HTML body of the contact email, in French: tables and inline styles, the only
  * layout every mailbox reads. The avatar is decorative: mailboxes that block
  * images lose nothing else.
  */
@@ -52,15 +51,16 @@ export function contactEmailHtml(
   const name = escapeHtml(content.name);
   const email = escapeHtml(content.email);
   const message = escapeHtml(content.message).replace(/\r\n|\r|\n/g, "<br>");
+  const mention = content.locale === "en" ? `<br>${ENGLISH_SITE_MENTION}` : "";
   const avatar = new URL("/email/wave.png", siteUrl).href;
 
   return `<!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="light">
-<title>${name} wrote to you</title>
+<title>${name} t’a écrit</title>
 <style>
 @media (max-width: 480px) {
   .heading { font-size: 27px !important; line-height: 31px !important; }
@@ -76,18 +76,18 @@ export function contactEmailHtml(
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td align="left" valign="middle" style="padding:32px 0">
 <p style="${BODY_FONT};font-size:15px;line-height:22px;color:${COLORS.surface};margin:0 0 8px">${topic}</p>
-<h1 class="heading" style="${HEADING_FONT};${WRAP};font-size:36px;line-height:40px;color:${COLORS.white};margin:0">${name} wrote to you</h1>
+<h1 class="heading" style="${HEADING_FONT};${WRAP};font-size:36px;line-height:40px;color:${COLORS.white};margin:0">${name} t’a écrit</h1>
 </td>
 <td width="98" align="center" valign="bottom" style="padding:20px 24px 0 16px"><img src="${avatar}" width="98" height="170" alt="" style="display:block;border:0"></td>
 </tr></table>
 </td></tr>
 <tr><td class="content" align="left" bgcolor="${COLORS.white}" style="border-radius:0 0 20px 20px;padding:32px 36px 36px">
-<p style="${BODY_FONT};${WRAP};font-size:15px;line-height:24px;color:${COLORS.textMuted};margin:0"><a href="${mailtoHref(content.email)}" style="color:${COLORS.accent};text-decoration:none">${email}</a><br>Wrote from the ${PAGE_LANGUAGES[content.locale]} page</p>
+<p style="${BODY_FONT};${WRAP};font-size:15px;line-height:24px;color:${COLORS.textMuted};margin:0"><a href="${mailtoHref(content.email)}" style="color:${COLORS.accent};text-decoration:none">${email}</a>${mention}</p>
 <div style="border-top:1px solid ${COLORS.line};font-size:0;line-height:0;margin:24px 0">&nbsp;</div>
 <p style="${BODY_FONT};${WRAP};font-size:17px;line-height:28px;color:${COLORS.text};margin:0">${message}</p>
 </td></tr>
 </table>
-<p style="${BODY_FONT};font-size:13px;line-height:20px;color:${COLORS.textMuted};margin:20px 0 0">Sent from the contact form of <a href="${siteUrl.href}" style="color:${COLORS.accent};text-decoration:none">${siteUrl.host}</a></p>
+<p style="${BODY_FONT};font-size:13px;line-height:20px;color:${COLORS.textMuted};margin:20px 0 0">Envoyé depuis le formulaire de contact de <a href="${siteUrl.href}" style="color:${COLORS.accent};text-decoration:none">${siteUrl.host}</a></p>
 </td></tr></table>
 </body>
 </html>`;

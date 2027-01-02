@@ -7,7 +7,7 @@ const SITE = new URL("https://example.com");
 const html = (overrides: Partial<ContactEmailContent> = {}) =>
   contactEmailHtml(
     {
-      topic: "A talk",
+      topic: "Une conférence",
       name: "Ada Lovelace",
       email: "ada@example.com",
       message: "Hello Julien",
@@ -18,14 +18,20 @@ const html = (overrides: Partial<ContactEmailContent> = {}) =>
   );
 
 describe("contactEmailHtml", () => {
-  it("shows the topic, the sender, the page language and the message", () => {
+  it("shows the topic, the sender and the message, in French", () => {
     const body = html();
-    expect(body).toContain("A talk");
-    expect(body).toContain("Ada Lovelace wrote to you");
+    expect(body).toContain('<html lang="fr">');
+    expect(body).toContain("Une conférence");
+    expect(body).toContain("Ada Lovelace t’a écrit");
     expect(body).toContain(">ada@example.com</a>");
-    expect(body).toContain("French page");
     expect(body).toContain("Hello Julien");
-    expect(html({ locale: "en" })).toContain("English page");
+    expect(body).toContain("Envoyé depuis le formulaire de contact de");
+  });
+
+  it("mentions the English site only when the message comes from it", () => {
+    const mention = "Message envoyé depuis la version anglaise du site";
+    expect(html({ locale: "en" })).toContain(mention);
+    expect(html({ locale: "fr" })).not.toContain("version anglaise");
   });
 
   it("escapes everything the visitor typed", () => {

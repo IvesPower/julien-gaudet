@@ -1,5 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
-import { contactEmailHtml } from "./contact-email";
+import { contactEmailHtml, ENGLISH_SITE_MENTION } from "./contact-email";
 import {
   type ContactState,
   DEFAULT_TOPIC,
@@ -22,10 +22,11 @@ export type OutgoingEmail = {
 /** Sends one email; rejects on failure. */
 export type SendEmail = (email: OutgoingEmail) => Promise<void>;
 
+// The email is in French: Julien is its only reader.
 const TOPIC_LABELS: Record<Topic, string> = {
-  talk: "A talk",
-  project: "A project",
-  question: "A question",
+  talk: "Une conférence",
+  project: "Un projet",
+  question: "Une question",
 };
 
 export function buildEmail(message: {
@@ -39,12 +40,12 @@ export function buildEmail(message: {
   const name = message.name.replace(/\s+/g, " ").trim();
   return {
     replyTo: message.email,
-    subject: `[Site] ${topic} — ${name}`,
+    subject: `${name} te contacte pour ${topic.toLowerCase()}`,
     text: [
-      `Topic: ${topic}`,
-      `Name: ${name}`,
-      `Email: ${message.email}`,
-      `Page language: ${message.locale}`,
+      `Sujet : ${topic}`,
+      `Nom : ${name}`,
+      `E-mail : ${message.email}`,
+      ...(message.locale === "en" ? [ENGLISH_SITE_MENTION] : []),
       "",
       message.message,
     ].join("\n"),
