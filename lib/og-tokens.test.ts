@@ -14,9 +14,11 @@ describe("OG_COLORS", () => {
     expect(OG_COLORS).toEqual({
       bg: token("color-bg"),
       surface: token("color-surface"),
+      line: token("color-line"),
       accent: token("color-accent"),
       text: token("color-text"),
       textMuted: token("color-text-muted"),
+      white: token("color-white"),
     });
   });
 });

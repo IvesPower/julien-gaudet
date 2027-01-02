@@ -21,6 +21,7 @@ const email = {
   replyTo: "visitor@example.com",
   subject: "[Site] A question — Ada",
   text: "Hello there, this is a message.",
+  html: "<p>Hello there, this is a message.</p>",
 };
 
 const configured = {
@@ -50,6 +51,7 @@ describe("createSender", () => {
       replyTo: email.replyTo,
       subject: email.subject,
       text: email.text,
+      html: email.html,
     });
   });
 
