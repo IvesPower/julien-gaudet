@@ -2,7 +2,7 @@
 
 ## English
 
-Personal bilingual (FR / EN) business-card site of Julien Gaudet, built with Next.js (App Router) and strict TypeScript. It is generated at build time and deployed on Vercel: https://julien-gaudet.vercel.app
+Personal bilingual (FR / EN) business-card site of Julien Gaudet, built with Next.js (App Router) and strict TypeScript. It is generated at build time and deployed on Vercel: https://juliengaudet.fr
 
 ### Main commands
 
@@ -19,7 +19,7 @@ All the photographs of the site (`public/photos/`) are copyright Julien Gaudet, 
 
 ## Français
 
-Site carte de visite bilingue (FR / EN) de Julien Gaudet, en Next.js (App Router) et TypeScript strict. Il est généré au build et déployé sur Vercel : https://julien-gaudet.vercel.app
+Site carte de visite bilingue (FR / EN) de Julien Gaudet, en Next.js (App Router) et TypeScript strict. Il est généré au build et déployé sur Vercel : https://juliengaudet.fr
 
 ### Commandes principales
 
