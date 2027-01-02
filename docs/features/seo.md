@@ -61,7 +61,7 @@ Voir [analytics.md](analytics.md).
 
 - [ ] Vérifier que `https://<domaine>/robots.txt` autorise le site et pointe vers le sitemap.
 - [ ] Dans Vercel (projet → Domains), rediriger `julien-gaudet.vercel.app` vers le domaine (308) : `robots.txt` est le même sur tous les hôtes, et sans cette redirection `vercel.app` serait aussi ouvert à Google.
-- [ ] Ajouter le domaine dans Google Search Console (vérification par enregistrement DNS chez Cloudflare), puis y soumettre `/sitemap.xml`.
+- [ ] Ajouter le domaine dans Google Search Console (vérification par enregistrement DNS chez OVH), puis y soumettre `/sitemap.xml`.
 - [ ] Passer l'accueil dans le test des résultats enrichis de Google (données `Person`).
 - [ ] Mettre l'adresse du site dans le champ « site web » de LinkedIn, GitHub et Sessionize, et dans les fiches d'orateur (DevLille…).
 - [ ] Partager un lien sur LinkedIn (ou passer par son Post Inspector) pour vérifier l'image.
