@@ -19,6 +19,14 @@ L'accueil reste statique : le sujet pré-rempli par l'URL est lu dans le navigat
 
 L'e-mail reçu a pour objet `[Site] <sujet> — <nom>` et pour `Reply-To` l'adresse du visiteur : répondre suffit. Il est écrit en anglais.
 
+## L'e-mail reçu
+
+`contactEmailHtml` dans [`lib/contact-email.ts`](../../lib/contact-email.ts) construit la version HTML, aux couleurs du site : bandeau rouille avec le sujet, le nom et l'avatar, puis l'adresse, la langue de la page et le message. Une version texte brut part avec elle.
+
+- Tout ce que saisit le visiteur est échappé dans cette fonction.
+- Mise en page en tableaux et styles en ligne : les messageries ne lisent ni les variables CSS ni les polices du site. Les couleurs viennent de `lib/og-tokens.ts`, tenu égal à `app/tokens.css` par un test.
+- L'avatar est `public/email/wave.png`, chargé depuis le site en production. En local, l'image n'apparaît pas dans un e-mail envoyé.
+
 ## Anti-spam
 
 - **Champ piège** (`website`) : caché aux visiteurs, les robots le remplissent. S'il est rempli, la réponse est « envoyé » sans rien envoyer, pour ne rien leur apprendre.
@@ -68,9 +76,11 @@ Si la preview est protégée (Vercel Authentication), ajouter l'en-tête de cont
 
 Écart connu : Next.js rapporte un refus 429 comme n'importe quel appel rejeté. Le visiteur voit donc le même message « pas envoyé, réessaie dans quelques minutes » que pour une panne, pas un texte dédié.
 
-## Passer à `contact@`
+## L'adresse `contact@`
 
-Une fois le domaine vérifié dans Resend (enregistrements DNS) et la redirection `contact@` en place, changer dans Vercel `CONTACT_FROM` (par exemple `contact@<domaine>`) et `CONTACT_TO`, puis redéployer. Le code ne change pas.
+Fait le 2 janvier 2027. Le domaine est déclaré dans Resend (enregistrements DNS chez OVH : `resend._domainkey`, `rsend`, `send` et `_dmarc`). Dans Vercel, `CONTACT_FROM` et `CONTACT_TO` utilisent l'adresse `contact@` du domaine, une boîte OVH dont un filtre transfère une copie vers l'adresse personnelle de Julien. Pour répondre en tant que `contact@`, passer par le webmail OVH.
+
+Changer une de ces variables demande un redéploiement, pas de code.
 
 ## Si du spam passe
 

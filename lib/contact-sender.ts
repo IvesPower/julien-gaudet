@@ -46,6 +46,7 @@ export function createSender(env: Env = process.env): SendEmail {
       replyTo: email.replyTo,
       subject: email.subject,
       text: email.text,
+      html: email.html,
     });
     if (error) throw new Error(`Resend rejected the email: ${error.name}`);
   };

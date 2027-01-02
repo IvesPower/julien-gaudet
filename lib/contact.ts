@@ -1,4 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
+import { contactEmailHtml } from "./contact-email";
 import {
   type ContactState,
   DEFAULT_TOPIC,
@@ -7,6 +8,7 @@ import {
   valuesFromForm,
 } from "./contact-fields";
 import { validateContact } from "./contact-validation";
+import { getSiteUrl } from "./site-url";
 
 export const MIN_ELAPSED_MS = 3000;
 
@@ -14,6 +16,7 @@ export type OutgoingEmail = {
   replyTo: string;
   subject: string;
   text: string;
+  html: string;
 };
 
 /** Sends one email; rejects on failure. */
@@ -45,6 +48,7 @@ export function buildEmail(message: {
       "",
       message.message,
     ].join("\n"),
+    html: contactEmailHtml({ ...message, topic, name }, getSiteUrl()),
   };
 }
 

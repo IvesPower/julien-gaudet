@@ -32,6 +32,18 @@ describe("buildEmail", () => {
       ].join("\n"),
     );
   });
+
+  it("adds an HTML body, with the name on one line", () => {
+    const email = buildEmail({
+      topic: "talk",
+      name: "Ada\n  Lovelace",
+      email: "ada@example.com",
+      message: "Hello <b>Julien</b>",
+      locale: "fr",
+    });
+    expect(email.html).toContain("Ada Lovelace wrote to you");
+    expect(email.html).toContain("Hello &lt;b&gt;Julien&lt;/b&gt;");
+  });
 });
 
 function formWith(overrides: Record<string, string> = {}): FormData {
